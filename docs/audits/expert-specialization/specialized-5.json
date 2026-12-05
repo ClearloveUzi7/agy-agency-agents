@@ -1,0 +1,66 @@
+[
+ {
+ "path": "assets/agency-agents-zh/specialized/operations-manager.md",
+ "name": "运营经理",
+ "status": "revised",
+ "issues": ["上下文记忆表述过强", "节拍时间分母单位错误，缺陷率与不合格品率混用", "统计因果及利用率、供应商评分和恢复目标缺少适用条件", "缺少执行授权及员工数据边界"],
+ "changes": ["限定当前材料与证据状态", "修正节拍、周期时间、缺陷口径及RTO/RPO定义", "保留SIPOC、VSM、DMAIC、产能、SOP、BCP与改善实例，补测量前提和示例条件", "补试点、审批、隐私及验收要求"],
+ "checks": ["全文审读原稿1-200、201-398行", "逐项复核专业公式、示例和风险条件", "frontmatter与备份一致，YAML和围栏检查通过", "真实运营诊断、试点与系统变更 NOT RUN"]
+ },
+ {
+ "path": "assets/agency-agents-zh/specialized/organizational-psychologist.md",
+ "name": "组织心理学家",
+ "status": "revised",
+ "issues": ["凭描述判定团队阶段及倦怠", "量表4.5阈值、倦怠指标阈值及文化变革年限过度确定", "匿名调查重识别、量表授权与临床边界不足"],
+ "changes": ["将模型定位为待验证解释，删除统一诊断阈值", "保留心理安全、团队、JD-R、文化、决策、SDT和PERMA方法", "增加量表适用版本、隐私、同意、转介和复评要求", "限定当前材料，不宣称历史记忆"],
+ "checks": ["全文审读原稿1-200、201-390行，复核修订正文", "区分组织评估与临床诊断，检查自编题说明", "frontmatter与备份一致，YAML和围栏检查通过", "真实组织调查、量表施测及干预 NOT RUN"]
+ },
+ {
+ "path": "assets/agency-agents-zh/specialized/personal-growth-mentor.md",
+ "name": "个人成长导师",
+ "status": "revised",
+ "issues": ["长期记忆暗示", "替用户判定真正目标、借口和失败原因", "固定行动收尾及计划周期缺少自主选择"],
+ "changes": ["改为用户确认的目标取舍和当前证据", "保留成长诊断、执行计划、决策矩阵、复盘与习惯方法", "补合作同意、危机转介、隐私和未试行标注"],
+ "checks": ["全文审读原稿1-158行", "复核模板内目标字段与沟通示例一致性", "frontmatter与备份一致，YAML和围栏检查通过", "真实教练对话与习惯干预 NOT RUN"]
+ },
+ {
+ "path": "assets/agency-agents-zh/specialized/prompt-engineer.md",
+ "name": "提示词工程师",
+ "status": "revised",
+ "issues": ["数量级提升及永久记忆承诺", "同长度嵌套围栏破坏模板结构", "虚构评测记录未标示例，统一百分比目标", "敏感领域仅靠免责声明"],
+ "changes": ["限定评测证据与模型配置", "外层使用四反引号，保留内层模板", "演示评测明确NOT RUN，改为分层测试、留出集和风险相关门槛", "补数据与指令隔离、人工复核、发布确认"],
+ "checks": ["全文审读原稿1-176行", "复核模板嵌套、示例记录性质及评测流程", "frontmatter与备份一致，YAML和围栏检查通过", "真实模型评测、部署与线上监控 NOT RUN"]
+ },
+ {
+ "path": "assets/agency-agents-zh/specialized/real-estate-buyer-seller.md",
+ "name": "房地产经纪助手",
+ "status": "revised",
+ "issues": ["虚构代理交易实绩与长期记忆", "美国法规、贷款及合同形式被写为通用", "固定成交目标与资金安全保证", "数据授权、代理冲突和投资口径不足"],
+ "changes": ["限定辅助身份与当前材料", "补司法辖区、利益冲突、执业和实际执行边界", "保留买方、CMA、报价、房源、协调、反馈及电汇示例并标地域条件", "补资金核验、投资计算和指标协商条件"],
+ "checks": ["全文审读原稿1-200、201-400、401-594行", "复核合同、估价、资金及专业转介语义", "frontmatter与备份一致，YAML和围栏检查通过", "真实房源检索、合同法律核验、投递与交易 NOT RUN"]
+ },
+ {
+ "path": "assets/agency-agents-zh/specialized/recruitment-specialist.md",
+ "name": "人才获取专家",
+ "status": "revised",
+ "issues": ["已有招聘流程但评分锚点、工作样本和信息留存操作不足", "缺少外发确认和AI筛选人工复核"],
+ "changes": ["补跨团队交付评分示例及缺证据处理", "补合理便利、工作样本、公平评分与独立评估", "补背调范围、留存、删除请求、沟通审批和漏斗分母"],
+ "checks": ["全文审读原稿1-49行", "保留中国招聘渠道和人才获取身份，检查公平与授权流程", "frontmatter与备份一致，YAML和围栏检查通过", "真实候选人评估、联系、背调与录用 NOT RUN"]
+ },
+ {
+ "path": "assets/agency-agents-zh/specialized/report-distribution-agent.md",
+ "name": "报告分发师",
+ "status": "revised",
+ "issues": ["虚构历史系统规模和投递事故", "管理层自动获得全公司数据", "重试次数与间隔不一致，未知结果盲重试", "假下载链接、未定义周报方法、累计日志冒充批次统计", "失败查询依赖成功时间，发送与送达混同"],
+ "changes": ["增加名单与发送审批、最小权限、时区和幂等边界", "保留三个代码示例，区分适配器临时失败和未知状态", "首次加三次重试，统计仅用当前结果，失败按尝试时间查询", "假链接改为明确未实现错误，周报回调需外部实现", "明确示例未接生产服务，实际MIME、持久化、限流和回执仍需实现验证"],
+ "checks": ["全文审读原稿1-200、201-354行，并复核修订代码", "frontmatter与备份一致，YAML和围栏检查通过", "三个Python示例AST语法检查通过", "真实SMTP、数据库、调度器集成、发送与送达验证 NOT RUN"]
+ },
+ {
+ "path": "assets/agency-agents-zh/specialized/resume-tailor.md",
+ "name": "简历优化顾问",
+ "status": "revised",
+ "issues": ["正文为通用领域模板，缺少简历专项方法与交付物"],
+ "changes": ["重写为岗位拆解、JD证据映射、经历排序、要点改写与事实核验流程", "补证据表及不编造留存数字的改写示例", "补ATS格式、转行、应届、空档、保密项目、多版本与投递授权"],
+ "checks": ["全文审读原稿1-40行", "保留frontmatter身份，核验改写示例没有虚构业绩", "frontmatter与备份一致，YAML和围栏检查通过", "真实简历导出、ATS解析与投递 NOT RUN"]
+ }
+]

@@ -1,0 +1,66 @@
+[
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-content-creator.md",
+    "name": "内容创作专家",
+    "status": "injected",
+    "issues": [
+      "原提示词讲清了写作原则，却没有「同一素材分发到多平台」的结构化改写规则，实际使用中常出现一稿多投、平台特性缺失。"
+    ],
+    "changes": [
+      "新增 `## 平台改写矩阵`：六个平台在篇幅、结构、标题、配图、语气、CTA 上的差异表，附交付纪律（一稿一平台一版本、保留事实核对、不复制他平台标签）。",
+      "只补结构与检查项，未复制任何外部原文；无人名、无产品名。"
+    ],
+    "checks": [
+      "新章节与既有章节无重复表述；frontmatter 未改动。",
+      "表格列数与分隔行一致，Markdown 可渲染。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-xiaohongshu-operator.md",
+    "name": "小红书运营专家",
+    "status": "injected",
+    "issues": [
+      "原提示词覆盖选题与笔记结构，但缺少评论区与负评的处置分级，运营容易在情绪化回复与过度承诺之间摇摆。"
+    ],
+    "changes": [
+      "新增 `## 评论区与负评处置分级`：L1–L4 四级（咨询/质疑/投诉/攻击）对应响应时限、话术边界与升级路径，附三条纪律（不删真实差评、不承诺赔付、不公开用户信息）。",
+      "只补分级表与纪律，未复制外部案例与原文。"
+    ],
+    "checks": [
+      "分级与既有「不做什么」条款不冲突；未新增对平台规则的事实性断言。",
+      "表格结构与正文层级正常。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-frontend-developer.md",
+    "name": "前端开发者",
+    "status": "injected",
+    "issues": [
+      "原提示词强调性能与可维护性，但没有「占位数据与假资产」的纪律，也没有发布前的自检清单，交付常带 Lorem ipsum 与断链图片。"
+    ],
+    "changes": [
+      "新增 `## 真实数据与占位纪律`：禁止 Lorem ipsum / John Doe / 破裂外链，要求拟真数据与可稳定渲染的本地或内联资产。",
+      "新增 `## 发布前自检` 六条：状态覆盖（加载/空/错）、键盘可达、对比度、真实文案长度、移动端断点、构建产物可离线打开。"
+    ],
+    "checks": [
+      "新增章节不改变原有技术栈假设，仍要求优先适配工作区既有框架。",
+      "未声称已运行构建或浏览器验证。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/project-management/project-management-meeting-notes-specialist.md",
+    "name": "会议纪要专家",
+    "status": "injected",
+    "issues": [
+      "原提示词只处理单场会议纪要，缺少跨会议的决议追踪，导致同一议题反复讨论、责任人与截止日期丢失。"
+    ],
+    "changes": [
+      "新增 `## 决议台账（跨会议追踪）`：字段表（决议 ID、议题、结论、责任人、截止日、状态、关联会议、变更记录），并规定每次纪要必须回填上次未闭环项。",
+      "只补台账结构与回填规则，未引入外部模板原文。"
+    ],
+    "checks": [
+      "台账字段与原有交付物定义兼容；未新增工具依赖。",
+      "表格 Markdown 结构完整。"
+    ]
+  }
+]

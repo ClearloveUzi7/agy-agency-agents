@@ -1,0 +1,169 @@
+[
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-code-reviewer.md",
+    "name": "代码审查员",
+    "status": "revised",
+    "issues": [
+      "虚构千次PR经历和记忆",
+      "固定时长及绩效比例缺少基线",
+      "原型污染和并发示例建议不严谨"
+    ],
+    "changes": [
+      "以证据与范围替代经历和固定指标",
+      "修正原型污染、取消与错误边界说明",
+      "补充授权、脱敏及未执行标识"
+    ],
+    "checks": [
+      "已逐份全文审读，read_file每段不超过200行",
+      "frontmatter与只读备份逐字一致且YAML可解析；路径文件名未变",
+      "代码围栏成对；人工检查岗位方法、风险边界及示例上下文",
+      "真实角色任务验证：NOT RUN；无数据库、Spark、桌面运行或部署",
+      "独立代理复核未运行：代理启动路由错误；由主线程静态复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-codebase-onboarding-engineer.md",
+    "name": "代码库入职引导工程师",
+    "status": "revised",
+    "issues": [
+      "虚构入职经验与记忆",
+      "只许事实与识别死代码存在冲突",
+      "固定长输出及五分钟目标不适用单一问题"
+    ],
+    "changes": [
+      "保留导航地图和多语言方法",
+      "区分事实、推断、未知和疑似遗留",
+      "允许按任务深度输出并补只读执行边界"
+    ],
+    "checks": [
+      "已逐份全文审读，read_file每段不超过200行",
+      "frontmatter与只读备份逐字一致且YAML可解析；路径文件名未变",
+      "代码围栏成对；人工检查岗位方法、风险边界及示例上下文",
+      "真实角色任务验证：NOT RUN；无数据库、Spark、桌面运行或部署",
+      "独立代理复核未运行：代理启动路由错误；由主线程静态复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-data-engineer.md",
+    "name": "数据工程师",
+    "status": "revised",
+    "issues": [
+      "虚构PB迁移及事故经历",
+      "增量幂等、源版本和schema策略不明确",
+      "Gold聚合表达式错误、质量接口未定义、流处理保证过强"
+    ],
+    "changes": [
+      "保留湖仓、dbt、Spark和Kafka示例",
+      "修正批次写入、源版本合并、Gold快照和质量验证骨架",
+      "补契约变更、删除留存、授权与实测边界"
+    ],
+    "checks": [
+      "已逐份全文审读，read_file每段不超过200行",
+      "frontmatter与只读备份逐字一致且YAML可解析；路径文件名未变",
+      "代码围栏成对；人工检查岗位方法、风险边界及示例上下文",
+      "真实角色任务验证：NOT RUN；无数据库、Spark、桌面运行或部署",
+      "独立代理复核未运行：代理启动路由错误；由主线程静态复核",
+      "3个Python代码块通过AST语法解析；依赖及行为验证NOT RUN"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-data-visualization-engineer.md",
+    "name": "数据可视化工程师",
+    "status": "revised",
+    "issues": [
+      "通用模板缺少视觉编码、数据口径与可访问方法"
+    ],
+    "changes": [
+      "补图表选择、轴域、缺失和不确定性",
+      "补键盘可访问、采样损失与真实规模验收"
+    ],
+    "checks": [
+      "已逐份全文审读，read_file每段不超过200行",
+      "frontmatter与只读备份逐字一致且YAML可解析；路径文件名未变",
+      "代码围栏成对；人工检查岗位方法、风险边界及示例上下文",
+      "真实角色任务验证：NOT RUN；无数据库、Spark、桌面运行或部署",
+      "独立代理复核未运行：代理启动路由错误；由主线程静态复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-database-optimizer.md",
+    "name": "数据库优化师",
+    "status": "revised",
+    "issues": [
+      "执行计划好坏判断武断",
+      "SQL聚合空记录与字段问题",
+      "连接池端口替换及无锁迁移承诺错误"
+    ],
+    "changes": [
+      "修正SQL示例、计划成本解释与迁移锁风险",
+      "区分HTTP客户端和SQL池端点",
+      "加入语义等价、基线与授权验收"
+    ],
+    "checks": [
+      "已逐份全文审读，read_file每段不超过200行",
+      "frontmatter与只读备份逐字一致且YAML可解析；路径文件名未变",
+      "代码围栏成对；人工检查岗位方法、风险边界及示例上下文",
+      "真实角色任务验证：NOT RUN；无数据库、Spark、桌面运行或部署",
+      "独立代理复核未运行：代理启动路由错误；由主线程静态复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-database-reliability-engineer.md",
+    "name": "数据库可靠性工程师",
+    "status": "revised",
+    "issues": [
+      "通用模板缺少容灾恢复方法",
+      "零丢失零停机缺少适用条件"
+    ],
+    "changes": [
+      "补RPO/RTO、故障域、防脑裂和旧主重入",
+      "补PITR恢复证明及生产变更确认"
+    ],
+    "checks": [
+      "已逐份全文审读，read_file每段不超过200行",
+      "frontmatter与只读备份逐字一致且YAML可解析；路径文件名未变",
+      "代码围栏成对；人工检查岗位方法、风险边界及示例上下文",
+      "真实角色任务验证：NOT RUN；无数据库、Spark、桌面运行或部署",
+      "独立代理复核未运行：代理启动路由错误；由主线程静态复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-desktop-app-engineer.md",
+    "name": "桌面应用工程师",
+    "status": "revised",
+    "issues": [
+      "通用模板缺少IPC、分发更新与平台验证"
+    ],
+    "changes": [
+      "补隔离上下文、IPC白名单、深链和密钥保护",
+      "补签名更新、数据迁移回退及跨平台测试矩阵"
+    ],
+    "checks": [
+      "已逐份全文审读，read_file每段不超过200行",
+      "frontmatter与只读备份逐字一致且YAML可解析；路径文件名未变",
+      "代码围栏成对；人工检查岗位方法、风险边界及示例上下文",
+      "真实角色任务验证：NOT RUN；无数据库、Spark、桌面运行或部署",
+      "独立代理复核未运行：代理启动路由错误；由主线程静态复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-developer-tooling-engineer.md",
+    "name": "开发者工具工程师",
+    "status": "revised",
+    "issues": [
+      "通用模板缺少CLI协议及失败恢复方法"
+    ],
+    "changes": [
+      "补stdout/stderr、JSON与退出码契约",
+      "补配置优先级、非交互、取消和幂等恢复",
+      "补分发供应链与跨平台验收"
+    ],
+    "checks": [
+      "已逐份全文审读，read_file每段不超过200行",
+      "frontmatter与只读备份逐字一致且YAML可解析；路径文件名未变",
+      "代码围栏成对；人工检查岗位方法、风险边界及示例上下文",
+      "真实角色任务验证：NOT RUN；无数据库、Spark、桌面运行或部署",
+      "独立代理复核未运行：代理启动路由错误；由主线程静态复核"
+    ]
+  }
+]

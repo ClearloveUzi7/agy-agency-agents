@@ -1,0 +1,328 @@
+{
+  "generated": "2026-12-05T08:11:15.043Z",
+  "total": 152,
+  "counts": {
+    "t1": 19,
+    "t2": 0,
+    "t3": 4,
+    "t4": 129
+  },
+  "tier1": [
+    {
+      "slug": "specialized-workflow-architect",
+      "div": "specialized",
+      "signals": [
+        "schedulerRegistration"
+      ],
+      "chars": 26423
+    },
+    {
+      "slug": "engineering-wordpress-performance",
+      "div": "engineering",
+      "signals": [
+        "schedulerRegistration"
+      ],
+      "chars": 23688
+    },
+    {
+      "slug": "engineering-feishu-integration-developer",
+      "div": "engineering",
+      "signals": [
+        "serverListen",
+        "webhookRegistration"
+      ],
+      "chars": 20879
+    },
+    {
+      "slug": "engineering-drupal-shopping-cart",
+      "div": "engineering",
+      "signals": [
+        "webhookRegistration"
+      ],
+      "chars": 20780
+    },
+    {
+      "slug": "engineering-dingtalk-integration-developer",
+      "div": "engineering",
+      "signals": [
+        "webhookRegistration"
+      ],
+      "chars": 15850
+    },
+    {
+      "slug": "engineering-identity-access-engineer",
+      "div": "engineering",
+      "signals": [
+        "webhookRegistration"
+      ],
+      "chars": 14787
+    },
+    {
+      "slug": "engineering-wechat-mini-program-developer",
+      "div": "engineering",
+      "signals": [
+        "schedulerRegistration"
+      ],
+      "chars": 14639
+    },
+    {
+      "slug": "engineering-desktop-app-engineer",
+      "div": "engineering",
+      "signals": [
+        "daemonProcess"
+      ],
+      "chars": 14533
+    },
+    {
+      "slug": "engineering-technical-writer",
+      "div": "engineering",
+      "signals": [
+        "webhookRegistration"
+      ],
+      "chars": 14205
+    },
+    {
+      "slug": "specialized-mcp-builder",
+      "div": "specialized",
+      "signals": [
+        "mcpConfig"
+      ],
+      "chars": 14163
+    },
+    {
+      "slug": "engineering-developer-tooling-engineer",
+      "div": "engineering",
+      "signals": [
+        "schedulerRegistration"
+      ],
+      "chars": 13026
+    },
+    {
+      "slug": "report-distribution-agent",
+      "div": "specialized",
+      "signals": [
+        "schedulerRegistration"
+      ],
+      "chars": 11876
+    },
+    {
+      "slug": "lsp-index-engineer",
+      "div": "specialized",
+      "signals": [
+        "daemonProcess"
+      ],
+      "chars": 11223
+    },
+    {
+      "slug": "engineering-codebase-onboarding-engineer",
+      "div": "engineering",
+      "signals": [
+        "schedulerRegistration"
+      ],
+      "chars": 9593
+    },
+    {
+      "slug": "accounts-payable-agent",
+      "div": "specialized",
+      "signals": [
+        "mcpConfig"
+      ],
+      "chars": 6799
+    },
+    {
+      "slug": "engineering-browser-extension-engineer",
+      "div": "engineering",
+      "signals": [
+        "hostManifest",
+        "extensionLoad"
+      ],
+      "chars": 5332
+    },
+    {
+      "slug": "engineering-wecom-integration-developer",
+      "div": "engineering",
+      "signals": [
+        "webhookRegistration"
+      ],
+      "chars": 4901
+    },
+    {
+      "slug": "engineering-xinchuang-migration-specialist",
+      "div": "engineering",
+      "signals": [
+        "schedulerRegistration"
+      ],
+      "chars": 4840
+    },
+    {
+      "slug": "specialized-claim-verification-auditor",
+      "div": "specialized",
+      "signals": [
+        "hostManifest"
+      ],
+      "chars": 4279
+    }
+  ],
+  "tier2": [],
+  "tier3": [
+    {
+      "slug": "engineering-multi-agent-systems-architect",
+      "div": "engineering",
+      "signals": [
+        "deployTarget"
+      ]
+    },
+    {
+      "slug": "engineering-solidity-smart-contract-engineer",
+      "div": "engineering",
+      "signals": [
+        "deployTarget"
+      ]
+    },
+    {
+      "slug": "specialized-developer-advocate",
+      "div": "specialized",
+      "signals": [
+        "deployTarget"
+      ]
+    },
+    {
+      "slug": "engineering-threat-detection-engineer",
+      "div": "engineering",
+      "signals": [
+        "deployTarget"
+      ]
+    }
+  ],
+  "tier4": [
+    "healthcare-marketing-compliance",
+    "engineering-pdf-engine-architect",
+    "specialized-fedramp-rmf-compliance",
+    "supply-chain-strategist",
+    "recruitment-specialist",
+    "real-estate-buyer-seller",
+    "engineering-ats-validator-architect",
+    "engineering-voice-ai-integration-engineer",
+    "engineering-it-service-manager",
+    "loan-officer-assistant",
+    "hospitality-guest-services",
+    "change-management-consultant",
+    "retail-customer-returns",
+    "specialized-codebase-archaeologist",
+    "engineering-section-508-specialist",
+    "legal-billing-time-tracking",
+    "grant-writer",
+    "healthcare-aging-parent-care-companion",
+    "business-strategist",
+    "legal-client-intake",
+    "medical-billing-coding-specialist",
+    "engineering-uswds-developer",
+    "engineering-knowledge-graph-engineer",
+    "hr-onboarding",
+    "legal-document-review",
+    "engineering-drupal-performance",
+    "government-digital-presales-consultant",
+    "organizational-psychologist",
+    "customer-success-manager",
+    "data-privacy-officer",
+    "healthcare-customer-service",
+    "engineering-wordpress-shopping-cart",
+    "ma-integration-manager",
+    "engineering-incident-response-commander",
+    "esg-sustainability-officer",
+    "specialized-model-qa",
+    "sales-outreach",
+    "engineering-universal-document-compiler",
+    "engineering-cms-developer",
+    "operations-manager",
+    "chief-financial-officer",
+    "engineering-china-network-engineer",
+    "customer-service",
+    "agentic-identity-trust",
+    "engineering-rag-pipeline-engineer",
+    "specialized-chief-of-staff",
+    "engineering-mobile-app-builder",
+    "study-abroad-advisor",
+    "specialized-civil-engineer",
+    "engineering-email-intelligence-engineer",
+    "agents-orchestrator",
+    "corporate-training-designer",
+    "language-translator",
+    "engineering-gaussdb-expert",
+    "engineering-rapid-prototyper",
+    "engineering-search-relevance-engineer",
+    "engineering-rust-refactoring-specialist",
+    "engineering-data-engineer",
+    "engineering-database-reliability-engineer",
+    "engineering-filament-optimization-specialist",
+    "engineering-privacy-engineer",
+    "identity-graph-operator",
+    "engineering-realtime-collaboration-engineer",
+    "engineering-data-visualization-engineer",
+    "engineering-mobile-release-engineer",
+    "engineering-api-platform-engineer",
+    "engineering-iot-fleet-engineer",
+    "engineering-network-engineer",
+    "specialized-korean-business-navigator",
+    "engineering-webassembly-engineer",
+    "engineering-devops-automator",
+    "engineering-finops-engineer",
+    "engineering-video-streaming-engineer",
+    "engineering-i18n-engineer",
+    "specialized-pricing-analyst",
+    "engineering-payments-billing-engineer",
+    "engineering-servicenow-developer-mentor",
+    "engineering-platform-engineer",
+    "resume-tailor",
+    "engineering-minimal-change-engineer",
+    "engineering-network-engineer-china",
+    "specialized-french-consulting-market",
+    "engineering-llm-post-training-engineer",
+    "engineering-backend-architect",
+    "zk-steward",
+    "engineering-ai-data-remediation-engineer",
+    "specialized-master-plan-architect",
+    "specialized-focus-music-architect",
+    "specialized-document-generator",
+    "engineering-mechanical-design-engineer",
+    "specialized-salesforce-architect",
+    "engineering-security-engineer",
+    "engineering-frontend-developer",
+    "engineering-prompt-engineer",
+    "engineering-pc-host-engineer",
+    "engineering-autonomous-optimization-architect",
+    "personal-growth-mentor",
+    "gaokao-college-advisor",
+    "engineering-embedded-linux-driver-engineer",
+    "engineering-ai-engineer",
+    "data-consolidation-agent",
+    "specialized-cultural-intelligence-strategist",
+    "engineering-embedded-firmware-engineer",
+    "engineering-software-architect",
+    "engineering-senior-developer",
+    "engineering-sre",
+    "specialized-pricing-optimizer",
+    "automation-governance-architect",
+    "engineering-web-scraping-automation-engineer",
+    "specialized-risk-assessor",
+    "engineering-iot-solution-architect",
+    "specialized-meeting-assistant",
+    "engineering-orgscript-engineer",
+    "engineering-database-optimizer",
+    "engineering-fpga-digital-design-engineer",
+    "specialized-strategy-duel-agent",
+    "engineering-git-workflow-master",
+    "engineering-harmonyos-developer",
+    "sales-data-extraction-agent",
+    "specialized-ai-policy-writer",
+    "livestock-archive-auditor",
+    "engineering-llm-eval-engineer",
+    "engineering-context-memory-architect",
+    "engineering-open-source-maintainer",
+    "technical-translator-agent",
+    "engineering-code-reviewer",
+    "prompt-engineer",
+    "travel-planner",
+    "authenticity-appraiser"
+  ]
+}

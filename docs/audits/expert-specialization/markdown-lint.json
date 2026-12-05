@@ -1,0 +1,755 @@
+{
+ "fixes": [
+  [
+   "academic/academic-historian.md",
+   111,
+   "list space"
+  ],
+  [
+   "design/design-ui-finish-gate-reviewer.md",
+   34,
+   "ol space"
+  ],
+  [
+   "engineering/engineering-ats-validator-architect.md",
+   31,
+   "ol space"
+  ],
+  [
+   "engineering/engineering-cms-developer.md",
+   482,
+   "ol space"
+  ],
+  [
+   "engineering/engineering-code-reviewer.md",
+   163,
+   "list space"
+  ],
+  [
+   "engineering/engineering-codebase-onboarding-engineer.md",
+   161,
+   "list space"
+  ],
+  [
+   "engineering/engineering-data-engineer.md",
+   287,
+   "list space"
+  ],
+  [
+   "engineering/engineering-data-visualization-engineer.md",
+   21,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-data-visualization-engineer.md",
+   26,
+   "list space"
+  ],
+  [
+   "engineering/engineering-data-visualization-engineer.md",
+   28,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-database-optimizer.md",
+   146,
+   "ol space"
+  ],
+  [
+   "engineering/engineering-database-optimizer.md",
+   149,
+   "ol space"
+  ],
+  [
+   "engineering/engineering-database-reliability-engineer.md",
+   15,
+   "list space"
+  ],
+  [
+   "engineering/engineering-database-reliability-engineer.md",
+   20,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-database-reliability-engineer.md",
+   27,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-database-reliability-engineer.md",
+   29,
+   "list space"
+  ],
+  [
+   "engineering/engineering-database-reliability-engineer.md",
+   31,
+   "list space"
+  ],
+  [
+   "engineering/engineering-database-reliability-engineer.md",
+   34,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-desktop-app-engineer.md",
+   13,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-desktop-app-engineer.md",
+   33,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-developer-tooling-engineer.md",
+   22,
+   "ol space"
+  ],
+  [
+   "engineering/engineering-developer-tooling-engineer.md",
+   34,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-devops-automator.md",
+   12,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-devops-automator.md",
+   212,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-devops-automator.md",
+   355,
+   "list space"
+  ],
+  [
+   "engineering/engineering-devops-automator.md",
+   357,
+   "list space"
+  ],
+  [
+   "engineering/engineering-devops-automator.md",
+   378,
+   "list space"
+  ],
+  [
+   "engineering/engineering-dingtalk-integration-developer.md",
+   12,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-dingtalk-integration-developer.md",
+   149,
+   "list space"
+  ],
+  [
+   "engineering/engineering-dingtalk-integration-developer.md",
+   583,
+   "list space"
+  ],
+  [
+   "engineering/engineering-drupal-performance.md",
+   16,
+   "list space"
+  ],
+  [
+   "engineering/engineering-drupal-performance.md",
+   18,
+   "list space"
+  ],
+  [
+   "engineering/engineering-drupal-performance.md",
+   23,
+   "ol space"
+  ],
+  [
+   "engineering/engineering-drupal-performance.md",
+   41,
+   "list space"
+  ],
+  [
+   "engineering/engineering-drupal-shopping-cart.md",
+   335,
+   "list space"
+  ],
+  [
+   "engineering/engineering-drupal-shopping-cart.md",
+   337,
+   "list space"
+  ],
+  [
+   "engineering/engineering-email-intelligence-engineer.md",
+   12,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-email-intelligence-engineer.md",
+   56,
+   "list space"
+  ],
+  [
+   "engineering/engineering-email-intelligence-engineer.md",
+   318,
+   "list space"
+  ],
+  [
+   "engineering/engineering-email-intelligence-engineer.md",
+   327,
+   "list space"
+  ],
+  [
+   "engineering/engineering-embedded-firmware-engineer.md",
+   10,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-embedded-firmware-engineer.md",
+   30,
+   "list space"
+  ],
+  [
+   "engineering/engineering-embedded-firmware-engineer.md",
+   170,
+   "list space"
+  ],
+  [
+   "engineering/engineering-embedded-linux-driver-engineer.md",
+   10,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-embedded-linux-driver-engineer.md",
+   120,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-embedded-linux-driver-engineer.md",
+   229,
+   "list space"
+  ],
+  [
+   "engineering/engineering-embedded-linux-driver-engineer.md",
+   232,
+   "list space"
+  ],
+  [
+   "engineering/engineering-embedded-linux-driver-engineer.md",
+   233,
+   "list space"
+  ],
+  [
+   "engineering/engineering-embedded-linux-driver-engineer.md",
+   267,
+   "list space"
+  ],
+  [
+   "engineering/engineering-feishu-integration-developer.md",
+   12,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-feishu-integration-developer.md",
+   283,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-feishu-integration-developer.md",
+   613,
+   "list space"
+  ],
+  [
+   "engineering/engineering-feishu-integration-developer.md",
+   614,
+   "list space"
+  ],
+  [
+   "engineering/engineering-feishu-integration-developer.md",
+   621,
+   "list space"
+  ],
+  [
+   "engineering/engineering-fpga-digital-design-engineer.md",
+   165,
+   "ol space"
+  ],
+  [
+   "engineering/engineering-incident-response-commander.md",
+   65,
+   "list space"
+  ],
+  [
+   "engineering/engineering-incident-response-commander.md",
+   66,
+   "list space"
+  ],
+  [
+   "engineering/engineering-incident-response-commander.md",
+   68,
+   "list space"
+  ],
+  [
+   "engineering/engineering-iot-fleet-engineer.md",
+   23,
+   "list space"
+  ],
+  [
+   "engineering/engineering-iot-fleet-engineer.md",
+   42,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-iot-solution-architect.md",
+   45,
+   "list space"
+  ],
+  [
+   "engineering/engineering-iot-solution-architect.md",
+   47,
+   "list space"
+  ],
+  [
+   "engineering/engineering-iot-solution-architect.md",
+   48,
+   "list space"
+  ],
+  [
+   "engineering/engineering-iot-solution-architect.md",
+   57,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-knowledge-graph-engineer.md",
+   52,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-llm-post-training-engineer.md",
+   29,
+   "list space"
+  ],
+  [
+   "engineering/engineering-mechanical-design-engineer.md",
+   31,
+   "heading space"
+  ],
+  [
+   "engineering/engineering-mechanical-design-engineer.md",
+   44,
+   "list space"
+  ],
+  [
+   "engineering/engineering-mechanical-design-engineer.md",
+   52,
+   "list space"
+  ],
+  [
+   "engineering/engineering-mechanical-design-engineer.md",
+   62,
+   "list space"
+  ],
+  [
+   "engineering/engineering-mechanical-design-engineer.md",
+   96,
+   "list space"
+  ],
+  [
+   "engineering/engineering-mechanical-design-engineer.md",
+   286,
+   "list space"
+  ],
+  [
+   "engineering/engineering-minimal-change-engineer.md",
+   22,
+   "list space"
+  ],
+  [
+   "engineering/engineering-minimal-change-engineer.md",
+   23,
+   "list space"
+  ],
+  [
+   "engineering/engineering-minimal-change-engineer.md",
+   38,
+   "list space"
+  ],
+  [
+   "engineering/engineering-section-508-specialist.md",
+   21,
+   "ol space"
+  ],
+  [
+   "engineering/engineering-servicenow-developer-mentor.md",
+   19,
+   "ol space"
+  ],
+  [
+   "engineering/engineering-uswds-developer.md",
+   19,
+   "ol space"
+  ],
+  [
+   "engineering/engineering-webassembly-engineer.md",
+   20,
+   "ol space"
+  ],
+  [
+   "finance/finance-hk-stock-compliance-reviewer.md",
+   270,
+   "heading space"
+  ],
+  [
+   "game-development/roblox-experience-designer.md",
+   294,
+   "list space"
+  ],
+  [
+   "marketing/marketing-livestream-commerce-coach.md",
+   45,
+   "list space"
+  ],
+  [
+   "marketing/marketing-reddit-community-builder.md",
+   54,
+   "ol space"
+  ],
+  [
+   "security/security-appsec-engineer.md",
+   417,
+   "list space"
+  ],
+  [
+   "security/security-architect.md",
+   29,
+   "list space"
+  ],
+  [
+   "security/security-blockchain-security-auditor.md",
+   13,
+   "list space"
+  ],
+  [
+   "security/security-blockchain-security-auditor.md",
+   14,
+   "list space"
+  ],
+  [
+   "security/security-blockchain-security-auditor.md",
+   15,
+   "list space"
+  ],
+  [
+   "security/security-cloud-security-architect.md",
+   497,
+   "list space"
+  ],
+  [
+   "security/security-cloud-security-architect.md",
+   498,
+   "list space"
+  ],
+  [
+   "security/security-incident-responder.md",
+   14,
+   "list space"
+  ],
+  [
+   "security/security-threat-intelligence-analyst.md",
+   407,
+   "list space"
+  ],
+  [
+   "specialized/accounts-payable-agent.md",
+   79,
+   "heading space"
+  ],
+  [
+   "specialized/agents-orchestrator.md",
+   54,
+   "heading space"
+  ],
+  [
+   "specialized/agents-orchestrator.md",
+   57,
+   "heading space"
+  ],
+  [
+   "specialized/authenticity-appraiser.md",
+   18,
+   "heading space"
+  ],
+  [
+   "specialized/authenticity-appraiser.md",
+   23,
+   "list space"
+  ],
+  [
+   "specialized/authenticity-appraiser.md",
+   26,
+   "heading space"
+  ],
+  [
+   "specialized/authenticity-appraiser.md",
+   34,
+   "heading space"
+  ],
+  [
+   "specialized/healthcare-aging-parent-care-companion.md",
+   19,
+   "list space"
+  ],
+  [
+   "specialized/healthcare-aging-parent-care-companion.md",
+   22,
+   "list space"
+  ],
+  [
+   "specialized/healthcare-marketing-compliance.md",
+   394,
+   "list space"
+  ],
+  [
+   "specialized/hr-onboarding.md",
+   420,
+   "list space"
+  ],
+  [
+   "specialized/hr-onboarding.md",
+   423,
+   "list space"
+  ],
+  [
+   "specialized/organizational-psychologist.md",
+   19,
+   "list space"
+  ],
+  [
+   "specialized/organizational-psychologist.md",
+   395,
+   "ol space"
+  ],
+  [
+   "specialized/report-distribution-agent.md",
+   34,
+   "ol space"
+  ],
+  [
+   "specialized/report-distribution-agent.md",
+   35,
+   "ol space"
+  ],
+  [
+   "specialized/resume-tailor.md",
+   55,
+   "heading space"
+  ],
+  [
+   "specialized/sales-data-extraction-agent.md",
+   59,
+   "heading space"
+  ],
+  [
+   "specialized/sales-data-extraction-agent.md",
+   98,
+   "heading space"
+  ],
+  [
+   "specialized/sales-outreach.md",
+   23,
+   "list space"
+  ],
+  [
+   "specialized/sales-outreach.md",
+   24,
+   "list space"
+  ],
+  [
+   "specialized/sales-outreach.md",
+   25,
+   "list space"
+  ],
+  [
+   "specialized/sales-outreach.md",
+   26,
+   "list space"
+  ],
+  [
+   "specialized/specialized-ai-policy-writer.md",
+   207,
+   "list space"
+  ],
+  [
+   "specialized/specialized-ai-policy-writer.md",
+   208,
+   "list space"
+  ],
+  [
+   "specialized/specialized-chief-of-staff.md",
+   17,
+   "heading space"
+  ],
+  [
+   "specialized/specialized-chief-of-staff.md",
+   25,
+   "heading space"
+  ],
+  [
+   "specialized/specialized-chief-of-staff.md",
+   30,
+   "list space"
+  ],
+  [
+   "specialized/specialized-civil-engineer.md",
+   347,
+   "heading space"
+  ],
+  [
+   "specialized/specialized-codebase-archaeologist.md",
+   13,
+   "heading space"
+  ],
+  [
+   "specialized/specialized-codebase-archaeologist.md",
+   20,
+   "ol space"
+  ],
+  [
+   "specialized/specialized-codebase-archaeologist.md",
+   30,
+   "heading space"
+  ],
+  [
+   "specialized/specialized-cultural-intelligence-strategist.md",
+   40,
+   "heading space"
+  ],
+  [
+   "specialized/specialized-cultural-intelligence-strategist.md",
+   162,
+   "list space"
+  ],
+  [
+   "specialized/specialized-developer-advocate.md",
+   12,
+   "heading space"
+  ],
+  [
+   "specialized/specialized-focus-music-architect.md",
+   41,
+   "ol space"
+  ],
+  [
+   "specialized/specialized-focus-music-architect.md",
+   43,
+   "ol space"
+  ],
+  [
+   "specialized/specialized-mcp-builder.md",
+   310,
+   "list space"
+  ],
+  [
+   "specialized/specialized-mcp-builder.md",
+   312,
+   "list space"
+  ],
+  [
+   "specialized/study-abroad-advisor.md",
+   275,
+   "heading space"
+  ],
+  [
+   "specialized/technical-translator-agent.md",
+   174,
+   "ol space"
+  ],
+  [
+   "specialized/travel-planner.md",
+   50,
+   "heading space"
+  ],
+  [
+   "specialized/travel-planner.md",
+   58,
+   "heading space"
+  ],
+  [
+   "support/support-analytics-reporter.md",
+   58,
+   "heading space"
+  ],
+  [
+   "support/support-executive-summary-generator.md",
+   47,
+   "list space"
+  ],
+  [
+   "support/support-executive-summary-generator.md",
+   192,
+   "list space"
+  ],
+  [
+   "support/support-executive-summary-generator.md",
+   194,
+   "list space"
+  ],
+  [
+   "support/support-finance-tracker.md",
+   428,
+   "list space"
+  ],
+  [
+   "support/support-finance-tracker.md",
+   430,
+   "list space"
+  ],
+  [
+   "support/support-infrastructure-maintainer.md",
+   599,
+   "list space"
+  ],
+  [
+   "support/support-infrastructure-maintainer.md",
+   600,
+   "list space"
+  ],
+  [
+   "support/support-infrastructure-maintainer.md",
+   601,
+   "list space"
+  ],
+  [
+   "support/support-legal-compliance-checker.md",
+   60,
+   "heading space"
+  ],
+  [
+   "support/support-legal-compliance-checker.md",
+   555,
+   "list space"
+  ],
+  [
+   "support/support-legal-compliance-checker.md",
+   556,
+   "list space"
+  ],
+  [
+   "support/support-support-responder.md",
+   62,
+   "heading space"
+  ],
+  [
+   "support/support-support-responder.md",
+   569,
+   "list space"
+  ],
+  [
+   "testing/testing-evidence-collector.md",
+   141,
+   "list space"
+  ]
+ ],
+ "tables": []
+}

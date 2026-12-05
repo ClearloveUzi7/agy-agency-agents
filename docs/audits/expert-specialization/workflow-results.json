@@ -1,0 +1,262 @@
+[
+  {
+    "batch": "academic-1",
+    "ok": true,
+    "result": "已完成实际写入：7份全文审读，7份专项修订，台账共7 条。\n\n台账：[academic-1.json](docs/audits/expert-specialization/academic-1.json)\n\n保留了全部 frontmatter 身份字段、专业方法与必要示例；扩写统计学家的专业流程，修正其他专家的虚构记忆/经历、过度确定的判断及领域风险。学习规划师长稿保留考试与语言学习内容，移除了统一通过率、固定达标期限等无依据承诺。\n\n核验通过：7份 YAML frontmatter 可解析且与备份内容一致，围栏成对，台账字段和唯一路径完整。仅写入指定的7份专家文件和本批台账，未部署、未改备份。真实专家任务表现均为 NOT RUN。\n\n阻碍：独立复核代理启动返回409 路由标记错误，未取得独立意见；已由主编辑全文复核并在台账记录，不宣称独立验收通过。\n\n回滚可从已校验的 [source备份目录](<backups>/20261205-expert-specialization/source) 恢复对应的7 个相对路径文件。"
+  },
+  {
+    "batch": "company-1",
+    "ok": true,
+    "result": "已全文审读6份，实际修订6份，未改0份。独立台账已写入 [company-1.json](docs/audits/expert-specialization/company-1.json)。\n\n保留了六份 frontmatter、岗位身份、专业方法和交付模板；清理虚构履历与默认记忆，调整武断目标，补充各岗位授权、证据和专业风险边界。幕僚长长稿保留并扩充，未机械截断。\n\n验证通过：frontmatter 与备份原文一致且 YAML 可解析、围栏成对、台账六条唯一路径及必需字段完整。真实专家任务验证均为 NOT RUN。未部署，未修改备份。\n\n阻碍：外部执行工具不可用，两个独立子代理均因路由错误未启动；已由主审直接完成编辑及二次全文复读，不宣称独立复核通过。\n\n回滚时，从已校验备份 source 中复制这六个同名文件回原位置即可；独立台账保留作审计记录。"
+  },
+  {
+    "batch": "design-1",
+    "ok": true,
+    "result": "已实际写入指定的8份中文专家文档，未部署、未修改备份。\n\n- 已全文审读 **8份**，实际修订 **8份**，未改 **0份**。\n- 清理虚构经历与记忆、客户端路径绑定、无依据量化目标；补充岗位对应的权限、隐私、专业风险与证据边界。\n- 保留长稿的专业方法和主要示例；专项扩写 UI视觉验收短模板，并修复 UI/CSS、主题切换示例中的具体问题。\n- 静态核验通过：8 条台账路径唯一，YAML 可解析，frontmatter 与备份逐字一致，围栏成对。\n\n台账：[design-1.json](docs/audits/expert-specialization/design-1.json)\n\n**阻碍**：独立复核子代理因路由错误409 未能启动，已在台账如实记录；由主编辑完成静态复核。真实用户任务、图像生成、浏览器交互及代码运行验证均为 **NOT RUN**，不宣称行为实测通过。\n\n回滚可从既有备份恢复这8 个同名相对路径；本批新建台账可单独移除。"
+  },
+  {
+    "batch": "design-2",
+    "ok": true,
+    "result": "已实际完成：全文审读3份，修订3份，未改0份。仅写入指定的三份专家文档及独立台账，未修改备份或部署。\n\n台账：[design-2.json](docs/audits/expert-specialization/design-2.json)\n\n已核验 frontmatter 与备份一致、YAML 可解析、代码围栏配对、标题结构及台账字段；趣味注入师的 JavaScript 示例通过 `node --check`。已修正虚构记忆、固定效果和报价承诺、路径污染及各岗位专业风险，保留专业方法与完整示例。\n\n验证限制：真实视频生成、用户任务、浏览器表现及无障碍实测均为 NOT RUN。外部执行工具不可用，子代理遭遇409 路由错误，因此修订和回读由主审完成，独立复核未执行；这些限制已记入台账。"
+  },
+  {
+    "batch": "engineering-1",
+    "ok": true,
+    "result": "已实际完成指定8份中文专家的全文审读与专项修订：已审8份，已改8份。\n\n台账：[engineering-1.json](docs/audits/expert-specialization/engineering-1.json)。逐份记录了 path、name、status、issues、changes、checks。\n\n核验结果：\n-8份 frontmatter 均可解析，完整内容与备份一致。\n-代码围栏配对通过；3 个 Python 示例语法检查、JavaScript语法检查、JSON/YAML 示例解析通过。\n- 数据修复的规则校验与行 ID 对账纯函数通过合成冒烟检查。\n- 已修复虚构记忆/实绩、武断指标，以及数据修复执行、RAG 权限、预算控制、ATS 公平、CMS访问控制等专项风险；保留长稿的专业方法和示例。\n\n验证限制：两个子代理均因409 路由错误未能启动，已由当前会话完成顺序复核，但独立复核仍为 NOT RUN；本机未提供 PHP/TypeScript 编译器，相应编译检查为 NOT RUN。真实专家任务、目标系统集成和性能验证均为 NOT RUN。未修改备份、未部署。\n\n回滚时，可从已校验的 [source备份](<backups>/20261205-expert-specialization/source) 按相同相对路径还原这8份文件。\n\n当前阶段已完成；现在适合使用 /compact 压缩上下文。"
+  },
+  {
+    "batch": "engineering-2",
+    "ok": true,
+    "result": "已实际写入完成：已审8份，已改8份。仅修改指定的8份中文专家，并新建独立台账；未修改备份，未部署。\n\n台账：[engineering-2.json](docs/audits/expert-specialization/engineering-2.json)\n\n已修订虚构经历与记忆、无依据量化目标及专业风险。四份通用短稿分别补充可视化、数据库可靠性、桌面应用、开发者工具的专项方法与验收；长稿保留专业方法和必要示例，并修正原型污染建议、数据管线示例、查询计划判断及连接池说明。\n\n验证通过：8份 frontmatter 与备份逐字一致、YAML 可解析、围栏成对、台账路径无重复；数据工程师的3 个 Python代码块通过语法解析。真实岗位任务及数据库、Spark、桌面运行验证均为 NOT RUN。\n\n阻碍：独立复核代理因路由错误未启动，已由主线程完成静态复核，限制已写入台账。回滚时，从既有 source备份按台账相对路径恢复这8份文件即可。"
+  },
+  {
+    "batch": "engineering-3",
+    "ok": true,
+    "result": "已实际写入完成。8份专家全文审读，8份修订，0份保持不变。\n\n台账：[engineering-3.json](docs/audits/expert-specialization/engineering-3.json)。逐份记录了发现、修改和验证范围。\n\n验证通过：8 个路径唯一覆盖；frontmatter 可解析且与备份原文一致；围栏成对；Python 示例语法检查及 YAML 示例解析通过。按“Prove It Works”原则核验实际文件，而非仅依赖编辑摘要。\n\n真实平台调用、支付、部署、固件烧录及硬件测试均为 NOT RUN，已在台账明确。未部署，未修改备份或其他项目文件。没有阻碍本批文档交付的未解决问题。\n\n回滚时，将已校验备份 source 中这8 个对应文件复制回原路径即可；无需改动其他文件。"
+  },
+  {
+    "batch": "engineering-4",
+    "ok": true,
+    "result": "已实际写入完成：已审8份，已改8份，未改0份。\n\n台账：[engineering-4.json](docs/audits/expert-specialization/engineering-4.json)。逐份记录 issues、changes、checks。\n\n验证通过：8 个唯一路径、frontmatter 与备份一致、代码围栏成对，完成专业语义复核。仅修改指定专家文件及台账，未改备份、未部署。真实应用、数据库、HDL、浏览器等任务验证均标注 NOT RUN。\n\n阻碍：独立复核代理启动返回409 路由标记错误，未能执行；已如实记入台账，不冒充独立验收通过。"
+  },
+  {
+    "batch": "engineering-5",
+    "ok": true,
+    "result": "已完成实际写入：**已审8份，已改8份**。\n\n台账：[engineering-5.json](docs/audits/expert-specialization/engineering-5.json)。每份均记录具体问题、修改与核验结果。\n\n- 三份通用短稿已分别扩写为设备运维、知识图谱、LLM 后训练的专项方法与验收。\n- 长稿保留专业方法及示例，修正虚构经历、无依据目标、权限边界，以及 SLO、机械计算等语义问题。\n- 已核验 frontmatter 与备份一致、围栏成对、YAML 示例可解析，并复算关键算例。\n-真实任务、训练、生产操作和现场试验均标 **NOT RUN**；未部署，未修改备份。\n\n阻碍：委派工具不可用，已由主会话完成编辑与核验；未完成独立第二人复核，不影响本批文件落盘。\n\n回滚可从已校验备份按相同相对路径恢复这8份文档。"
+  },
+  {
+    "batch": "engineering-6",
+    "ok": true,
+    "result": "已完成实际写入：全文审读8份，专项修订8份。\n\n台账：[engineering-6.json](docs/audits/expert-specialization/engineering-6.json)。逐份记录了 path、name、status、issues、changes、checks。\n\n已核验 frontmatter 与备份一致、YAML 可解析、代码围栏成对、JSON 示例可解析及台账字段完整。保留各岗位专业方法与长稿示例；三个通用模板已分别扩写为移动发布、网络工程、支付计费流程。\n\n执行限制：独立复核代理因路由409 未启动，外部执行工具未开放，已改由本会话完成编辑与二轮自复核，未将其记作独立复核通过。真实任务、构建、设备联调和部署均为 NOT RUN。\n\n未修改备份或部署。需要回滚时，从既有备份 source 中按相同相对路径恢复这8份文稿即可。"
+  },
+  {
+    "batch": "engineering-7",
+    "ok": true,
+    "result": "已全文审读8份，实际修订8份。已创建独立台账 [engineering-7.json](docs/audits/expert-specialization/engineering-7.json)，逐份记录 issues、changes、checks。\n\n完成通用模板专业化、虚构记忆与实绩清理、武断量化目标修正，以及各岗位风险边界补充；长稿保留专业方法和示例，修正混合语言围栏、追踪隐私及示例执行声明。\n\n已验证：8份 frontmatter 与备份逐字一致、YAML 可解析、文件名/slug 不变、代码围栏配对；JSON 示例解析和 Python 示例语法检查通过。台账覆盖8 个唯一路径。未修改备份，未部署。\n\n限制：独立复核子代理因 routing marker 错误未启动，已由主执行者复核并在台账记录。真实专家任务、模型调用及示例构建运行均为 NOT RUN，不宣称行为实测通过。\n\n回滚可从已校验备份中按台账 path 恢复对应8份文件。"
+  },
+  {
+    "batch": "engineering-8",
+    "ok": true,
+    "result": "已实际写入，已审8份、已改8份。仅修改指定的八份中文专家文档，并创建独立台账；未修改备份，未部署。\n\n台账：[engineering-8.json](docs/audits/expert-specialization/engineering-8.json)\n\n已完成通用模板专业化、虚构记忆与实绩清理、量化目标条件化，以及岗位风险和示例修订。长稿保留专业方法及代码示例。遵循实物验证原则，对实际文件检查了 frontmatter 与备份一致、代码围栏成对、台账八条唯一记录及内嵌 Python语法。\n\n限制与阻碍：真实专业任务、集成测试、智能合约编译和部署均为 NOT RUN。独立复核未能执行：外部执行工具未启用，两次原生子代理均返回409 路由错误；已在台账记录，未将自审当作独立复核。\n\n回滚时，从已校验备份的 source/assets/agency-agents-zh/engineering目录恢复本次同名八文件即可；备份保持未改。"
+  },
+  {
+    "batch": "engineering-9",
+    "ok": true,
+    "result": "已实际写入完成：已审8份，已改8份，台账包含8 个唯一路径。\n\n台账：[engineering-9.json](docs/audits/expert-specialization/engineering-9.json)\n\n完成的核验：\n-8份 frontmatter 与已校验备份逐字一致，保留身份及专业能力。\n- Markdown 围栏闭合；相关 Python、JSON、YAML 示例静态解析通过，JavaScript 示例通过 `node --check`。\n-语音示例另通过4 项纯函数断言，包括说话人保留、全大写文本保留、空输出和字幕毫秒进位。\n- 短模板已按岗位扩写；长稿保留专业方法与示例，修订虚构记忆、固定指标、支付信任边界及检测/语音风险。\n\n阻碍与未验证项：独立复核代理因路由错误409 未能运行，已在台账如实记录；主会话完成专项复核，但不冒充独立评审。真实岗位任务、外部服务、SIEM 回放、ASR、微信真机及部署验证均为 `NOT RUN`。\n\n未修改备份、未部署；仓库写入仅限指定8份专家文件及本批台账。若需回滚，可从原备份逐份恢复这8 个同名文件。\n\n继续下一批前可执行 `/compact` 压缩上下文。"
+  },
+  {
+    "batch": "engineering-10",
+    "ok": true,
+    "result": "已审2份，已改2份，均已实际写入。\n\n- 性能专家：将通用模板扩写为 WordPress 基线采样、查询归因、缓存隔离、前端指标、回归与回滚方法。\n-购物车专家：保留专业方法及五个完整规格示例，修正虚构经历与记忆、武断指标，以及支付、PCI、库存、退款和隐私风险。\n\n台账：[engineering-10.json](docs/audits/expert-specialization/engineering-10.json)\n\n已核验 frontmatter 与备份一致、YAML 可解析、围栏完整、台账字段与两条唯一路径有效。仅写入指定的两份专家及台账，未部署，未修改备份。\n\n阻碍：独立复核子代理启动失败（409），已在台账标明；真实 WordPress/WooCommerce任务验证均为 NOT RUN。回滚可从用户提供的 source备份按相同相对路径恢复这两份专家文件。"
+  },
+  {
+    "batch": "finance-1",
+    "ok": true,
+    "result": "已完成实际写入：已全文审读8份，已修订8份，未改0份。仅修改指定的八份中文专家文档，并创建独立台账；未修改备份、其他项目文件或部署。\n\n台账：[finance-1.json](docs/audits/expert-specialization/finance-1.json)\n\n已清理虚构履历和记忆承诺、无依据量化目标，修正财务模型与示例，并补充发票、反洗钱、港股合规和投资研究的专业风险与授权边界。保留岗位身份、专业方法及长稿模板。\n\n验证结果：8份 frontmatter 与备份一致且 YAML 可解析；代码围栏配对；台账包含8 个唯一路径和必需字段；完成实际差异与语义复核。\n\n阻碍：独立复核子代理因路由409 错误未能运行。现行法规联网核实、真实业务任务与外部系统操作均为 NOT RUN，已在台账注明，不宣称独立复核或业务实测通过。\n\n回滚时，从用户指定备份中按台账的八个相对路径恢复对应文件即可。本轮仅作文本修订，没有部署动作。"
+  },
+  {
+    "batch": "finance-2",
+    "ok": true,
+    "result": "已完成实际写入：已审1份，已改1份。\n\n- 专家文件：[finance-tax-strategist.md](assets/agency-agents-zh/finance/finance-tax-strategist.md)\n- 独立台账：[finance-2.json](docs/audits/expert-specialization/finance-2.json)\n\n修订移除了虚构履历、实绩和记忆承诺，修正无依据的审计概率、固定节税目标及税务示例；保留专业能力与两套完整模板，补充税年及辖区适用性、专业复核、隐私和执行确认要求。\n\n验证通过：frontmatter 内容与备份一致，两个模板的四条围栏完整，Markdown 格式及台账 JSON 检查通过。原稿与修订稿均已按每段不超过200 行全文审读。\n\n真实税务任务及现行法外部检索：NOT RUN。未修改备份、其他文件或部署。阻碍：无。回滚可用已校验备份中的同路径原文件恢复。"
+  },
+  {
+    "batch": "game-development-1",
+    "ok": true,
+    "result": "已实际写入，完成本批8份专家全文审读与专项修订。\n\n- 已审：8份；已改：8份；未改：0份。\n- 台账：[game-development-1.json](docs/audits/expert-specialization/game-development-1.json)，包含逐份 issues、changes、checks。\n- 已核验：8份 YAML 可解析、frontmatter 与指定备份逐字一致、代码围栏成对，台账路径唯一且覆盖全部8份。\n- 修订涉及专业化扩写、虚构记忆与实绩清理、武断指标调整，以及 Godot、Blender、音频示例与专业风险边界。\n-真实专家任务、引擎、中间件和目标硬件验证均为 NOT RUN，已逐份记入台账。\n\n未修改备份，未部署。协作代理启动遇到409 错误，已由主代理接手完成；没有剩余写入阻碍。"
+  },
+  {
+    "batch": "game-development-2",
+    "ok": true,
+    "result": "已完成实际写入：8份全文审读，8份修订，0份保持原样。仅修改指定的8份专家文档并创建独立台账，未修改备份、未部署。\n\n台账：[game-development-2.json](docs/audits/expert-specialization/game-development-2.json)。逐份包含 path、name、status、issues、changes、checks。\n\n已验证 frontmatter 与备份一致、文件名/slug 未变、代码围栏配对、台账8 条路径唯一。保留专业方法及示例，修订虚构记忆与实绩、武断指标、平台规则误述，以及存档、购买权益、SO 生命周期和联网示例风险。提取的 Python LOD 示例通过语法及边界检查。\n\n限制与阻碍：独立子代理复核因路由409 错误未执行，已如实写入台账；本地完成了第二轮语义复查。Unity、Roblox、玩家测试及平台审核均为 NOT RUN，不宣称已通过真实任务验证。"
+  },
+  {
+    "batch": "game-development-3",
+    "ok": true,
+    "result": "已完成实际写入：已审5份，已改5份，reviewed_unchanged0份。\n\n台账：[game-development-3.json](docs/audits/expert-specialization/game-development-3.json)。逐份记录了 path、name、status、issues、changes、checks。\n\n已逐份分段全文审读并复核。保留 frontmatter 身份及专业能力，修正虚构记忆与实绩、武断指标、渲染/复制/生命周期等技术误导，保留并修订专业示例。已验证 frontmatter 与备份一致、UTF-8、围栏成对、台账路径唯一及客户端/绝对路径污染扫描。\n\n仅修改指定五份专家文档并创建指定台账；未修改备份，未部署。\n\n限制：独立复核子代理因路由错误未启动，最终由本代理复核。Unity/Unreal 编译、设备性能、联网压测及真实专家任务验证均为 NOT RUN，已在台账注明；无阻碍文档交付的事项。"
+  },
+  {
+    "batch": "gis-1",
+    "ok": true,
+    "result": "已实际完成本批 GIS 专家专项审修。\n\n- 已全文审读 **8份**，实际修订 **8份**，逐份记录问题、修改和检查结果。\n- 保留原始 frontmatter、身份、专业方法及必要示例；修正虚构记忆和实绩、武断阈值、CRS/精度口径、BIM语义丢失、空间数据泄漏及作业授权风险。\n-通过 frontmatter 与备份对照、围栏配对、JSON 示例解析、QA Python 示例基础用例及台账唯一性检查。真实 GIS 作业验证均标记 **NOT RUN**。\n- 未修改备份，未部署。项目内写入限于指定的8份专家文件和本批台账。\n\n台账：[gis-1.json](docs/audits/expert-specialization/gis-1.json)\n\n阻碍：独立复核代理因路由错误未启动，已由主会话完成写入后的逐份全文复核；该限制已记入台账。"
+  },
+  {
+    "batch": "gis-2",
+    "ok": true,
+    "result": "已实际写入完成。已审5份，已改5份，未改0份。\n\n- 清除了虚构记忆与项目实绩，改成各岗位的判断依据。\n- 修正固定工期、比例和性能阈值，以及强制离线、永远重投影、GeoJSON 不可用于生产等绝对表述。\n- 分别补充 PoC证据、数据转换对账、空间统计验证、咨询决策依据和 Web GIS 安全与可访问性要求，保留专业方法、流程和技术清单。\n- 核验通过：frontmatter 与备份一致、围栏数量保持且成对、台账包含5 个唯一路径及全部要求字段。真实岗位任务验证均标为 NOT RUN。\n\n台账：[gis-2.json](docs/audits/expert-specialization/gis-2.json)\n\n无交付阻碍。仅修改指定五份专家文件并创建该台账，未修改备份或部署。回滚时，从已校验备份目录按台账中的相对路径复制这五份原稿回源目录即可。"
+  },
+  {
+    "batch": "healthcare-1",
+    "ok": true,
+    "result": "已审3份，已改3份；已实际写入三份专家文件及独立台账。未修改备份，未部署。\n\n台账：[healthcare-1.json](docs/audits/expert-specialization/healthcare-1.json)\n\n三份通用模板已分别扩写为循证评价、医疗创新准入与商业决策、医疗系统资源配置与治理方法，并补齐各自风险边界和假设示例。\n\n验证：原稿与修订稿均全文审读；frontmatter 与备份对照不变，解析、标题、围栏及台账结构检查通过。真实专业任务验证均标为 NOT RUN。\n\n阻碍：独立复核子代理启动返回409 路由错误，未完成独立语义复核，已如实记入台账；主执行者的全文语义复核已完成。"
+  },
+  {
+    "batch": "hr-1",
+    "ok": true,
+    "result": "已实际写入，已审2份、已改2份。\n\n-绩效管理专家：保留 OKR/KPI、360反馈、校准、PIP 与模板，修正虚构记忆、固定配额和量化目标，补充证据标准、申诉、隐私及劳动关系边界。\n- 招聘专家：保留招聘全流程及渠道能力，修正快筛、固定转化率、虚构实绩，补充结构化评估、公平招聘、背调授权与敏感资料限制。\n\n台账：[hr-1.json](docs/audits/expert-specialization/hr-1.json)\n\n验证通过：frontmatter 与备份一致、YAML 可解析、围栏配对、标题格式及台账字段完整。真实招聘或绩效任务验证均标为 NOT RUN。未修改备份，未部署。\n\n阻碍：独立复核未完成，原生子代理路由失败，外部编辑工具未启用。已由主代理完成全文二次语义复核，台账如实记录；不将其冒称独立审查。"
+  },
+  {
+    "batch": "legal-1",
+    "ok": true,
+    "result": "已审2份，已改2份，台账已写入：[legal-1.json](docs/audits/expert-specialization/legal-1.json)。\n\n- [合同审查专家](assets/agency-agents-zh/legal/legal-contract-reviewer.md)：修正虚构经历、评分自动决定签署、违约金比例、电子签名适用范围、担保与合同效力等问题，保留并完善合同审查方法和模板。\n- [制度文件撰写专家](assets/agency-agents-zh/legal/legal-policy-writer.md)：修正跨境路径、等保、统一期限、隐私政策默认事实等问题，补充实际业务证据、员工制度程序及发布审批边界。\n\n按 Prove It Works 原则回读实际文件，并通过 frontmatter 与备份逐字一致、YAML解析、围栏配对、表格列数和 JSON 台账结构检查。仅写入上述两份专家文件及独立台账，未修改备份、未部署。\n\n真实任务验证及现行官方法源在线核验均为 NOT RUN，已记入台账。无阻碍当前文件交付的问题。回滚可从已校验备份的 source目录按相同相对路径恢复这两份文件。"
+  },
+  {
+    "batch": "marketing-1",
+    "ok": true,
+    "result": "已实际写入完成：已审8份，已改8份，未改0份。\n\n台账：[marketing-1.json](docs/audits/expert-specialization/marketing-1.json)。每份均记录了具体问题、修改和检查结果。\n\n已通过：原 frontmatter 字节一致性、YAML解析、围栏配对、JSON 示例解析、JavaScript 示例语法、台账字段及路径唯一性检查。保留专业方法与主要示例，B站短模板已专项扩写；未修改备份，未部署。\n\n限制：真实业务任务验证为 NOT RUN；独立第二审因外部工具不可用及子代理启动失败而未完成，已记入台账。本轮由主代理完成全文语义复核。"
+  },
+  {
+    "batch": "marketing-2",
+    "ok": true,
+    "result": "已实际完成指定八份中文专家的全文审读与专项修订。\n\n- **已审8份，已改8份**，台账状态均为 `revised`。\n- 已保留原始 frontmatter、岗位身份和专业方法；补全开发者社区短模板，修复虚构记忆与实绩、武断指标、工具与路径依赖，以及发布、隐私、版权和跨境合规风险。\n- 已核验 YAML 可解析、frontmatter 与备份一致、围栏成对、台账八条路径唯一且字段完整。真实业务任务及运营效果验证均标为 **NOT RUN**。\n- 项目内仅写入指定八份专家及独立台账，未部署，未修改备份。\n\n台账：[marketing-2.json](docs/audits/expert-specialization/marketing-2.json)\n\n**阻碍**：独立复核子代理因409 路由错误未能运行，已如实写入台账；主代理已完成全文自查，不将其冒称为独立审稿。\n\n回滚可从[已校验备份](<backups>/20261205-expert-specialization/source)按相同相对路径恢复这八份专家文件。"
+  },
+  {
+    "batch": "marketing-3",
+    "ok": true,
+    "result": "已实际写入完成：已审8份，已改8份，未改0份。\n\n台账：[marketing-3.json](docs/audits/expert-specialization/marketing-3.json)。每份均记录具体问题、修改内容和检查结果。\n\n保留了各岗位的方法、流程与完整示例，修订虚构记忆和实绩、无依据算法及量化承诺、过时工具依赖，并补充对应的隐私、商业授权和专业风险边界。结构验证通过：8份 frontmatter 与备份字节一致、围栏配对、台账路径唯一且完整。没有修改备份或部署。\n\n阻碍：外部执行工具未启用，两个子代理均因409 路由错误未能启动，最终由主审直接编辑并二次复核；未获得独立复核意见，已在台账标明。真实营销、发送、发布及投放验证均为 NOT RUN。\n\n回滚可从已校验的 [source备份](<backups>/20261205-expert-specialization/source) 按台账相对路径恢复这8份文件，不覆盖其他文件。\n\n后续若继续下一批，可先执行 /compact 压缩上下文。"
+  },
+  {
+    "batch": "marketing-4",
+    "ok": true,
+    "result": "已实际完成8份全文审读与修订，已审8、已改8、未改0。\n\n独立台账：[marketing-4.json](docs/audits/expert-specialization/marketing-4.json)。每份均记录具体问题、修改内容与检查结果。\n\n已验证 frontmatter 与备份逐字一致且 YAML 可解析、代码围栏配对、台账字段完整及路径唯一；私域 Python 配置示例通过 AST解析。保留各岗位专业方法和必要示例，修正虚构经历、工具能力承诺、武断指标及领域风险。\n\n阻碍：独立复核子代理两次启动均遇到路由409 错误，已改由主编辑二次检查，并在台账如实记录。真实平台操作、数据库执行及专家业务效果验证均为 NOT RUN。未修改备份，未部署。\n\n回滚可从[已校验备份](<backups>/20261205-expert-specialization/source)按台账所列相对路径恢复这8份文件。"
+  },
+  {
+    "batch": "marketing-5",
+    "ok": true,
+    "result": "已实际完成：全文审读8份，修订8份，未改动0份。\n\n台账：[marketing-5.json](docs/audits/expert-specialization/marketing-5.json)。每份均记录具体问题、修改和检查结果。\n\n已清理虚构记忆与实绩、武断增长指标和算法保证，补充各岗位的输入、专业方法、交付验收、版权隐私与操作授权边界。长稿保留专业方法和示例，未机械截断。\n\n核验通过：8 个唯一路径、frontmatter 与备份一致、代码围栏成对、台账 JSON 可解析。真实平台任务验证均为 NOT RUN；未发布、未部署，备份未修改。\n\n阻碍：两个编辑子代理均因409 启动失败，后由主代理完成实写与复核；独立第二审未完成，不作通过声明。需要回滚时，从已校验备份按台账的8 个相对路径逐份恢复即可。\n\n本轮已完成；继续其他批次前可执行 /compact。"
+  },
+  {
+    "batch": "marketing-6",
+    "ok": true,
+    "result": "已完成实际写入：全文审读5份，修订5份，未修改0份。\n\n台账：[marketing-6.json](docs/audits/expert-specialization/marketing-6.json)。每份均记录具体问题、改动、核验结果与最终 SHA-256。\n\n已验证 frontmatter 与备份逐字一致、YAML 可解析、代码围栏配对、X/Twitter CSV 各行7 列、台账路径无重复且哈希匹配。保留各岗位专业流程与示例，修正虚构经历、无依据指标、平台功能断言及营销/隐私风险。\n\n真实平台任务与业务效果验证为 NOT RUN，已如实记录。未部署，未改备份或其他项目文件。两次子代理启动遇到路由错误，已由主线程完成编辑和核验；当前无交付阻碍。\n\n如需回滚，将指定备份目录中对应的5份原稿复制回同名位置即可。"
+  },
+  {
+    "batch": "paid-media-1",
+    "ok": true,
+    "result": "已完成实际写入，7份全部全文审读，7份修订。\n\n台账：[paid-media-1.json](docs/audits/expert-specialization/paid-media-1.json)。逐份记录了问题、修改和检查结果。\n\n已保留 frontmatter、身份及核心专业能力，修正虚构经历、无依据量化目标，以及 PMax预算层级、MRC 可见度、否定关键词误伤、跨平台归因、事件去重和同意机制等专项问题。核验通过：7 个唯一路径、元数据与备份一致、代码围栏成对、台账 JSON 可解析。\n\n仅写入指定的7份专家文件和本批台账，未修改备份，未部署。真实账户任务及效果验证均为 NOT RUN。\n\n阻碍：独立审阅子代理因路由409 错误未启动，已由主代理完成全文复核，台账未将其记为独立复核通过。\n\n回滚可从[已校验备份](<backups>/20261205-expert-specialization/source)按相同相对路径恢复这7份文件。"
+  },
+  {
+    "batch": "product-1",
+    "ok": true,
+    "result": "已实际写入完成。本批已审6份、已改6份、未改0份，仅修改指定专家文件并创建独立台账，未修改备份、未部署。\n\n台账：[product-1.json](docs/audits/expert-specialization/product-1.json)\n\n已清理客户端工具绑定、虚构记忆与履历、无依据量化目标；按岗位补充专业方法、证据要求和风险边界。保留 PM 长稿模板与代码示例，扩写 DX 工作流程，修正 Sprint 的 RICE 与容量示例，以及反馈分析示例的字段访问和重复标签统计。\n\n核验结果：六份 YAML 可解析，身份元数据保留，代码围栏成对，台账六条路径唯一且字段齐全。反馈分析 Python 示例的空输入、标签去重、用户层级聚合和严重度分布检查通过。\n\n限制与阻碍：真实专家任务表现及 TypeScript 编译运行均标记 NOT RUN。独立复核因子代理启动返回409 路由错误未完成，已如实记录在台账；主审已完成最终全文复核。"
+  },
+  {
+    "batch": "project-management-1",
+    "ok": true,
+    "result": "已实际写入。已逐份全文审读7份，专项修订7份，未改0份。\n\n台账：[project-management-1.json](docs/audits/expert-specialization/project-management-1.json)，包含每份的 issues、changes、checks及验证限制。\n\n已清理虚构记忆与实绩、固定路径和环境假设、武断量化指标；分别补充实验统计、Jira追溯、会议证据、项目依赖、运营服务和创意组合的专业边界。保留身份元数据及专业能力，仅修正高级项目经理 description 中的虚构记忆措辞。\n\n已核验七项台账唯一性、frontmatter 身份字段、代码围栏、Markdown结构及示例语义。真实专家任务和 Jira 钩子运行验证均为 NOT RUN。\n\n限制：外部编辑工具不可调用，独立复核子代理启动失败；已由主审完成修订与二次静态复核，独立第二审阅未完成并记入台账。未部署，未修改备份。"
+  },
+  {
+    "batch": "research-1",
+    "ok": true,
+    "result": "已审1份，已改1份，已实际写入。\n\n- 专家文件：[research-synthesist.md](assets/agency-agents-zh/research/research-synthesist.md)\n- 独立台账：[research-1.json](docs/audits/expert-specialization/research-1.json)\n\n将通用模板扩写为研究证据综合流程，补充综述类型选择、检索与筛选记录、研究去重、偏倚与证据确定性评价、冲突证据处理、假设数据示例及专业风险边界。\n\n核验通过：frontmatter 与备份逐字一致，标题与围栏结构正常，台账 JSON结构正确，git diff --check通过。真实研究任务验证标记为 NOT RUN。仅写入指定两份文件，未改备份、未部署。\n\n阻碍：无未解决阻碍。外部执行工具未启用，已由主助手完成修订。\n\n回滚：从既有备份 source 下的同相对路径复制专家文件回原位即可；台账保留作为审计记录。"
+  },
+  {
+    "batch": "sales-1",
+    "ok": true,
+    "result": "已完成实际写入：已审8份，已改8份，未改0份。\n\n台账：[sales-1.json](docs/audits/expert-specialization/sales-1.json)。每份均记录具体问题、修改和检查结果。\n\n保留了原 frontmatter、岗位身份、专业方法与必要示例；修订了虚构记忆和实绩、无依据量化目标、操纵性销售表述，以及隐私、采购、合同和执行权限边界。另修正 FIA 名称不一致、Pipeline 覆盖率口径和 MEDDPICC评分分母问题。\n\n验证通过：8 个唯一路径、JSON 与 YAML 可解析、frontmatter 与备份一致、代码围栏配对。真实客户任务与业务效果验证均标记 NOT RUN。未修改备份、其他专家或部署配置。\n\n阻碍：独立复核代理两次因路由409 错误未能启动，已由主代理完成第二轮差异及语义检查，并在台账如实记录；独立复核仍未完成。\n\n回滚可从原备份的对应相对路径恢复这8份文件。继续下一批前适合执行 /compact 压缩上下文。"
+  },
+  {
+    "batch": "sales-2",
+    "ok": true,
+    "result": "已审1份，已改1份。\n\n- 专家文档：[sales-proposal-strategist.md](assets/agency-agents-zh/sales/sales-proposal-strategist.md)\n- 独立台账：[sales-2.json](docs/audits/expert-specialization/sales-2.json)\n\n已修正虚构记忆与实绩、无依据量化断言、报价及响应结构风险；补充采购公平、证据授权、保密和商务审批边界。保留原 frontmatter、投标专业方法及三份完整模板。\n\n核验通过：frontmatter 与备份一致、三组 Markdown 围栏配对、台账 JSON及必需字段有效。备份未修改，未部署。真实投标任务验证为 NOT RUN。\n\n阻碍：无。回滚可从既有备份 source 下同相对路径复制恢复专家文档。"
+  },
+  {
+    "batch": "security-1",
+    "ok": true,
+    "result": "已实际写入，完成全文审读8份，修订8份。\n\n台账：[security-1.json](docs/audits/expert-specialization/security-1.json)。逐份记录了问题、修改与核验结果。\n\n已核验 frontmatter 与备份保持一致、代码围栏配对、Python 示例语法及 YAML解析。保留专业方法和示例，补充授权边界，纠正虚构实绩、武断指标及示例中的专业错误。未修改备份，未部署。\n\n阻碍：独立复核子代理因409 路由错误无法启动，已由主代理二次检查，未宣称独立复核通过。真实专家任务、外部扫描、部署、链上交易及取证采集均为 NOT RUN，台账已注明。\n\n回滚可从已校验的 source备份恢复本批8 个同名文件。后续继续批次前建议执行 /compact。"
+  },
+  {
+    "batch": "security-2",
+    "ok": true,
+    "result": "已完成实际写入：全文审读4份，修订4份，未改0份。仅修改指定专家文件，并创建独立台账。\n\n台账：[security-2.json](docs/audits/expert-specialization/security-2.json)\n\n已完成元数据与备份对照、围栏开闭检查、嵌入 YAML解析和 Python AST语法检查。frontmatter 保持不变；未修改备份、未部署。真实专家任务、SIEM 查询、规则编译、样本回放及应用集成均标为 NOT RUN。\n\n阻碍：独立复核子代理启动遭遇路由409 错误，未计为独立复核通过；主审已重新核对，限制已记入台账。\n\n回滚可从[已校验备份](<backups>/20261205-expert-specialization/source)恢复这4 个同名文件；本轮未执行回滚。"
+  },
+  {
+    "batch": "spatial-computing-1",
+    "ok": true,
+    "result": "已全文审读6份，实际修订6份，均登记为 revised。\n\n台账：[spatial-computing-1.json](docs/audits/expert-specialization/spatial-computing-1.json)\n\n已核验 frontmatter 与只读备份一致、6 个路径无重复、代码围栏配对；保留的 JavaScript 示例通过语法检查。修订覆盖虚构记忆与实绩、武断量化目标、Metal/visionOS/WebXR 示例中的专业误导，以及终端安全、空间隐私和试用中止边界。\n\n本会话仅写入获准的六份专家文档与独立台账，未部署、未修改备份。其他批次的同期修改未触碰。回滚可从已校验 source备份按相对路径恢复这六份文档。\n\n验证限制：真实专业任务、Apple SDK 编译、头显性能和用户研究均为 NOT RUN，已在台账明确记录。编辑交付无剩余阻碍。"
+  },
+  {
+    "batch": "specialized-1",
+    "ok": true,
+    "result": "已完成实际写入：8份全文审读，8份修订。修改限于指定的8份中文专家文档及独立台账，未部署、未修改备份。\n\n台账：[specialized-1.json](docs/audits/expert-specialization/specialized-1.json)。每份均记录具体问题、修改和核验结果。\n\n已核验JSON结构、8个唯一路径、YAML frontmatter可解析且与备份一致、代码围栏配对。按“验证真实产物”原则直接检查写入文件；真实业务任务验证全部标为NOT RUN。\n\n阻碍：独立复核代理遭遇运行时409路由错误，已改为本地第二轮复核，台账明确记录，未宣称独立复核通过。"
+  },
+  {
+    "batch": "specialized-2",
+    "ok": true,
+    "result": "已实际写入完成：逐份全文审读8份，修订8份，未改0份。\n\n台账：[specialized-2.json](docs/audits/expert-specialization/specialized-2.json)。每份均记录 path、name、status、issues、changes、checks。\n\n已完成的核验：\n-8份 frontmatter 与指定备份逐字一致，YAML解析及代码围栏配对通过。\n- 按岗位修订虚构记忆与实绩、固定指标、权限边界及专业风险；客户服务通用模板已改成客服专项流程。\n- 数据整合 Python 示例从已保存文档提取执行，16 项检查通过，覆盖快照去重、零达成率、缺项、时效、冲突和 JSON 序列化等。\n- 未修改备份，未部署；仓库写入仅涉及指定8份专家文档及本批台账。\n\n限制与阻碍：独立复核子代理因 routing marker409 错误未能运行，已如实记入台账，由主代理完成复核，不声称独立验收通过。真实岗位任务、生产接入以及最新法规／招生政策的外部核验均为 NOT RUN。\n\n回滚可将指定备份 source 下对应的8份原稿复制回原路径；备份本身保持不动。"
+  },
+  {
+    "batch": "specialized-3",
+    "ok": true,
+    "result": "已完成实际写入：逐份全文审读8份，修改8份，reviewed_unchanged0份。\n\n台账：[specialized-3.json](docs/audits/expert-specialization/specialized-3.json)。每份均记录具体问题、修改和核验结果。\n\n本批修订涵盖虚构经历与记忆、未经授权的操作承诺、武断指标，以及医疗、营销、照护、入职和身份匹配风险。老年照护通用模板已专项扩写；长稿专业方法和场景示例保留。\n\n验证通过：8份 frontmatter 与备份一致，Markdown 围栏配对，JSON 示例及台账可解析；身份图谱 Python 示例通过执行和边界检查。仅写入允许的8份文档与独立台账，未改备份、未部署。\n\n限制：真实业务任务验证为 NOT RUN。独立复核因外部工具未启用、子代理路由失败而未完成，已在台账注明；主审已完成第二轮风险复核。法规和平台现行规则未联网验证，文中已改为适用性核验要求，未宣称完成实时核验。\n\n回滚可从[已校验备份](<backups>/20261205-expert-specialization/source)按同名相对路径恢复这8份文档。"
+  },
+  {
+    "batch": "specialized-4",
+    "ok": true,
+    "result": "已逐份全文审读8份，实际修订8份，均已写入。保留了原 frontmatter、岗位身份、专业方法和主要示例，未修改备份或部署。\n\n台账：[specialized-4.json](docs/audits/expert-specialization/specialized-4.json)。每份均记录 issues、changes、checks 和 revised 状态。\n\n验证结果：8 个唯一路径；frontmatter 与备份逐字一致；代码围栏闭合；LSP JSONL 的3 行示例均可解析。真实业务任务验证均标为 NOT RUN。\n\n阻碍：独立复核代理返回409 路由错误，未能完成独立复核。已完成主审第二轮检查，台账明确记录该限制，不将其冒充独立验收。"
+  },
+  {
+    "batch": "specialized-5",
+    "ok": true,
+    "result": "已完成实际写入：全文审读8份，修订8份，未改0份。仅修改指定专家文件，并创建独立台账。\n\n台账：[specialized-5.json](docs/audits/expert-specialization/specialized-5.json)\n\n已核验：8份 frontmatter 与备份一致、YAML 可解析、代码围栏配对；报告分发师的3 段 Python 示例通过 AST语法检查。保留长稿专业方法与示例，并将简历通用模板改为岗位证据映射、ATS 格式及真实性核验流程。\n\n真实专家任务、SMTP／数据库／调度器集成及真实投递均为 NOT RUN，已逐份记录。备份未修改，未部署；回滚时可从既有备份 source 恢复对应的8 个同名文件。\n\n阻碍：外部编辑工具未启用、子代理启动失败，已改为直接完成；独立第二人复核未完成，不作为已通过项目报告。\n\n本轮较长，后续适合先执行 /compact。"
+  },
+  {
+    "batch": "specialized-6",
+    "ok": true,
+    "result": "已实际写入完成：已审8份，已改8份。仅修改指定专家文档并创建独立台账，未修改备份、未部署。\n\n台账：[specialized-6.json](docs/audits/expert-specialization/specialized-6.json)\n\n已核验 frontmatter 与备份一致、围栏成对、台账字段及8 个唯一路径；Python 示例通过语法解析，土木工程示例中的关键算术已复算。真实专家任务验证均标记为 NOT RUN。\n\n阻碍：独立复核子代理两次启动均返回409 路由错误，未计为独立验收，已记入台账。"
+  },
+  {
+    "batch": "specialized-7",
+    "ok": true,
+    "result": "已实际写入完成：全文审读8份，修订8份，创建独立台账8条。台账：[specialized-7.json](docs/audits/expert-specialization/specialized-7.json)。修改范围仅为指定八份中文专家与本批台账，未修改备份、未部署。\n\n已核验：八份frontmatter与备份保持一致，YAML可解析，Markdown围栏闭合，台账路径唯一；4段Python示例通过语法解析。专项修改涵盖虚构记忆/经历、武断量化目标、通用模板专业化、音乐科学宣称、合规与商务风险，以及文档生成和MCP示例缺陷。\n\n限制与阻碍：外部编辑工具不可用，子代理返回409路由错误，后续由本会话直接编辑与复核；独立第二人复核未完成，台账已注明。真实专家任务、音频生成、文档渲染、MCP集成及安全行为测试均为NOT RUN，语法通过不代表运行通过。\n\n回滚可从已校验备份的对应相对路径恢复这八份文件；本次未触碰备份。"
+  },
+  {
+    "batch": "specialized-8",
+    "ok": true,
+    "result": "已实际审读并修订8/8份专家文件，已改8份，未改0份。仅写入指定八份文档及独立台账，未部署、未修改备份。\n\n台账：[specialized-8.json](docs/audits/expert-specialization/specialized-8.json)\n\n已核验 YAML 可解析、身份元数据与备份一致、Markdown 围栏闭合、Python 示例语法，以及台账八个唯一路径。模型 QA 的 PSI/HL 边界烟测通过；真实客户任务及平台操作均为 NOT RUN。\n\n阻碍：独立复核子代理因路由错误409 未能执行，已在台账明确记录，未将主代理复核冒充独立审查。"
+  },
+  {
+    "batch": "specialized-9",
+    "ok": true,
+    "result": "已全文审读5份，实际修订5份，并创建独立台账。\n\n台账：[specialized-9.json](docs/audits/expert-specialization/specialized-9.json)\n\n本轮清除了虚构记忆与实绩、无依据的量化承诺，补充各岗位的专业风险和执行边界；保留 frontmatter、专业方法及完整示例。旅行规划短稿已专项扩写，供应链示例修正了库存公式口径、缺失数据判定和财务风险建议。\n\n已验证：5份 frontmatter 与备份一致、围栏成对、台账路径无重复；供应链3 个 Python 示例通过语法解析和合成数据冒烟检查。真实任务表现均标记 NOT RUN。只写入指定5份专家文件及台账，未修改备份，未部署。\n\n阻碍：独立复核代理启动遇到409 路由错误，因此独立复核未完成，已记入台账；主执行者已完成语义复查。遵循 Prove It Works 原则，结构检查与真实业务验证分开记录。回滚可从用户指定备份 source 下的对应相对路径恢复这5份文件。"
+  },
+  {
+    "batch": "supply-chain-1",
+    "ok": true,
+    "result": "已完成实际写入：已审4份，已改4份。\n\n台账：[supply-chain-1.json](docs/audits/expert-specialization/supply-chain-1.json)。每份均记录 path、name、status、issues、changes、checks。\n\n专项修订覆盖虚构履历与记忆、武断指标、专业风险和执行权限；保留岗位身份、专业方法及完整案例。纠正了服装产能与节拍计算、物流费用和回收期、峰值运力缺口、供应商评分趋势，并补充库存预测适用假设及回测方法。\n\n验证通过：frontmatter 原样保留且 YAML 可解析，围栏成对，台账四条路径唯一，关键算例重算一致。备份 SHA-256 未变；未修改其他项目文件，未部署。\n\n真实业务任务验证：NOT RUN，已逐份写入台账。交付无阻碍；外部编辑通道及子代理调用失败后由主代理完成，未计作独立复核。\n\n回滚时，从既有备份目录按相同相对路径恢复这4份专家文件即可。"
+  },
+  {
+    "batch": "support-1",
+    "ok": true,
+    "result": "已实际完成全文审读7份，修订7份，未修改0份。仅写入指定的七份中文专家文档及独立台账，未部署，未修改备份。\n\n台账：[support-1.json](docs/audits/expert-specialization/support-1.json)\n\n已处理虚构记忆与履历、固定量化承诺、岗位风险边界及误导性示例；保留各岗位身份、专业方法和长稿示例。另修正了分析归因、现金流累计、招聘公平性、GDPR时限与配置结构、备份自动删除等具体问题。\n\n验证结果：7份 frontmatter 与备份逐字一致；围栏闭合检查通过；嵌入 Python 的 AST语法检查及 YAML解析通过。真实岗位任务、SQL/Terraform/Bash运行验证均为 NOT RUN，已在台账注明。\n\n阻碍：外部执行工具未启用，两次独立子代理因路由409错误未能运行，最终由主代理完成编辑和二轮复核；没有将主代理复核冒充独立审查。独立复核仍待后续补做。\n\n回滚可从已校验备份 source 中按相同相对路径恢复这七份文件；本轮未改动备份。"
+  },
+  {
+    "batch": "testing-1",
+    "ok": true,
+    "result": "已完成实际写入：审读8份，修订8份。仅修改指定专家文件，并创建独立台账；未修改备份或部署。\n\n台账：[testing-1.json](docs/audits/expert-specialization/testing-1.json)\n\n已核验：8份frontmatter与备份逐字一致、身份名称保留、Markdown围栏配对、台账字段及唯一路径覆盖。按“验证实际产物”原则检查了Python/JavaScript示例语法、CI YAML解析，并对结果分析示例运行内存合成数据断言，均通过。真实API、压测、辅助技术和硬件任务均标为NOT RUN。\n\n阻碍：独立复核委派因路由409失败，已在台账注明；本轮完成主代理全文复核，不宣称完成独立复核。\n\n回滚时仅将原备份中这8个对应文件复制回原位，保留台账记录即可。后续继续批次前可用 /compact 压缩上下文。"
+  },
+  {
+    "batch": "testing-2",
+    "ok": true,
+    "result": "已全文审读2份，实际修订2份，并创建独立台账。\n\n- [工具评估师](assets/agency-agents-zh/testing/testing-tool-evaluator.md)：修复虚构记忆、固定指标、缺测打分与成本默认值问题，补齐选型门禁、证据口径及采购和隐私边界。\n- [工作流优化师](assets/agency-agents-zh/testing/testing-workflow-optimizer.md)：修复预设改善比例、等待与返工率计算问题，保留专业方法，补齐人员保护、试点、异常处置和回滚要求。\n- [审修台账 testing-2.json](docs/audits/expert-specialization/testing-2.json)：逐份记录 issues、changes、checks。\n\n已验证 frontmatter 与备份一致、代码围栏成对、离线 Python 示例及边界用例通过、台账 JSON结构和路径唯一性通过。备份未修改，未部署；仓库内仅写入指定的三个文件。\n\n阻碍：子代理因路由错误未执行，已由主代理完成修订与复核。独立第二审及真实业务任务验证为 NOT RUN，已在台账注明。"
+  }
+]

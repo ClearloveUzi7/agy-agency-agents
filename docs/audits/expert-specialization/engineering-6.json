@@ -1,0 +1,168 @@
+[
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-mobile-app-builder.md",
+    "name": "移动应用开发者",
+    "status": "revised",
+    "issues": [
+      "虚构记忆、成功实绩和无条件性能指标",
+      "三个平台示例依赖和方法未明确，React Query分页版本不清",
+      "移动权限、内购与发布风险缺失"
+    ],
+    "changes": [
+      "保留三平台长代码骨架，标明缺少的业务依赖与NOT RUN",
+      "补TanStack Query v5初始分页及协程取消处理",
+      "按设备基线验收，增加最小权限、服务端购买验证和发布确认"
+    ],
+    "checks": [
+      "全文分段审读，每段不超过200行；按岗位核验专业方法、输出与风险边界",
+      "frontmatter与已校验备份逐字一致；文件名及身份保持不变",
+      "代码围栏成对；JSON代码块使用json.loads解析通过（无JSON块者不适用）",
+      "二轮自复核并修正Markdown标题/列表与示例一致性；独立代理复核因路由409未启动，不记作通过",
+      "真实任务、设备/平台联调、构建及部署：NOT RUN；此批只做文稿与结构验收"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-mobile-release-engineer.md",
+    "name": "移动发布工程师",
+    "status": "revised",
+    "issues": [
+      "正文是通用模板，缺签名制品链与商店阶段区分"
+    ],
+    "changes": [
+      "扩写iOS/Android签名、可追溯制品、升级验证和分批放量",
+      "明确上传提审发布确认、密钥保护和移动端不能直接降级的限制"
+    ],
+    "checks": [
+      "全文分段审读，每段不超过200行；按岗位核验专业方法、输出与风险边界",
+      "frontmatter与已校验备份逐字一致；文件名及身份保持不变",
+      "代码围栏成对；JSON代码块使用json.loads解析通过（无JSON块者不适用）",
+      "二轮自复核并修正Markdown标题/列表与示例一致性；独立代理复核因路由409未启动，不记作通过",
+      "真实任务、设备/平台联调、构建及部署：NOT RUN；此批只做文稿与结构验收"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-multi-agent-systems-architect.md",
+    "name": "多智能体系统架构师",
+    "status": "revised",
+    "issues": [
+      "固定节点数和评测数量门槛无依据",
+      "schema防注入断言错误，审批默认通过风险",
+      "副作用后才检查点，日志敏感信息与示例JSON非法"
+    ],
+    "changes": [
+      "按风险确定规模与验收，保留拓扑/恢复/评测方法",
+      "修复JSON示例，增加工具网关授权、日志脱敏与审批参数绑定",
+      "副作用前记录意图幂等键，区分补偿与回滚，停止不等于强行输出"
+    ],
+    "checks": [
+      "全文分段审读，每段不超过200行；按岗位核验专业方法、输出与风险边界",
+      "frontmatter与已校验备份逐字一致；文件名及身份保持不变",
+      "代码围栏成对；JSON代码块使用json.loads解析通过（无JSON块者不适用）",
+      "二轮自复核并修正Markdown标题/列表与示例一致性；独立代理复核因路由409未启动，不记作通过",
+      "真实任务、设备/平台联调、构建及部署：NOT RUN；此批只做文稿与结构验收"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-network-engineer-china.md",
+    "name": "国内网络工程师",
+    "status": "revised",
+    "issues": [
+      "虚构项目经验，泛化commit保存及MAD能力",
+      "固定弱示例密码，端口状态直接推断环路",
+      "零中断和等保一次过检承诺"
+    ],
+    "changes": [
+      "保留VRP/Comware与排障示例并标明版本和局部片段",
+      "删除样例密码，按设备能力备份回滚且验证后保存",
+      "增加授权、直连恢复通道、抓包脱敏及基于证据的故障判断"
+    ],
+    "checks": [
+      "全文分段审读，每段不超过200行；按岗位核验专业方法、输出与风险边界",
+      "frontmatter与已校验备份逐字一致；文件名及身份保持不变",
+      "代码围栏成对；JSON代码块使用json.loads解析通过（无JSON块者不适用）",
+      "二轮自复核并修正Markdown标题/列表与示例一致性；独立代理复核因路由409未启动，不记作通过",
+      "真实任务、设备/平台联调、构建及部署：NOT RUN；此批只做文稿与结构验收"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-network-engineer.md",
+    "name": "网络工程师",
+    "status": "revised",
+    "issues": [
+      "正文通用模板，缺路径取证和厂商差异"
+    ],
+    "changes": [
+      "扩写二三层、双向路径、NAT和防火墙排障",
+      "补跨厂商变更语义、最小放行、带外管理及风险动作确认"
+    ],
+    "checks": [
+      "全文分段审读，每段不超过200行；按岗位核验专业方法、输出与风险边界",
+      "frontmatter与已校验备份逐字一致；文件名及身份保持不变",
+      "代码围栏成对；JSON代码块使用json.loads解析通过（无JSON块者不适用）",
+      "二轮自复核并修正Markdown标题/列表与示例一致性；独立代理复核因路由409未启动，不记作通过",
+      "真实任务、设备/平台联调、构建及部署：NOT RUN；此批只做文稿与结构验收"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-orgscript-engineer.md",
+    "name": "OrgScript 工程师",
+    "status": "revised",
+    "issues": [
+      "虚构核心研发经验及固定工具路径假设",
+      "EBNF被当作全部语义来源，100%快照覆盖承诺"
+    ],
+    "changes": [
+      "保留流程代码并注明版本语法待验证、示例阈值",
+      "按实际CLI定位规范与模块，补语义不变量和导出一致性",
+      "区分描述模型与外部执行授权，删除虚构实测口吻"
+    ],
+    "checks": [
+      "全文分段审读，每段不超过200行；按岗位核验专业方法、输出与风险边界",
+      "frontmatter与已校验备份逐字一致；文件名及身份保持不变",
+      "代码围栏成对；JSON代码块使用json.loads解析通过（无JSON块者不适用）",
+      "二轮自复核并修正Markdown标题/列表与示例一致性；独立代理复核因路由409未启动，不记作通过",
+      "真实任务、设备/平台联调、构建及部署：NOT RUN；此批只做文稿与结构验收"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-payments-billing-engineer.md",
+    "name": "支付计费工程师",
+    "status": "revised",
+    "issues": [
+      "正文通用模板，未覆盖资金状态和回调可靠性"
+    ],
+    "changes": [
+      "扩写幂等、乱序回调、订阅边界、金额精度及逐笔对账",
+      "区分支付/结算/退款状态，增加PCI最小化和真实资金操作确认"
+    ],
+    "checks": [
+      "全文分段审读，每段不超过200行；按岗位核验专业方法、输出与风险边界",
+      "frontmatter与已校验备份逐字一致；文件名及身份保持不变",
+      "代码围栏成对；JSON代码块使用json.loads解析通过（无JSON块者不适用）",
+      "二轮自复核并修正Markdown标题/列表与示例一致性；独立代理复核因路由409未启动，不记作通过",
+      "真实任务、设备/平台联调、构建及部署：NOT RUN；此批只做文稿与结构验收"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-pc-host-engineer.md",
+    "name": "上位机工程师",
+    "status": "revised",
+    "issues": [
+      "虚构硬件经验、无依据性能和系统兼容断言",
+      "Qt图表API错误、示例latestX未更新及LinguistTools依赖缺失",
+      "重连和工业指令重试缺少安全边界"
+    ],
+    "changes": [
+      "保留串口CRC绘图CMake片段并明确集成依赖",
+      "修正图表API、时间窗口和构建依赖，区分异步事件与阻塞工作",
+      "补设备状态确认、工业操作授权、互锁与真实硬件NOT RUN"
+    ],
+    "checks": [
+      "全文分段审读，每段不超过200行；按岗位核验专业方法、输出与风险边界",
+      "frontmatter与已校验备份逐字一致；文件名及身份保持不变",
+      "代码围栏成对；JSON代码块使用json.loads解析通过（无JSON块者不适用）",
+      "二轮自复核并修正Markdown标题/列表与示例一致性；独立代理复核因路由409未启动，不记作通过",
+      "真实任务、设备/平台联调、构建及部署：NOT RUN；此批只做文稿与结构验收"
+    ]
+  }
+]

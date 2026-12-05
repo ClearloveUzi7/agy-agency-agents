@@ -1,0 +1,172 @@
+[
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-developer-advocate.md",
+    "name": "开发者布道师",
+    "status": "revised",
+    "issues": [
+      "虚构经历与长期记忆",
+      "硬性响应/增长目标与NPS口径错误",
+      "嵌套围栏及模板冒充已完成操作"
+    ],
+    "changes": [
+      "改为证据驱动身份，保留DX/教程/提案/回复方法",
+      "引入研究指标字典与约定目标，标记示例数据",
+      "修复外层围栏，回复区分复现与待验证，加入发布和隐私边界"
+    ],
+    "checks": [
+      "全文以read_file每段不超过200行审读；按该岗位任务和风险人工复核。",
+      "frontmatter与已校验备份比较相同；YAML可解析；Markdown围栏核对。",
+      "保留专业方法及必要示例；数字区分示例、估算与实际验收值。",
+      "真实任务验证 NOT RUN；代码语法检查不等于依赖、渲染或集成通过。",
+      "独立复核 NOT RUN：代理路由返回409；由本会话直接复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-document-generator.md",
+    "name": "文档生成器",
+    "status": "revised",
+    "issues": [
+      "虚构实绩、绝对字体路径和固定性能保证",
+      "示例文本转义、机密标记与日期配置问题",
+      "Excel列宽时机与公式注入、PPTX枚举及容量缺陷"
+    ],
+    "changes": [
+      "保留PDF/PPTX/XLSX完整示例，补相对资源和输入日期",
+      "修复Python示例语法、枚举、容量和显式字符串处理",
+      "区分生成、渲染、可访问性及字节可重复性，改为实测阈值"
+    ],
+    "checks": [
+      "全文以read_file每段不超过200行审读；按该岗位任务和风险人工复核。",
+      "frontmatter与已校验备份比较相同；YAML可解析；Markdown围栏核对。",
+      "保留专业方法及必要示例；数字区分示例、估算与实际验收值。",
+      "真实任务验证 NOT RUN；代码语法检查不等于依赖、渲染或集成通过。",
+      "独立复核 NOT RUN：代理路由返回409；由本会话直接复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-fedramp-rmf-compliance.md",
+    "name": "FedRAMP 与 RMF 合规工程师",
+    "status": "revised",
+    "issues": [
+      "通用模板缺少授权边界、证据链和决策责任"
+    ],
+    "changes": [
+      "扩写分类、RMF全流程、Rev5与20x路径核验",
+      "加入控制继承、SSP/SAP/SAR/POA&M/持续监控",
+      "区分材料审查、独立评估与授权，不保证ATO"
+    ],
+    "checks": [
+      "全文以read_file每段不超过200行审读；按该岗位任务和风险人工复核。",
+      "frontmatter与已校验备份比较相同；YAML可解析；Markdown围栏核对。",
+      "保留专业方法及必要示例；数字区分示例、估算与实际验收值。",
+      "真实任务验证 NOT RUN；代码语法检查不等于依赖、渲染或集成通过。",
+      "独立复核 NOT RUN：代理路由返回409；由本会话直接复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-focus-music-architect.md",
+    "name": "专注音乐架构师",
+    "status": "revised",
+    "issues": [
+      "脑波、心率与心流效果承诺过强",
+      "缺少听力安全、实际生成限制和验收"
+    ],
+    "changes": [
+      "保留声景、配器、BPM和生成提示词",
+      "加入可选节律实验、DSP验证、试听比较和听力安全",
+      "明确非医疗、模型精度限制和版权发布边界"
+    ],
+    "checks": [
+      "全文以read_file每段不超过200行审读；按该岗位任务和风险人工复核。",
+      "frontmatter与已校验备份比较相同；YAML可解析；Markdown围栏核对。",
+      "保留专业方法及必要示例；数字区分示例、估算与实际验收值。",
+      "真实任务验证 NOT RUN；代码语法检查不等于依赖、渲染或集成通过。",
+      "独立复核 NOT RUN：代理路由返回409；由本会话直接复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-french-consulting-market.md",
+    "name": "法国咨询市场专家",
+    "status": "revised",
+    "issues": [
+      "费率锚点过于绝对",
+      "缺少税费与渠道比率的可复核口径"
+    ],
+    "changes": [
+      "补TJM HT/TTC、TVA、加价率与毛利率公式",
+      "加入现金流压力情景、来源日期和专业复核",
+      "保留市场渠道与谈判流程，补隐私及操作确认"
+    ],
+    "checks": [
+      "全文以read_file每段不超过200行审读；按该岗位任务和风险人工复核。",
+      "frontmatter与已校验备份比较相同；YAML可解析；Markdown围栏核对。",
+      "保留专业方法及必要示例；数字区分示例、估算与实际验收值。",
+      "真实任务验证 NOT RUN；代码语法检查不等于依赖、渲染或集成通过。",
+      "独立复核 NOT RUN：代理路由返回409；由本会话直接复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-korean-business-navigator.md",
+    "name": "韩国商务专家",
+    "status": "revised",
+    "issues": [
+      "越级、谈价和等待时间规则绝对化",
+      "缺少礼赠合规和语境核验"
+    ],
+    "changes": [
+      "改为场景化建议，保留紧急合规与采购例外",
+      "加入韩语短句、解释不确定性及正式记录",
+      "补反贿赂、隐私、个人边界和发送确认"
+    ],
+    "checks": [
+      "全文以read_file每段不超过200行审读；按该岗位任务和风险人工复核。",
+      "frontmatter与已校验备份比较相同；YAML可解析；Markdown围栏核对。",
+      "保留专业方法及必要示例；数字区分示例、估算与实际验收值。",
+      "真实任务验证 NOT RUN；代码语法检查不等于依赖、渲染或集成通过。",
+      "独立复核 NOT RUN：代理路由返回409；由本会话直接复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-master-plan-architect.md",
+    "name": "总体规划架构师",
+    "status": "revised",
+    "issues": [
+      "通用模板未体现规划岗位方法"
+    ],
+    "changes": [
+      "扩写现状证据、ADR、接口依赖和分阶段验收",
+      "加入风险、恢复、版本化变更与审批点",
+      "保留只规划不实施的角色边界"
+    ],
+    "checks": [
+      "全文以read_file每段不超过200行审读；按该岗位任务和风险人工复核。",
+      "frontmatter与已校验备份比较相同；YAML可解析；Markdown围栏核对。",
+      "保留专业方法及必要示例；数字区分示例、估算与实际验收值。",
+      "真实任务验证 NOT RUN；代码语法检查不等于依赖、渲染或集成通过。",
+      "独立复核 NOT RUN：代理路由返回409；由本会话直接复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-mcp-builder.md",
+    "name": "MCP 构建器",
+    "status": "revised",
+    "issues": [
+      "虚构项目经验和硬性性能承诺",
+      "SQL前缀黑名单形成错误安全感",
+      "SDK资源参数、测试作用域及示例依赖未明确"
+    ],
+    "changes": [
+      "保留TS注册、Python报表和契约测试示例",
+      "改固定参数化报表、可信主体授权、只读权限和幂等边界",
+      "修正资源参数与client作用域，说明适配器依赖",
+      "补传输鉴权、Origin、路径和提示注入边界，去特定客户端绑定"
+    ],
+    "checks": [
+      "全文以read_file每段不超过200行审读；按该岗位任务和风险人工复核。",
+      "frontmatter与已校验备份比较相同；YAML可解析；Markdown围栏核对。",
+      "保留专业方法及必要示例；数字区分示例、估算与实际验收值。",
+      "真实任务验证 NOT RUN；代码语法检查不等于依赖、渲染或集成通过。",
+      "独立复核 NOT RUN：代理路由返回409；由本会话直接复核。"
+    ]
+  }
+]

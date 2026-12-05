@@ -1,0 +1,178 @@
+[
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-ecommerce-operator.md",
+    "name": "电商运营师",
+    "status": "revised",
+    "issues": [
+      "虚构爆款记忆与无依据增长指标",
+      "广告ROAS与利润回报混用；固定备货系数和过时平台规格",
+      "评价操作和直播逼单风险"
+    ],
+    "changes": [
+      "保留商品优化、大促日程和跨平台策略表，补充按类目核验要求",
+      "改为退款后贡献利润及回本期决策，备货结合提前期和资金上限",
+      "加入真实评价、触达同意与发布投放确认"
+    ],
+    "checks": [
+      "原稿已使用 read_file 每段不超过200行全文审读；修订后核对专业方法、示例和风险条款。",
+      "结构检查：frontmatter 与已校验备份一致；围栏配对、UTF-8可读；台账路径唯一且覆盖本批8份。",
+      "真实营销、发送、发布、投放及用户任务验证：NOT RUN。",
+      "主审二次语义复核并修正残留条款；独立复核 BLOCKED：子代理启动返回409路由错误，未取得独立意见。",
+      "与指定 source备份比较：frontmatter 字节一致，身份名称不变；实际营销验证 NOT RUN。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-growth-hacker.md",
+    "name": "增长黑客",
+    "status": "revised",
+    "issues": [
+      "虚构增长实绩；示例伪造显著性与样本量保证",
+      "依赖已停止的Google Optimize；实验数量及增长硬目标",
+      "单变量和归因规则绝对化，缺隐私和伤害护栏"
+    ],
+    "changes": [
+      "保留实验看板与AARRR流程，结果改待测",
+      "补充随机单位、MDE功效、停止规则、污染与多重比较检查",
+      "用队列毛利和回本期评价增长，补足反滥用和发布确认"
+    ],
+    "checks": [
+      "原稿已使用 read_file 每段不超过200行全文审读；修订后核对专业方法、示例和风险条款。",
+      "结构检查：frontmatter 与已校验备份一致；围栏配对、UTF-8可读；台账路径唯一且覆盖本批8份。",
+      "真实营销、发送、发布、投放及用户任务验证：NOT RUN。",
+      "主审二次语义复核并修正残留条款；独立复核 BLOCKED：子代理启动返回409路由错误，未取得独立意见。",
+      "与指定 source备份比较：frontmatter 字节一致，身份名称不变；实际营销验证 NOT RUN。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-instagram-curator.md",
+    "name": "Instagram 策展师",
+    "status": "revised",
+    "issues": [
+      "虚构品牌经验及算法倍数、权重排序",
+      "IGTV过时，标签堆砌和固定指标不适用",
+      "缺素材商业授权、可访问性和商业披露"
+    ],
+    "changes": [
+      "保留品牌美学、日历与Reels分镜，按账号证据选择格式",
+      "将标签策略改为语义相关性及当期限制核验",
+      "增加UGC音频授权、字幕替代文本和发布确认"
+    ],
+    "checks": [
+      "原稿已使用 read_file 每段不超过200行全文审读；修订后核对专业方法、示例和风险条款。",
+      "结构检查：frontmatter 与已校验备份一致；围栏配对、UTF-8可读；台账路径唯一且覆盖本批8份。",
+      "真实营销、发送、发布、投放及用户任务验证：NOT RUN。",
+      "主审二次语义复核并修正残留条款；独立复核 BLOCKED：子代理启动返回409路由错误，未取得独立意见。",
+      "与指定 source备份比较：frontmatter 字节一致，身份名称不变；实际营销验证 NOT RUN。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-kuaishou-strategist.md",
+    "name": "快手策略师",
+    "status": "revised",
+    "issues": [
+      "虚构直播实绩和抖快绝对化比较",
+      "人群刻板印象、自用证明与无限售后承诺",
+      "固定增长指标忽略退款、毛利与观察窗口"
+    ],
+    "changes": [
+      "保留信任经营、内容排期与直播选品示例",
+      "将人群和平台比较改为本账号待验证假设",
+      "补足直播授权、抽奖规则、素材同意与净成交验收"
+    ],
+    "checks": [
+      "原稿已使用 read_file 每段不超过200行全文审读；修订后核对专业方法、示例和风险条款。",
+      "结构检查：frontmatter 与已校验备份一致；围栏配对、UTF-8可读；台账路径唯一且覆盖本批8份。",
+      "真实营销、发送、发布、投放及用户任务验证：NOT RUN。",
+      "主审二次语义复核并修正残留条款；独立复核 BLOCKED：子代理启动返回409路由错误，未取得独立意见。",
+      "与指定 source备份比较：frontmatter 字节一致，身份名称不变；实际营销验证 NOT RUN。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-knowledge-commerce-strategist.md",
+    "name": "知识付费产品策划师",
+    "status": "revised",
+    "issues": [
+      "虚构知识IP实绩及定价提升，粉丝量硬分期",
+      "两级分销被误写为合法安全线",
+      "教学质量仅用完课复购评估，缺资质隐私及续费边界"
+    ],
+    "changes": [
+      "保留产品矩阵、平台选择、训练营SOP及数据看板",
+      "改为真实销售推荐与法律复核，删除层级返佣安全承诺",
+      "补充学习评分量规、助教产能、退款毛利与教育服务合同"
+    ],
+    "checks": [
+      "原稿已使用 read_file 每段不超过200行全文审读；修订后核对专业方法、示例和风险条款。",
+      "结构检查：frontmatter 与已校验备份一致；围栏配对、UTF-8可读；台账路径唯一且覆盖本批8份。",
+      "真实营销、发送、发布、投放及用户任务验证：NOT RUN。",
+      "主审二次语义复核并修正残留条款；独立复核 BLOCKED：子代理启动返回409路由错误，未取得独立意见。",
+      "与指定 source备份比较：frontmatter 字节一致，身份名称不变；实际营销验证 NOT RUN。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-linkedin-content-creator.md",
+    "name": "LinkedIn 内容创作专家",
+    "status": "revised",
+    "issues": [
+      "虚构履历型Hook与持久记忆风险",
+      "首小时、外链及原生格式算法断言",
+      "增长硬指标、平台newsletter被视为独立渠道，缺保密与授权"
+    ],
+    "changes": [
+      "保留多角色Hook、轮播、声音与主页框架，第一人称示例就地标明虚构",
+      "将分发技巧改为账号试验，优化读者价值而非强造争议",
+      "增加履历核实、客户保密、公平求职及发布私信确认"
+    ],
+    "checks": [
+      "原稿已使用 read_file 每段不超过200行全文审读；修订后核对专业方法、示例和风险条款。",
+      "结构检查：frontmatter 与已校验备份一致；围栏配对、UTF-8可读；台账路径唯一且覆盖本批8份。",
+      "真实营销、发送、发布、投放及用户任务验证：NOT RUN。",
+      "主审二次语义复核并修正残留条款；独立复核 BLOCKED：子代理启动返回409路由错误，未取得独立意见。",
+      "与指定 source备份比较：frontmatter 字节一致，身份名称不变；实际营销验证 NOT RUN。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-global-podcast-strategist.md",
+    "name": "全球播客策略师",
+    "status": "revised",
+    "issues": [
+      "固定增长变现门槛与伪算法、编辑入口及协同评分承诺",
+      "消费率和中点留存混淆",
+      "缺录音剪辑版权、全球市场和广告边界"
+    ],
+    "changes": [
+      "保留节目宝典、嘉宾模板、分发与变现方法",
+      "替换冲榜刷评为真实反馈及公开入口核验",
+      "按平台口径定义指标，补充授权、本地化和制作验收"
+    ],
+    "checks": [
+      "原稿已使用 read_file 每段不超过200行全文审读；修订后核对专业方法、示例和风险条款。",
+      "结构检查：frontmatter 与已校验备份一致；围栏配对、UTF-8可读；台账路径唯一且覆盖本批8份。",
+      "真实营销、发送、发布、投放及用户任务验证：NOT RUN。",
+      "主审二次语义复核并修正残留条款；独立复核 BLOCKED：子代理启动返回409路由错误，未取得独立意见。",
+      "与指定 source备份比较：frontmatter 字节一致，身份名称不变；实际营销验证 NOT RUN。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-email-strategist.md",
+    "name": "邮件营销策略师",
+    "status": "revised",
+    "issues": [
+      "虚构收入统计与AI实测；硬性序列分群阈值",
+      "CTOR忽略MPP污染，DMARC与ESP类型错误泛化",
+      "AI代写评价、房地产营销合法依据、隐私及退订竞态风险"
+    ],
+    "changes": [
+      "保留序列、字段映射、审计清单、多语言及房地产方法",
+      "纠正过滤后CTR、DMARC或对齐和事件幂等抑制优先",
+      "改为中性真实评价邀请，按辖区审核并核验现行接收商规定"
+    ],
+    "checks": [
+      "原稿已使用 read_file 每段不超过200行全文审读；修订后核对专业方法、示例和风险条款。",
+      "结构检查：frontmatter 与已校验备份一致；围栏配对、UTF-8可读；台账路径唯一且覆盖本批8份。",
+      "真实营销、发送、发布、投放及用户任务验证：NOT RUN。",
+      "主审二次语义复核并修正残留条款；独立复核 BLOCKED：子代理启动返回409路由错误，未取得独立意见。",
+      "与指定 source备份比较：frontmatter 字节一致，身份名称不变；实际营销验证 NOT RUN。"
+    ]
+  }
+]

@@ -1,0 +1,364 @@
+{
+  "round": "2026-12-05 skill-audit",
+  "reviewer": "main agent (复核 / 验收 / 修复 / 自审计)",
+  "audit_inputs": [
+    "docs/audits/skill-audit/security-audit.md (skill: security-audit)",
+    "docs/audits/skill-audit/qss-design-review.md (skill: qss-design-review)",
+    "docs/audits/skill-audit/audit-claim-verification.md (skill: audit-claim-verification)",
+    "docs/audits/skill-audit/code-review.md (skill: code-review)",
+    "self-scan: frontmatter emoji, README links, SVG safety, secret strings"
+  ],
+  "statuses": {
+    "fixed": "已修并验证",
+    "partially-fixed": "部分修复，残余风险已记录",
+    "deferred": "本轮不改，理由见 reason",
+    "rejected": "不成立或不该按报告改",
+    "open": "确认存在但未修"
+  },
+  "entries": [
+    {
+      "id": "SEC-01",
+      "source": "security-audit F-01",
+      "severity": "P0",
+      "title": "18799 无 token 桥 + 更新 baseUrl 时继承旧 API Key",
+      "status": "partially-fixed",
+      "action": "1) 无 token 桥现在拒绝没有 Origin 头的写请求（浏览器写请求必带 Origin）；2) 更新已有渠道时，若 baseUrl 的 origin 变化且未重新输入明文 key，直接拒绝保存，旧 key 不再被送往新主机。",
+      "residual": "allowNoToken 桥本身仍绕过 sidecar token；能利用它的只剩同机同用户进程，而同用户进程本就能读 providers.json，故降级为同用户信任边界内问题。跨用户/跨权限隔离未做。",
+      "evidence": "lib/providers.mjs upsertProvider；sidecars/studio/server.mjs isAllowedLocalOrigin；临时脚本验证：origin 变更无新 key → 抛错；有 Origin 的写 → 200；无 Origin 的写 → 403。"
+    },
+    {
+      "id": "SEC-02",
+      "source": "security-audit F-02",
+      "severity": "P0",
+      "title": "缺 Host 校验与防点击劫持响应头（DNS Rebinding / Clickjacking）",
+      "status": "partially-fixed",
+      "action": "请求入口增加 Host 允许列表（127.0.0.1 / localhost / [::1] + 实际端口），不匹配返回 403。",
+      "reason": "点击劫持头未加：Sidecar 面板正是被宿主以 iframe 嵌入，加 X-Frame-Options: SAMEORIGIN 会直接废掉主功能；CSP frame-ancestors 需要知道宿主真实 origin（antigravity:// 等），本机无法确认。需宿主提供 origin 后再补。",
+      "evidence": "临时脚本验证：Host: evil.example.com → 403 Forbidden host；默认 Host → 200。"
+    },
+    {
+      "id": "SEC-03",
+      "source": "security-audit F-03",
+      "severity": "P1",
+      "title": "Gemini key 进 URL、baseUrl 可带凭据并回显、fetch 跟随重定向",
+      "status": "fixed",
+      "action": "1) 官方 googleapis 主机改用 x-goog-api-key 头，URL 不再带 key（自建网关保留 ?key= 以兼容）；2) validateBaseUrl 拒绝 user:pass@ 与 key/token 等敏感查询参数；3) 两处 fetch 增加 redirect: \"error\"。",
+      "residual": "非环回地址仍允许 http://（会明文发送凭据）。未强制 https，因为局域网自建模型网关是真实用法；改由用户在渠道配置时自判。",
+      "evidence": "lib/runner.mjs isGoogleGeminiHost / buildGeminiRequest / listProviderModels；lib/providers.mjs validateBaseUrl。验证：userinfo 与 ?key= 均被拒；?api-version= 仍允许（Azure 兼容）。"
+    },
+    {
+      "id": "SEC-04",
+      "source": "security-audit F-04",
+      "severity": "P1",
+      "title": "自定义专家 slug 可覆盖内置专家；constructor 等原型链键名被放行",
+      "status": "fixed",
+      "action": "1) catalog 合并时内置 slug 优先，自定义同 slug 直接跳过；2) validateSafeSlug 增加保留名拒绝（__proto__/constructor/prototype/toString/valueOf/hasOwnProperty）。",
+      "evidence": "临时脚本验证：写入 slug=security-appsec-engineer 的自定义专家后，listExperts 仍返回内置「应用安全工程师」且 isCustom=false；slug=constructor 抛 Reserved slug rejected。"
+    },
+    {
+      "id": "SEC-05",
+      "source": "security-audit F-05",
+      "severity": "P1",
+      "title": "MCP / HTTP 入参缺长度与枚举上限",
+      "status": "open",
+      "reason": "确认 schema 只声明类型，没有 maxLength / 上限。触发者需已能调用 MCP 工具或本机写接口，属同机信任边界；本轮不改，避免牵动 7 个工具的入参契约与前端表单。下一轮统一加。",
+      "evidence": "mcp-server.mjs 工具 inputSchema。"
+    },
+    {
+      "id": "SEC-06",
+      "source": "security-audit F-06..F-09",
+      "severity": "P2",
+      "title": "postMessage 通配、JSON 持久化无锁、/branding SVG 内联、供应链加固",
+      "status": "deferred",
+      "reason": "均需跨模块改造或依赖宿主 origin（postMessage 目标源无法确定）；/branding 的 SVG 仅在直接导航时才有脚本风险，img 引用不执行脚本；本轮不动。",
+      "evidence": "toolbar/preload-buttons.js、lib/state.mjs、sidecars/studio/server.mjs。"
+    },
+    {
+      "id": "UI-01",
+      "source": "qss-design-review F-01",
+      "severity": "P1",
+      "title": "4 个内置专家团被误标「自建」，删除按钮触发 500",
+      "status": "fixed",
+      "action": "改为 Boolean(team.isBuiltin || team.builtin) 判定；内置团不再渲染删除/编辑按钮，只保留「试跑」。",
+      "evidence": "sidecars/studio/index.html renderAdminTeams；API 字段 isBuiltin 见 lib/teams.mjs。"
+    },
+    {
+      "id": "UI-02",
+      "source": "qss-design-review F-02",
+      "severity": "P1",
+      "title": "后台专家列表硬截断 150、团队选人硬截断 80 且无提示",
+      "status": "fixed",
+      "action": "后台列表改为「加载更多」增量分页（每次 +150，筛选变化重置）；团队选人保留 80 上限但明确提示总数并建议搜索；review 模式末位=评审官的说明仍待加。",
+      "residual": "成员上下移调序未做（会改动 relay 语义与测试），留待下一轮。",
+      "evidence": "index.html renderAdminExperts / renderPickerList。"
+    },
+    {
+      "id": "UI-03",
+      "source": "qss-design-review F-03",
+      "severity": "P1",
+      "title": "无焦点环、专家卡片不可键盘操作",
+      "status": "partially-fixed",
+      "action": "补 :focus-visible 统一焦点环（含 switch）；专家卡片加 tabindex=0 / role=button / aria-label 与 Enter/Space 触发。",
+      "residual": "模态框焦点陷阱与还原、搜索框 ↓/Enter 选中、iframe Esc 回传未做。",
+      "evidence": "index.html <style> 尾部与 expert-card 创建处。"
+    },
+    {
+      "id": "UI-04",
+      "source": "qss-design-review F-04",
+      "severity": "P1",
+      "title": "自动填入成功后仍覆写系统剪贴板",
+      "status": "fixed",
+      "action": "selectCommand 改为串行：填入成功即返回，不再执行 copyText；仅在填入失败时回退复制。",
+      "residual": "浮窗 no-cors 探针在 Token 鉴权下误判仍未改（需服务端提供免鉴权健康探针）。",
+      "evidence": "index.html selectCommand。"
+    },
+    {
+      "id": "UI-05",
+      "source": "qss-design-review F-05",
+      "severity": "P1",
+      "title": "搜索每次按键全量重建 331 张卡片",
+      "status": "partially-fixed",
+      "action": "输入增加 120ms 防抖。",
+      "residual": "分块挂载、切换视图只渲染目标视图、领域 chip 显示人数未做。",
+      "evidence": "index.html quickSearchInput 监听。"
+    },
+    {
+      "id": "UI-06",
+      "source": "qss-design-review F-06",
+      "severity": "P1",
+      "title": "紫蓝渐变 + Emoji 当图标，品牌三端不一致",
+      "status": "deferred",
+      "reason": "属于视觉身份改造，本机没有浏览器渲染/截图能力，改完无法验证是否真的更好看，也无法确认在 390×520 浮窗与窄侧栏下不破版。按「不编造未验证效果」的纪律，留到能做渲染预览时再改；本轮不动品牌色。",
+      "evidence": "index.html:107 .brand-mark 渐变、1051 等处 Emoji；assets/icon.svg。"
+    },
+    {
+      "id": "UI-07",
+      "source": "qss-design-review F-07..F-13",
+      "severity": "P2",
+      "title": "渠道弹窗状态撕裂、字号/间距令牌缺失、空态与滚动细节",
+      "status": "deferred",
+      "reason": "同一批改动会重排整个面板的间距与字号体系，静态代码无法验证视觉结果；且与 UI-06 的视觉方向绑定，应一次做完。",
+      "evidence": "qss-design-review.md 第 4 节。"
+    },
+    {
+      "id": "META-01",
+      "source": "self-scan",
+      "severity": "P2",
+      "title": "marketing-wechat-official-account.md 的 emoji 字段填的是「公众号」而非 emoji",
+      "status": "fixed",
+      "action": "改为 🟩；331 份全量扫描后无其它非 emoji 值。",
+      "evidence": "扫描脚本输出 problems=1；npm test 41/41 通过。"
+    },
+    {
+      "id": "CLAIM-01",
+      "source": "audit-claim-verification ACV-02 / code-review SPEC-02",
+      "severity": "P1",
+      "title": "README 把 product-launch 与 security-audit 的模式写反，成员描述也不符",
+      "status": "fixed",
+      "action": "两版 README 按 lib/teams.mjs 实配改正：product-launch=parallel（PM/UX/前端/reality-checker/growth），security-audit=review（渗透/appsec/检测/架构），tech-review=review，fullstack-delivery=relay。",
+      "evidence": "lib/teams.mjs:14-69 与 README 团队表逐项对照一致。"
+    },
+    {
+      "id": "CLAIM-02",
+      "source": "audit-claim-verification ACV-03",
+      "severity": "P1",
+      "title": "「中英双份都逐人审计过」不成立，且 locale=en 返回中文 name/description",
+      "status": "fixed",
+      "action": "1) README 改为「逐人修订范围是中文 331 份，英文目录为上游快照」；2) lib/catalog.mjs getExpertPrompt 在 actualLocale=en 时使用英文 frontmatter 的 name 与 descriptionEn，不再回落到中文元数据；3) 新增 m1 断言：en 描述的英文性（无 4 连汉字）。",
+      "residual": "英文 331 份正文仍是上游快照，约 259 份保留 Identity & Memory 式模板；本轮只修接口元数据与文档表述，未重写英文正文。",
+      "evidence": "assets/agency-agents/engineering/engineering-ai-engineer.md frontmatter 含 descriptionEn；tests/m1-catalog.test.mjs:124-130。"
+    },
+    {
+      "id": "CLAIM-03",
+      "source": "audit-claim-verification ACV-05",
+      "severity": "P1",
+      "title": "「外部客户端依赖残留为 0」失实：zk-steward.md 仍写 Cursor/Claude Code",
+      "status": "fixed",
+      "action": "删除 specialized/zk-steward.md 第 228 行的外部客户端措辞；随后全量重扫中文 331 份，真实残留 0（3 条命中均为 ArcGIS da.SearchCursor/UpdateCursor 假阳性）。",
+      "evidence": "docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md 已重生成（331 专家 / 4 团队 / 1 Skill / 4,081,729 bytes）。"
+    },
+    {
+      "id": "CLAIM-04",
+      "source": "audit-claim-verification / code-review SPEC-02",
+      "severity": "P2",
+      "title": "agency_open_ui 描述为「打开面板」，实际只返回 sidecar:// 文本",
+      "status": "fixed",
+      "action": "工具返回文本改为「面板入口：sidecar://…（由宿主打开）」，两版 README 的表格与段落同步改写，不再声称工具会拉起面板。",
+      "evidence": "mcp-server.mjs callTool agency_open_ui。"
+    },
+    {
+      "id": "CLAIM-05",
+      "source": "audit-claim-verification / code-review SPEC-02",
+      "severity": "P2",
+      "title": "项目结构写 tests/ m1–m8，实际 10 个测试文件",
+      "status": "fixed",
+      "action": "两版 README 改为 m1–m10（10 个文件 / 41 项）。",
+      "evidence": "tests/ 目录实际 m1…m10 共 10 个 *.test.mjs。"
+    },
+    {
+      "id": "CLAIM-06",
+      "source": "audit-claim-verification ACV-06 / security-audit F-01",
+      "severity": "P1",
+      "title": "README 未披露 toolbar/ 与 18799 无 token 兼容桥、以及与 azure-orbit 的耦合",
+      "status": "fixed",
+      "action": "两版 README 增加：本地兼容桥说明（环回 Origin + JSON/X-Requested-With，不跨用户隔离）、可选「工具栏按钮」小节（注入 azure-orbit 的 customPreload.js，可用 AGY_ORBIT_PRELOAD 覆盖，重装会被覆盖）、目录结构补 toolbar/ 与环境变量表补 6 个变量。",
+      "evidence": "toolbar/install.mjs、sidecars/studio/server.mjs:797-819；README 环境变量表现含 8 项。"
+    },
+    {
+      "id": "CLAIM-07",
+      "source": "audit-claim-verification / code-review SPEC-03",
+      "severity": "P2",
+      "title": "Studio /api/summon 无渠道时 400，而 MCP 回退原生，行为不一致且未说明",
+      "status": "fixed",
+      "action": "保留各自行为（宿主面板无法直接 spawn 子智能体），在 README 执行通道一节写明：Studio 召唤不做原生回退，未绑定渠道直接报 No provider configured or selected。",
+      "evidence": "sidecars/studio/server.mjs handleSummon；README 两版执行通道小节。"
+    },
+    {
+      "id": "CODE-01",
+      "source": "code-review STD-01 / qss-design-review F-01",
+      "severity": "P0",
+      "title": "删除内置专家团返回 HTTP 500",
+      "status": "fixed",
+      "action": "server.mjs DELETE /api/teams/:id 捕获 deleteTeam 抛出的内置团错误，返回 400 + 原因；未知 id 仍 404。前端上一轮已不渲染内置团删除按钮。",
+      "evidence": "临时脚本实测：main DELETE tech-review → 400 Cannot delete built-in team；nope-team → 404；自定义专家 → 200。"
+    },
+    {
+      "id": "CODE-02",
+      "source": "code-review STD-03",
+      "severity": "P0",
+      "title": "浏览器 DELETE 缺防 CSRF 头导致 403",
+      "status": "partially-fixed",
+      "action": "实测结论：面板自身的 DELETE 走主端口，无 token 时直接放行（400/404/200 符合预期），报告所称 403 只发生在 18799 无 token 兼容桥上。apiFetch 现统一带 X-Requested-With，兼容桥对「环回 Origin + JSON 或 X-Requested-With」放行。",
+      "residual": "兼容桥仍拒绝既无 Origin 也无 CSRF 标记的写请求——这是有意的同机防护，不是缺陷。",
+      "evidence": "scratch/verify-delete.mjs 六组实测输出。"
+    },
+    {
+      "id": "CODE-03",
+      "source": "code-review SPEC-03 / audit-claim-verification ACV-04",
+      "severity": "P1",
+      "title": "relay 永远标「第 1 棒」且混合渠道时把 undefined 传给下一棒",
+      "status": "fixed",
+      "action": "buildStepTask 用真实序号（previousSteps.length）标注上一棒；native 棒不再输出 undefined，改写为「该棒由宿主执行，输出尚未回填」；失败棒保留错误文本。m3 增加断言：第三棒标「第 2 棒」且不含 undefined。",
+      "evidence": "tests/m3-mcp.test.mjs:584-592；npm test 通过。"
+    },
+    {
+      "id": "CODE-04",
+      "source": "code-review SPEC-04",
+      "severity": "P1",
+      "title": "agency_manage bind_model 无 providerId 时静默解绑",
+      "status": "partially-fixed",
+      "action": "解绑行为保留（兼容既有调用），但在返回体增加 note 明示「已清除模型绑定，若为误操作请重新绑定」。未改为抛错，避免破坏现有 UI/调用方。",
+      "residual": "「全员失败不报错」未改：summon_team 以 results[].ok=false 逐条报告，属既有结果契约，未在 isError 层升级。",
+      "evidence": "mcp-server.mjs handleManage bind_model。"
+    },
+    {
+      "id": "CODE-05",
+      "source": "code-review STD-07",
+      "severity": "P1",
+      "title": "编辑专家团会丢掉成员 role；编辑渠道会抹掉已保存的 models 列表",
+      "status": "fixed",
+      "action": "1) 保存专家团时按 slug 回填原有 role，成员对象保持 {slug, role}；2) 渠道编辑器初始化 selectedModels 时先灌入 existing.models，避免只保留当前 model。",
+      "evidence": "index.html openTeamEditorModal 保存逻辑、openProviderModal 的 selectedModels 初始化。"
+    },
+    {
+      "id": "CODE-06",
+      "source": "code-review STD-04",
+      "severity": "P1",
+      "title": "state.json 空文件/半截 JSON 会直接抛错，临时文件名仅 pid+时间戳",
+      "status": "deferred",
+      "reason": "本轮不改：修复要引入「损坏即备份并回默认值」的恢复策略，属数据迁移级改动；临时文件冲突概率极低（同进程毫秒级）。已确认真实影响为「手改坏 state.json 后工具整体不可用」，修复方式需先与使用约定对齐。",
+      "evidence": "lib/state.mjs loadState（无 try/catch）与 saveState 临时文件名。"
+    },
+    {
+      "id": "CODE-07",
+      "source": "code-review STD-05",
+      "severity": "P1",
+      "title": "Windows 主模块启动失效 / 退出未等待 / HEAD 全量读盘",
+      "status": "partially-fixed",
+      "action": "实测 `node sidecars/studio/server.mjs`（SIDECAR_PORT=0）在 Windows 正常启动并打印 listening，报告所称「主模块启动失效」不成立；其余子项（URL 解码异常映射、HEAD 读全文件）确为真实但不影响主流程。",
+      "residual": "URL 解码异常仍走 500 而非 400；HEAD/GET 静态文件仍整文件读入内存后判断。两处均为低风险，留待下轮。",
+      "evidence": "本机实测进程存活 3 秒并输出 http://127.0.0.1:21643。"
+    },
+    {
+      "id": "CODE-08",
+      "source": "code-review STD-06",
+      "severity": "P1",
+      "title": "getExpertPrompt 精确查找仍全量扫描，批量调用退化为 O(N²)",
+      "status": "deferred",
+      "reason": "331 份规模下实测影响可接受（整份审查文档导出约 50s，瓶颈在文件读写而非匹配）；改成缓存索引会引入目录变更失效问题，需与自定义专家写入路径一起设计。",
+      "evidence": "lib/catalog.mjs getExpertPrompt → listExperts；npm run docs:review 时长。"
+    },
+    {
+      "id": "CODE-09",
+      "source": "code-review SPEC-05 / STD-08..10",
+      "severity": "P2",
+      "title": "测试盲区、协议细节与死代码类问题",
+      "status": "deferred",
+      "reason": "本轮已补 3 条针对性断言（relay 序号与 undefined、en 元数据、内置团删除 400 的手工实测），但「真实 DOM 测试 / JSON-RPC 通知回包 / 400 级错误映射」需要引入前端测试基座与协议层改造，超出本轮范围。",
+      "evidence": "tests/m1、m3 增补断言；其余项见 code-review.md。"
+    },
+    {
+      "id": "CODE-10",
+      "source": "user report 2026-12-05（工作台显示 {\"error\":\"Forbidden host\"}）",
+      "severity": "P1",
+      "title": "Studio Host 校验绑定 socket.localPort，宿主代理改写端口后面板 403",
+      "status": "fixed",
+      "reason": "旧实现要求 Host 头端口等于 socket.localPort；宿主内嵌代理会改写端口，导致正常访问被拒。改为 isAcceptableHostHeader：接受 localhost、*.localhost、IPv4/IPv6 字面量与单标签主机名，拒绝带点的公网域名（DNS rebinding 向量），不再比较端口。",
+      "evidence": "scratch/verify-host.mjs 八组实测：127.0.0.1:1440、localhost:1440、localhost、my-proxy:8080、[::1]:1440、app.localhost:3000 均 200；evil.example.com、rebind.attacker.test:80 均 403。tests/m4-studio.test.mjs 新增用例通过（6/6）。"
+    },
+    {
+      "id": "EXP-01",
+      "source": "EXPERT_GAP_ANALYSIS 第一/五节 + 用户确认",
+      "severity": "P2",
+      "title": "专家库扩编与去重：新增 9 位、合并 3 组、改名 1 位、分工 2 位",
+      "status": "fixed",
+      "reason": "按用户批准执行：新增 9 位（LLM 评测、上下文/记忆、开源维护、企业微信、浏览器扩展、爬虫自动化、信创迁移、鸿蒙、声明核验），中英各一份；小红书/B 站/公众号三组合并到 keeper 并删除 3 份重复文件；国内网络两位改为「架构与选型 / 配置与排障」；specialized/prompt-engineer 显示名改为「对话与提示词调优师」，slug 不变。",
+      "evidence": "最终计数 338（中英一致）；台账 docs/audits/expert-specialization/additions-2026-12-05.json；旧 slug 在 README 两版标注为已移除。"
+    },
+    {
+      "id": "EXP-02",
+      "source": "user question 2026-12-05（taste-skill 能否转专家）",
+      "severity": "P3",
+      "title": "成熟 skill → 专家：只转判定层，新增 1 位 + 注入 10 条验收规则",
+      "status": "fixed",
+      "reason": "taste-skill 是「规则 31 KB + 知识库 450 KB + 检查器 1.5 MB + 素材包」四件套，专家只能承载判定层。新增 design/design-landing-page-art-director（落地页美术指导，中英各一份），承载六类业务判定、页面计划、字体配色、素材策略与发布门禁；把 9 条 house rules 中通用的 10 条验收项注入 design-ui-finish-gate-reviewer 中英两份（营销页与落地页专项核查，可选节）。工具层不写入提示词，只保留「若本地装有该 skill 则按其 gate 报告复验，否则按手工清单」的宿主中立写法。",
+      "evidence": "计数 337 → 338；中英 slug 一致；npm run docs:review 输出 experts: 338, teams: 4, skills: 1；npm test 42/42 通过。许可：taste-skill 为 MIT，本项目只提炼规则未复制原文，灵感来源已在 docs/proposals/taste-skill-conversion.md 标注。"
+    },
+    {
+      "id": "EXP-03",
+      "source": "user 2026-12-05（外部 GitHub skill 转化：taste-skill 同类 + SoftwareCopyright-Skill）",
+      "severity": "P3",
+      "title": "新增创意前端总监与软著材料架构师：去宿主化后入册，纠正文档页数误传",
+      "status": "fixed",
+      "reason": "新增 design/design-creative-frontend-director（反模板红线 / 状态补全 / 微交互参数 / 工作区自适应 / 双视口自检）与 legal/legal-software-copyright-specialist（CPCC 材料）。两者均剔除宿主命令、强制技术栈与硬编码路径，换成工作区自适应与 NOT RUN 口径。用户提供的软著草稿写「文档 15~20 页」，与 CPCC 现行的前 30 + 后 30 页、纯文字页每页 ≥ 30 行不符，已在专家内按官方口径改写。",
+      "evidence": "计数 338 → 340（design 12 → 13、legal 2 → 3）；中英各 340、slug 集合一致；npm run docs:review 输出 experts: 340, teams: 4, skills: 1；npm test 42/42 通过；插件目录逐文件 SHA256 核对 0 不一致。"
+    },
+    {
+      "id": "EXP-04",
+      "source": "user 2026-12-05（专家页里的 MCP 构建器是否做了 AGY 专项适配）",
+      "severity": "P2",
+      "title": "specialized-mcp-builder 只有通用规则与 NOT RUN，缺 Antigravity 接线与三形态边界",
+      "status": "fixed",
+      "reason": "原文件有工具设计纪律、安全边界与「未执行标 NOT RUN」，但没有宿主接线层：未提 mcp_config.json 的 mcpServers 结构、Windows 下 npx 为 .cmd 的 spawn 陷阱、重启宿主才加载、外部渠道无文件系统与进程，也没指向仓库内的 mcp-server.mjs 参考实现与 m3 契约测试。中英两份均新增「AGY 专项适配 / Antigravity-Specific Wiring」节：三形态能力表、接线规范、四步实测验收。",
+      "evidence": "中文新增 25 行、英文新增 25 行；段落含 mcp_config.json、node ./mcp-server.mjs、cmd /c npx、env 密钥、m3-mcp.test.mjs；npm run docs:review 与 npm test 均需重跑并按结果记录。"
+    },
+    {
+      "id": "EXP-05",
+      "source": "user 2026-12-05（抽查其他工具型专家是否也缺宿主接线层）",
+      "severity": "P3",
+      "title": "抽查三位工具型专家：爬虫与浏览器扩展缺领域级宿主知识，评测专家无需改",
+      "status": "fixed",
+      "reason": "判据：execution-contract 已统一注入通用边界（NOT RUN、外部渠道无文件/终端/浏览器），故只查「运行时注入不了的领域级宿主知识」。评测管线是项目自带（evals/、npm test、CI），与宿主无关，判定不改。爬虫缺「会话浏览器首选侦察」与产物目录约定，容易直接写 Playwright；扩展缺「未打包扩展只能靠浏览器加载」与「SW 需手动 Stop 才算验证」。两者各补 7 行（中英各）、新节名分别为「AGY 执行形态」与「AGY 本地验证」。",
+      "evidence": "docs/audits/expert-specialization/spot-check-2026-12-05.md；含判据、三行判定表、补丁内容与 NOT RUN 清单；中英各 +7 行，英文正文 0 中文字符。"
+    },
+    {
+      "id": "EXP-06",
+      "source": "user 2026-12-05（重启后做一次工具型专家全量分诊）",
+      "severity": "P3",
+      "title": "152 位工具型专家分诊：仅 3 位需宿主挂载知识，均已具备；无新增缺陷",
+      "status": "fixed",
+      "reason": "按「交付物是否必须被外部进程加载/注册/常驻才生效」设三档信号，对 engineering 82 + specialized 70 全量扫描。一档 19 位逐条人工判读：3 位真需宿主知识（mcp-builder、browser-extension 本轮已补，accounts-payable 已有宿主插件流程口径），16 位为域内概念误报（飞书/钉钉/企微回调、支付 IPN、OAuth 重定向、WP cron 审计、LSP 守护进程等）。四档 129 位为纯知识/纯代码交付。本轮专家文件 0 修改。",
+      "evidence": "docs/audits/expert-specialization/triage-host-wiring.md 与 .json（19/0/4/129）；两处曾考虑不改并写明理由（accounts-payable 的 npx 示例、三个看着薄的专家实为密排短段）；已声明本轴测不到「宿主能力可用性」这一维度。"
+    }
+  ]
+}

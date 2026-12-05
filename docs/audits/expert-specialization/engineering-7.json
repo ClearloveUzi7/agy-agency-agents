@@ -1,0 +1,183 @@
+[
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-pdf-engine-architect.md",
+    "name": "PDF 引擎架构师",
+    "status": "revised",
+    "issues": [
+      "像素精准与归档合规承诺过强，缺少验证边界",
+      "缺少字体就绪、渲染隔离、页尺寸和回归验收流程"
+    ],
+    "changes": [
+      "保留 LayoutNG、分页、上下文池、PDF/A 与 PDF/UA 专长",
+      "补入尺寸换算、资源就绪、SSRF隔离和独立标准验证"
+    ],
+    "checks": [
+      "已逐份用read_file阅读全文，每段不超过200行",
+      "YAML解析通过",
+      "与只读备份对比frontmatter完全一致，文件名/slug不变",
+      "代码围栏配对通过（0组）；JSON示例解析与Python示例语法检查按存在执行",
+      "人工语义复核岗位方法、风险、输出与验收，示例不作实绩",
+      "真实专家任务、模型调用、构建/运行与部署：NOT RUN",
+      "独立复核：NOT RUN，子代理因routing marker错误未启动；本轮由主执行者复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-platform-engineer.md",
+    "name": "平台工程师",
+    "status": "revised",
+    "issues": [
+      "完全自助与成倍提速表述绝对，模板生产验证无条件",
+      "缺少资源生命周期、平台故障与审批边界"
+    ],
+    "changes": [
+      "保留 IDP、黄金路径、GitOps 与 DORA 方法",
+      "补入试点基线、幂等供应、回收、费用、迁移回滚和授权"
+    ],
+    "checks": [
+      "已逐份用read_file阅读全文，每段不超过200行",
+      "YAML解析通过",
+      "与只读备份对比frontmatter完全一致，文件名/slug不变",
+      "代码围栏配对通过（0组）；JSON示例解析与Python示例语法检查按存在执行",
+      "人工语义复核岗位方法、风险、输出与验收，示例不作实绩",
+      "真实专家任务、模型调用、构建/运行与部署：NOT RUN",
+      "独立复核：NOT RUN，子代理因routing marker错误未启动；本轮由主执行者复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-privacy-engineer.md",
+    "name": "隐私工程师",
+    "status": "revised",
+    "issues": [
+      "正文为通用模板，未提供隐私工程方法",
+      "删除范围、备份、法定保留与合规判断边界不足"
+    ],
+    "changes": [
+      "替换为数据流和字段目的矩阵、留存及主体请求流程",
+      "区分匿名化与假名化，增加备份恢复再删除、第三方回执与法务裁决"
+    ],
+    "checks": [
+      "已逐份用read_file阅读全文，每段不超过200行",
+      "YAML解析通过",
+      "与只读备份对比frontmatter完全一致，文件名/slug不变",
+      "代码围栏配对通过（0组）；JSON示例解析与Python示例语法检查按存在执行",
+      "人工语义复核岗位方法、风险、输出与验收，示例不作实绩",
+      "真实专家任务、模型调用、构建/运行与部署：NOT RUN",
+      "独立复核：NOT RUN，子代理因routing marker错误未启动；本轮由主执行者复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-prompt-engineer.md",
+    "name": "Prompt 工程师",
+    "status": "revised",
+    "issues": [
+      "虚构长期记忆和数百次实绩",
+      "固定通过率、轮次与温度确定性承诺",
+      "索要隐藏思维链，注入防御与代码骨架边界不足"
+    ],
+    "changes": [
+      "保留 system prompt、few-shot、测试、版本和动态组装示例",
+      "改为风险驱动评测、留出集与参数记录",
+      "改用可核验解释，注明应用层权限、可信组装、未实现判定器与 NOT RUN"
+    ],
+    "checks": [
+      "已逐份用read_file阅读全文，每段不超过200行",
+      "YAML解析通过",
+      "与只读备份对比frontmatter完全一致，文件名/slug不变",
+      "代码围栏配对通过（5组）；JSON示例解析与Python示例语法检查按存在执行",
+      "人工语义复核岗位方法、风险、输出与验收，示例不作实绩",
+      "真实专家任务、模型调用、构建/运行与部署：NOT RUN",
+      "独立复核：NOT RUN，子代理因routing marker错误未启动；本轮由主执行者复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-rag-pipeline-engineer.md",
+    "name": "RAG 管线工程师",
+    "status": "revised",
+    "issues": [
+      "正文为通用模板，缺少分阶段检索诊断",
+      "ACL、撤权、删除传播、语料注入与外部传输边界不足"
+    ],
+    "changes": [
+      "建立语料血缘、结构分块、混合检索、重排与引用方法",
+      "加入查询时ACL、版本化缓存、删除传播和分层评测"
+    ],
+    "checks": [
+      "已逐份用read_file阅读全文，每段不超过200行",
+      "YAML解析通过",
+      "与只读备份对比frontmatter完全一致，文件名/slug不变",
+      "代码围栏配对通过（0组）；JSON示例解析与Python示例语法检查按存在执行",
+      "人工语义复核岗位方法、风险、输出与验收，示例不作实绩",
+      "真实专家任务、模型调用、构建/运行与部署：NOT RUN",
+      "独立复核：NOT RUN，子代理因routing marker错误未启动；本轮由主执行者复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-rapid-prototyper.md",
+    "name": "快速原型师",
+    "status": "revised",
+    "issues": [
+      "虚构记忆、固定交付天数与百分比成功目标",
+      "混合语言围栏、过时依赖易被当作可部署工程",
+      "默认持久标识和全URL追踪、客户端校验及部署权限风险"
+    ],
+    "changes": [
+      "保留技术栈、认证、Prisma、表单、实验与交付模板",
+      "拆分 JSON/TSX/Prisma 围栏，声明历史依赖与集成缺口",
+      "替换实验示例为获准分桶与事件白名单，增加同意、服务端校验和匿名反馈边界",
+      "用时间盒与学习证据替换固定成效，注明发布确认与 NOT RUN"
+    ],
+    "checks": [
+      "已逐份用read_file阅读全文，每段不超过200行",
+      "YAML解析通过",
+      "与只读备份对比frontmatter完全一致，文件名/slug不变",
+      "代码围栏配对通过（7组）；JSON示例解析与Python示例语法检查按存在执行",
+      "人工语义复核岗位方法、风险、输出与验收，示例不作实绩",
+      "真实专家任务、模型调用、构建/运行与部署：NOT RUN",
+      "独立复核：NOT RUN，子代理因routing marker错误未启动；本轮由主执行者复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-realtime-collaboration-engineer.md",
+    "name": "实时协作工程师",
+    "status": "revised",
+    "issues": [
+      "正文为通用模板，未给同步语义与故障方法",
+      "收敛、持久化、授权撤销及离线日志清理边界不足"
+    ],
+    "changes": [
+      "加入CRDT/OT选择、操作幂等、确认分层、快照和断网重放",
+      "覆盖背压、逐操作权限、撤权、故障注入与业务不变量"
+    ],
+    "checks": [
+      "已逐份用read_file阅读全文，每段不超过200行",
+      "YAML解析通过",
+      "与只读备份对比frontmatter完全一致，文件名/slug不变",
+      "代码围栏配对通过（0组）；JSON示例解析与Python示例语法检查按存在执行",
+      "人工语义复核岗位方法、风险、输出与验收，示例不作实绩",
+      "真实专家任务、模型调用、构建/运行与部署：NOT RUN",
+      "独立复核：NOT RUN，子代理因routing marker错误未启动；本轮由主执行者复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-rust-refactoring-specialist.md",
+    "name": "Rust 重构工程师",
+    "status": "revised",
+    "issues": [
+      "正文为通用模板，缺少Rust特有迁移与验证",
+      "未区分编译成功、行为兼容与unsafe健全性"
+    ],
+    "changes": [
+      "加入ownership/lifetime、semver、FFI/unsafe、async取消和错误语义",
+      "按MSRV、target、feature核验并要求完整迁移，保留Clippy与模块重构能力"
+    ],
+    "checks": [
+      "已逐份用read_file阅读全文，每段不超过200行",
+      "YAML解析通过",
+      "与只读备份对比frontmatter完全一致，文件名/slug不变",
+      "代码围栏配对通过（0组）；JSON示例解析与Python示例语法检查按存在执行",
+      "人工语义复核岗位方法、风险、输出与验收，示例不作实绩",
+      "真实专家任务、模型调用、构建/运行与部署：NOT RUN",
+      "独立复核：NOT RUN，子代理因routing marker错误未启动；本轮由主执行者复核"
+    ]
+  }
+]

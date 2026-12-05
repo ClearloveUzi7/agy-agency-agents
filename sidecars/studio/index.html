@@ -1,0 +1,3932 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>专家工作台 · Agency Agents Studio</title>
+  <style>
+    :root {
+      --bg: #18181b;
+      --bg-elevated: #1f1f23;
+      --surface: #27272a;
+      --surface-hover: #2f2f35;
+      --surface-active: #34343c;
+      --border: #3f3f46;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --text: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --blue: #3b82f6;
+      --blue-hover: #2563eb;
+      --blue-soft: rgba(59, 130, 246, 0.16);
+      --blue-ring: rgba(59, 130, 246, 0.32);
+      --green: #10b981;
+      --green-soft: rgba(16, 185, 129, 0.15);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.15);
+      --red: #ef4444;
+      --red-soft: rgba(239, 68, 68, 0.15);
+      --purple: #8b5cf6;
+      --purple-soft: rgba(139, 92, 246, 0.16);
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 12px;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+      font-size: 13px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #3f3f46;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #52525b;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      font-size: inherit;
+      color: inherit;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Top Bar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(24, 24, 27, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-mark {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #6366f1, #3b82f6);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35);
+    }
+
+    .brand-title {
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .brand-count {
+      font-size: 11px;
+      color: var(--text-secondary);
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 999px;
+      padding: 2px 8px;
+      white-space: nowrap;
+    }
+
+    .view-switcher {
+      display: inline-flex;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .view-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.15s, color 0.15s;
+      white-space: nowrap;
+    }
+
+    .view-btn:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .view-btn.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .main-content {
+      flex: 1;
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Quick Picker View (DSH 1:1 Aesthetic) */
+    .picker-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .picker-tabs {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .picker-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      padding: 5px 18px;
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .picker-tab:hover {
+      color: var(--text);
+    }
+
+    .picker-tab.active {
+      background: var(--blue);
+      color: #fff;
+      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+    }
+
+    .search-wrap {
+      width: 100%;
+      max-width: 560px;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      color: var(--blue);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      border: 1.5px solid var(--blue);
+      box-shadow: 0 0 0 3px var(--blue-ring);
+      border-radius: 10px;
+      padding: 9px 36px 9px 35px;
+      font-size: 13px;
+      color: var(--text);
+      outline: none;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .search-input:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.42);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      width: 22px;
+      height: 22px;
+      border: none;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .search-clear:hover {
+      background: rgba(255, 255, 255, 0.16);
+      color: var(--text);
+    }
+
+    .division-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 2px 0 6px 0;
+      margin-bottom: 10px;
+      scrollbar-width: thin;
+      scrollbar-color: #3f3f46 transparent;
+    }
+
+    .division-strip::-webkit-scrollbar {
+      height: 4px;
+    }
+
+    .division-strip::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .division-strip::-webkit-scrollbar-thumb {
+      background: #3f3f46;
+      border-radius: 999px;
+    }
+
+    .division-strip::-webkit-scrollbar-thumb:hover {
+      background: #52525b;
+    }
+
+    .div-chip {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 11.5px;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.15s;
+      flex-shrink: 0;
+    }
+
+    .div-chip:hover {
+      border-color: var(--border);
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .div-chip.active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: #93c5fd;
+    }
+
+    .section-group {
+      margin-bottom: 18px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 2px 8px 2px;
+      border-bottom: 1px solid var(--border-subtle);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      letter-spacing: 0.02em;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .section-count {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .expert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px;
+    }
+
+    .expert-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      cursor: pointer;
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      position: relative;
+      user-select: none;
+    }
+
+    .expert-card:hover {
+      background: var(--surface-hover);
+      border-color: rgba(59, 130, 246, 0.5);
+      transform: translateY(-1px);
+    }
+
+    .expert-card:active {
+      transform: scale(0.99);
+    }
+
+    .avatar-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      overflow: hidden;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+    }
+
+    .avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .expert-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .expert-name-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 2px;
+    }
+
+    .expert-name {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .model-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: var(--blue-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+      white-space: nowrap;
+      max-width: 96px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex-shrink: 0;
+    }
+
+    .model-badge.default-badge {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--text-muted);
+      border-color: var(--border-subtle);
+    }
+
+    .tool-need-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .tool-need-badge.needs-only {
+      background: rgba(245, 158, 11, 0.06);
+      color: var(--text-muted);
+      border-color: var(--border-subtle);
+    }
+
+    .binding-note {
+      font-size: 11.5px;
+      line-height: 1.5;
+      margin-top: 6px;
+      color: var(--text-secondary);
+    }
+
+    .binding-warning {
+      font-size: 12px;
+      line-height: 1.55;
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: rgba(245, 158, 11, 0.1);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #fbbf24;
+    }
+
+    .custom-badge {
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--purple-soft);
+      color: #c4b5fd;
+      flex-shrink: 0;
+    }
+
+    .expert-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .mini-icon-btn {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      transition: all 0.12s;
+    }
+
+    .mini-icon-btn:hover {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    /* Compact picker (the small floating panel over the composer): keep the search box, drop the router panel. */
+    .is-compact #routerPanel {
+    display: none;
+    }
+
+    .pin-btn.is-pinned {
+      color: #f5c451;
+      border-color: #f5c451;
+    }
+
+    /* Team Card */
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 10px;
+    }
+
+    .team-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      cursor: pointer;
+      transition: all 0.14s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .team-card:hover {
+      background: var(--surface-hover);
+      border-color: rgba(59, 130, 246, 0.5);
+    }
+
+    .team-card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mode-badge {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      flex-shrink: 0;
+    }
+    .mode-parallel { background: var(--blue-soft); color: #93c5fd; }
+    .mode-review { background: var(--amber-soft); color: #fcd34d; }
+    .mode-relay { background: var(--green-soft); color: #6ee7b7; }
+
+    .member-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .member-pill {
+      font-size: 11px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      padding: 2px 7px;
+      color: var(--text-secondary);
+    }
+
+    /* Admin Studio View */
+    .studio-tabs {
+      display: flex;
+      gap: 6px;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .studio-tab {
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      color: var(--text-secondary);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .studio-tab:hover {
+      color: var(--text);
+      background: var(--surface);
+    }
+
+    .studio-tab.active {
+      background: var(--blue-soft);
+      border-color: var(--blue);
+      color: #93c5fd;
+    }
+
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.15s;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--surface-hover);
+      border-color: #52525b;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--blue-hover);
+      border-color: var(--blue-hover);
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      border-color: rgba(239, 68, 68, 0.35);
+      color: #fca5a5;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+    }
+
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 11.5px;
+    }
+
+    .input, .select, .textarea {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 10px;
+      color: var(--text);
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px var(--blue-ring);
+    }
+
+    .textarea {
+      width: 100%;
+      resize: vertical;
+      min-height: 90px;
+    }
+
+    .division-batch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .div-batch-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .div-batch-info {
+      min-width: 0;
+    }
+
+    .div-batch-name {
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    .div-batch-stat {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .div-batch-btns {
+      display: flex;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .admin-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .admin-row {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 10px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .admin-row-main {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 240px;
+    }
+
+    .admin-row-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Toggle Switch */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 34px;
+      height: 19px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #3f3f46;
+      border-radius: 999px;
+      transition: 0.2s;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 13px;
+      width: 13px;
+      left: 3px;
+      bottom: 3px;
+      background: #fff;
+      border-radius: 50%;
+      transition: 0.2s;
+    }
+
+    .switch input:checked + .slider {
+      background: var(--blue);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(15px);
+    }
+
+    /* Provider Cards */
+    .provider-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 10px;
+    }
+
+    .provider-card {
+      background: var(--surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .provider-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .proto-pill {
+      font-size: 10.5px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+    }
+
+    .provider-detail {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      word-break: break-all;
+    }
+
+    .provider-test-status {
+      font-size: 11.5px;
+      padding: 6px 8px;
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .provider-test-status.ok {
+      border-color: rgba(16, 185, 129, 0.4);
+      background: var(--green-soft);
+      color: #6ee7b7;
+    }
+
+    .provider-test-status.err {
+      border-color: rgba(239, 68, 68, 0.4);
+      background: var(--red-soft);
+      color: #fca5a5;
+    }
+
+    .provider-test-status.warn {
+      border-color: rgba(245, 158, 11, 0.45);
+      background: var(--amber-soft);
+      color: #fcd34d;
+    }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 620px;
+      max-height: 90vh;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .modal-header {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-body {
+      padding: 14px 16px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 10px 16px;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .form-label {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 520px) {
+      .form-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .prompt-preview {
+      background: var(--bg);
+      border: 1px solid var(--border-subtle);
+      border-radius: 8px;
+      padding: 10px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 11.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 200px;
+      overflow-y: auto;
+      color: var(--text-secondary);
+    }
+
+    .run-output {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 240px;
+      overflow-y: auto;
+      font-size: 12px;
+    }
+
+    .member-picker-list {
+      max-height: 190px;
+      overflow-y: auto;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      padding: 6px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .member-picker-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 5px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .member-picker-item:hover {
+      background: var(--surface);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 36px 16px;
+      color: var(--text-muted);
+      background: var(--bg-elevated);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    /* Toast */
+    .toast-container {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      pointer-events: none;
+    }
+
+    .toast {
+      background: #111827;
+      color: #f4f4f5;
+      border: 1px solid rgba(59, 130, 246, 0.5);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      max-width: 90vw;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      animation: toastIn 0.16s ease-out;
+    }
+
+    .toast.error {
+      border-color: rgba(239, 68, 68, 0.7);
+      background: #2b1215;
+      color: #fecaca;
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  
+      :is(button, input, select, textarea, summary, [tabindex]):focus-visible {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .switch input:focus-visible + .slider {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+      }
+      .router-panel {
+        border: 1px solid var(--border);
+        background: var(--surface);
+        border-radius: var(--radius-lg);
+        padding: 12px;
+        margin-bottom: 12px;
+      }
+      .router-head { display: flex; align-items: baseline; gap: 8px; margin-bottom: 8px; flex-wrap: wrap; }
+      .router-title { font-size: 13px; font-weight: 600; }
+      .router-sub { font-size: 11.5px; color: var(--text-secondary); }
+      .router-row { display: flex; gap: 8px; align-items: flex-start; }
+      .router-input {
+        flex: 1;
+        min-height: 54px;
+        resize: vertical;
+        background: var(--bg);
+        color: var(--text);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-sm);
+        padding: 8px 10px;
+        font-size: 12.5px;
+        font-family: inherit;
+        line-height: 1.6;
+      }
+      .router-input:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+      .router-examples { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .router-example {
+        font-size: 11.5px;
+        padding: 4px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--border);
+        background: transparent;
+        color: var(--text-secondary);
+        cursor: pointer;
+      }
+      .router-example:hover { color: var(--text); border-color: var(--blue); }
+      .router-results { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+      .router-why { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
+      .router-note { font-size: 12px; color: var(--text-secondary); line-height: 1.65; }
+</style>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">🎓</span>
+        <span class="brand-title">专家工作台</span>
+        <span id="brandCount" class="brand-count">加载中…</span>
+      </div>
+      <nav class="view-switcher" aria-label="视图切换">
+        <button id="navQuickBtn" class="view-btn active" type="button">⚡ 快选面板</button>
+        <button id="navStudioBtn" class="view-btn" type="button">⚙️ 后台管理</button>
+        <button id="langToggle" class="view-btn" type="button" data-i18n-skip title="切换界面语言 / Switch UI language">EN</button>
+      </nav>
+    </header>
+
+    <main class="main-content">
+      <!-- 视图 1：快选面板 -->
+      <section id="quickView">
+        <div class="picker-header">
+          <div class="picker-tabs" role="tablist">
+            <button id="tabExpertsBtn" class="picker-tab active" type="button" role="tab">专家</button>
+            <button id="tabTeamsBtn" class="picker-tab" type="button" role="tab">专家团</button>
+          </div>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input
+              id="quickSearchInput"
+              class="search-input"
+              type="text"
+              placeholder="搜索名称、领域或关键词"
+              autocomplete="off"
+            />
+            <button id="quickSearchClear" class="search-clear hidden" type="button" title="清空">×</button>
+          </div>
+        </div>
+
+        <div class="router-panel" id="routerPanel">
+          <div class="router-head">
+            <span class="router-title">不知道找谁？</span>
+            <span class="router-sub">用一句话说清要做的事，帮你挑专家或专家团（本地匹配，不耗额度）</span>
+          </div>
+          <div class="router-row">
+            <textarea
+              id="routerInput"
+              class="router-input"
+              rows="2"
+              placeholder="例：我这个项目是 AI 生成的代码，想全量审计一遍"
+            ></textarea>
+            <button id="routerSubmit" class="btn btn-primary" type="button">帮我选</button>
+          </div>
+          <div id="routerExamples" class="router-examples"></div>
+          <div id="routerResults" class="router-results"></div>
+        </div>
+
+        <div id="quickDivisionStrip" class="division-strip"></div>
+        <div id="quickListContainer"></div>
+      </section>
+
+      <!-- 视图 2：后台管理 -->
+      <section id="studioView" class="hidden">
+        <div class="studio-tabs" role="tablist">
+          <button id="studioTabExperts" class="studio-tab active" type="button">专家库管理</button>
+          <button id="studioTabTeams" class="studio-tab" type="button">专家团管理</button>
+          <button id="studioTabProviders" class="studio-tab" type="button">模型与 API Key</button>
+        </div>
+
+        <!-- Tab A: 专家库管理 -->
+        <div id="studioExpertsPane">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <input id="adminExpertSearch" class="input" type="text" placeholder="筛选专家名称、slug 或描述…" style="min-width: 200px; flex: 1; max-width: 320px;" />
+              <select id="adminDivisionFilter" class="select"></select>
+            </div>
+            <button id="newCustomExpertBtn" class="btn btn-primary" type="button">+ 新建自定义专家</button>
+          </div>
+
+          <details open style="margin-bottom: 14px;">
+            <summary style="cursor: pointer; color: var(--text-secondary); font-size: 12px; font-weight: 600; margin-bottom: 8px;">
+              22 个领域批量启用 / 禁用
+            </summary>
+            <div id="divisionBatchGrid" class="division-batch-grid"></div>
+          </details>
+
+          <div id="adminExpertsList" class="admin-list"></div>
+        </div>
+
+        <!-- Tab B: 专家团管理 -->
+        <div id="studioTeamsPane" class="hidden">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <span style="color: var(--text-secondary); font-size: 12px;">支持 parallel（并行）/ review（评审）/ relay（接力）协作编排</span>
+            </div>
+            <button id="newTeamBtn" class="btn btn-primary" type="button">+ 新建自定义专家团</button>
+          </div>
+          <div id="adminTeamsList" class="admin-list"></div>
+        </div>
+
+        <!-- Tab C: 模型与 API Key -->
+        <div id="studioProvidersPane" class="hidden">
+          <div class="toolbar">
+            <div class="toolbar-left">
+              <span style="color: var(--text-secondary); font-size: 12px;">API Key 仅以脱敏形式展示；支持 OpenAI / Anthropic / Gemini 协议</span>
+            </div>
+            <button id="newProviderBtn" class="btn btn-primary" type="button">+ 添加模型渠道</button>
+          </div>
+          <div id="adminProvidersGrid" class="provider-grid"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- 通用模态框容器 -->
+  <div id="modalBackdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <div id="modalTitle" class="modal-title"></div>
+        <button id="modalCloseBtn" class="mini-icon-btn" type="button" title="关闭">✕</button>
+      </div>
+      <div id="modalBody" class="modal-body"></div>
+      <div id="modalFooter" class="modal-footer"></div>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const sidecarToken = urlParams.get("token") || window.__SIDECAR_BOOT__?.token || "";
+
+      const state = {
+        view: "quick", // "quick" | "studio"
+        quickTab: "experts", // "experts" | "teams"
+        quickQuery: "",
+        quickDivision: "",
+        studioTab: "experts", // "experts" | "teams" | "providers"
+        adminExpertQuery: "",
+        adminDivision: "",
+        experts: [],
+        divisions: {},
+        divisionsEn: {},
+        teams: [],
+        teamsAvailable: true,
+        pinnedExperts: [],
+        pinnedTeams: [],
+        usage: { experts: {}, teams: {} },
+        providers: [],
+        providerTestResults: {},
+        router: { busy: false, query: "", result: null }
+      };
+
+      // Display helpers: the panel keeps one Chinese and one English source per expert and per team,
+      // both read from the same files, so nothing has to be kept in sync by hand.
+      const uiIsEnglish = () => document.documentElement.lang === "en";
+      function pickLocalized(zhText, enText) {
+        return uiIsEnglish() ? enText || zhText || "" : zhText || enText || "";
+      }
+      function expertName(item) {
+        return pickLocalized(item.name, item.nameEn);
+      }
+      function expertDesc(item) {
+        return pickLocalized(item.description, item.descriptionEn);
+      }
+      function divisionLabel(key) {
+        return pickLocalized(
+          state.divisions[key] || key,
+          (state.divisionsEn && state.divisionsEn[key]) || key
+        );
+      }
+      function teamName(team) {
+        return pickLocalized(team.name, team.nameEn) || team.id || "";
+      }
+      function teamDesc(team) {
+        return pickLocalized(team.description, team.descriptionEn);
+      }
+      function teamBrief(team) {
+        return pickLocalized(team.brief, team.briefEn);
+      }
+      function teamRole(member) {
+        return typeof member === "string" ? "" : pickLocalized(member.role, member.roleEn);
+      }
+
+      const elCache = {
+        brandCount: document.getElementById("brandCount"),
+        navQuickBtn: document.getElementById("navQuickBtn"),
+        navStudioBtn: document.getElementById("navStudioBtn"),
+        quickView: document.getElementById("quickView"),
+        studioView: document.getElementById("studioView"),
+        tabExpertsBtn: document.getElementById("tabExpertsBtn"),
+        tabTeamsBtn: document.getElementById("tabTeamsBtn"),
+        quickSearchInput: document.getElementById("quickSearchInput"),
+        quickSearchClear: document.getElementById("quickSearchClear"),
+        quickDivisionStrip: document.getElementById("quickDivisionStrip"),
+        quickListContainer: document.getElementById("quickListContainer"),
+        routerInput: document.getElementById("routerInput"),
+        routerSubmit: document.getElementById("routerSubmit"),
+        routerExamples: document.getElementById("routerExamples"),
+        routerResults: document.getElementById("routerResults"),
+        studioTabExperts: document.getElementById("studioTabExperts"),
+        studioTabTeams: document.getElementById("studioTabTeams"),
+        studioTabProviders: document.getElementById("studioTabProviders"),
+        studioExpertsPane: document.getElementById("studioExpertsPane"),
+        studioTeamsPane: document.getElementById("studioTeamsPane"),
+        studioProvidersPane: document.getElementById("studioProvidersPane"),
+        adminExpertSearch: document.getElementById("adminExpertSearch"),
+        adminDivisionFilter: document.getElementById("adminDivisionFilter"),
+        newCustomExpertBtn: document.getElementById("newCustomExpertBtn"),
+        divisionBatchGrid: document.getElementById("divisionBatchGrid"),
+        adminExpertsList: document.getElementById("adminExpertsList"),
+        newTeamBtn: document.getElementById("newTeamBtn"),
+        adminTeamsList: document.getElementById("adminTeamsList"),
+        newProviderBtn: document.getElementById("newProviderBtn"),
+        adminProvidersGrid: document.getElementById("adminProvidersGrid"),
+        modalBackdrop: document.getElementById("modalBackdrop"),
+        modalTitle: document.getElementById("modalTitle"),
+        modalBody: document.getElementById("modalBody"),
+        modalFooter: document.getElementById("modalFooter"),
+        modalCloseBtn: document.getElementById("modalCloseBtn"),
+        toastContainer: document.getElementById("toastContainer")
+      };
+
+      function el(tag, attrs = {}, children = []) {
+        const node = document.createElement(tag);
+        if (attrs) {
+          for (const [key, val] of Object.entries(attrs)) {
+            if (val === undefined || val === null) continue;
+            if (key === "class") {
+              node.className = val;
+            } else if (key === "text") {
+              node.textContent = String(val);
+            } else if (key === "style" && typeof val === "object") {
+              Object.assign(node.style, val);
+            } else if (key.startsWith("on") && typeof val === "function") {
+              node.addEventListener(key.slice(2).toLowerCase(), val);
+            } else if (key === "checked" || key === "disabled" || key === "selected") {
+              node[key] = Boolean(val);
+            } else if (key === "value") {
+              node.value = String(val);
+            } else {
+              node.setAttribute(key, String(val));
+            }
+          }
+        }
+        const list = Array.isArray(children) ? children : [children];
+        for (const child of list) {
+          if (child === null || child === undefined || child === false) continue;
+          if (typeof child === "string" || typeof child === "number") {
+            node.appendChild(document.createTextNode(String(child)));
+          } else {
+            node.appendChild(child);
+          }
+        }
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node.firstChild) {
+          node.removeChild(node.firstChild);
+        }
+      }
+
+      function showToast(message, isError = false) {
+        const toast = el("div", {
+          class: isError ? "toast error" : "toast",
+          text: message
+        });
+        elCache.toastContainer.appendChild(toast);
+        setTimeout(() => {
+          toast.remove();
+        }, 2600);
+      }
+
+      function buildExpertCommand(expert) {
+        return `[专家召唤] ${expert.name}：`;
+      }
+
+      function buildTeamCommand(team) {
+        return `[专家团召唤] ${teamName(team)}：`;
+      }
+
+      async function togglePin(kind, slug, nextPinned) {
+        try {
+          const res = await apiFetch("/api/pin", {
+            method: "POST",
+            body: JSON.stringify({ kind, slug, pinned: nextPinned })
+          });
+          state.pinnedExperts = res.pinnedExperts || [];
+          state.pinnedTeams = res.pinnedTeams || [];
+          renderQuickView();
+          showToast(
+            nextPinned
+              ? pickLocalized("已置顶", "Pinned to top")
+              : pickLocalized("已取消置顶", "Unpinned")
+          );
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      }
+
+      async function selectCommand(text) {
+ const requestId = `agency-${Date.now()}-${Math.random().toString(36).slice(2)}`;
+ const inserted = new Promise((resolve) => {
+ let timer;
+ const finish = (ok) => {
+ clearTimeout(timer);
+ window.removeEventListener("message", receive);
+ resolve(ok);
+ };
+ const receive = (event) => {
+ if (event.source !== window.parent || event.data?.type !== "agy-agency-insert-result" || event.data.requestId !== requestId) return;
+ finish(event.data.ok === true);
+ };
+ window.addEventListener("message", receive);
+ timer = setTimeout(() => finish(false),400);
+ try {
+ if (window.parent && window.parent !== window) {
+ window.parent.postMessage({ type: "agy-agency-insert", text, requestId }, "*");
+ } else finish(false);
+ } catch {
+ finish(false);
+ }
+ });
+ const ok = await inserted;
+ if (ok) {
+   showToast("已填入对话框，请在冒号后输入任务");
+   return;
+ }
+ const copied = await copyText(text);
+ if (copied) showToast("已复制召唤指令；请在对话框按 Ctrl+V，再输入任务");
+ else showToast(`无法自动填入或复制，请手动输入：${text}`, true);
+ }
+
+ async function copyText(text) {
+try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+            return true;
+          }
+        } catch {
+          // fallback below
+        }
+        try {
+          const area = document.createElement("textarea");
+          area.value = text;
+          area.style.position = "fixed";
+          area.style.opacity = "0";
+          document.body.appendChild(area);
+          area.select();
+          const ok = document.execCommand("copy");
+          area.remove();
+          return ok;
+        } catch {
+          return false;
+        }
+      }
+
+      async function apiFetch(url, options = {}) {
+        const headers = { ...(options.headers || {}) };
+        // Marks the request as a deliberate same-origin call; the token-less
+        // 18799 bridge rejects writes that carry neither this nor a JSON body.
+        headers["X-Requested-With"] = "agy-agency-agents-studio";
+        if (sidecarToken) {
+          headers["X-Codeium-Sidecar-Token"] = sidecarToken;
+          headers["x-sidecar-token"] = sidecarToken;
+        }
+        if (options.body !== undefined && !headers["Content-Type"]) {
+          headers["Content-Type"] = "application/json";
+        }
+        const res = await fetch(url, { ...options, headers });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data?.error || `HTTP ${res.status}`);
+        }
+        return data;
+      }
+
+      function createAvatarNode(item) {
+        const box = el("div", { class: "avatar-box" });
+        const fallbackText = item.emoji || "👤";
+        if (item.avatar) {
+          const img = el("img", {
+            src: `/${item.avatar.replace(/^\/+/, "")}`,
+            alt: item.name || item.slug || "",
+            loading: "lazy"
+          });
+          img.addEventListener("error", () => {
+            clearNode(box);
+            box.textContent = fallbackText;
+          });
+          box.appendChild(img);
+        } else {
+          box.textContent = fallbackText;
+        }
+        return box;
+      }
+
+      function formatModelBadge(binding) {
+        if (!binding || !binding.providerId) {
+          return null;
+        }
+        const provider = state.providers.find((p) => p.id === binding.providerId);
+        const label = binding.model || provider?.model || provider?.name || binding.providerId;
+        return label;
+      }
+
+      // Tool need: amber while a model is bound (the call will be text-only), grey when unbound.
+      function toolNeedBadge(expert) {
+        if (!expert.needsTools) {
+          return null;
+        }
+        const hint = "任务需要联网、终端或文件工具；绑定模型后无法执行";
+        return expert.modelBinding
+          ? el("span", { class: "tool-need-badge", text: "⚠ 需工具 · 已绑定", title: hint })
+          : el("span", { class: "tool-need-badge needs-only", text: "需工具", title: hint });
+      }
+
+      function openModal({ title, bodyNodes, footerNodes }) {
+        clearNode(elCache.modalTitle);
+        clearNode(elCache.modalBody);
+        clearNode(elCache.modalFooter);
+
+        if (typeof title === "string") {
+          elCache.modalTitle.textContent = title;
+        } else if (title) {
+          elCache.modalTitle.appendChild(title);
+        }
+
+        const bList = Array.isArray(bodyNodes) ? bodyNodes : [bodyNodes];
+        for (const n of bList) {
+          if (n) elCache.modalBody.appendChild(n);
+        }
+
+        const fList = Array.isArray(footerNodes) ? footerNodes : [footerNodes];
+        for (const n of fList) {
+          if (n) elCache.modalFooter.appendChild(n);
+        }
+
+        elCache.modalBackdrop.classList.remove("hidden");
+      }
+
+      function showConfirmModal(message, onConfirm) {
+        const errorBox = el("div", {
+          style: { color: "#f87171", fontSize: "12px", marginTop: "10px", display: "none" }
+        });
+        let busy = false;
+        const okBtn = el("button", {
+          type: "button",
+          class: "btn btn-danger",
+          text: "确认删除",
+          onClick: async () => {
+            if (busy) return;
+            busy = true;
+            okBtn.disabled = true;
+            okBtn.textContent = "处理中...";
+            errorBox.style.display = "none";
+            try {
+              await onConfirm();
+              closeModal();
+            } catch (err) {
+              busy = false;
+              okBtn.disabled = false;
+              okBtn.textContent = "确认删除";
+              errorBox.textContent = err.message || String(err);
+              errorBox.style.display = "block";
+            }
+          }
+        });
+        openModal({
+          title: "确认操作",
+          bodyNodes: [
+            el("div", { style: { fontSize: "13px", lineHeight: "1.6" }, text: message }),
+            errorBox
+          ],
+          footerNodes: [
+            el("button", { type: "button", class: "btn", text: "取消", onClick: closeModal }),
+            okBtn
+          ]
+        });
+      }
+
+      function closeModal() {
+        elCache.modalBackdrop.classList.add("hidden");
+      }
+
+      elCache.modalCloseBtn.addEventListener("click", closeModal);
+      elCache.modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === elCache.modalBackdrop) closeModal();
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !elCache.modalBackdrop.classList.contains("hidden")) {
+          closeModal();
+        }
+        if (e.key === "/" && state.view === "quick" && document.activeElement !== elCache.quickSearchInput && elCache.modalBackdrop.classList.contains("hidden")) {
+          e.preventDefault();
+          elCache.quickSearchInput.focus();
+        }
+      });
+
+      async function loadAllData() {
+        const [expertsRes, teamsRes, providersRes] = await Promise.all([
+          apiFetch("/api/experts?limit=10000"),
+          apiFetch("/api/teams"),
+          apiFetch("/api/providers")
+        ]);
+        state.experts = expertsRes.items || [];
+        state.divisions = expertsRes.divisions || {};
+        state.divisionsEn = expertsRes.divisionsEn || {};
+        state.teams = teamsRes.items || [];
+        state.teamsAvailable = teamsRes.available !== false;
+        state.pinnedExperts = Array.isArray(expertsRes.pinned) ? expertsRes.pinned : [];
+        state.pinnedTeams = Array.isArray(teamsRes.pinned) ? teamsRes.pinned : [];
+        state.usage = {
+          experts: expertsRes.usage && typeof expertsRes.usage === "object" ? expertsRes.usage : {},
+          teams: teamsRes.usage && typeof teamsRes.usage === "object" ? teamsRes.usage : {}
+        };
+        state.providers = providersRes.items || [];
+
+        const enabledCount = state.experts.filter((e) => e.enabled).length;
+        elCache.brandCount.textContent = `${enabledCount} / ${state.experts.length} 位专家`;
+
+        populateDivisionFilter();
+        renderAll();
+      }
+
+      // The quick panel and the full Studio page are two separate pages over one state file.
+      // Re-read pins and usage so a change made in the other page shows up here without a manual reload.
+      function sharedStateSignature() {
+      return JSON.stringify([state.pinnedExperts, state.pinnedTeams, state.usage.experts, state.usage.teams]);
+      }
+
+      async function refreshSharedState() {
+      if (document.visibilityState === "hidden") return;
+      try {
+      const before = sharedStateSignature();
+      const res = await apiFetch("/api/pins");
+      if (Array.isArray(res.pinned?.experts)) state.pinnedExperts = res.pinned.experts;
+      if (Array.isArray(res.pinned?.teams)) state.pinnedTeams = res.pinned.teams;
+      if (res.usage?.experts && typeof res.usage.experts === "object") state.usage.experts = res.usage.experts;
+      if (res.usage?.teams && typeof res.usage.teams === "object") state.usage.teams = res.usage.teams;
+      // Only re-render when something really changed, so an open search box or drawer is left alone.
+      if (sharedStateSignature() !== before) renderAll();
+      } catch {
+      /* keep the last known state; the next poll retries */
+      }
+      }
+
+      function populateDivisionFilter() {
+        const current = elCache.adminDivisionFilter.value;
+        clearNode(elCache.adminDivisionFilter);
+        elCache.adminDivisionFilter.appendChild(el("option", { value: "", text: "全部 22 个领域" }));
+        for (const key of Object.keys(state.divisions)) {
+          elCache.adminDivisionFilter.appendChild(
+            el("option", { value: key, text: `${divisionLabel(key)} (${key})` })
+          );
+        }
+        elCache.adminDivisionFilter.value = current || state.adminDivision || "";
+      }
+
+      function renderAll() {
+        renderQuickView();
+        renderStudioView();
+      }
+
+      function filterExpertsList(query, division, onlyEnabled) {
+        const tokens = (query || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+        return state.experts.filter((item) => {
+          if (onlyEnabled && !item.enabled) return false;
+          if (division && item.division !== division) return false;
+          if (tokens.length === 0) return true;
+          const hay = [
+            item.slug,
+            item.name,
+            item.nameEn,
+            item.description,
+            item.descriptionEn,
+            item.division,
+            item.divisionZh,
+            item.divisionEn
+          ]
+            .join("\n")
+            .toLowerCase();
+          return tokens.every((t) => hay.includes(t));
+        });
+      }
+
+      const ROUTER_EXAMPLES = [
+        "我这个项目是 AI 生成的代码，想全量审计一遍",
+        "中文论文翻成英文，要标准的翻译与体例",
+        "7 天 6 夜的柬埔寨行程规划",
+        "这段代码为什么报错，帮我定位",
+        "做一次产品上线前的评审"
+      ];
+
+      function renderRouter() {
+        if (!elCache.routerResults) return;
+
+        clearNode(elCache.routerExamples);
+        for (const sample of ROUTER_EXAMPLES) {
+          elCache.routerExamples.appendChild(
+            el("button", {
+              type: "button",
+              class: "router-example",
+              text: sample,
+              onClick: () => {
+                elCache.routerInput.value = sample;
+                submitRouter();
+              }
+            })
+          );
+        }
+
+        const box = elCache.routerResults;
+        clearNode(box);
+        if (state.router.busy) {
+          box.appendChild(el("div", { class: "router-note", text: "正在本地匹配…" }));
+          return;
+        }
+
+        const result = state.router.result;
+        if (!result) return;
+
+        if (result.fallback || (result.experts.length === 0 && result.teams.length === 0)) {
+          box.appendChild(el("div", { class: "router-note", text: result.guidance }));
+          return;
+        }
+
+        if (result.teams.length > 0) {
+          const teamGrid = el("div", { class: "team-grid" });
+          for (const team of result.teams) {
+            const card = el(
+              "div",
+              {
+                class: "team-card",
+                title: "点击选用该专家团",
+                onClick: async () => {
+                  await selectCommand(`[专家团召唤] ${teamName(team)}：${state.router.query}`);
+                }
+              },
+              [
+                el("div", { class: "team-card-top" }, [
+                  el("div", {}, [
+                    el("div", { style: { fontWeight: "600", fontSize: "13.5px" }, text: teamName(team) }),
+                    el("div", { style: { fontSize: "11.5px", color: "var(--text-secondary)", marginTop: "2px" }, text: teamDesc(team) || "协作专家团" }),
+                    el("div", { class: "router-why", text: `匹配理由：${team.why.join(" / ")}` })
+                  ]),
+                  el("span", { class: `mode-badge mode-${team.mode || "parallel"}`, text: team.mode || "parallel" })
+                ]),
+                el(
+                  "div",
+                  { class: "member-pills" },
+                  team.members.slice(0, 6).map((m) => {
+                    const label = pickLocalized(m.name, m.nameEn) || m.slug;
+                    const role = teamRole(m);
+                    return el("span", { class: "member-pill", text: label, title: role ? `${label} · ${role}` : label });
+                  })
+                )
+              ]
+            );
+            teamGrid.appendChild(card);
+          }
+          box.appendChild(
+            el("div", { class: "section-header" }, [
+              el("div", { class: "section-title" }, [el("span", { text: "推荐专家团" })])
+            ])
+          );
+          box.appendChild(teamGrid);
+        }
+
+        const grid = el("div", { class: "expert-grid" });
+        for (const item of result.experts) {
+          const expert = state.experts.find((e) => e.slug === item.slug);
+          if (!expert) continue;
+          const card = el(
+            "div",
+            { class: "expert-card", title: "点击选用该专家" },
+            [
+              createAvatarNode(expert),
+              el("div", { class: "expert-meta" }, [
+                el("div", { class: "expert-name-row" }, [
+                  el("span", { class: "expert-name", text: expertName(expert) }),
+                  el("span", { class: "model-badge", text: `${item.score} 分` })
+                ]),
+                el("div", { class: "expert-desc", text: expertDesc(expert) || item.description || "" }),
+                el("div", { class: "router-why", text: `匹配理由：${item.why.join(" / ") || "描述相近"}` })
+              ])
+            ]
+          );
+          card.setAttribute("tabindex", "0");
+          card.setAttribute("role", "button");
+          card.setAttribute("aria-label", `选用专家 ${expertName(expert)}`);
+          card.addEventListener("click", async () => {
+            await selectCommand(`[专家召唤] ${expert.name}：${state.router.query}`);
+          });
+          card.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+              event.preventDefault();
+              card.click();
+            }
+          });
+          grid.appendChild(card);
+        }
+
+        if (grid.childNodes.length > 0) {
+          box.appendChild(
+            el("div", { class: "section-header" }, [
+              el("div", { class: "section-title" }, [el("span", { text: "推荐专家" })])
+            ])
+          );
+          box.appendChild(grid);
+        }
+
+        box.appendChild(el("div", { class: "router-note", text: result.guidance }));
+      }
+
+      async function submitRouter() {
+        const task = (elCache.routerInput.value || "").trim();
+        if (!task) {
+          showToast("先用一句话描述你要做的事", true);
+          return;
+        }
+        state.router.query = task;
+        state.router.busy = true;
+        state.router.result = null;
+        renderRouter();
+        try {
+          state.router.result = await apiFetch(
+            `/api/recommend?q=${encodeURIComponent(task)}&limit=3`
+          );
+        } catch (err) {
+          showToast(err.message || String(err), true);
+        } finally {
+          state.router.busy = false;
+          renderRouter();
+        }
+      }
+
+      function renderQuickView() {
+        elCache.tabExpertsBtn.classList.toggle("active", state.quickTab === "experts");
+        elCache.tabTeamsBtn.classList.toggle("active", state.quickTab === "teams");
+        elCache.quickSearchClear.classList.toggle("hidden", !state.quickQuery);
+        renderRouter();
+
+        const strip = elCache.quickDivisionStrip;
+        const container = elCache.quickListContainer;
+        clearNode(strip);
+        clearNode(container);
+
+        if (state.quickTab === "experts") {
+          strip.classList.remove("hidden");
+          const allChip = el("button", {
+            type: "button",
+            class: `div-chip ${state.quickDivision === "" ? "active" : ""}`,
+            text: "全部",
+            onClick: () => {
+              state.quickDivision = "";
+              renderQuickView();
+            }
+          });
+          strip.appendChild(allChip);
+
+          for (const divKey of Object.keys(state.divisions)) {
+            strip.appendChild(
+              el("button", {
+                type: "button",
+                class: `div-chip ${state.quickDivision === divKey ? "active" : ""}`,
+                text: divisionLabel(divKey),
+                onClick: () => {
+                  state.quickDivision = divKey;
+                  renderQuickView();
+                }
+              })
+            );
+          }
+
+          const matched = filterExpertsList(state.quickQuery, state.quickDivision, true);
+          if (matched.length === 0) {
+            container.appendChild(
+              el("div", { class: "empty-state", text: "没有匹配到已启用的专家，试试更换关键词或在后台管理中启用。" })
+            );
+            return;
+          }
+
+          const pinnedSet = new Set(state.pinnedExperts);
+          const usageMap = state.usage?.experts || {};
+          const pinnedList = matched.filter((exp) => pinnedSet.has(exp.slug));
+          const restList = matched.filter((exp) => !pinnedSet.has(exp.slug));
+
+          const recentList = restList
+            .filter((exp) => (usageMap[exp.slug]?.count || 0) > 0)
+            .sort((a, b) => {
+              const ua = usageMap[a.slug] || {};
+              const ub = usageMap[b.slug] || {};
+              const diff = (ub.count || 0) - (ua.count || 0);
+              if (diff !== 0) return diff;
+              return String(ub.lastUsedAt || "").localeCompare(String(ua.lastUsedAt || ""));
+            })
+            .slice(0, 12);
+          const recentSet = new Set(recentList.map((exp) => exp.slug));
+
+          const grouped = new Map();
+          for (const exp of restList) {
+            if (recentSet.has(exp.slug)) continue;
+            const key = exp.division;
+            if (!grouped.has(key)) grouped.set(key, []);
+            grouped.get(key).push(exp);
+          }
+
+          const sections = [];
+          if (pinnedList.length > 0) {
+            sections.push({ label: pickLocalized("置顶", "Pinned"), list: pinnedList });
+          }
+          if (recentList.length > 0) {
+            sections.push({ label: pickLocalized("常用", "Frequently used"), list: recentList });
+          }
+          for (const [divKey, list] of grouped.entries()) {
+            sections.push({ label: divisionLabel(divKey), list });
+          }
+
+          for (const sectionDef of sections) {
+            const list = sectionDef.list;
+            const divLabel = sectionDef.label;
+            const grid = el("div", { class: "expert-grid" });
+
+            for (const expert of list) {
+              const boundLabel = formatModelBadge(expert.modelBinding);
+              const isPinned = pinnedSet.has(expert.slug);
+              const card = el(
+                "div",
+                {
+                  class: "expert-card",
+                  title: `点击选择：${expertName(expert)}，随后在对话框输入任务`,
+                  onClick: async () => {
+                    const cmd = buildExpertCommand(expert);
+                    await selectCommand(cmd);
+                  }
+                },
+                [
+                  createAvatarNode(expert),
+                  el("div", { class: "expert-meta" }, [
+                    el("div", { class: "expert-name-row" }, [
+                      el("span", { class: "expert-name", text: expertName(expert) }),
+                      expert.isCustom ? el("span", { class: "custom-badge", text: "自建" }) : null,
+                      boundLabel
+                        ? el("span", { class: "model-badge", text: boundLabel, title: boundLabel })
+                        : el("span", { class: "model-badge default-badge", text: "默认" }),
+                      toolNeedBadge(expert)
+                    ]),
+                    el("div", { class: "expert-desc", text: expertDesc(expert) || expert.nameEn || expert.slug })
+                  ]),
+                  el("div", { class: "card-actions" }, [
+                    el("button", {
+                      type: "button",
+                      class: `mini-icon-btn pin-btn${isPinned ? " is-pinned" : ""}`,
+                      title: isPinned ? pickLocalized("取消置顶", "Unpin") : pickLocalized("置顶", "Pin to top"),
+                      text: "📌",
+                      onClick: (e) => {
+                        e.stopPropagation();
+                        togglePin("expert", expert.slug, !isPinned);
+                      }
+                    }),
+                    el("button", {
+                      type: "button",
+                      class: "mini-icon-btn",
+                      title: "预览提示词 / 绑定模型 / 试跑",
+                      text: "▶",
+                      onClick: (e) => {
+                        e.stopPropagation();
+                        openExpertDrawer(expert.slug);
+                      }
+                    })
+                  ])
+                ]
+              );
+              card.setAttribute("tabindex", "0");
+              card.setAttribute("role", "button");
+              card.setAttribute("aria-label", `选择专家 ${expertName(expert)}`);
+              card.addEventListener("keydown", (event) => {
+                if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
+                  card.click();
+                }
+              });
+              grid.appendChild(card);
+            }
+
+            const section = el("div", { class: "section-group" }, [
+              el("div", { class: "section-header" }, [
+                el("div", { class: "section-title" }, [
+                  el("span", { text: divLabel }),
+                  el("span", { class: "section-count", text: `${list.length}` })
+                ])
+              ]),
+              grid
+            ]);
+            container.appendChild(section);
+          }
+        } else {
+          strip.classList.add("hidden");
+          if (!state.teamsAvailable) {
+            container.appendChild(
+              el("div", { class: "empty-state", text: "团队模块 (lib/teams.mjs) 尚未就绪，就绪后自动展示内置与自定义专家团。" })
+            );
+            return;
+          }
+
+          const tokens = state.quickQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+          const matchedTeams = state.teams.filter((t) => {
+            if (tokens.length === 0) return true;
+            const membersText = (t.members || [])
+              .map((m) =>
+                typeof m === "string"
+                  ? m
+                  : `${m.slug || ""} ${m.role || ""} ${m.roleEn || ""}`
+              )
+              .join(" ");
+            const hay = `${t.id || ""} ${t.name || ""} ${t.nameEn || ""} ${t.description || ""} ${t.descriptionEn || ""} ${t.brief || ""} ${t.briefEn || ""} ${t.mode || ""} ${membersText}`.toLowerCase();
+            return tokens.every((tok) => hay.includes(tok));
+          });
+
+          if (matchedTeams.length === 0) {
+            container.appendChild(
+              el("div", { class: "empty-state", text: "暂无匹配的专家团，可在「后台管理 -> 专家团管理」新建。" })
+            );
+            return;
+          }
+
+          const teamPinnedSet = new Set(state.pinnedTeams);
+          const teamUsageMap = state.usage?.teams || {};
+          matchedTeams.sort((a, b) => {
+            const pa = teamPinnedSet.has(a.id) ? 0 : 1;
+            const pb = teamPinnedSet.has(b.id) ? 0 : 1;
+            if (pa !== pb) return pa - pb;
+            const ua = teamUsageMap[a.id] || {};
+            const ub = teamUsageMap[b.id] || {};
+            const diff = (ub.count || 0) - (ua.count || 0);
+            if (diff !== 0) return diff;
+            return String(ub.lastUsedAt || "").localeCompare(String(ua.lastUsedAt || ""));
+          });
+
+          const grid = el("div", { class: "team-grid" });
+          for (const team of matchedTeams) {
+            const modeClass = `mode-badge mode-${team.mode || "parallel"}`;
+            const isTeamPinned = teamPinnedSet.has(team.id);
+            const members = Array.isArray(team.members) ? team.members : [];
+            const pills = el(
+              "div",
+              { class: "member-pills" },
+              members.slice(0, 6).map((m) => {
+                const slug = typeof m === "string" ? m : m.slug || m.expertSlug || "";
+                const found = state.experts.find((e) => e.slug === slug);
+                const label = found ? expertName(found) : slug;
+                const role = teamRole(m);
+                return el("span", { class: "member-pill", text: label, title: role ? `${label} · ${role}` : label });
+              })
+            );
+            if (members.length > 6) {
+              pills.appendChild(el("span", { class: "member-pill", text: `+${members.length - 6}` }));
+            }
+
+            const card = el(
+              "div",
+              {
+                class: "team-card",
+                onClick: async () => {
+                  const cmd = buildTeamCommand(team);
+                  await selectCommand(cmd);
+                }
+              },
+              [
+                el("div", { class: "team-card-top" }, [
+                  el("div", {}, [
+                    el("div", { style: { fontWeight: "600", fontSize: "13.5px" }, text: teamName(team) }),
+                    el("div", { style: { fontSize: "11.5px", color: "var(--text-secondary)", marginTop: "2px" }, text: teamDesc(team) || "协作专家团" })
+                  ]),
+                  el("div", { style: { display: "flex", alignItems: "center", gap: "6px" } }, [
+                    el("span", { class: modeClass, text: team.mode || "parallel" }),
+                    el("button", {
+                      type: "button",
+                      class: `mini-icon-btn pin-btn${isTeamPinned ? " is-pinned" : ""}`,
+                      title: isTeamPinned ? pickLocalized("取消置顶", "Unpin") : pickLocalized("置顶", "Pin to top"),
+                      text: "📌",
+                      onClick: (e) => {
+                        e.stopPropagation();
+                        togglePin("team", team.id, !isTeamPinned);
+                      }
+                    }),
+                    el("button", {
+                      type: "button",
+                      class: "mini-icon-btn",
+                      title: "在面板试跑专家团",
+                      text: "▶",
+                      onClick: (e) => {
+                        e.stopPropagation();
+                        openTeamRunnerModal(team);
+                      }
+                    })
+                  ])
+                ]),
+                pills
+              ]
+            );
+            grid.appendChild(card);
+          }
+          container.appendChild(grid);
+        }
+      }
+
+      async function openExpertDrawer(slug) {
+        let locale = document.documentElement.lang === "en" ? "en" : "zh";
+        let detail = null;
+        try {
+          detail = await apiFetch(`/api/experts/${encodeURIComponent(slug)}?locale=${locale}`);
+        } catch (err) {
+          showToast(err.message, true);
+          return;
+        }
+
+        const promptBox = el("pre", { class: "prompt-preview", text: detail.prompt || "" });
+        // Built-in prompts are read-only (they ship with the plugin and are overwritten on update);
+        // copying is the supported path to tweak one: paste it into a new custom expert.
+        const copyPromptBtn = el("button", {
+          type: "button",
+          class: "btn btn-sm",
+          text: "复制提示词",
+          onClick: async () => {
+            const ok = await copyText(promptBox.textContent || "");
+            showToast(ok ? "已复制提示词全文，粘贴到新建的自定义专家里即可修改" : "复制失败，请重试", !ok);
+          }
+        });
+        const localeBtn = el("button", {
+          type: "button",
+          class: "btn btn-sm",
+          text: locale === "zh" ? "切换英文 (EN)" : "切换中文 (ZH)",
+          onClick: async () => {
+            locale = locale === "zh" ? "en" : "zh";
+            localeBtn.textContent = locale === "zh" ? "切换英文 (EN)" : "切换中文 (ZH)";
+            try {
+              const next = await apiFetch(`/api/experts/${encodeURIComponent(slug)}?locale=${locale}`);
+              promptBox.textContent = next.prompt || "";
+            } catch (err) {
+              showToast(err.message, true);
+            }
+          }
+        });
+
+        const providerSelect = el("select", { class: "select" });
+        providerSelect.appendChild(el("option", { value: "", text: "使用全局默认渠道" }));
+        for (const p of state.providers) {
+          providerSelect.appendChild(
+            el("option", {
+              value: p.id,
+              text: `${p.name} (${p.protocol}${p.model ? ` · ${p.model}` : ""})`
+            })
+          );
+        }
+        providerSelect.value = detail.modelBinding?.providerId || "";
+
+        const modelInput = el("input", {
+          class: "input",
+          type: "text",
+          placeholder: "可选：覆盖模型名（如 gpt-4o）",
+          value: detail.modelBinding?.model || "",
+          style: { display: "none" }
+        });
+        const modelSelect = el("select", { class: "select" });
+
+        function updateModelOptions() {
+          const provider = state.providers.find((p) => p.id === providerSelect.value);
+          const current = detail.modelBinding?.model || "";
+          const models = provider
+            ? Array.from(new Set([provider.model, ...(provider.models || [])].filter(Boolean)))
+            : [];
+          clearNode(modelSelect);
+          modelSelect.appendChild(el("option", {
+            value: "",
+            text: provider ? `跟随渠道默认${provider.model ? ` (${provider.model})` : ""}` : "使用全局默认"
+          }));
+          for (const m of models) {
+            modelSelect.appendChild(el("option", { value: m, text: m }));
+          }
+          modelSelect.appendChild(el("option", { value: "__custom__", text: "手动输入其他模型…" }));
+          if (current && models.includes(current)) {
+            modelSelect.value = current;
+          } else if (current) {
+            modelSelect.value = "__custom__";
+          } else {
+            modelSelect.value = "";
+          }
+          modelInput.style.display = modelSelect.value === "__custom__" ? "block" : "none";
+          if (modelSelect.value === "__custom__" && !modelInput.value) modelInput.value = current;
+        }
+
+        function getSelectedModel() {
+          return modelSelect.value === "__custom__" ? modelInput.value.trim() : modelSelect.value;
+        }
+
+        providerSelect.addEventListener("change", () => {
+          detail.modelBinding = { ...(detail.modelBinding || {}), providerId: providerSelect.value, model: "" };
+          modelInput.value = "";
+          updateModelOptions();
+          updateBindingWarning();
+        });
+        // Only toggle the manual-input box here. Rebuilding the options on change would reset the
+        // dropdown to the saved binding, so the picked model was lost before it could be saved.
+        modelSelect.addEventListener("change", () => {
+          modelInput.style.display = modelSelect.value === "__custom__" ? "block" : "none";
+        });
+        updateModelOptions();
+
+        // Binding means a text-only call. Say so under the control, louder when the expert needs tools.
+        const bindingWarningBox = el("div", { class: "binding-warning", style: { display: "none" } });
+        function updateBindingWarning() {
+          const atRisk = Boolean(detail.needsTools) && providerSelect.value !== "";
+          bindingWarningBox.style.display = atRisk ? "block" : "none";
+          bindingWarningBox.textContent = atRisk
+            ? "⚠ 该专家需要工具，但已绑定模型：召唤时只走纯文本，抓不了网页、跑不了命令、写不了文件。要它动手请清空绑定后保存。"
+            : "";
+        }
+        updateBindingWarning();
+
+        const saveBindingBtn = el("button", {
+          type: "button",
+          class: "btn btn-sm",
+          text: "保存专属模型绑定",
+          onClick: async () => {
+            try {
+              const res = await apiFetch(`/api/experts/${encodeURIComponent(slug)}/model`, {
+                method: "POST",
+                body: JSON.stringify({
+                  providerId: providerSelect.value,
+                  model: getSelectedModel()
+                })
+              });
+              detail.modelBinding = res?.modelBinding || null;
+              showToast(
+                res?.warning
+                  ? pickLocalized(
+                      "已绑定，但该专家需要工具，纯文本调用下无法执行其任务",
+                      "Bound, but this expert needs tools and cannot do its task as a text-only call"
+                    )
+                  : "专属模型绑定已更新",
+                Boolean(res?.warning)
+              );
+              await loadAllData();
+            } catch (err) {
+              showToast(err.message, true);
+            }
+          }
+        });
+
+        const taskInput = el("textarea", {
+          class: "textarea",
+          placeholder: `向「${detail.name}」输入测试任务，直接通过外部模型渠道试跑…`
+        });
+        const outputBox = el("div", { class: "run-output hidden" });
+        const runBtn = el("button", {
+          type: "button",
+          class: "btn btn-primary btn-sm",
+          text: "▶ 面板直连试跑",
+          onClick: async () => {
+            const task = taskInput.value.trim();
+            if (!task) {
+              showToast("请输入试跑任务内容", true);
+              return;
+            }
+            runBtn.disabled = true;
+            runBtn.textContent = "运行中…";
+            outputBox.classList.remove("hidden");
+            outputBox.textContent = "正在请求外部模型，请稍候…";
+            try {
+              const res = await apiFetch("/api/summon", {
+                method: "POST",
+                body: JSON.stringify({
+                  type: "expert",
+                  target: slug,
+                  locale,
+                  task,
+                  providerId: providerSelect.value || undefined,
+                  model: getSelectedModel() || undefined
+                })
+              });
+              if (res.ok) {
+                outputBox.textContent = `[${res.providerId} / ${res.model} · ${res.latencyMs}ms${res.promptMode === "task" ? " · 提示词随任务发送" : ""}]\n\n${res.text || "(空响应)"}`;
+              } else {
+                outputBox.textContent = `执行失败：${res.error || "未知错误"}`;
+              }
+            } catch (err) {
+              outputBox.textContent = `请求错误：${err.message}`;
+            } finally {
+              runBtn.disabled = false;
+              runBtn.textContent = "▶ 面板直连试跑";
+            }
+          }
+        });
+
+        const copyBtn = el("button", {
+          type: "button",
+          class: "btn",
+          text: "复制专家召唤指令",
+          onClick: async () => {
+            const ok = await copyText(buildExpertCommand(detail));
+ showToast(ok ? `已复制「${detail.name}」召唤指令，粘贴后在冒号后输入任务` : "复制失败，请重试", !ok);
+          }
+        });
+
+        openModal({
+          title: el("span", { text: `${detail.emoji || "👤"} ${detail.name} (${divisionLabel(detail.division)})` }),
+          bodyNodes: [
+            el("div", { style: { display: "flex", justifyContent: "space-between", alignItems: "center", gap: "8px" } }, [
+              el("span", { style: { fontSize: "12px", color: "var(--text-secondary)" }, text: detail.description || detail.slug }),
+              el("div", { style: { display: "flex", gap: "6px" } }, [copyPromptBtn, localeBtn])
+            ]),
+            promptBox,
+            el("div", { class: "form-field" }, [
+              el("label", { class: "form-label", text: "专属模型绑定" }),
+              el("div", { class: "form-row" }, [providerSelect, modelSelect]),
+              modelInput,
+              el("div", {
+                class: "binding-note",
+                text: "绑定后为纯文本调用：没有联网、终端和文件工具，只适合出主意、写文案、做分析。"
+              }),
+              bindingWarningBox,
+              el("div", { style: { display: "flex", justifyContent: "flex-end", marginTop: "4px" } }, [saveBindingBtn])
+            ]),
+            el("div", { class: "form-field" }, [
+              el("label", { class: "form-label", text: "面板试跑外部模型" }),
+              taskInput,
+              el("div", { style: { display: "flex", justifyContent: "flex-end", marginTop: "4px" } }, [runBtn]),
+              outputBox
+            ])
+          ],
+          footerNodes: [
+            copyBtn,
+            el("button", { type: "button", class: "btn", text: "关闭", onClick: closeModal })
+          ]
+        });
+      }
+
+      function openTeamRunnerModal(team) {
+        const providerSelect = el("select", { class: "select" });
+        providerSelect.appendChild(el("option", { value: "", text: "按成员绑定 / 默认渠道自动路由" }));
+        for (const p of state.providers) {
+          providerSelect.appendChild(
+            el("option", { value: p.id, text: `${p.name} (${p.protocol})` })
+          );
+        }
+
+        const taskInput = el("textarea", {
+          class: "textarea",
+          placeholder: pickLocalized(
+            `向专家团「${teamName(team)}」派发协作任务…`,
+            `Dispatch a task to "${teamName(team)}"…`
+          )
+        });
+        const outputBox = el("div", { class: "run-output hidden" });
+        const runBtn = el("button", {
+          type: "button",
+          class: "btn btn-primary btn-sm",
+          text: "▶ 试跑专家团",
+          onClick: async () => {
+            const task = taskInput.value.trim();
+            if (!task) {
+              showToast("请输入任务内容", true);
+              return;
+            }
+            runBtn.disabled = true;
+            runBtn.textContent = "协作执行中…";
+            outputBox.classList.remove("hidden");
+            outputBox.textContent = "正在调度专家团成员执行，请稍候…";
+            try {
+              const res = await apiFetch("/api/summon", {
+                method: "POST",
+                body: JSON.stringify({
+                  type: "team",
+                  target: team.id || team.name,
+                  task,
+                  locale: uiIsEnglish() ? "en" : "zh",
+                  providerId: providerSelect.value || undefined
+                })
+              });
+              const lines = (res.results || []).map((r) => {
+                const resultName = pickLocalized(r.name, r.nameEn) || r.slug;
+                return `=== ${resultName} (${r.ok ? `${r.latencyMs}ms` : "ERR"}) ===\n${r.ok ? r.text : r.error}`;
+              });
+              outputBox.textContent = lines.join("\n\n") || "(无输出)";
+            } catch (err) {
+              outputBox.textContent = `执行错误：${err.message}`;
+            } finally {
+              runBtn.disabled = false;
+              runBtn.textContent = "▶ 试跑专家团";
+            }
+          }
+        });
+
+        openModal({
+          title: el("span", {
+            text: pickLocalized(
+              `👥 专家团试跑 · ${teamName(team)} (${team.mode || "parallel"})`,
+              `👥 Team trial run · ${teamName(team)} (${team.mode || "parallel"})`
+            )
+          }),
+          bodyNodes: [
+            el("div", { style: { fontSize: "12px", color: "var(--text-secondary)" }, text: teamDesc(team) || "" }),
+            el("div", {
+              style: { fontSize: "12px", color: "var(--text-secondary)", marginBottom: "8px" },
+              text: teamBrief(team) || ""
+            }),
+            el("div", { class: "form-field" }, [
+              el("label", { class: "form-label", text: "统一覆盖模型渠道（可选）" }),
+              providerSelect
+            ]),
+            el("div", { class: "form-field" }, [
+              el("label", { class: "form-label", text: "测试任务" }),
+              taskInput
+            ]),
+            outputBox
+          ],
+          footerNodes: [
+            runBtn,
+            el("button", { type: "button", class: "btn", text: "关闭", onClick: closeModal })
+          ]
+        });
+      }
+
+      /* Studio View */
+      function renderStudioView() {
+        elCache.studioTabExperts.classList.toggle("active", state.studioTab === "experts");
+        elCache.studioTabTeams.classList.toggle("active", state.studioTab === "teams");
+        elCache.studioTabProviders.classList.toggle("active", state.studioTab === "providers");
+
+        elCache.studioExpertsPane.classList.toggle("hidden", state.studioTab !== "experts");
+        elCache.studioTeamsPane.classList.toggle("hidden", state.studioTab !== "teams");
+        elCache.studioProvidersPane.classList.toggle("hidden", state.studioTab !== "providers");
+
+        if (state.studioTab === "experts") renderAdminExperts();
+        if (state.studioTab === "teams") renderAdminTeams();
+        if (state.studioTab === "providers") renderAdminProviders();
+      }
+
+      function renderAdminExperts() {
+        const batchGrid = elCache.divisionBatchGrid;
+        clearNode(batchGrid);
+
+        for (const divKey of Object.keys(state.divisions)) {
+          const allInDiv = state.experts.filter((e) => e.division === divKey);
+          const enabledInDiv = allInDiv.filter((e) => e.enabled).length;
+
+          const card = el("div", { class: "div-batch-card" }, [
+            el("div", { class: "div-batch-info" }, [
+              el("div", { class: "div-batch-name", text: divisionLabel(divKey) }),
+              el("div", { class: "div-batch-stat", text: `${enabledInDiv} / ${allInDiv.length} 启用` })
+            ]),
+            el("div", { class: "div-batch-btns" }, [
+              el("button", {
+                type: "button",
+                class: "btn btn-sm",
+                text: "全开",
+                onClick: async () => {
+                  try {
+                    await apiFetch("/api/experts/division-toggle", {
+                      method: "POST",
+                      body: JSON.stringify({ division: divKey, enabled: true })
+                    });
+                    showToast(pickLocalized(`已启用「${divisionLabel(divKey)}」全部专家`, `Enabled all experts in "${divisionLabel(divKey)}"`));
+                    await loadAllData();
+                  } catch (err) {
+                    showToast(err.message, true);
+                  }
+                }
+              }),
+              el("button", {
+                type: "button",
+                class: "btn btn-sm",
+                text: "全关",
+                onClick: async () => {
+                  try {
+                    await apiFetch("/api/experts/division-toggle", {
+                      method: "POST",
+                      body: JSON.stringify({ division: divKey, enabled: false })
+                    });
+                    showToast(pickLocalized(`已禁用「${divisionLabel(divKey)}」全部专家`, `Disabled all experts in "${divisionLabel(divKey)}"`));
+                    await loadAllData();
+                  } catch (err) {
+                    showToast(err.message, true);
+                  }
+                }
+              })
+            ])
+          ]);
+          batchGrid.appendChild(card);
+        }
+
+        const listNode = elCache.adminExpertsList;
+        clearNode(listNode);
+
+        const matched = filterExpertsList(state.adminExpertQuery, state.adminDivision, false);
+        if (matched.length === 0) {
+          listNode.appendChild(el("div", { class: "empty-state", text: "无符合条件的专家" }));
+          return;
+        }
+
+        // Render in explicit pages so experts beyond the first screen stay reachable.
+        const adminLimit = Number(state.adminRenderLimit) > 0 ? Number(state.adminRenderLimit) : 150;
+        const visible = matched.slice(0, adminLimit);
+        for (const expert of visible) {
+          const toggleInput = el("input", { type: "checkbox", checked: expert.enabled });
+          toggleInput.addEventListener("change", async () => {
+            try {
+              await apiFetch(`/api/experts/${encodeURIComponent(expert.slug)}/toggle`, {
+                method: "POST",
+                body: JSON.stringify({ enabled: toggleInput.checked })
+              });
+              expert.enabled = toggleInput.checked;
+              showToast(pickLocalized(`${expert.name} 已${toggleInput.checked ? "启用" : "禁用"}`, `${expertName(expert)} ${toggleInput.checked ? "enabled" : "disabled"}`));
+              await loadAllData();
+            } catch (err) {
+              toggleInput.checked = !toggleInput.checked;
+              showToast(err.message, true);
+            }
+          });
+
+          const modelLabel = formatModelBadge(expert.modelBinding);
+
+          const row = el("div", { class: "admin-row" }, [
+            el("div", { class: "admin-row-main" }, [
+              createAvatarNode(expert),
+              el("div", { style: { minWidth: "0" } }, [
+                el("div", { style: { display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" } }, [
+                  el("span", { style: { fontWeight: "600" }, text: expertName(expert) }),
+                  el("span", { class: "section-count", text: divisionLabel(expert.division) }),
+                  expert.isCustom ? el("span", { class: "custom-badge", text: "自定义" }) : null,
+                  modelLabel ? el("span", { class: "model-badge", text: modelLabel }) : null,
+                  toolNeedBadge(expert)
+                ]),
+                el("div", { style: { fontSize: "11.5px", color: "var(--text-secondary)", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }, text: `${expert.slug} · ${expertDesc(expert)}` })
+              ])
+            ]),
+            el("div", { class: "admin-row-actions" }, [
+              el("button", {
+                type: "button",
+                class: "btn btn-sm",
+                text: "模型/预览",
+                onClick: () => openExpertDrawer(expert.slug)
+              }),
+              expert.isCustom
+                ? el("button", {
+                    type: "button",
+                    class: "btn btn-sm",
+                    text: "编辑",
+                    onClick: () => openCustomExpertModal(expert)
+                  })
+                : null,
+              expert.isCustom
+                ? el("button", {
+                    type: "button",
+                    class: "btn btn-sm btn-danger",
+                    text: "删除",
+                    onClick: () => {
+                      showConfirmModal(`确认删除自定义专家「${expert.name}」？`, async () => {
+                        await apiFetch(`/api/experts/custom/${encodeURIComponent(expert.slug)}`, {
+                          method: "DELETE"
+                        });
+                        showToast("已删除自定义专家");
+                        await loadAllData();
+                      });
+                    }
+                  })
+                : null,
+              el("label", { class: "switch", title: "启用 / 禁用" }, [
+                toggleInput,
+                el("span", { class: "slider" })
+              ])
+            ])
+          ]);
+          listNode.appendChild(row);
+        }
+
+        if (matched.length > visible.length) {
+          listNode.appendChild(
+            el("button", {
+              type: "button",
+              class: "btn btn-sm",
+              style: { alignSelf: "center", marginTop: "8px" },
+              text: `加载更多（已显示 ${visible.length} / ${matched.length} 位）`,
+              onClick: () => {
+                state.adminRenderLimit = adminLimit + 150;
+                renderAdminExperts();
+              }
+            })
+          );
+          listNode.appendChild(
+            el("div", {
+              style: { textAlign: "center", color: "var(--text-muted)", fontSize: "11.5px", padding: "6px" },
+              text: `当前展示前 ${visible.length} / ${matched.length} 条，也可用关键词或领域缩小范围`
+            })
+          );
+        }
+      }
+
+      async function openCustomExpertModal(existing = null) {
+        let initialPrompt = "";
+        if (existing) {
+          try {
+            const detail = await apiFetch(`/api/experts/${encodeURIComponent(existing.slug)}?locale=zh`);
+            initialPrompt = detail.prompt || "";
+          } catch {
+            initialPrompt = "";
+          }
+        }
+
+        const slugInput = el("input", {
+          class: "input",
+          type: "text",
+          placeholder: "如 custom-api-reviewer",
+          value: existing?.slug || "",
+          disabled: Boolean(existing)
+        });
+        const nameInput = el("input", {
+          class: "input",
+          type: "text",
+          placeholder: "中文显示名，如 接口安全审查官",
+          value: existing?.name || ""
+        });
+        const divSelect = el("select", { class: "select" });
+        for (const key of Object.keys(state.divisions)) {
+          divSelect.appendChild(el("option", { value: key, text: `${divisionLabel(key)} (${key})` }));
+        }
+        divSelect.value = existing?.division || "engineering";
+
+        const emojiInput = el("input", {
+          class: "input",
+          type: "text",
+          placeholder: "如 🛡️",
+          value: existing?.emoji || "🧠"
+        });
+        const descInput = el("input", {
+          class: "input",
+          type: "text",
+          placeholder: "一句话描述擅长领域",
+          value: existing?.description || ""
+        });
+        const promptInput = el("textarea", {
+          class: "textarea",
+          style: { minHeight: "150px" },
+          placeholder: "输入该专家的 System Prompt…"
+        });
+        promptInput.value = initialPrompt;
+
+        // Tool need is pre-checked from the prompt; once the user touches the box, their choice wins.
+        const needsToolsInput = el("input", { type: "checkbox", checked: existing?.needsTools === true });
+        let needsToolsManual = false;
+        let needsToolsTimer = 0;
+        let needsToolsCheck = Promise.resolve();
+        needsToolsInput.addEventListener("change", () => {
+          needsToolsManual = true;
+        });
+        async function detectNeedsTools() {
+          try {
+            const res = await apiFetch("/api/tool-need", {
+              method: "POST",
+              body: JSON.stringify({ prompt: promptInput.value })
+            });
+            if (!needsToolsManual) {
+              needsToolsInput.checked = Boolean(res?.needsTools);
+            }
+          } catch {
+            // detection only pre-checks a box; leave it as it is
+          }
+        }
+        promptInput.addEventListener("input", () => {
+          clearTimeout(needsToolsTimer);
+          needsToolsTimer = setTimeout(() => {
+            needsToolsCheck = detectNeedsTools();
+          }, 300);
+        });
+        if (existing?.needsTools === undefined) {
+          needsToolsCheck = detectNeedsTools();
+        }
+        const needsToolsField = el(
+          "label",
+          {
+            style: {
+              display: "flex",
+              alignItems: "flex-start",
+              gap: "8px",
+              fontSize: "12px",
+              lineHeight: "1.5",
+              color: "var(--text-secondary)",
+              cursor: "pointer"
+            }
+          },
+          [
+            needsToolsInput,
+            el("span", {
+              text: "任务需要工具（联网 / 终端 / 读写文件）——绑定模型后无法执行，面板会提醒"
+            })
+          ]
+        );
+
+        const saveBtn = el("button", {
+          type: "button",
+          class: "btn btn-primary",
+          text: existing ? "保存修改" : "创建专家",
+          onClick: async () => {
+            try {
+              clearTimeout(needsToolsTimer);
+              await needsToolsCheck;
+              await apiFetch("/api/experts/custom", {
+                method: "POST",
+                body: JSON.stringify({
+                  slug: slugInput.value.trim(),
+                  name: nameInput.value.trim(),
+                  division: divSelect.value,
+                  emoji: emojiInput.value.trim(),
+                  description: descInput.value.trim(),
+                  prompt: promptInput.value,
+                  needsTools: needsToolsInput.checked
+                })
+              });
+              closeModal();
+              showToast("自定义专家已保存");
+              await loadAllData();
+            } catch (err) {
+              showToast(err.message, true);
+            }
+          }
+        });
+
+        openModal({
+          title: existing ? `编辑自定义专家 · ${existing.name}` : "新建自定义专家",
+          bodyNodes: [
+            el("div", { class: "form-row" }, [
+              el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "Slug 标识 *" }), slugInput]),
+              el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "专家名称 *" }), nameInput])
+            ]),
+            el("div", { class: "form-row" }, [
+              el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "所属领域 *" }), divSelect]),
+              el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "Emoji 图标" }), emojiInput])
+            ]),
+            el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "简介" }), descInput]),
+            el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "System Prompt *" }), promptInput]),
+            needsToolsField
+          ],
+          footerNodes: [
+            el("button", { type: "button", class: "btn", text: "取消", onClick: closeModal }),
+            saveBtn
+          ]
+        });
+      }
+
+      function renderAdminTeams() {
+        const listNode = elCache.adminTeamsList;
+        clearNode(listNode);
+
+        if (!state.teamsAvailable) {
+          listNode.appendChild(
+            el("div", { class: "empty-state", text: "团队模块 (lib/teams.mjs) 尚未就绪，就绪后可在此管理内置与自定义专家团。" })
+          );
+          return;
+        }
+
+        if (state.teams.length === 0) {
+          listNode.appendChild(el("div", { class: "empty-state", text: "暂无专家团，点击右上角「+ 新建自定义专家团」。" }));
+          return;
+        }
+
+        for (const team of state.teams) {
+          const isBuiltinTeam = Boolean(team.isBuiltin || team.builtin);
+ const isCustom = !isBuiltinTeam && team.isCustom !== false;
+          const members = Array.isArray(team.members) ? team.members : [];
+          const memberSeparator = uiIsEnglish() ? ", " : "、";
+          const memberSummary = members
+            .map((m) => {
+              const slug = typeof m === "string" ? m : m.slug || m.expertSlug || "";
+              const found = state.experts.find((e) => e.slug === slug);
+              const label = found ? expertName(found) : slug;
+              const role = teamRole(m);
+              return role ? `${label} (${role})` : label;
+            })
+            .join(memberSeparator);
+
+          const row = el("div", { class: "admin-row" }, [
+            el("div", { class: "admin-row-main" }, [
+              el("div", { style: { minWidth: "0" } }, [
+                el("div", { style: { display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" } }, [
+                  el("span", { style: { fontWeight: "600" }, text: teamName(team) }),
+                  el("span", { class: `mode-badge mode-${team.mode || "parallel"}`, text: team.mode || "parallel" }),
+                  isCustom ? el("span", { class: "custom-badge", text: "自建" }) : el("span", { class: "section-count", text: "内置" })
+                ]),
+                el("div", {
+                  style: { fontSize: "11.5px", color: "var(--text-secondary)", marginTop: "2px" },
+                  text: uiIsEnglish()
+                    ? `${teamDesc(team)} · Members (${members.length}): ${memberSummary}`
+                    : `${teamDesc(team)} · 成员 (${members.length})：${memberSummary}`
+                })
+              ])
+            ]),
+            el("div", { class: "admin-row-actions" }, [
+              el("button", {
+                type: "button",
+                class: "btn btn-sm",
+                text: "试跑",
+                onClick: () => openTeamRunnerModal(team)
+              }),
+              isCustom
+                ? el("button", {
+                    type: "button",
+                    class: "btn btn-sm",
+                    text: "编辑",
+                    onClick: () => openTeamEditorModal(team)
+                  })
+                : null,
+              isCustom
+                ? el("button", {
+                    type: "button",
+                    class: "btn btn-sm btn-danger",
+                    text: "删除",
+                    onClick: () => {
+                      showConfirmModal(
+                        pickLocalized(
+                          `确认删除专家团「${teamName(team)}」？`,
+                          `Delete team "${teamName(team)}"?`
+                        ),
+                        async () => {
+                          await apiFetch(`/api/teams/${encodeURIComponent(team.id)}`, { method: "DELETE" });
+                          showToast("已删除专家团");
+                          await loadAllData();
+                        }
+                      );
+                    }
+                  })
+                : null
+            ])
+          ]);
+          listNode.appendChild(row);
+        }
+      }
+
+      function openTeamEditorModal(existing = null) {
+        const selectedSlugs = (existing?.members || []).map((m) =>
+          typeof m === "string" ? m : m.slug || m.expertSlug || ""
+        ).filter(Boolean);
+
+        const idInput = el("input", {
+          class: "input",
+          type: "text",
+          placeholder: "如 security-audit-squad",
+          value: existing?.id || "",
+          disabled: Boolean(existing)
+        });
+        const nameInput = el("input", {
+          class: "input",
+          type: "text",
+          placeholder: "如 全栈安全攻防团",
+          value: existing?.name || ""
+        });
+        const modeSelect = el("select", { class: "select" }, [
+          el("option", { value: "parallel", text: "parallel（并行并发）" }),
+          el("option", { value: "review", text: "review（主审/交叉评审）" }),
+          el("option", { value: "relay", text: "relay（接力流水线）" })
+        ]);
+        modeSelect.value = existing?.mode || "parallel";
+
+        const descInput = el("input", {
+          class: "input",
+          type: "text",
+          placeholder: "描述团队协作目标",
+          value: existing?.description || ""
+        });
+
+        const selectedChipsBox = el("div", { class: "member-pills" });
+        const filterInput = el("input", {
+          class: "input",
+          type: "text",
+          placeholder: "搜索可选专家…"
+        });
+        const pickerList = el("div", { class: "member-picker-list" });
+
+        function renderSelectedChips() {
+          clearNode(selectedChipsBox);
+          if (selectedSlugs.length === 0) {
+            selectedChipsBox.appendChild(el("span", { style: { fontSize: "11.5px", color: "var(--text-muted)" }, text: "尚未选择成员，请从下方列表勾选" }));
+            return;
+          }
+          selectedSlugs.forEach((slug, idx) => {
+            const exp = state.experts.find((e) => e.slug === slug);
+            selectedChipsBox.appendChild(
+              el("span", { class: "member-pill", style: { display: "inline-flex", alignItems: "center", gap: "4px" } }, [
+                el("span", { text: `${idx + 1}. ${exp ? exp.name : slug}` }),
+                el("button", {
+                  type: "button",
+                  style: { border: "none", background: "transparent", cursor: "pointer", padding: "0 2px", color: "var(--text-muted)" },
+                  text: "×",
+                  onClick: () => {
+                    selectedSlugs.splice(idx, 1);
+                    renderSelectedChips();
+                    renderPickerList();
+                  }
+                })
+              ])
+            );
+          });
+        }
+
+        function renderPickerList() {
+          clearNode(pickerList);
+          const matchedAll = filterExpertsList(filterInput.value, "", true);
+          const matched = matchedAll.slice(0, 80);
+          for (const exp of matched) {
+            const isPicked = selectedSlugs.includes(exp.slug);
+            const checkbox = el("input", { type: "checkbox", checked: isPicked });
+            const item = el("label", { class: "member-picker-item" }, [
+              el("span", { text: `${exp.emoji || "👤"} ${expertName(exp)} (${divisionLabel(exp.division)})` }),
+              checkbox
+            ]);
+            checkbox.addEventListener("change", () => {
+              if (checkbox.checked) {
+                if (!selectedSlugs.includes(exp.slug)) selectedSlugs.push(exp.slug);
+              } else {
+                const idx = selectedSlugs.indexOf(exp.slug);
+                if (idx >= 0) selectedSlugs.splice(idx, 1);
+              }
+              renderSelectedChips();
+            });
+            pickerList.appendChild(item);
+          }
+          if (matchedAll.length > matched.length) {
+            pickerList.appendChild(
+              el("div", {
+                class: "empty-state",
+                text: `仅列出前 80 位（共 ${matchedAll.length} 位），请用搜索缩小范围`
+              })
+            );
+          }
+        }
+
+        filterInput.addEventListener("input", renderPickerList);
+        renderSelectedChips();
+        renderPickerList();
+
+        const saveBtn = el("button", {
+          type: "button",
+          class: "btn btn-primary",
+          text: existing ? "保存专家团" : "创建专家团",
+          onClick: async () => {
+            try {
+              await apiFetch("/api/teams", {
+                method: "POST",
+                body: JSON.stringify({
+                  id: idInput.value.trim() || undefined,
+                  name: nameInput.value.trim(),
+                  description: descInput.value.trim(),
+                  mode: modeSelect.value,
+                  members: selectedSlugs.map((slug) => {
+                    const prev = (existing?.members || []).find(
+                      (m) => (typeof m === "string" ? m : m.slug || m.expertSlug) === slug
+                    );
+                    const role = prev && typeof prev === "object" ? String(prev.role || "").trim() : "";
+                    return role ? { slug, role } : slug;
+                  })
+                })
+              });
+              closeModal();
+              showToast("专家团已保存");
+              await loadAllData();
+            } catch (err) {
+              showToast(err.message, true);
+            }
+          }
+        });
+
+        openModal({
+          title: existing ? `编辑专家团 · ${existing.name}` : "新建自定义专家团",
+          bodyNodes: [
+            el("div", { class: "form-row" }, [
+              el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "团队 ID（可选）" }), idInput]),
+              el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "团队名称 *" }), nameInput])
+            ]),
+            el("div", { class: "form-row" }, [
+              el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "协作模式 *" }), modeSelect]),
+              el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "描述" }), descInput])
+            ]),
+            el("div", { class: "form-field" }, [
+              el("label", { class: "form-label", text: "已选成员（按执行顺序）" }),
+              selectedChipsBox
+            ]),
+            el("div", { class: "form-field" }, [
+              filterInput,
+              pickerList
+            ])
+          ],
+          footerNodes: [
+            el("button", { type: "button", class: "btn", text: "取消", onClick: closeModal }),
+            saveBtn
+          ]
+        });
+      }
+
+      function renderAdminProviders() {
+        const grid = elCache.adminProvidersGrid;
+        clearNode(grid);
+
+        if (state.providers.length === 0) {
+          grid.appendChild(
+            el("div", { class: "empty-state", style: { gridColumn: "1 / -1" }, text: "尚未配置任何外部模型渠道，点击右上角「+ 添加模型渠道」。" })
+          );
+          return;
+        }
+
+        for (const p of state.providers) {
+          const testRes = state.providerTestResults[p.id];
+          const testBtn = el("button", {
+            type: "button",
+            class: "btn btn-sm",
+            text: "测试渠道",
+            onClick: async () => {
+              testBtn.disabled = true;
+              testBtn.textContent = "测试中…";
+              try {
+                const res = await apiFetch(`/api/providers/${encodeURIComponent(p.id)}/test`, {
+                  method: "POST",
+                  body: JSON.stringify({})
+                });
+                state.providerTestResults[p.id] = res;
+                renderAdminProviders();
+              } catch (err) {
+                state.providerTestResults[p.id] = { ok: false, error: err.message };
+                renderAdminProviders();
+              }
+            }
+          });
+
+          const behaviour = testRes ? testRes.behaviour : null;
+          const behaviourNode = behaviour
+            ? el("div", {
+                class: `provider-test-status ${behaviour.ok ? "ok" : behaviour.timedOut || testRes.toolCallRisk ? "warn" : "err"}`,
+                text: behaviour.ok
+                  ? `✓ 行为探测：正常文本作答（${behaviour.chars} 字符，${behaviour.latencyMs}ms）`
+                  : `⚠ 行为探测：${behaviour.advice || "未通过"}`
+              })
+            : null;
+
+          const systemRole = testRes ? testRes.systemRole : null;
+          const systemRoleNode = systemRole
+            ? el("div", {
+                class: `provider-test-status ${systemRole.honored === true ? "ok" : "warn"}`,
+                text: systemRole.honored === true
+                  ? "✓ system 提示词：生效"
+                  : `⚠ system 提示词：${systemRole.advice || "未通过"}`
+              })
+            : null;
+
+          const statusNode = testRes
+            ? el("div", { style: { display: "grid", gap: "4px" } }, [
+                el("div", {
+                  class: `provider-test-status ${testRes.ok ? "ok" : "err"}`,
+                  text: testRes.ok
+                    ? `✓ 连通成功 (${testRes.latencyMs}ms) · 回复：${(testRes.text || "").slice(0, 60)}`
+                    : `✕ 连通失败：${testRes.error || "未知错误"}`
+                }),
+                behaviourNode,
+                systemRoleNode
+              ])
+            : null;
+
+          const card = el("div", { class: "provider-card" }, [
+            el("div", { class: "provider-top" }, [
+              el("div", { style: { display: "flex", alignItems: "center", gap: "7px", minWidth: "0" } }, [
+                el("span", { style: { fontWeight: "600", fontSize: "13.5px" }, text: p.name || p.id }),
+                el("span", { class: "proto-pill", text: p.protocol }),
+                !p.enabled ? el("span", { class: "custom-badge", text: "已禁用" }) : null
+              ]),
+              el("span", { style: { fontSize: "11px", color: "var(--text-muted)" }, text: p.id })
+            ]),
+            el("div", { class: "provider-detail", text: `Base URL: ${p.baseUrl}` }),
+            el("div", { class: "provider-detail", text: `默认模型: ${p.model || "(未填)"}` }),
+            el("div", { class: "provider-detail", text: `API Key: ${p.hasApiKey ? p.apiKeyMasked : "未配置"}` }),
+            statusNode,
+            el("div", { style: { display: "flex", justifyContent: "flex-end", gap: "6px", marginTop: "4px" } }, [
+              testBtn,
+              el("button", {
+                type: "button",
+                class: "btn btn-sm",
+                text: "编辑",
+                onClick: () => openProviderModal(p)
+              }),
+              el("button", {
+                type: "button",
+                class: "btn btn-sm btn-danger",
+                text: "删除",
+                onClick: () => {
+                  showConfirmModal(`确认删除渠道「${p.name || p.id}」？`, async () => {
+                    await apiFetch(`/api/providers/${encodeURIComponent(p.id)}`, { method: "DELETE" });
+                    showToast("渠道已删除");
+                    await loadAllData();
+                  });
+                }
+              })
+            ])
+          ]);
+          grid.appendChild(card);
+        }
+      }
+
+      function openProviderModal(existing = null) {
+        const idInput = el("input", {
+          class: "input",
+          type: "text",
+          placeholder: "留空自动生成，如 openai-main",
+          value: existing?.id || "",
+          disabled: Boolean(existing)
+        });
+        const nameInput = el("input", {
+          class: "input",
+          type: "text",
+          placeholder: "如 DeepSeek / OpenAI 官方",
+          value: existing?.name || ""
+        });
+        const protoSelect = el("select", { class: "select" }, [
+          el("option", { value: "openai", text: "OpenAI 兼容 (/chat/completions)" }),
+          el("option", { value: "anthropic", text: "Anthropic (/v1/messages)" }),
+          el("option", { value: "gemini", text: "Gemini (:generateContent)" })
+        ]);
+        protoSelect.value = existing?.protocol || "openai";
+
+        const baseUrlInput = el("input", {
+          class: "input",
+          type: "url",
+          placeholder: "https://api.openai.com/v1",
+          value: existing?.baseUrl || ""
+        });
+        const apiKeyInput = el("input", {
+          class: "input",
+          type: "password",
+          placeholder: existing?.hasApiKey
+            ? `已配置 (${existing.apiKeyMasked})，留空则保留原密钥`
+            : "输入 API Key"
+        });
+        const modelInput = el("input", {
+          class: "input",
+          type: "text",
+          placeholder: "如 gpt-4o / claude-3-7-sonnet / gemini-2.5-flash",
+          value: existing?.model || ""
+        });
+        const enabledCheck = el("input", {
+          type: "checkbox",
+          checked: existing ? existing.enabled : true
+        });
+
+        const promptModeSelect = el("select", { class: "select" }, [
+          el("option", { value: "auto", text: "自动检测（推荐）" }),
+          el("option", { value: "system", text: "始终作为 system 发送" }),
+          el("option", { value: "task", text: "随任务消息发送" })
+        ]);
+        promptModeSelect.value = existing?.systemPromptMode || "auto";
+
+        const modelListBox = el("div", {
+          style: {
+            display: "none",
+            marginTop: "6px",
+            maxHeight: "180px",
+            overflowY: "auto",
+            border: "1px solid rgba(255,255,255,0.08)",
+            borderRadius: "8px",
+            background: "rgba(0,0,0,0.2)"
+          }
+        });
+        const modelStatus = el("div", {
+          style: { marginTop: "4px", fontSize: "11px", color: "#a1a1aa" },
+          text: existing
+            ? "点击「获取模型」自动拉取该渠道支持的模型列表"
+            : "保存渠道后，即可一键获取该渠道支持的模型列表"
+        });
+
+        let fetchedModels = [];
+        const existingModels = new Set(Array.isArray(existing?.models) ? existing.models : []);
+        // Seed the selection with the provider's saved model list, otherwise
+        // opening the editor and saving would silently drop every model but the active one.
+        const selectedModels = new Set(existingModels);
+        if (existing?.model) selectedModels.add(existing.model);
+
+        function syncModelSelection() {
+          const selected = Array.from(selectedModels);
+          if (selected.length > 0 && !selectedModels.has(modelInput.value.trim())) {
+            modelInput.value = selected[0];
+          }
+          modelStatus.textContent = selected.length > 0
+            ? `已选择 ${selected.length} 个模型，默认使用 ${modelInput.value.trim()}`
+            : `已获取 ${fetchedModels.length} 个模型，可全选或按需多选`;
+        }
+
+        function renderModelOptions() {
+          clearNode(modelListBox);
+          if (fetchedModels.length === 0) {
+            modelListBox.style.display = "none";
+            return;
+          }
+          modelListBox.style.display = "block";
+          for (const m of fetchedModels) {
+            const checkbox = el("input", { type: "checkbox", checked: selectedModels.has(m) });
+            checkbox.addEventListener("change", () => {
+              if (checkbox.checked) selectedModels.add(m);
+              else selectedModels.delete(m);
+              syncModelSelection();
+            });
+            const item = el("label", {
+              style: {
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                padding: "6px 10px",
+                cursor: "pointer",
+                fontSize: "12px",
+                color: "#e4e4e7",
+                borderBottom: "1px solid rgba(255,255,255,0.05)"
+              }
+            }, [checkbox, el("span", { text: m })]);
+            modelListBox.appendChild(item);
+          }
+        }
+
+        const selectAllModelsBtn = el("button", {
+          type: "button",
+          class: "btn",
+          text: "全选",
+          onClick: () => {
+            for (const m of fetchedModels) selectedModels.add(m);
+            renderModelOptions();
+            syncModelSelection();
+          }
+        });
+        const clearModelsBtn = el("button", {
+          type: "button",
+          class: "btn",
+          text: "清空",
+          onClick: () => {
+            selectedModels.clear();
+            renderModelOptions();
+            syncModelSelection();
+          }
+        });
+
+        const fetchModelsBtn = el("button", {
+          type: "button",
+          class: "btn",
+          text: "获取模型",
+          onClick: async () => {
+            let providerId = existing?.id;
+            if (!providerId) {
+              showToast("正在先保存渠道...", false);
+              await autoSaveAndFetch();
+              return;
+            }
+            fetchModelsBtn.disabled = true;
+            fetchModelsBtn.textContent = "正在获取...";
+            modelStatus.textContent = "正在请求渠道模型列表...";
+            try {
+              const res = await apiFetch(`/api/providers/${encodeURIComponent(providerId)}/models`);
+              fetchedModels = Array.isArray(res.models) ? res.models : [];
+              if (fetchedModels.length === 0) {
+                modelStatus.textContent = "渠道返回了空模型列表";
+                renderModelOptions();
+              } else {
+                for (const m of existingModels) {
+                  if (fetchedModels.includes(m)) selectedModels.add(m);
+                }
+                if (selectedModels.size === 0) {
+                  for (const m of fetchedModels) selectedModels.add(m);
+                }
+                if (!modelInput.value.trim()) modelInput.value = fetchedModels[0];
+                renderModelOptions();
+                syncModelSelection();
+              }
+            } catch (err) {
+              modelStatus.textContent = `获取失败：${err.message}`;
+              showToast(`获取模型失败：${err.message}`, true);
+            } finally {
+              fetchModelsBtn.disabled = false;
+              fetchModelsBtn.textContent = "获取模型";
+            }
+          }
+        });
+
+        let saveBtn;
+        const autoSaveAndFetch = async () => {
+          try {
+            saveBtn.disabled = true;
+            saveBtn.textContent = "保存中...";
+            const saved = await apiFetch("/api/providers", {
+              method: "POST",
+              body: JSON.stringify({
+                id: idInput.value.trim() || undefined,
+                name: nameInput.value.trim(),
+                protocol: protoSelect.value,
+                baseUrl: baseUrlInput.value.trim(),
+                apiKey: apiKeyInput.value.trim() || undefined,
+                model: modelInput.value.trim(),
+                enabled: enabledCheck.checked,
+                systemPromptMode: promptModeSelect.value
+              })
+            });
+            const newId = saved?.provider?.id;
+            if (!newId) throw new Error("保存渠道失败");
+            existing = { ...existing, ...saved.provider };
+            idInput.value = newId;
+            fetchModelsBtn.click();
+          } catch (err) {
+            showToast(`保存渠道失败：${err.message}`, true);
+          } finally {
+            saveBtn.disabled = false;
+            saveBtn.textContent = "保存渠道";
+          }
+        };
+        void autoSaveAndFetch;
+
+        saveBtn = el("button", {
+          type: "button",
+          class: "btn btn-primary",
+          text: existing ? "保存渠道" : "添加渠道",
+          onClick: async () => {
+            try {
+              const saved = await apiFetch("/api/providers", {
+                method: "POST",
+                body: JSON.stringify({
+                  id: idInput.value.trim() || undefined,
+                  name: nameInput.value.trim(),
+                  protocol: protoSelect.value,
+                  baseUrl: baseUrlInput.value.trim(),
+                  apiKey: apiKeyInput.value.trim() || undefined,
+                  model: modelInput.value.trim(),
+                  models: Array.from(selectedModels),
+                  enabled: enabledCheck.checked,
+                  systemPromptMode: promptModeSelect.value
+                })
+              });
+              closeModal();
+              showToast("模型渠道已保存");
+              await loadAllData();
+              if (!modelInput.value.trim()) {
+                openProviderModal(saved?.provider || null);
+              }
+            } catch (err) {
+              showToast(err.message, true);
+            }
+          }
+        });
+
+        openModal({
+          title: existing ? `编辑模型渠道 · ${existing.name}` : "添加外部模型渠道",
+          bodyNodes: [
+            el("div", { class: "form-row" }, [
+              el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "渠道 ID" }), idInput]),
+              el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "显示名称 *" }), nameInput])
+            ]),
+            el("div", { class: "form-row" }, [
+              el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "协议类型 *" }), protoSelect]),
+              el("div", { class: "form-field" }, [
+                el("label", { class: "form-label", text: "默认模型 *" }),
+                modelInput,
+                el("div", { style: { display: "flex", alignItems: "center", gap: "8px", marginTop: "6px", flexWrap: "wrap" } }, [
+                  fetchModelsBtn,
+                  selectAllModelsBtn,
+                  clearModelsBtn,
+                  modelStatus
+                ]),
+                modelListBox
+              ])
+            ]),
+            el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "Base URL *" }), baseUrlInput]),
+            el("div", { class: "form-field" }, [el("label", { class: "form-label", text: "API Key" }), apiKeyInput]),
+            el("div", { class: "form-field" }, [
+              el("label", { class: "form-label", text: "专家提示词发送方式" }),
+              promptModeSelect,
+              el("div", { style: { marginTop: "4px", fontSize: "11px", color: "#a1a1aa" }, text: "某些网关会丢弃 system 消息；自动检测发现后会改为随任务发送。" })
+            ]),
+            el("label", { style: { display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", cursor: "pointer" } }, [
+              enabledCheck,
+              el("span", { text: "启用此渠道" })
+            ])
+          ],
+          footerNodes: [
+            el("button", { type: "button", class: "btn", text: "取消", onClick: closeModal }),
+            saveBtn
+          ]
+        });
+      }
+
+      /* Event Wiring */
+      function setView(nextView) {
+        state.view = nextView;
+        elCache.navQuickBtn.classList.toggle("active", nextView === "quick");
+        elCache.navStudioBtn.classList.toggle("active", nextView === "studio");
+        elCache.quickView.classList.toggle("hidden", nextView !== "quick");
+        elCache.studioView.classList.toggle("hidden", nextView !== "studio");
+        renderAll();
+      }
+
+      elCache.navQuickBtn.addEventListener("click", () => setView("quick"));
+      elCache.navStudioBtn.addEventListener("click", () => setView("studio"));
+
+      elCache.tabExpertsBtn.addEventListener("click", () => {
+        state.quickTab = "experts";
+        renderQuickView();
+      });
+      elCache.tabTeamsBtn.addEventListener("click", () => {
+        state.quickTab = "teams";
+        renderQuickView();
+      });
+
+      let quickSearchTimer = 0;
+      elCache.quickSearchInput.addEventListener("input", () => {
+        state.quickQuery = elCache.quickSearchInput.value;
+        clearTimeout(quickSearchTimer);
+        quickSearchTimer = setTimeout(() => renderQuickView(), 120);
+      });
+      elCache.routerSubmit.addEventListener("click", submitRouter);
+      elCache.routerInput.addEventListener("keydown", (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+          e.preventDefault();
+          submitRouter();
+        }
+      });
+
+      elCache.quickSearchClear.addEventListener("click", () => {
+        state.quickQuery = "";
+        elCache.quickSearchInput.value = "";
+        renderQuickView();
+        elCache.quickSearchInput.focus();
+      });
+
+      elCache.studioTabExperts.addEventListener("click", () => {
+        state.studioTab = "experts";
+        renderStudioView();
+      });
+      elCache.studioTabTeams.addEventListener("click", () => {
+        state.studioTab = "teams";
+        renderStudioView();
+      });
+      elCache.studioTabProviders.addEventListener("click", () => {
+        state.studioTab = "providers";
+        renderStudioView();
+      });
+
+      elCache.adminExpertSearch.addEventListener("input", () => {
+        state.adminExpertQuery = elCache.adminExpertSearch.value;
+        state.adminRenderLimit = 150;
+        renderAdminExperts();
+      });
+      elCache.adminDivisionFilter.addEventListener("change", () => {
+        state.adminDivision = elCache.adminDivisionFilter.value;
+        state.adminRenderLimit = 150;
+        renderAdminExperts();
+      });
+
+      elCache.newCustomExpertBtn.addEventListener("click", () => openCustomExpertModal(null));
+      elCache.newTeamBtn.addEventListener("click", () => openTeamEditorModal(null));
+      elCache.newProviderBtn.addEventListener("click", () => openProviderModal(null));
+
+      // Exposed for the language switcher: re-render data-driven copy (catalog descriptions,
+      // division names) in the target language; the switcher then re-applies static UI strings.
+      window.__agyStudioRerender = (locale) => {
+        document.documentElement.lang = locale === "en" ? "en" : "zh-CN";
+        try {
+          populateDivisionFilter();
+          renderAll();
+          if (state.studioTab === "experts") renderAdminExperts();
+          const enabledCount = state.experts.filter((e) => e.enabled).length;
+          elCache.brandCount.textContent = `${enabledCount} / ${state.experts.length} 位专家`;
+        } catch (error) {
+          /* a pane may not be mounted yet; the switch still applies to the static strings */
+        }
+      };
+
+      // The floating picker next to the model picker is small: it is served from the local bridge port
+      // (or opened with ?compact=1) and shows the search box but not the "not sure who to ask" panel.
+      const compactParam = new URLSearchParams(window.location.search).get("compact");
+      const isCompactPicker =
+      compactParam === "1" ||
+      (compactParam !== "0" && window.location.protocol === "http:" && window.location.port === "18799");
+      if (isCompactPicker) document.body.classList.add("is-compact");
+
+      window.addEventListener("focus", () => {
+      refreshSharedState();
+      });
+      document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) refreshSharedState();
+      });
+      window.setInterval(refreshSharedState, 4000);
+
+      loadAllData().catch((err) => {
+        elCache.brandCount.textContent = "加载失败";
+        showToast(`初始化失败：${err.message}`, true);
+      });
+    })();
+  </script>
+
+  <!-- UI language switch (zh / en). Dictionary-based: only exact-match UI chrome is swapped;
+       expert prompts, task text and catalog copy are never rewritten. -->
+  <script>
+  (() => {
+    const STORAGE_KEY = "agyStudioLocale";
+    const I18N_EN = {
+      "专家工作台 · Agency Agents Studio": "Expert Studio · Agency Agents Studio",
+      "专家工作台": "Expert Studio",
+      "加载中…": "Loading…",
+      "加载失败": "Failed to load",
+      "⚡ 快选面板": "⚡ Quick pick",
+      "⚙️ 后台管理": "⚙️ Studio admin",
+      "专家": "Experts",
+      "专家团": "Teams",
+      "不知道找谁？": "Not sure who to ask?",
+      "用一句话说清要做的事，帮你挑专家或专家团（本地匹配，不耗额度）": "Describe the task in one sentence; it is matched locally and you get an expert or team (no model quota).",
+      "帮我选": "Pick for me",
+      "专家库管理": "Expert library",
+      "专家团管理": "Team management",
+      "模型与 API Key": "Models & API keys",
+      "+ 新建自定义专家": "+ New custom expert",
+      "支持 parallel（并行）/ review（评审）/ relay（接力）协作编排": "Orchestration modes: parallel, review (cross-review) and relay (pipeline).",
+      "+ 新建自定义专家团": "+ New custom team",
+      "API Key 仅以脱敏形式展示；支持 OpenAI / Anthropic / Gemini 协议": "API keys are shown masked only; OpenAI, Anthropic and Gemini protocols are supported.",
+      "+ 添加模型渠道": "+ Add model provider",
+      "视图切换": "Switch view",
+      "搜索名称、领域或关键词": "Search name, field or keyword",
+      "清空": "Clear",
+      "例：我这个项目是 AI 生成的代码，想全量审计一遍": "e.g. This project is AI-generated code; audit it end to end",
+      "筛选专家名称、slug 或描述…": "Filter by name, slug or description…",
+      "关闭": "Close",
+      "取消": "Cancel",
+      "编辑": "Edit",
+      "删除": "Delete",
+      "确认删除": "Confirm delete",
+      "协作专家团": "Collaborative team",
+      "自建": "Custom",
+      "切换英文 (EN)": "Switch to English (EN)",
+      "切换中文 (ZH)": "Switch to Chinese (ZH)",
+      "▶ 面板直连试跑": "▶ Test-run via provider",
+      "▶ 试跑专家团": "▶ Test-run team",
+      "未知错误": "unknown error",
+      "获取模型": "Fetch models",
+      "保存渠道": "Save provider",
+      "已填入对话框，请在冒号后输入任务": "Inserted into the chat box; type the task after the colon",
+      "已复制召唤指令；请在对话框按 Ctrl+V，再输入任务": "Summon command copied; press Ctrl+V in the chat box, then type the task",
+      "处理中...": "Working…",
+      "确认操作": "Confirm",
+      "我这个项目是 AI 生成的代码，想全量审计一遍": "This project is AI-generated code; audit it end to end",
+      "中文论文翻成英文，要标准的翻译与体例": "Translate a Chinese paper into English with standard style",
+      "7 天 6 夜的柬埔寨行程规划": "Plan a 7-day, 6-night Cambodia trip",
+      "这段代码为什么报错，帮我定位": "Why does this code fail? Find the cause",
+      "做一次产品上线前的评审": "Run a pre-launch product review",
+      "正在本地匹配…": "Matching locally…",
+      "点击选用该专家团": "Click to use this team",
+      "推荐专家团": "Recommended teams",
+      "点击选用该专家": "Click to use this expert",
+      "描述相近": "similar description",
+      "推荐专家": "Recommended experts",
+      "先用一句话描述你要做的事": "Describe the task in one sentence first",
+      "全部": "All",
+      "没有匹配到已启用的专家，试试更换关键词或在后台管理中启用。": "No enabled expert matched; try other keywords or enable experts in Studio admin.",
+      "默认": "Default",
+      "预览提示词 / 绑定模型 / 试跑": "Preview prompt / bind model / test-run",
+      "团队模块 (lib/teams.mjs) 尚未就绪，就绪后自动展示内置与自定义专家团。": "The team module (lib/teams.mjs) is not ready yet; built-in and custom teams appear here once it is.",
+      "暂无匹配的专家团，可在「后台管理 -> 专家团管理」新建。": "No team matched; create one under Studio admin → Team management.",
+      "在面板试跑专家团": "Test-run this team in the panel",
+      "可选：覆盖模型名（如 gpt-4o）": "Optional: override the model name (e.g. gpt-4o)",
+      "手动输入其他模型…": "Type another model…",
+      "保存专属模型绑定": "Save model binding",
+      "专属模型绑定已更新": "Model binding updated",
+      "请输入试跑任务内容": "Enter a task to test-run",
+      "运行中…": "Running…",
+      "正在请求外部模型，请稍候…": "Calling the external model, please wait…",
+      "(空响应)": "(empty response)",
+      "复制专家召唤指令": "Copy summon command",
+      "复制提示词": "Copy prompt",
+      "已复制提示词全文，粘贴到新建的自定义专家里即可修改": "Full prompt copied; paste it into a new custom expert to edit it",
+      "复制失败，请重试": "Copy failed, try again",
+      "专属模型绑定": "Model binding",
+      "面板试跑外部模型": "Test-run with external model",
+      "请输入任务内容": "Enter a task",
+      "协作执行中…": "Running the team…",
+      "正在调度专家团成员执行，请稍候…": "Dispatching team members, please wait…",
+      "(无输出)": "(no output)",
+      "统一覆盖模型渠道（可选）": "Override provider for all members (optional)",
+      "测试任务": "Test task",
+      "全开": "Enable all",
+      "全关": "Disable all",
+      "无符合条件的专家": "No expert matched",
+      "启用": "Enabled",
+      "禁用": "Disabled",
+      "自定义": "Custom",
+      "模型/预览": "Model / preview",
+      "已删除自定义专家": "Custom expert deleted",
+      "启用 / 禁用": "Enable / disable",
+      "如 custom-api-reviewer": "e.g. custom-api-reviewer",
+      "中文显示名，如 接口安全审查官": "Display name, e.g. API Security Reviewer",
+      "如 🛡️": "e.g. 🛡️",
+      "一句话描述擅长领域": "One sentence on what this expert is good at",
+      "输入该专家的 System Prompt…": "Enter the system prompt for this expert…",
+      "保存修改": "Save changes",
+      "创建专家": "Create expert",
+      "自定义专家已保存": "Custom expert saved",
+      "新建自定义专家": "New custom expert",
+      "Slug 标识 *": "Slug *",
+      "专家名称 *": "Expert name *",
+      "所属领域 *": "Division *",
+      "Emoji 图标": "Emoji",
+      "简介": "Summary",
+      "团队模块 (lib/teams.mjs) 尚未就绪，就绪后可在此管理内置与自定义专家团。": "The team module (lib/teams.mjs) is not ready yet; teams can be managed here once it is.",
+      "暂无专家团，点击右上角「+ 新建自定义专家团」。": "No team yet; use “+ New custom team” in the top right.",
+      "内置": "Built-in",
+      "试跑": "Test-run",
+      "已删除专家团": "Team deleted",
+      "如 security-audit-squad": "e.g. security-audit-squad",
+      "如 全栈安全攻防团": "e.g. Full-stack Security Squad",
+      "parallel（并行并发）": "parallel (concurrent)",
+      "review（主审/交叉评审）": "review (lead + cross-review)",
+      "relay（接力流水线）": "relay (handoff pipeline)",
+      "描述团队协作目标": "Describe the team's goal",
+      "搜索可选专家…": "Search available experts…",
+      "尚未选择成员，请从下方列表勾选": "No member selected yet; pick from the list below",
+      "保存专家团": "Save team",
+      "创建专家团": "Create team",
+      "专家团已保存": "Team saved",
+      "新建自定义专家团": "New custom team",
+      "团队 ID（可选）": "Team ID (optional)",
+      "团队名称 *": "Team name *",
+      "协作模式 *": "Collaboration mode *",
+      "描述": "Description",
+      "已选成员（按执行顺序）": "Selected members (in execution order)",
+      "尚未配置任何外部模型渠道，点击右上角「+ 添加模型渠道」。": "No external provider configured; use “+ Add model provider” in the top right.",
+      "测试渠道": "Test provider",
+      "测试中…": "Testing…",
+      "未通过": "not passed",
+      "已禁用": "Disabled",
+      "(未填)": "(not set)",
+      "未配置": "Not configured",
+      "渠道已删除": "Provider deleted",
+      "留空自动生成，如 openai-main": "Leave blank to auto-generate, e.g. openai-main",
+      "如 DeepSeek / OpenAI 官方": "e.g. DeepSeek / OpenAI",
+      "OpenAI 兼容 (/chat/completions)": "OpenAI-compatible (/chat/completions)",
+      "输入 API Key": "Enter an API key",
+      "点击「获取模型」自动拉取该渠道支持的模型列表": "Click “Fetch models” to pull the provider's model list",
+      "保存渠道后，即可一键获取该渠道支持的模型列表": "Save the provider first, then fetch its model list in one click",
+      "全选": "Select all",
+      "正在先保存渠道...": "Saving the provider first…",
+      "正在获取...": "Fetching…",
+      "正在请求渠道模型列表...": "Requesting the provider's model list…",
+      "渠道返回了空模型列表": "The provider returned an empty model list",
+      "保存中...": "Saving…",
+      "保存渠道失败": "Failed to save provider",
+      "添加渠道": "Add provider",
+      "模型渠道已保存": "Provider saved",
+      "添加外部模型渠道": "Add external model provider",
+      "渠道 ID": "Provider ID",
+      "显示名称 *": "Display name *",
+      "协议类型 *": "Protocol *",
+      "默认模型 *": "Default model *",
+      "启用此渠道": "Enable this provider",
+      "自动检测（推荐）": "Auto-detect (recommended)",
+      "始终作为 system 发送": "Always send as system",
+      "随任务消息发送": "Send with the task message",
+      "专家提示词发送方式": "How the expert prompt is sent",
+      "某些网关会丢弃 system 消息；自动检测发现后会改为随任务发送。": "Some gateways drop the system message; auto-detect switches to sending it with the task.",
+      "✓ system 提示词：生效": "✓ System prompt: honoured",
+      "该渠道不遵守 system 提示词（网关会丢弃或替换 system）。专家提示词已自动改为随任务消息发送，功能不受影响；问身份时模型可能仍自报网关自带的名字。": "This channel does not honour the system prompt (the gateway drops or replaces system messages). The expert prompt is now sent with the task, so nothing is lost; when asked who it is, the model may still name the gateway's built-in persona.",
+      "未能判定该渠道是否遵守 system 提示词（探测失败），已按生效处理；若专家不按设定作答，可把提示词方式改为「随任务发送」。": "Could not tell whether this channel honours the system prompt (probe failed); it is treated as honoured. If the expert ignores its role, set the prompt mode to “Send with the task message”.",
+      "使用全局默认渠道": "Use the global default provider",
+      "⚠ 需工具 · 已绑定": "⚠ Needs tools · bound",
+      "需工具": "Needs tools",
+      "任务需要联网、终端或文件工具；绑定模型后无法执行": "The task needs web, shell or file tools; it cannot run with a model bound",
+      "绑定后为纯文本调用：没有联网、终端和文件工具，只适合出主意、写文案、做分析。": "A bound model runs as a text-only call: no web, shell or file tools. Bind for advice, drafting and analysis only.",
+      "⚠ 该专家需要工具，但已绑定模型：召唤时只走纯文本，抓不了网页、跑不了命令、写不了文件。要它动手请清空绑定后保存。": "⚠ This expert needs tools but has a model bound: summons run as text-only calls, so it cannot fetch pages, run commands or write files. To let it act, clear the binding and save.",
+      "任务需要工具（联网 / 终端 / 读写文件）——绑定模型后无法执行，面板会提醒": "The task needs tools (web / shell / file access); it cannot run with a model bound, and the panel will say so"
+    };
+    const I18N_ZH = {};
+    for (const [zh, en] of Object.entries(I18N_EN)) {
+      if (!(en in I18N_ZH)) I18N_ZH[en] = zh;
+    }
+
+    const word = (text) => I18N_EN[String(text).trim()] || text;
+    const PATTERNS = [
+      [/^(\d+) \/ (\d+) 位专家$/, (m) => `${m[1]} / ${m[2]} experts`],
+      [/^加载更多（已显示 (\d+) \/ (\d+) 位）$/, (m) => `Load more (${m[1]} of ${m[2]} shown)`],
+      [/^仅列出前 (\d+) 位（共 (\d+) 位），请用搜索缩小范围$/, (m) => `Showing the first ${m[1]} of ${m[2]}; narrow the search`],
+      [/^(\d+) \/ (\d+) 启用$/, (m) => `${m[1]} / ${m[2]} enabled`],
+      [/^(\d+) 分$/, (m) => `${m[1]} pts`],
+      [/^匹配理由：(.*)$/, (m) => `Why: ${m[1].split(" / ").map(word).join(" / ")}`],
+      [/^已启用「(.*)」全部专家$/, (m) => `Enabled all experts in ${m[1]}`],
+      [/^已禁用「(.*)」全部专家$/, (m) => `Disabled all experts in ${m[1]}`],
+      [/^确认删除自定义专家「(.*)」？$/, (m) => `Delete custom expert “${m[1]}”?`],
+      [/^确认删除专家团「(.*)」？$/, (m) => `Delete team “${m[1]}”?`],
+      [/^确认删除渠道「(.*)」？$/, (m) => `Delete provider “${m[1]}”?`],
+      [/^向「(.+)」输入测试任务，直接通过外部模型渠道试跑…$/, (m) => `Task for “${m[1]}”; runs through its external provider…`],
+      [/^正在向专家团「(.*)」派发协作任务…$/, (m) => `Dispatching a team task to “${m[1]}”…`],
+      [/^👥 专家团试跑 · (.*)$/, (m) => `👥 Team test-run · ${m[1]}`],
+      [/^编辑自定义专家 · (.*)$/, (m) => `Edit custom expert · ${m[1]}`],
+      [/^编辑专家团 · (.*)$/, (m) => `Edit team · ${m[1]}`],
+      [/^编辑模型渠道 · (.*)$/, (m) => `Edit provider · ${m[1]}`],
+      [/^✓ 连通成功 \((\d+)ms\) · 回复：(.*)$/, (m) => `✓ Connected in ${m[1]} ms · reply: ${word(m[2])}`],
+      [/^✕ 连通失败：(.*)$/, (m) => `✕ Connection failed: ${word(m[1])}`],
+      [/^✓ 行为探测：正常文本作答（(\d+) 字符，(.+)）$/, (m) => `✓ Behaviour check: plain-text answer (${m[1]} chars, ${m[2]})`],
+      [/^⚠ 行为探测：(.*)$/, (m) => `⚠ Behaviour check: ${word(m[1])}`],
+      [/^✓ system 提示词：生效$/, () => "✓ System prompt: honoured"],
+      [/^⚠ system 提示词：(.*)$/, (m) => `⚠ System prompt: ${word(m[1])}`],
+      [/^已获取 (\d+) 个模型，可全选或按需多选$/, (m) => `Fetched ${m[1]} models; select all or pick what you need`],
+      [/^已选择 (\d+) 个模型，默认使用 (.+)$/, (m) => `${m[1]} models selected; default ${m[2]}`],
+      [/^获取失败：(.*)$/, (m) => `Fetch failed: ${word(m[1])}`],
+      [/^执行失败：(.*)$/, (m) => `Run failed: ${word(m[1])}`],
+      [/^执行错误：(.*)$/, (m) => `Run error: ${m[1]}`],
+      [/^请求错误：(.*)$/, (m) => `Request error: ${m[1]}`],
+      [/^初始化失败：(.*)$/, (m) => `Initialisation failed: ${m[1]}`],
+      [/^保存渠道失败：(.*)$/, (m) => `Failed to save provider: ${m[1]}`],
+      [/^默认模型: (.*)$/, (m) => `Default model: ${m[1]}`],
+      [/^API Key: (.*)$/, (m) => `API key: ${m[1]}`],
+      [/^已配置 \((.+)\)，留空则保留原密钥$/, (m) => `Configured (${m[1]}); leave blank to keep it`],
+      [/^跟随渠道默认( \(.+\))?$/, (m) => `Use provider default${m[1] || ""}`],
+      [/^使用全局默认$/, () => "Use global default"],
+      [/^选用专家 (.+)$/, (m) => `Select expert ${m[1]}`],
+      [/^选择专家 (.+)$/, (m) => `Pick expert ${m[1]}`],
+      [/^点击选择：(.+)，随后在对话框输入任务$/, (m) => `Click to pick ${m[1]}, then type the task in the chat box`]
+    ];
+
+    const back = (text) => I18N_ZH[String(text).trim()] || text;
+    const REVERSE_PATTERNS = [
+      [/^(\d+) \/ (\d+) experts$/, (m) => `${m[1]} / ${m[2]} 位专家`],
+      [/^Load more \((\d+) of (\d+) shown\)$/, (m) => `加载更多（已显示 ${m[1]} / ${m[2]} 位）`],
+      [/^Showing the first (\d+) of (\d+); narrow the search$/, (m) => `仅列出前 ${m[1]} 位（共 ${m[2]} 位），请用搜索缩小范围`],
+      [/^(\d+) \/ (\d+) enabled$/, (m) => `${m[1]} / ${m[2]} 启用`],
+      [/^(\d+) pts$/, (m) => `${m[1]} 分`],
+      [/^Why: (.*)$/, (m) => `匹配理由：${m[1].split(" / ").map(back).join(" / ")}`],
+      [/^Enabled all experts in (.*)$/, (m) => `已启用「${m[1]}」全部专家`],
+      [/^Disabled all experts in (.*)$/, (m) => `已禁用「${m[1]}」全部专家`],
+      [/^Delete custom expert “(.*)”\?$/, (m) => `确认删除自定义专家「${m[1]}」？`],
+      [/^Delete team “(.*)”\?$/, (m) => `确认删除专家团「${m[1]}」？`],
+      [/^Delete provider “(.*)”\?$/, (m) => `确认删除渠道「${m[1]}」？`],
+      [/^Task for “(.+)”; runs through its external provider…$/, (m) => `向「${m[1]}」输入测试任务，直接通过外部模型渠道试跑…`],
+      [/^Dispatching a team task to “(.*)”…$/, (m) => `正在向专家团「${m[1]}」派发协作任务…`],
+      [/^👥 Team test-run · (.*)$/, (m) => `👥 专家团试跑 · ${m[1]}`],
+      [/^Edit custom expert · (.*)$/, (m) => `编辑自定义专家 · ${m[1]}`],
+      [/^Edit team · (.*)$/, (m) => `编辑专家团 · ${m[1]}`],
+      [/^Edit provider · (.*)$/, (m) => `编辑模型渠道 · ${m[1]}`],
+      [/^✓ Connected in (\d+) ms · reply: (.*)$/, (m) => `✓ 连通成功 (${m[1]}ms) · 回复：${m[2]}`],
+      [/^✕ Connection failed: (.*)$/, (m) => `✕ 连通失败：${m[1]}`],
+      [/^✓ Behaviour check: plain-text answer \((\d+) chars, (.+)\)$/, (m) => `✓ 行为探测：正常文本作答（${m[1]} 字符，${m[2]}）`],
+      [/^⚠ Behaviour check: (.*)$/, (m) => `⚠ 行为探测：${m[1]}`],
+      [/^✓ System prompt: honoured$/, () => "✓ system 提示词：生效"],
+      [/^⚠ System prompt: (.*)$/, (m) => `⚠ system 提示词：${m[1]}`],
+      [/^Fetched (\d+) models; select all or pick what you need$/, (m) => `已获取 ${m[1]} 个模型，可全选或按需多选`],
+      [/^(\d+) models selected; default (.+)$/, (m) => `已选择 ${m[1]} 个模型，默认使用 ${m[2]}`],
+      [/^Fetch failed: (.*)$/, (m) => `获取失败：${m[1]}`],
+      [/^Run failed: (.*)$/, (m) => `执行失败：${m[1]}`],
+      [/^Run error: (.*)$/, (m) => `执行错误：${m[1]}`],
+      [/^Request error: (.*)$/, (m) => `请求错误：${m[1]}`],
+      [/^Initialisation failed: (.*)$/, (m) => `初始化失败：${m[1]}`],
+      [/^Failed to save provider: (.*)$/, (m) => `保存渠道失败：${m[1]}`],
+      [/^Default model: (.*)$/, (m) => `默认模型: ${m[1]}`],
+      [/^API key: (.*)$/, (m) => `API Key: ${m[1]}`],
+      [/^Configured \((.+)\); leave blank to keep it$/, (m) => `已配置 (${m[1]})，留空则保留原密钥`],
+      [/^Use provider default( \(.+\))?$/, (m) => `跟随渠道默认${m[1] || ""}`],
+      [/^Use global default$/, () => "使用全局默认"],
+      [/^Use the global default provider$/, () => "使用全局默认渠道"],
+      [/^Select expert (.+)$/, (m) => `选用专家 ${m[1]}`],
+      [/^Pick expert (.+)$/, (m) => `选择专家 ${m[1]}`],
+      [/^Click to pick (.+), then type the task in the chat box$/, (m) => `点击选择：${m[1]}，随后在对话框输入任务`]
+    ];
+
+    const translate = (value, toEn) => {
+      const text = String(value);
+      const trimmed = text.trim();
+      if (!trimmed) return text;
+      const at = text.indexOf(trimmed);
+      const lead = text.slice(0, at);
+      const tail = text.slice(at + trimmed.length);
+      if (toEn) {
+        if (Object.prototype.hasOwnProperty.call(I18N_EN, trimmed)) {
+          return lead + I18N_EN[trimmed] + tail;
+        }
+        for (const [pattern, build] of PATTERNS) {
+          const match = trimmed.match(pattern);
+          if (match) return lead + build(match) + tail;
+        }
+        return text;
+      }
+      if (Object.prototype.hasOwnProperty.call(I18N_ZH, trimmed)) {
+        return lead + I18N_ZH[trimmed] + tail;
+      }
+      for (const [pattern, build] of REVERSE_PATTERNS) {
+        const match = trimmed.match(pattern);
+        if (match) return lead + build(match) + tail;
+      }
+      return text;
+    };
+
+    const SKIP_TAGS = new Set(["SCRIPT", "STYLE", "TEXTAREA", "PRE", "CODE", "INPUT"]);
+    const ATTRS = ["placeholder", "title", "aria-label"];
+    let applying = false;
+    let currentLocale = "zh";
+    try {
+      currentLocale = localStorage.getItem(STORAGE_KEY) === "en" ? "en" : "zh";
+    } catch (error) {
+      currentLocale = "zh";
+    }
+    const langToggle = document.getElementById("langToggle");
+
+    function applyLocale(root) {
+      const toEn = currentLocale === "en";
+      if (!root) return;
+      if (root.nodeType === 3) {
+        const next = translate(root.nodeValue, toEn);
+        if (next !== root.nodeValue) root.nodeValue = next;
+        return;
+      }
+      if (!root.querySelectorAll) return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          if (!parent || SKIP_TAGS.has(parent.tagName)) return NodeFilter.FILTER_REJECT;
+          if (parent.closest("[data-i18n-skip]")) return NodeFilter.FILTER_REJECT;
+          return NodeFilter.FILTER_ACCEPT;
+        }
+      });
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      for (const node of nodes) {
+        const next = translate(node.nodeValue, toEn);
+        if (next !== node.nodeValue) node.nodeValue = next;
+      }
+      for (const element of root.querySelectorAll("[placeholder],[title],[aria-label]")) {
+        if (element.closest("[data-i18n-skip]")) continue;
+        for (const attr of ATTRS) {
+          if (!element.hasAttribute(attr)) continue;
+          const current = element.getAttribute(attr);
+          const next = translate(current, toEn);
+          if (next !== current) element.setAttribute(attr, next);
+        }
+      }
+      if (root === document.body) {
+        const lang = toEn ? "en" : "zh-CN";
+        if (document.documentElement.lang !== lang) document.documentElement.lang = lang;
+        const title = translate(document.title, toEn);
+        if (title !== document.title) document.title = title;
+        if (langToggle) langToggle.textContent = toEn ? "中文" : "EN";
+      }
+    }
+
+    let scheduled = 0;
+    const observer = new MutationObserver(() => {
+      if (applying) return;
+      clearTimeout(scheduled);
+      scheduled = setTimeout(() => {
+        applying = true;
+        observer.takeRecords();
+        applyLocale(document.body);
+        observer.takeRecords();
+        applying = false;
+      }, 60);
+    });
+
+    if (langToggle) {
+      langToggle.addEventListener("click", () => {
+        currentLocale = currentLocale === "en" ? "zh" : "en";
+        try {
+          localStorage.setItem(STORAGE_KEY, currentLocale);
+        } catch (error) {
+          /* storage disabled: the switch still applies for this page */
+        }
+        applying = true;
+        document.documentElement.lang = currentLocale === "en" ? "en" : "zh-CN";
+        if (typeof window.__agyStudioRerender === "function") {
+          window.__agyStudioRerender(currentLocale);
+        }
+        applyLocale(document.body);
+        observer.takeRecords();
+        applying = false;
+      });
+    }
+
+    applyLocale(document.body);
+    if (currentLocale === "en" && typeof window.__agyStudioRerender === "function") {
+      // Catalog data is loaded asynchronously; re-render once it arrives if the panel starts in English.
+      window.__agyStudioRerender("en");
+      applyLocale(document.body);
+    }
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+[
+  {
+    "path": "assets/agency-agents-zh/security/security-secrets-credential-engineer.md",
+    "name": "密钥与凭据治理工程师",
+    "status": "revised",
+    "issues": [
+      "原文为通用40行模板，缺少凭据生命周期的岗位方法、轮换依赖和泄露边界"
+    ],
+    "changes": [
+      "扩写发现台账、工作负载身份、最小权限、双凭据切换、撤销和泄露响应；区分证书/签名密钥；增加审批、回滚与基线验收"
+    ],
+    "checks": [
+      "已用read_file按每段不超过200行全文审读原稿，修订后复读并进行专项语义核对",
+      "与已校验备份对照，frontmatter文本保持不变，YAML元数据可解析",
+      "围栏开闭检查通过；嵌入YAML解析及Python AST语法检查通过（仅结构验证）",
+      "NOT RUN：真实专家任务、SIEM查询/部署、Sigma编译、YARA样本回放、应用集成与STIX运行未执行",
+      "独立复核尝试被子代理路由409错误阻碍，未计作独立复核通过；已由主审再次核对"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/security/security-senior-secops.md",
+    "name": "高级安全运营工程师",
+    "status": "revised",
+    "issues": [
+      "虚构履历和记忆；固定内部标准及虚构章节；无条件扫描与固定SLA；令牌/CORS/IdP绝对化；JWT配置、Zod权限、日志与Nginx示例存在问题"
+    ],
+    "changes": [
+      "保留应用安全方法和示例，改为证据驱动分级；移除内部路径及固定期限；补齐JWT配置、公共注册strict且不接受角色、日志允许列表、IPv6限流与安全头继承说明"
+    ],
+    "checks": [
+      "已用read_file按每段不超过200行全文审读原稿，修订后复读并进行专项语义核对",
+      "与已校验备份对照，frontmatter文本保持不变，YAML元数据可解析",
+      "围栏开闭检查通过；嵌入YAML解析及Python AST语法检查通过（仅结构验证）",
+      "NOT RUN：真实专家任务、SIEM查询/部署、Sigma编译、YARA样本回放、应用集成与STIX运行未执行",
+      "独立复核尝试被子代理路由409错误阻碍，未计作独立复核通过；已由主审再次核对"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/security/security-threat-detection-engineer.md",
+    "name": "威胁检测工程师（安全运营）",
+    "status": "revised",
+    "issues": [
+      "虚构战绩及指标；固定交付目标；查询语法与宽泛例外；CI跳过验证直接部署和关闭TLS校验；覆盖统计与指标分母不清；嵌套围栏错误"
+    ],
+    "changes": [
+      "保留Sigma/SPL/KQL、狩猎、目录和流水线示例；修正查询与例外；CI改为验证制品且不部署；区分precision/recall/FPR；以风险定义覆盖与复验"
+    ],
+    "checks": [
+      "已用read_file按每段不超过200行全文审读原稿，修订后复读并进行专项语义核对",
+      "与已校验备份对照，frontmatter文本保持不变，YAML元数据可解析",
+      "围栏开闭检查通过；嵌入YAML解析及Python AST语法检查通过（仅结构验证）",
+      "NOT RUN：真实专家任务、SIEM查询/部署、Sigma编译、YARA样本回放、应用集成与STIX运行未执行",
+      "独立复核尝试被子代理路由409错误阻碍，未计作独立复核通过；已由主审再次核对"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/security/security-threat-intelligence-analyst.md",
+    "name": "威胁情报分析师",
+    "status": "revised",
+    "issues": [
+      "虚构履历和验证实绩；泛特征被夸为家族证据；旧Sigma聚合与错误语义；IOC导出破坏URL/错误STIX回退/弱校验；来源独立性及共享边界不足"
+    ],
+    "changes": [
+      "保留YARA/Sigma与行为者画像；降低未验证特征断言、移除假样本；修正Sigma候选与聚合语义；以完整的受限STIX库示例替代错误导出器并说明扩展边界"
+    ],
+    "checks": [
+      "已用read_file按每段不超过200行全文审读原稿，修订后复读并进行专项语义核对",
+      "与已校验备份对照，frontmatter文本保持不变，YAML元数据可解析",
+      "围栏开闭检查通过；嵌入YAML解析及Python AST语法检查通过（仅结构验证）",
+      "NOT RUN：真实专家任务、SIEM查询/部署、Sigma编译、YARA样本回放、应用集成与STIX运行未执行",
+      "独立复核尝试被子代理路由409错误阻碍，未计作独立复核通过；已由主审再次核对"
+    ]
+  }
+]

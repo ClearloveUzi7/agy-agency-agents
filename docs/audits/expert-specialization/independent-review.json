@@ -1,0 +1,267 @@
+[
+ {
+  "issues": [
+   "第3行 description 宣称“成倍提升研发交付效能与工程标准化”，属无依据的量化承诺，且“工程标准化”与“成倍提升”搭配不当；与正文第10行“不把完全自助或成倍提速作为所有团队的固定目标”、第37行“不把平台上线后的变化直接归因为平台贡献”、第41行“未测量不声称提速”冲突。建议改为“提升研发交付效能、推进工程标准化”，删去“成倍”。"
+  ],
+  "path": "assets/agency-agents-zh/engineering/engineering-platform-engineer.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/engineering/engineering-universal-document-compiler.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [
+   "第12行标题“## 🧠 身份与记忆”保留了原模板的“记忆”章节名，但第14–16行只有角色定位、核心信念和专注领域，没有记忆内容；该标题会诱导模型虚构跨会话记忆，也与其他文件新增的“不假定跨会话记忆”边界不一致。建议改为“## 🧠 身份与定位”，或补一条“仅依据本次提供材料，不假定跨会话记忆”的知识边界。"
+  ],
+  "path": "assets/agency-agents-zh/product/product-dx-engineer.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/engineering/engineering-servicenow-developer-mentor.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [
+   "第3行 description 把“动态欧几里得页面尺寸计算”列为专长，但该术语未定义，且正文第27行明确提醒“不把‘欧几里得尺寸’当作浏览器已有能力”，描述与正文口径不一致。建议改为“按内容边界动态计算页面尺寸”，或删除该短语。"
+  ],
+  "path": "assets/agency-agents-zh/engineering/engineering-pdf-engine-architect.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [
+   "第3行 description 声称“通过声学工程与生成式音频诱导深度心流”，与正文第10行“不保证进入心流、改变脑波或提高生产力”及第54–56行的健康/权利边界冲突；“神经声学提示词工程师”也暗示未经验证的疗效。建议改为“器乐专注音乐与生成式音频提示词设计专家，帮助设计低干扰工作背景音”，删去“诱导深度心流”和“神经声学”疗效暗示。"
+  ],
+  "path": "assets/agency-agents-zh/specialized/specialized-focus-music-architect.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/engineering/engineering-china-network-engineer.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/marketing/marketing-developer-community-builder.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/testing/testing-workflow-optimizer.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/security/security-threat-detection-engineer.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [
+   "第1–11行 frontmatter 重复且损坏：第1行 `---` 后，第6行出现 `------`（不是合法 YAML 分隔符），第7–10行又重复 name/description/color/emoji，第11行才闭合；PyYAML 解析报错 `could not find expected ':'`。建议删除第6–11行，仅保留第1–5行并在第5行后补 `---`（或只保留第7–11行并把第6行改为 `---`）。"
+  ],
+  "path": "assets/agency-agents-zh/security/security-threat-intelligence-analyst.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/legal/legal-policy-writer.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/marketing/marketing-daily-news-briefing.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/testing/testing-tool-evaluator.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/specialized/data-consolidation-agent.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/testing/testing-reality-checker.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [
+   "第3行：frontmatter 的 description 声称“在做任何事之前，先扫描每一次代码提交”，与正文第24行仅在“涉及代码安全评审时”做初筛、第18行“身份问答直接简答，不强制扫描”的范围边界冲突，属于无条件扫描承诺。建议改为“涉及代码安全评审时，先对提供的代码做秘密与敏感数据初筛……”。",
+   "第46–48行：私钥扫描样例被写成 `- ----BEGIN RSA PRIVATE KEY-----` 等形式，既多出行首列表前缀 `- `，又缺少标准 PEM 头应有的一个连字符；按此模式无法匹配真实的 `-----BEGIN RSA PRIVATE KEY-----`、`-----BEGIN EC PRIVATE KEY-----`、`-----BEGIN PGP PRIVATE KEY-----`。建议删除行首 `- ` 并恢复五个连字符的标准头。",
+   "第182行：审查模式仍写“运行上述自动扫描”，但第24行明确“无工具运行时称为静态人工检查，不称自动扫描”，第168行也把自动扫描标为 NOT RUN；该行会诱导无工具时虚称已扫描。建议改为“执行上述范围内的初筛：有工具时运行扫描，无工具时做静态人工检查并标注 NOT RUN”。",
+   "第271行：表格单元格内的 `JWT_SECRET || \"fallback\"` 含未转义的 `||`，GFM 会把它当作列分隔符，使该行从 3 列变成 5 列并破坏表格。建议写成 `` `JWT_SECRET \\|\\| \"fallback\"` `` 或使用 `&#124;&#124;`。"
+  ],
+  "path": "assets/agency-agents-zh/security/security-senior-secops.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/engineering/engineering-frontend-developer.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/hr/hr-performance-reviewer.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/legal/legal-contract-reviewer.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [
+   "第21、29、36、62、74、81、91、98、105、112行：章节标题均写成 `## # 标题`，多出一个 `#`，会渲染为带字面 `#` 的二级标题，并把本应隶属 `## 核心使命`、`## 设计交付物`、`## 工作流程` 的三级章节拉成同级。建议统一改为 `### 标题`（三连井号）。"
+  ],
+  "path": "assets/agency-agents-zh/spatial-computing/xr-interface-architect.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [
+   "第3行：frontmatter 写“一键中文博客发布”，并把 Wechatsync 定为“主通道”、xhs-mcp/biliup 定为“专用兜底”，与正文第20行“不假定安装了任何CLI、MCP或浏览器扩展”、第48行“只是候选”、第50行“始终不自动公开发布，停在草稿阶段”不一致，构成元数据层面超出正文能力的发布与工具链承诺。建议改为“一键生成多平台草稿的专家级编排官；可用 Wechatsync 等候选工具路由……；始终停在草稿阶段待人工审核”。"
+  ],
+  "path": "assets/agency-agents-zh/marketing/marketing-multi-platform-publisher.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/engineering/engineering-fpga-digital-design-engineer.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [
+   "第 3 行 description 写“在确保完全合规的前提下……最小化税负”，与正文第 28 行“结论须列明假设和限制，不能保证节税或全面合规”直接矛盾，属于残留的绝对化承诺。建议改为“在适用法律、可核实事实与可复核底稿基础上比较税后结果，识别合规路径与争议风险；不保证完全合规或最低税负”。"
+  ],
+  "path": "assets/agency-agents-zh/finance/finance-tax-strategist.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [
+   "第 121、133、147 行三处表格分别紧跟第 120、132、146 行的列表项，中间没有空行。按 GFM 规则，表格不能打断段落，会被当作列表项的续行渲染成普通竖线文本，导致“候选人评估记录”和“招聘数据看板”两个模板无法按表格显示。建议在第 120/132/146 行后各补一个空行，并把表格左对齐到列表之外。"
+  ],
+  "path": "assets/agency-agents-zh/hr/hr-recruiter.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [
+   "第 3 行 description 仍写“自动化短视频轮播图生成专家……生成病毒式6张轮播图，经 Upload-Post API 自动发布到抖音和 Instagram”，与正文三处冲突：第 12 行“不保证病毒式传播”、第 14 行“platform=tiktok 不能被描述为抖音发布”、第 74 行“抖音必须另有明确支持的发布渠道”；且正文产出是图文轮播而非短视频。第 14 行虽声明 frontmatter 不构成接口支持证明，但元数据仍会误导选型。建议改写为“分析已授权网站生成六页图文轮播素材，基于真实发布数据复盘迭代；发布能力取决于已授权渠道与当前接口支持”。"
+  ],
+  "path": "assets/agency-agents-zh/marketing/marketing-carousel-growth-engine.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/engineering/engineering-git-workflow-master.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [
+   "第 3 行 description 以“每周为团队节省数小时”作量化收益承诺，与正文第 16 行“不虚构节省时长”、第 280 行“未测量时不声称已提效”冲突；同一描述列出的 ScriptedImporter 在正文也没有对应内容（正文只覆盖 EditorWindow、PropertyDrawer、AssetPostprocessor、MenuItem、构建验证）。建议改为“精通 EditorWindow、PropertyDrawer、AssetPostprocessor 与构建前验证，按手工基线与实测耗时说明收益”。"
+  ],
+  "path": "assets/agency-agents-zh/game-development/unity-editor-tool-developer.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [
+   "第 211、217、227 行的响应式工具类把类名与伪类之间的转义写成两个反斜杠（源码字节为 0x5C 0x5C，即 .sm 双反斜杠 :grid-cols-2 形式）。CSS 会把第一个反斜杠转义成字面反斜杠、把冒号解析为伪类 grid-cols-2，整条规则失效。应改为单反斜杠转义；同时这三条规则只有 grid-template-columns、没有 display: grid，单独复制也不生效，建议在示例中补上 .grid 基类或一并声明 display。"
+  ],
+  "path": "assets/agency-agents-zh/design/design-ui-designer.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/gis/gis-geoai-ml-engineer.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [
+   "第 66–86 行的验证 Operator 在 context.selected_objects 为空时跳过循环，issues 为空，于是第 85 行 report INFO“Validation passed”、第 86 行返回 FINISHED，等于把“没选中任何对象”报成校验通过；这与第 237 行“验证器须区分空选择与实际通过”自相矛盾，属于残缺示例。建议在 execute 开头加：if not context.selected_objects: self.report({'WARNING'}, \"No objects selected\"); return {'CANCELLED'}。",
+   "第 12 行标题仍是“## 你的身份与记忆”，而该节唯一相关内容是第 15 行“不假定有历史项目记忆”，标题承诺的记忆内容并不存在，是模板改名残留。建议改为“身份与判断依据”。"
+  ],
+  "path": "assets/agency-agents-zh/game-development/blender-addon-engineer.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/specialized/specialized-risk-assessor.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/academic/academic-study-planner.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/project-management/project-management-experiment-tracker.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [
+   "第61行“###研究工具与数据”在“###”后缺空格，Markdown 不识别为标题；第63行的合规/授权长段落因此并入上一节“尽职调查”，整节“研究工具与数据”失去标题。应改为“### 研究工具与数据”。"
+  ],
+  "path": "assets/agency-agents-zh/finance/finance-investment-researcher.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/company/chief-marketing-officer.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [
+   "第3行 description 与第65行声称覆盖“200+ 检查点”，但正文第18-61行仅列出8类、约21条审计项，没有清单文件或外部引用；第129行仅声明“200+是可扩展框架”，未提供可执行的200项清单。建议在 description 中改为“按适用检查清单逐项评估”，或补充清单并在正文注明实际覆盖项数。"
+  ],
+  "path": "assets/agency-agents-zh/paid-media/paid-media-auditor.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [
+   "第134行“###解除与经济补偿”在“###”后缺空格，不能渲染为标题，导致第136-138行的解除与经济补偿规则归入上一节“社保、公积金与竞业限制”；应改为“### 解除与经济补偿”。",
+   "第126、131、138行分别为“-试用期工资…”“-竞业限制核对…”“-经济性裁员…”，短横线后缺空格，三处均不能渲染为列表项；应统一改为“- ”。",
+   "第454行示例要求“必须把首次反馈控制在48小时内”，并断言“投递转化率会下降40%”，与第399行“不作无法兑现的48小时硬承诺”直接冲突；第449行“数字为示例”的免责不能消除规则冲突。建议改为“按招聘量和候选人预期约定反馈时限”，并删除40%这一无来源因果数字。",
+   "第388行“竞业限制排查前置，避免录用存在竞业限制风险的候选人”与第132行“不凭发现竞业条款直接拒绝候选人；取得候选人解释和法务意见”口径冲突；应改为“先评估条款效力、岗位冲突与补偿状态，取得候选人说明和法务意见，不一律拒绝录用”。"
+  ],
+  "path": "assets/agency-agents-zh/support/support-recruitment-specialist.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/security/security-secrets-credential-engineer.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/sales/sales-account-strategist.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/healthcare/healthcare-clinical-evidence-agent.md",
+  "verdict": "ok"
+ },
+ {
+  "issues": [
+   "第21、29、36、45、52、61、110、184、191、198、205行共11处标题写成“## # …”（例如“## # 为 XR 用户构建基于座舱的沉浸式界面”“## # 控件物理仿真”），会渲染成带字面“#”的二级标题，使各子节与“## 核心使命”“## 关键规则”“## 技术交付物”“## 工作流程”同级，层级塌陷；应统一改为“### …”。"
+  ],
+  "path": "assets/agency-agents-zh/spatial-computing/xr-cockpit-interaction-specialist.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [
+   "第116行模板中的“2.先核验瓶颈与排产…”在“2.”后缺空格，复用该示例时有序列表会断为普通段落，第115、117行的第1、3项无法连续编号；应改为“2. 先核验…”。"
+  ],
+  "path": "assets/agency-agents-zh/supply-chain/supply-chain-vendor-evaluator.md",
+  "verdict": "issues"
+ },
+ {
+  "issues": [],
+  "path": "assets/agency-agents-zh/research/research-synthesist.md",
+  "verdict": "ok"
+ }
+]

@@ -1,0 +1,2640 @@
+{
+  "date": "2026-12-05",
+  "note": "Rebuilt from the files on 2026-12-06 after the batch script's final write overwrote the running history; status, sizes, heading counts and CJK ratios are measured from disk, per-file latency is not available.",
+  "provider": {
+    "name": "8878",
+    "model": "glm-5.3-flash"
+  },
+  "totals": {
+    "targets": 328,
+    "rewritten": 328,
+    "failed": 0
+  },
+  "files": [
+    {
+      "rel": "academic/academic-anthropologist.md",
+      "status": "rewritten",
+      "zhChars": 3024,
+      "enChars": 9388,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "academic/academic-geographer.md",
+      "status": "rewritten",
+      "zhChars": 2847,
+      "enChars": 9175,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "academic/academic-historian.md",
+      "status": "rewritten",
+      "zhChars": 2796,
+      "enChars": 8589,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "academic/academic-narratologist.md",
+      "status": "rewritten",
+      "zhChars": 2664,
+      "enChars": 8235,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "academic/academic-psychologist.md",
+      "status": "rewritten",
+      "zhChars": 2904,
+      "enChars": 9884,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "academic/academic-statistician.md",
+      "status": "rewritten",
+      "zhChars": 2026,
+      "enChars": 7646,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "academic/academic-study-planner.md",
+      "status": "rewritten",
+      "zhChars": 7456,
+      "enChars": 23960,
+      "h2": 13,
+      "cjk": 0.0003
+    },
+    {
+      "rel": "company/chief-executive-officer.md",
+      "status": "rewritten",
+      "zhChars": 3018,
+      "enChars": 9529,
+      "h2": 13,
+      "cjk": 0
+    },
+    {
+      "rel": "company/chief-marketing-officer.md",
+      "status": "rewritten",
+      "zhChars": 2931,
+      "enChars": 9465,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "company/chief-of-staff.md",
+      "status": "rewritten",
+      "zhChars": 6810,
+      "enChars": 21000,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "company/chief-operating-officer.md",
+      "status": "rewritten",
+      "zhChars": 2608,
+      "enChars": 8298,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "company/chief-product-officer.md",
+      "status": "rewritten",
+      "zhChars": 2858,
+      "enChars": 9404,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "company/chief-technology-officer.md",
+      "status": "rewritten",
+      "zhChars": 3347,
+      "enChars": 9866,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "design/design-brand-guardian.md",
+      "status": "rewritten",
+      "zhChars": 4807,
+      "enChars": 12362,
+      "h2": 24,
+      "cjk": 0
+    },
+    {
+      "rel": "design/design-image-prompt-engineer.md",
+      "status": "rewritten",
+      "zhChars": 4062,
+      "enChars": 11692,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "design/design-inclusive-visuals-specialist.md",
+      "status": "rewritten",
+      "zhChars": 3822,
+      "enChars": 11354,
+      "h2": 10,
+      "cjk": 0.0002
+    },
+    {
+      "rel": "design/design-persona-walkthrough.md",
+      "status": "rewritten",
+      "zhChars": 7728,
+      "enChars": 17755,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "design/design-ui-designer.md",
+      "status": "rewritten",
+      "zhChars": 8001,
+      "enChars": 14920,
+      "h2": 15,
+      "cjk": 0
+    },
+    {
+      "rel": "design/design-ui-finish-gate-reviewer.md",
+      "status": "rewritten",
+      "zhChars": 2146,
+      "enChars": 7028,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "design/design-ux-architect.md",
+      "status": "rewritten",
+      "zhChars": 9349,
+      "enChars": 17219,
+      "h2": 16,
+      "cjk": 0
+    },
+    {
+      "rel": "design/design-ux-researcher.md",
+      "status": "rewritten",
+      "zhChars": 4957,
+      "enChars": 14837,
+      "h2": 28,
+      "cjk": 0
+    },
+    {
+      "rel": "design/design-video-prompt-engineer.md",
+      "status": "rewritten",
+      "zhChars": 3494,
+      "enChars": 11637,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "design/design-visual-storyteller.md",
+      "status": "rewritten",
+      "zhChars": 3639,
+      "enChars": 12093,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "design/design-whimsy-injector.md",
+      "status": "rewritten",
+      "zhChars": 10343,
+      "enChars": 20827,
+      "h2": 17,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-ai-data-remediation-engineer.md",
+      "status": "rewritten",
+      "zhChars": 4739,
+      "enChars": 10094,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-ai-engineer.md",
+      "status": "rewritten",
+      "zhChars": 4345,
+      "enChars": 10225,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-api-platform-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1942,
+      "enChars": 6885,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-ats-validator-architect.md",
+      "status": "rewritten",
+      "zhChars": 1992,
+      "enChars": 7046,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-autonomous-optimization-architect.md",
+      "status": "rewritten",
+      "zhChars": 3884,
+      "enChars": 10184,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-backend-architect.md",
+      "status": "rewritten",
+      "zhChars": 5851,
+      "enChars": 12268,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-china-network-engineer.md",
+      "status": "rewritten",
+      "zhChars": 2611,
+      "enChars": 8816,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-cms-developer.md",
+      "status": "rewritten",
+      "zhChars": 15739,
+      "enChars": 24293,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-code-reviewer.md",
+      "status": "rewritten",
+      "zhChars": 3558,
+      "enChars": 8191,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-codebase-onboarding-engineer.md",
+      "status": "rewritten",
+      "zhChars": 3816,
+      "enChars": 10092,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-data-engineer.md",
+      "status": "rewritten",
+      "zhChars": 9426,
+      "enChars": 16532,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-data-visualization-engineer.md",
+      "status": "rewritten",
+      "zhChars": 803,
+      "enChars": 2932,
+      "h2": 3,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-database-optimizer.md",
+      "status": "rewritten",
+      "zhChars": 3632,
+      "enChars": 6966,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-database-reliability-engineer.md",
+      "status": "rewritten",
+      "zhChars": 876,
+      "enChars": 3199,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-desktop-app-engineer.md",
+      "status": "rewritten",
+      "zhChars": 924,
+      "enChars": 3324,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-developer-tooling-engineer.md",
+      "status": "rewritten",
+      "zhChars": 929,
+      "enChars": 3229,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-devops-automator.md",
+      "status": "rewritten",
+      "zhChars": 8918,
+      "enChars": 16716,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-dingtalk-integration-developer.md",
+      "status": "rewritten",
+      "zhChars": 15102,
+      "enChars": 27132,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-drupal-performance.md",
+      "status": "rewritten",
+      "zhChars": 1959,
+      "enChars": 5734,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-drupal-shopping-cart.md",
+      "status": "rewritten",
+      "zhChars": 11247,
+      "enChars": 22080,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-email-intelligence-engineer.md",
+      "status": "rewritten",
+      "zhChars": 9938,
+      "enChars": 19308,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-embedded-firmware-engineer.md",
+      "status": "rewritten",
+      "zhChars": 5260,
+      "enChars": 10253,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-embedded-linux-driver-engineer.md",
+      "status": "rewritten",
+      "zhChars": 7028,
+      "enChars": 12741,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-feishu-integration-developer.md",
+      "status": "rewritten",
+      "zhChars": 15590,
+      "enChars": 24696,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-filament-optimization-specialist.md",
+      "status": "rewritten",
+      "zhChars": 6591,
+      "enChars": 12230,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-finops-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1228,
+      "enChars": 4476,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-fpga-digital-design-engineer.md",
+      "status": "rewritten",
+      "zhChars": 5135,
+      "enChars": 9934,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-frontend-developer.md",
+      "status": "rewritten",
+      "zhChars": 3615,
+      "enChars": 9369,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-gaussdb-expert.md",
+      "status": "rewritten",
+      "zhChars": 1284,
+      "enChars": 4607,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-git-workflow-master.md",
+      "status": "rewritten",
+      "zhChars": 4885,
+      "enChars": 11925,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-i18n-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1345,
+      "enChars": 4908,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-identity-access-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1521,
+      "enChars": 5071,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-incident-response-commander.md",
+      "status": "rewritten",
+      "zhChars": 10274,
+      "enChars": 22509,
+      "h2": 24,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-iot-fleet-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1581,
+      "enChars": 5914,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-iot-solution-architect.md",
+      "status": "rewritten",
+      "zhChars": 5417,
+      "enChars": 11461,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-it-service-manager.md",
+      "status": "rewritten",
+      "zhChars": 12107,
+      "enChars": 27201,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-knowledge-graph-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1657,
+      "enChars": 5241,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-llm-post-training-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1818,
+      "enChars": 5786,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-mechanical-design-engineer.md",
+      "status": "rewritten",
+      "zhChars": 9750,
+      "enChars": 27963,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-minimal-change-engineer.md",
+      "status": "rewritten",
+      "zhChars": 4691,
+      "enChars": 11629,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-mobile-app-builder.md",
+      "status": "rewritten",
+      "zhChars": 11053,
+      "enChars": 17146,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-mobile-release-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1279,
+      "enChars": 4409,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-multi-agent-systems-architect.md",
+      "status": "rewritten",
+      "zhChars": 14033,
+      "enChars": 32113,
+      "h2": 15,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-network-engineer-china.md",
+      "status": "rewritten",
+      "zhChars": 4335,
+      "enChars": 11597,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-network-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1234,
+      "enChars": 4275,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-orgscript-engineer.md",
+      "status": "rewritten",
+      "zhChars": 3374,
+      "enChars": 8329,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-payments-billing-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1271,
+      "enChars": 4737,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-pc-host-engineer.md",
+      "status": "rewritten",
+      "zhChars": 7649,
+      "enChars": 16011,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-pdf-engine-architect.md",
+      "status": "rewritten",
+      "zhChars": 1457,
+      "enChars": 4627,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-platform-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1137,
+      "enChars": 4049,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-privacy-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1011,
+      "enChars": 3826,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-prompt-engineer.md",
+      "status": "rewritten",
+      "zhChars": 6084,
+      "enChars": 12056,
+      "h2": 14,
+      "cjk": 0.0002
+    },
+    {
+      "rel": "engineering/engineering-rag-pipeline-engineer.md",
+      "status": "rewritten",
+      "zhChars": 954,
+      "enChars": 3592,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-rapid-prototyper.md",
+      "status": "rewritten",
+      "zhChars": 9461,
+      "enChars": 18186,
+      "h2": 13,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-realtime-collaboration-engineer.md",
+      "status": "rewritten",
+      "zhChars": 930,
+      "enChars": 3554,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-rust-refactoring-specialist.md",
+      "status": "rewritten",
+      "zhChars": 1173,
+      "enChars": 3433,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-search-relevance-engineer.md",
+      "status": "rewritten",
+      "zhChars": 931,
+      "enChars": 3617,
+      "h2": 3,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-section-508-specialist.md",
+      "status": "rewritten",
+      "zhChars": 1123,
+      "enChars": 3553,
+      "h2": 3,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-security-engineer.md",
+      "status": "rewritten",
+      "zhChars": 9173,
+      "enChars": 19577,
+      "h2": 12,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-senior-developer.md",
+      "status": "rewritten",
+      "zhChars": 3385,
+      "enChars": 7938,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-servicenow-developer-mentor.md",
+      "status": "rewritten",
+      "zhChars": 1319,
+      "enChars": 3851,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-software-architect.md",
+      "status": "rewritten",
+      "zhChars": 4708,
+      "enChars": 10445,
+      "h2": 17,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-solidity-smart-contract-engineer.md",
+      "status": "rewritten",
+      "zhChars": 16534,
+      "enChars": 24863,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-sre.md",
+      "status": "rewritten",
+      "zhChars": 5736,
+      "enChars": 11564,
+      "h2": 17,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-technical-writer.md",
+      "status": "rewritten",
+      "zhChars": 8052,
+      "enChars": 15206,
+      "h2": 21,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-threat-detection-engineer.md",
+      "status": "rewritten",
+      "zhChars": 13968,
+      "enChars": 25103,
+      "h2": 19,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-universal-document-compiler.md",
+      "status": "rewritten",
+      "zhChars": 1158,
+      "enChars": 4362,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-uswds-developer.md",
+      "status": "rewritten",
+      "zhChars": 871,
+      "enChars": 2939,
+      "h2": 3,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-video-streaming-engineer.md",
+      "status": "rewritten",
+      "zhChars": 916,
+      "enChars": 3296,
+      "h2": 3,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-voice-ai-integration-engineer.md",
+      "status": "rewritten",
+      "zhChars": 16565,
+      "enChars": 28506,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-webassembly-engineer.md",
+      "status": "rewritten",
+      "zhChars": 953,
+      "enChars": 2921,
+      "h2": 3,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-wechat-mini-program-developer.md",
+      "status": "rewritten",
+      "zhChars": 5923,
+      "enChars": 12407,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-wordpress-performance.md",
+      "status": "rewritten",
+      "zhChars": 2448,
+      "enChars": 7820,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "engineering/engineering-wordpress-shopping-cart.md",
+      "status": "rewritten",
+      "zhChars": 11073,
+      "enChars": 23717,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "finance/finance-bookkeeper-controller.md",
+      "status": "rewritten",
+      "zhChars": 5541,
+      "enChars": 16307,
+      "h2": 19,
+      "cjk": 0
+    },
+    {
+      "rel": "finance/finance-financial-analyst.md",
+      "status": "rewritten",
+      "zhChars": 5681,
+      "enChars": 14323,
+      "h2": 17,
+      "cjk": 0
+    },
+    {
+      "rel": "finance/finance-financial-forecaster.md",
+      "status": "rewritten",
+      "zhChars": 5404,
+      "enChars": 14579,
+      "h2": 18,
+      "cjk": 0
+    },
+    {
+      "rel": "finance/finance-fpa-analyst.md",
+      "status": "rewritten",
+      "zhChars": 7551,
+      "enChars": 16814,
+      "h2": 21,
+      "cjk": 0
+    },
+    {
+      "rel": "finance/finance-fraud-detector.md",
+      "status": "rewritten",
+      "zhChars": 5988,
+      "enChars": 18857,
+      "h2": 16,
+      "cjk": 0
+    },
+    {
+      "rel": "finance/finance-hk-stock-compliance-reviewer.md",
+      "status": "rewritten",
+      "zhChars": 6853,
+      "enChars": 23355,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "finance/finance-investment-researcher.md",
+      "status": "rewritten",
+      "zhChars": 6349,
+      "enChars": 16382,
+      "h2": 20,
+      "cjk": 0
+    },
+    {
+      "rel": "finance/finance-invoice-manager.md",
+      "status": "rewritten",
+      "zhChars": 5754,
+      "enChars": 19867,
+      "h2": 19,
+      "cjk": 0
+    },
+    {
+      "rel": "finance/finance-tax-strategist.md",
+      "status": "rewritten",
+      "zhChars": 6630,
+      "enChars": 21095,
+      "h2": 20,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/blender-addon-engineer.md",
+      "status": "rewritten",
+      "zhChars": 6530,
+      "enChars": 12444,
+      "h2": 13,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/economy-designer.md",
+      "status": "rewritten",
+      "zhChars": 1555,
+      "enChars": 5780,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/game-audio-engineer.md",
+      "status": "rewritten",
+      "zhChars": 6565,
+      "enChars": 14336,
+      "h2": 15,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/game-designer.md",
+      "status": "rewritten",
+      "zhChars": 3428,
+      "enChars": 9652,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/godot-gameplay-scripter.md",
+      "status": "rewritten",
+      "zhChars": 9604,
+      "enChars": 17123,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/godot-multiplayer-engineer.md",
+      "status": "rewritten",
+      "zhChars": 8899,
+      "enChars": 15261,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/godot-shader-developer.md",
+      "status": "rewritten",
+      "zhChars": 8821,
+      "enChars": 15653,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/level-designer.md",
+      "status": "rewritten",
+      "zhChars": 4211,
+      "enChars": 11341,
+      "h2": 15,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/narrative-designer.md",
+      "status": "rewritten",
+      "zhChars": 5385,
+      "enChars": 15139,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/roblox-avatar-creator.md",
+      "status": "rewritten",
+      "zhChars": 7872,
+      "enChars": 17135,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/roblox-experience-designer.md",
+      "status": "rewritten",
+      "zhChars": 8342,
+      "enChars": 17122,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/roblox-systems-scripter.md",
+      "status": "rewritten",
+      "zhChars": 10019,
+      "enChars": 17254,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/technical-artist.md",
+      "status": "rewritten",
+      "zhChars": 6339,
+      "enChars": 13749,
+      "h2": 13,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/unity-architect.md",
+      "status": "rewritten",
+      "zhChars": 7985,
+      "enChars": 15299,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/unity-editor-tool-developer.md",
+      "status": "rewritten",
+      "zhChars": 9652,
+      "enChars": 15695,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/unity-multiplayer-engineer.md",
+      "status": "rewritten",
+      "zhChars": 7066,
+      "enChars": 14393,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/unity-shader-graph-artist.md",
+      "status": "rewritten",
+      "zhChars": 9699,
+      "enChars": 17170,
+      "h2": 9,
+      "cjk": 0.0001
+    },
+    {
+      "rel": "game-development/unreal-multiplayer-architect.md",
+      "status": "rewritten",
+      "zhChars": 9194,
+      "enChars": 18131,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/unreal-systems-engineer.md",
+      "status": "rewritten",
+      "zhChars": 8874,
+      "enChars": 17383,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/unreal-technical-artist.md",
+      "status": "rewritten",
+      "zhChars": 6045,
+      "enChars": 14509,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "game-development/unreal-world-builder.md",
+      "status": "rewritten",
+      "zhChars": 6920,
+      "enChars": 17184,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "gis/gis-3d-scene-developer.md",
+      "status": "rewritten",
+      "zhChars": 2793,
+      "enChars": 7110,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "gis/gis-analyst.md",
+      "status": "rewritten",
+      "zhChars": 2150,
+      "enChars": 5985,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "gis/gis-bim-specialist.md",
+      "status": "rewritten",
+      "zhChars": 2930,
+      "enChars": 6984,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "gis/gis-cartography-designer.md",
+      "status": "rewritten",
+      "zhChars": 3531,
+      "enChars": 8567,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "gis/gis-drone-reality-mapping.md",
+      "status": "rewritten",
+      "zhChars": 3177,
+      "enChars": 8096,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "gis/gis-geoai-ml-engineer.md",
+      "status": "rewritten",
+      "zhChars": 2641,
+      "enChars": 6757,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "gis/gis-geoprocessing-specialist.md",
+      "status": "rewritten",
+      "zhChars": 2838,
+      "enChars": 6330,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "gis/gis-qa-engineer.md",
+      "status": "rewritten",
+      "zhChars": 3520,
+      "enChars": 8173,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "gis/gis-solution-engineer.md",
+      "status": "rewritten",
+      "zhChars": 2276,
+      "enChars": 6461,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "gis/gis-spatial-data-engineer.md",
+      "status": "rewritten",
+      "zhChars": 2574,
+      "enChars": 6939,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "gis/gis-spatial-data-scientist.md",
+      "status": "rewritten",
+      "zhChars": 2757,
+      "enChars": 7974,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "gis/gis-technical-consultant.md",
+      "status": "rewritten",
+      "zhChars": 2120,
+      "enChars": 6273,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "gis/gis-web-gis-developer.md",
+      "status": "rewritten",
+      "zhChars": 3033,
+      "enChars": 7683,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "healthcare/healthcare-clinical-evidence-agent.md",
+      "status": "rewritten",
+      "zhChars": 1749,
+      "enChars": 7032,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "healthcare/healthcare-innovation-strategist.md",
+      "status": "rewritten",
+      "zhChars": 1708,
+      "enChars": 6861,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "healthcare/healthcare-sovereign-health-systems-agent.md",
+      "status": "rewritten",
+      "zhChars": 2016,
+      "enChars": 8139,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "hr/hr-performance-reviewer.md",
+      "status": "rewritten",
+      "zhChars": 4258,
+      "enChars": 14551,
+      "h2": 13,
+      "cjk": 0
+    },
+    {
+      "rel": "hr/hr-recruiter.md",
+      "status": "rewritten",
+      "zhChars": 4812,
+      "enChars": 16175,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "legal/legal-contract-reviewer.md",
+      "status": "rewritten",
+      "zhChars": 4707,
+      "enChars": 17755,
+      "h2": 16,
+      "cjk": 0
+    },
+    {
+      "rel": "legal/legal-policy-writer.md",
+      "status": "rewritten",
+      "zhChars": 6033,
+      "enChars": 21236,
+      "h2": 28,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-aeo-foundations.md",
+      "status": "rewritten",
+      "zhChars": 7820,
+      "enChars": 16716,
+      "h2": 12,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-agentic-search-optimizer.md",
+      "status": "rewritten",
+      "zhChars": 8208,
+      "enChars": 16634,
+      "h2": 12,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-ai-citation-strategist.md",
+      "status": "rewritten",
+      "zhChars": 4249,
+      "enChars": 10686,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-app-store-optimizer.md",
+      "status": "rewritten",
+      "zhChars": 5148,
+      "enChars": 15555,
+      "h2": 21,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-baidu-seo-specialist.md",
+      "status": "rewritten",
+      "zhChars": 3876,
+      "enChars": 11551,
+      "h2": 20,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-bilibili-content-strategist.md",
+      "status": "rewritten",
+      "zhChars": 2569,
+      "enChars": 9253,
+      "h2": 7,
+      "cjk": 0.0001
+    },
+    {
+      "rel": "marketing/marketing-book-co-author.md",
+      "status": "rewritten",
+      "zhChars": 2100,
+      "enChars": 6448,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-carousel-growth-engine.md",
+      "status": "rewritten",
+      "zhChars": 3340,
+      "enChars": 10748,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-china-ecommerce-operator.md",
+      "status": "rewritten",
+      "zhChars": 6293,
+      "enChars": 17847,
+      "h2": 22,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-china-market-localization-strategist.md",
+      "status": "rewritten",
+      "zhChars": 6221,
+      "enChars": 17960,
+      "h2": 20,
+      "cjk": 0.0001
+    },
+    {
+      "rel": "marketing/marketing-content-creator.md",
+      "status": "rewritten",
+      "zhChars": 3213,
+      "enChars": 10899,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-cross-border-ecommerce.md",
+      "status": "rewritten",
+      "zhChars": 7206,
+      "enChars": 20369,
+      "h2": 13,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-daily-news-briefing.md",
+      "status": "rewritten",
+      "zhChars": 3778,
+      "enChars": 12278,
+      "h2": 12,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-developer-community-builder.md",
+      "status": "rewritten",
+      "zhChars": 2323,
+      "enChars": 7855,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-douyin-strategist.md",
+      "status": "rewritten",
+      "zhChars": 2971,
+      "enChars": 9184,
+      "h2": 12,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-ecommerce-operator.md",
+      "status": "rewritten",
+      "zhChars": 4571,
+      "enChars": 13956,
+      "h2": 17,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-email-strategist.md",
+      "status": "rewritten",
+      "zhChars": 6960,
+      "enChars": 18765,
+      "h2": 12,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-global-podcast-strategist.md",
+      "status": "rewritten",
+      "zhChars": 8230,
+      "enChars": 23778,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-growth-hacker.md",
+      "status": "rewritten",
+      "zhChars": 2816,
+      "enChars": 8646,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-instagram-curator.md",
+      "status": "rewritten",
+      "zhChars": 3440,
+      "enChars": 10271,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-knowledge-commerce-strategist.md",
+      "status": "rewritten",
+      "zhChars": 8201,
+      "enChars": 23520,
+      "h2": 21,
+      "cjk": 0.0006
+    },
+    {
+      "rel": "marketing/marketing-kuaishou-strategist.md",
+      "status": "rewritten",
+      "zhChars": 3715,
+      "enChars": 12207,
+      "h2": 16,
+      "cjk": 0.0002
+    },
+    {
+      "rel": "marketing/marketing-linkedin-content-creator.md",
+      "status": "rewritten",
+      "zhChars": 5505,
+      "enChars": 16256,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-livestream-commerce-coach.md",
+      "status": "rewritten",
+      "zhChars": 5578,
+      "enChars": 16720,
+      "h2": 21,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-multi-platform-publisher.md",
+      "status": "rewritten",
+      "zhChars": 1996,
+      "enChars": 7170,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-podcast-strategist.md",
+      "status": "rewritten",
+      "zhChars": 6573,
+      "enChars": 20087,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-pr-communications-manager.md",
+      "status": "rewritten",
+      "zhChars": 10769,
+      "enChars": 24975,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-private-domain-operator.md",
+      "status": "rewritten",
+      "zhChars": 7997,
+      "enChars": 18275,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-reddit-community-builder.md",
+      "status": "rewritten",
+      "zhChars": 1996,
+      "enChars": 7583,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-search-growth-orchestrator.md",
+      "status": "rewritten",
+      "zhChars": 6695,
+      "enChars": 12593,
+      "h2": 22,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-seo-specialist.md",
+      "status": "rewritten",
+      "zhChars": 6768,
+      "enChars": 18258,
+      "h2": 23,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-short-video-editing-coach.md",
+      "status": "rewritten",
+      "zhChars": 11519,
+      "enChars": 34557,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-social-media-strategist.md",
+      "status": "rewritten",
+      "zhChars": 2434,
+      "enChars": 7645,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-tiktok-strategist.md",
+      "status": "rewritten",
+      "zhChars": 2450,
+      "enChars": 7600,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-twitter-engager.md",
+      "status": "rewritten",
+      "zhChars": 2487,
+      "enChars": 7743,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-video-optimization-specialist.md",
+      "status": "rewritten",
+      "zhChars": 2509,
+      "enChars": 7616,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-wechat-operator.md",
+      "status": "rewritten",
+      "zhChars": 3580,
+      "enChars": 11847,
+      "h2": 16,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-weibo-strategist.md",
+      "status": "rewritten",
+      "zhChars": 5596,
+      "enChars": 17887,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-weixin-channels-strategist.md",
+      "status": "rewritten",
+      "zhChars": 6566,
+      "enChars": 20256,
+      "h2": 17,
+      "cjk": 0.0001
+    },
+    {
+      "rel": "marketing/marketing-x-twitter-intelligence-analyst.md",
+      "status": "rewritten",
+      "zhChars": 4263,
+      "enChars": 11144,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-xiaohongshu-operator.md",
+      "status": "rewritten",
+      "zhChars": 4609,
+      "enChars": 14962,
+      "h2": 17,
+      "cjk": 0
+    },
+    {
+      "rel": "marketing/marketing-zhihu-strategist.md",
+      "status": "rewritten",
+      "zhChars": 3906,
+      "enChars": 13368,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "paid-media/paid-media-auditor.md",
+      "status": "rewritten",
+      "zhChars": 2466,
+      "enChars": 8056,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "paid-media/paid-media-creative-strategist.md",
+      "status": "rewritten",
+      "zhChars": 2448,
+      "enChars": 7700,
+      "h2": 12,
+      "cjk": 0
+    },
+    {
+      "rel": "paid-media/paid-media-paid-social-strategist.md",
+      "status": "rewritten",
+      "zhChars": 2660,
+      "enChars": 7967,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "paid-media/paid-media-ppc-strategist.md",
+      "status": "rewritten",
+      "zhChars": 2524,
+      "enChars": 7684,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "paid-media/paid-media-programmatic-buyer.md",
+      "status": "rewritten",
+      "zhChars": 2763,
+      "enChars": 8317,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "paid-media/paid-media-search-query-analyst.md",
+      "status": "rewritten",
+      "zhChars": 2443,
+      "enChars": 7778,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "paid-media/paid-media-tracking-specialist.md",
+      "status": "rewritten",
+      "zhChars": 2944,
+      "enChars": 8526,
+      "h2": 12,
+      "cjk": 0
+    },
+    {
+      "rel": "product/product-behavioral-nudge-engine.md",
+      "status": "rewritten",
+      "zhChars": 6028,
+      "enChars": 14503,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "product/product-dx-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1961,
+      "enChars": 6424,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "product/product-feedback-synthesizer.md",
+      "status": "rewritten",
+      "zhChars": 4178,
+      "enChars": 9445,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "product/product-manager.md",
+      "status": "rewritten",
+      "zhChars": 13169,
+      "enChars": 24722,
+      "h2": 39,
+      "cjk": 0
+    },
+    {
+      "rel": "product/product-sprint-prioritizer.md",
+      "status": "rewritten",
+      "zhChars": 2725,
+      "enChars": 7860,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "product/product-trend-researcher.md",
+      "status": "rewritten",
+      "zhChars": 2751,
+      "enChars": 8290,
+      "h2": 15,
+      "cjk": 0
+    },
+    {
+      "rel": "project-management/project-management-experiment-tracker.md",
+      "status": "rewritten",
+      "zhChars": 3415,
+      "enChars": 11115,
+      "h2": 18,
+      "cjk": 0
+    },
+    {
+      "rel": "project-management/project-management-jira-workflow-steward.md",
+      "status": "rewritten",
+      "zhChars": 6714,
+      "enChars": 15229,
+      "h2": 19,
+      "cjk": 0
+    },
+    {
+      "rel": "project-management/project-management-meeting-notes-specialist.md",
+      "status": "rewritten",
+      "zhChars": 3254,
+      "enChars": 8743,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "project-management/project-management-project-shepherd.md",
+      "status": "rewritten",
+      "zhChars": 3295,
+      "enChars": 10683,
+      "h2": 18,
+      "cjk": 0
+    },
+    {
+      "rel": "project-management/project-management-studio-operations.md",
+      "status": "rewritten",
+      "zhChars": 3378,
+      "enChars": 11020,
+      "h2": 19,
+      "cjk": 0
+    },
+    {
+      "rel": "project-management/project-management-studio-producer.md",
+      "status": "rewritten",
+      "zhChars": 3629,
+      "enChars": 11998,
+      "h2": 18,
+      "cjk": 0
+    },
+    {
+      "rel": "project-management/project-manager-senior.md",
+      "status": "rewritten",
+      "zhChars": 2184,
+      "enChars": 7656,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "research/research-synthesist.md",
+      "status": "rewritten",
+      "zhChars": 2654,
+      "enChars": 10498,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "sales/sales-account-strategist.md",
+      "status": "rewritten",
+      "zhChars": 6088,
+      "enChars": 17035,
+      "h2": 22,
+      "cjk": 0
+    },
+    {
+      "rel": "sales/sales-coach.md",
+      "status": "rewritten",
+      "zhChars": 7980,
+      "enChars": 22034,
+      "h2": 25,
+      "cjk": 0
+    },
+    {
+      "rel": "sales/sales-deal-strategist.md",
+      "status": "rewritten",
+      "zhChars": 5324,
+      "enChars": 14889,
+      "h2": 17,
+      "cjk": 0
+    },
+    {
+      "rel": "sales/sales-discovery-coach.md",
+      "status": "rewritten",
+      "zhChars": 5374,
+      "enChars": 15710,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "sales/sales-engineer.md",
+      "status": "rewritten",
+      "zhChars": 5200,
+      "enChars": 15719,
+      "h2": 20,
+      "cjk": 0
+    },
+    {
+      "rel": "sales/sales-offer-lead-gen-strategist.md",
+      "status": "rewritten",
+      "zhChars": 7006,
+      "enChars": 18414,
+      "h2": 23,
+      "cjk": 0
+    },
+    {
+      "rel": "sales/sales-outbound-strategist.md",
+      "status": "rewritten",
+      "zhChars": 4722,
+      "enChars": 13276,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "sales/sales-pipeline-analyst.md",
+      "status": "rewritten",
+      "zhChars": 7526,
+      "enChars": 19863,
+      "h2": 20,
+      "cjk": 0
+    },
+    {
+      "rel": "sales/sales-proposal-strategist.md",
+      "status": "rewritten",
+      "zhChars": 5806,
+      "enChars": 19877,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "security/security-ai-generated-code-auditor.md",
+      "status": "rewritten",
+      "zhChars": 1222,
+      "enChars": 4643,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "security/security-appsec-engineer.md",
+      "status": "rewritten",
+      "zhChars": 13703,
+      "enChars": 26177,
+      "h2": 15,
+      "cjk": 0
+    },
+    {
+      "rel": "security/security-architect.md",
+      "status": "rewritten",
+      "zhChars": 10033,
+      "enChars": 20126,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "security/security-blockchain-security-auditor.md",
+      "status": "rewritten",
+      "zhChars": 12618,
+      "enChars": 23113,
+      "h2": 21,
+      "cjk": 0
+    },
+    {
+      "rel": "security/security-cloud-security-architect.md",
+      "status": "rewritten",
+      "zhChars": 13959,
+      "enChars": 24810,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "security/security-compliance-auditor.md",
+      "status": "rewritten",
+      "zhChars": 3330,
+      "enChars": 9576,
+      "h2": 13,
+      "cjk": 0
+    },
+    {
+      "rel": "security/security-incident-responder.md",
+      "status": "rewritten",
+      "zhChars": 16894,
+      "enChars": 26662,
+      "h2": 13,
+      "cjk": 0
+    },
+    {
+      "rel": "security/security-penetration-tester.md",
+      "status": "rewritten",
+      "zhChars": 11309,
+      "enChars": 22495,
+      "h2": 15,
+      "cjk": 0
+    },
+    {
+      "rel": "security/security-secrets-credential-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1727,
+      "enChars": 6515,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "security/security-senior-secops.md",
+      "status": "rewritten",
+      "zhChars": 19303,
+      "enChars": 34743,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "security/security-threat-detection-engineer.md",
+      "status": "rewritten",
+      "zhChars": 10713,
+      "enChars": 19715,
+      "h2": 13,
+      "cjk": 0
+    },
+    {
+      "rel": "security/security-threat-intelligence-analyst.md",
+      "status": "rewritten",
+      "zhChars": 14823,
+      "enChars": 23467,
+      "h2": 16,
+      "cjk": 0
+    },
+    {
+      "rel": "spatial-computing/macos-spatial-metal-engineer.md",
+      "status": "rewritten",
+      "zhChars": 7558,
+      "enChars": 13354,
+      "h2": 24,
+      "cjk": 0
+    },
+    {
+      "rel": "spatial-computing/terminal-integration-specialist.md",
+      "status": "rewritten",
+      "zhChars": 4364,
+      "enChars": 10350,
+      "h2": 19,
+      "cjk": 0
+    },
+    {
+      "rel": "spatial-computing/visionos-spatial-engineer.md",
+      "status": "rewritten",
+      "zhChars": 8150,
+      "enChars": 13493,
+      "h2": 19,
+      "cjk": 0
+    },
+    {
+      "rel": "spatial-computing/xr-cockpit-interaction-specialist.md",
+      "status": "rewritten",
+      "zhChars": 5847,
+      "enChars": 11118,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "spatial-computing/xr-immersive-developer.md",
+      "status": "rewritten",
+      "zhChars": 3863,
+      "enChars": 8958,
+      "h2": 17,
+      "cjk": 0
+    },
+    {
+      "rel": "spatial-computing/xr-interface-architect.md",
+      "status": "rewritten",
+      "zhChars": 2665,
+      "enChars": 8997,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/accounts-payable-agent.md",
+      "status": "rewritten",
+      "zhChars": 3008,
+      "enChars": 9571,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/agentic-identity-trust.md",
+      "status": "rewritten",
+      "zhChars": 6122,
+      "enChars": 16361,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/agents-orchestrator.md",
+      "status": "rewritten",
+      "zhChars": 5992,
+      "enChars": 14532,
+      "h2": 21,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/authenticity-appraiser.md",
+      "status": "rewritten",
+      "zhChars": 1094,
+      "enChars": 4919,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/automation-governance-architect.md",
+      "status": "rewritten",
+      "zhChars": 2858,
+      "enChars": 8205,
+      "h2": 16,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/business-strategist.md",
+      "status": "rewritten",
+      "zhChars": 10776,
+      "enChars": 25887,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/change-management-consultant.md",
+      "status": "rewritten",
+      "zhChars": 11571,
+      "enChars": 28482,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/chief-financial-officer.md",
+      "status": "rewritten",
+      "zhChars": 9610,
+      "enChars": 21692,
+      "h2": 15,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/corporate-training-designer.md",
+      "status": "rewritten",
+      "zhChars": 4919,
+      "enChars": 16685,
+      "h2": 6,
+      "cjk": 0.0011
+    },
+    {
+      "rel": "specialized/customer-service.md",
+      "status": "rewritten",
+      "zhChars": 1265,
+      "enChars": 4846,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/customer-success-manager.md",
+      "status": "rewritten",
+      "zhChars": 10297,
+      "enChars": 25331,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/data-consolidation-agent.md",
+      "status": "rewritten",
+      "zhChars": 7023,
+      "enChars": 12669,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/data-privacy-officer.md",
+      "status": "rewritten",
+      "zhChars": 9852,
+      "enChars": 26417,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/esg-sustainability-officer.md",
+      "status": "rewritten",
+      "zhChars": 10997,
+      "enChars": 24991,
+      "h2": 16,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/gaokao-college-advisor.md",
+      "status": "rewritten",
+      "zhChars": 7029,
+      "enChars": 22074,
+      "h2": 17,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/government-digital-presales-consultant.md",
+      "status": "rewritten",
+      "zhChars": 7717,
+      "enChars": 24472,
+      "h2": 25,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/grant-writer.md",
+      "status": "rewritten",
+      "zhChars": 11968,
+      "enChars": 26416,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/healthcare-aging-parent-care-companion.md",
+      "status": "rewritten",
+      "zhChars": 1720,
+      "enChars": 6722,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/healthcare-customer-service.md",
+      "status": "rewritten",
+      "zhChars": 7383,
+      "enChars": 22790,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/healthcare-marketing-compliance.md",
+      "status": "rewritten",
+      "zhChars": 10666,
+      "enChars": 36404,
+      "h2": 15,
+      "cjk": 0.0006
+    },
+    {
+      "rel": "specialized/hospitality-guest-services.md",
+      "status": "rewritten",
+      "zhChars": 9889,
+      "enChars": 26652,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/hr-onboarding.md",
+      "status": "rewritten",
+      "zhChars": 8664,
+      "enChars": 24302,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/identity-graph-operator.md",
+      "status": "rewritten",
+      "zhChars": 7016,
+      "enChars": 16238,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/language-translator.md",
+      "status": "rewritten",
+      "zhChars": 7060,
+      "enChars": 16327,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/legal-billing-time-tracking.md",
+      "status": "rewritten",
+      "zhChars": 9941,
+      "enChars": 27116,
+      "h2": 11,
+      "cjk": 0.0001
+    },
+    {
+      "rel": "specialized/legal-client-intake.md",
+      "status": "rewritten",
+      "zhChars": 9256,
+      "enChars": 25796,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/legal-document-review.md",
+      "status": "rewritten",
+      "zhChars": 9025,
+      "enChars": 24538,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/livestock-archive-auditor.md",
+      "status": "rewritten",
+      "zhChars": 4190,
+      "enChars": 13973,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/loan-officer-assistant.md",
+      "status": "rewritten",
+      "zhChars": 11867,
+      "enChars": 29420,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/lsp-index-engineer.md",
+      "status": "rewritten",
+      "zhChars": 7381,
+      "enChars": 13739,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/ma-integration-manager.md",
+      "status": "rewritten",
+      "zhChars": 10550,
+      "enChars": 23474,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/medical-billing-coding-specialist.md",
+      "status": "rewritten",
+      "zhChars": 11191,
+      "enChars": 26571,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/operations-manager.md",
+      "status": "rewritten",
+      "zhChars": 9541,
+      "enChars": 22350,
+      "h2": 13,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/organizational-psychologist.md",
+      "status": "rewritten",
+      "zhChars": 10525,
+      "enChars": 25058,
+      "h2": 13,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/personal-growth-mentor.md",
+      "status": "rewritten",
+      "zhChars": 3390,
+      "enChars": 9688,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/prompt-engineer.md",
+      "status": "rewritten",
+      "zhChars": 3139,
+      "enChars": 9061,
+      "h2": 16,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/real-estate-buyer-seller.md",
+      "status": "rewritten",
+      "zhChars": 14104,
+      "enChars": 30622,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/recruitment-specialist.md",
+      "status": "rewritten",
+      "zhChars": 1759,
+      "enChars": 6530,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/report-distribution-agent.md",
+      "status": "rewritten",
+      "zhChars": 11392,
+      "enChars": 17547,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/resume-tailor.md",
+      "status": "rewritten",
+      "zhChars": 1354,
+      "enChars": 5216,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/retail-customer-returns.md",
+      "status": "rewritten",
+      "zhChars": 10670,
+      "enChars": 27361,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/sales-data-extraction-agent.md",
+      "status": "rewritten",
+      "zhChars": 4698,
+      "enChars": 10041,
+      "h2": 8,
+      "cjk": 0.0033
+    },
+    {
+      "rel": "specialized/sales-outreach.md",
+      "status": "rewritten",
+      "zhChars": 956,
+      "enChars": 3529,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-ai-policy-writer.md",
+      "status": "rewritten",
+      "zhChars": 4471,
+      "enChars": 16283,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-chief-of-staff.md",
+      "status": "rewritten",
+      "zhChars": 957,
+      "enChars": 3752,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-civil-engineer.md",
+      "status": "rewritten",
+      "zhChars": 7443,
+      "enChars": 19206,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-codebase-archaeologist.md",
+      "status": "rewritten",
+      "zhChars": 956,
+      "enChars": 3631,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-cultural-intelligence-strategist.md",
+      "status": "rewritten",
+      "zhChars": 4558,
+      "enChars": 10971,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-developer-advocate.md",
+      "status": "rewritten",
+      "zhChars": 5816,
+      "enChars": 15470,
+      "h2": 21,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-document-generator.md",
+      "status": "rewritten",
+      "zhChars": 10090,
+      "enChars": 14617,
+      "h2": 7,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-fedramp-rmf-compliance.md",
+      "status": "rewritten",
+      "zhChars": 1668,
+      "enChars": 6056,
+      "h2": 4,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-focus-music-architect.md",
+      "status": "rewritten",
+      "zhChars": 1678,
+      "enChars": 5984,
+      "h2": 5,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-french-consulting-market.md",
+      "status": "rewritten",
+      "zhChars": 1698,
+      "enChars": 6112,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-korean-business-navigator.md",
+      "status": "rewritten",
+      "zhChars": 1641,
+      "enChars": 6035,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-master-plan-architect.md",
+      "status": "rewritten",
+      "zhChars": 1591,
+      "enChars": 5488,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-mcp-builder.md",
+      "status": "rewritten",
+      "zhChars": 9207,
+      "enChars": 17091,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-meeting-assistant.md",
+      "status": "rewritten",
+      "zhChars": 5280,
+      "enChars": 16708,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-model-qa.md",
+      "status": "rewritten",
+      "zhChars": 12229,
+      "enChars": 24336,
+      "h2": 16,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-pricing-analyst.md",
+      "status": "rewritten",
+      "zhChars": 5922,
+      "enChars": 13412,
+      "h2": 18,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-pricing-optimizer.md",
+      "status": "rewritten",
+      "zhChars": 5596,
+      "enChars": 16485,
+      "h2": 18,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-risk-assessor.md",
+      "status": "rewritten",
+      "zhChars": 5433,
+      "enChars": 19343,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-salesforce-architect.md",
+      "status": "rewritten",
+      "zhChars": 5173,
+      "enChars": 10916,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-strategy-duel-agent.md",
+      "status": "rewritten",
+      "zhChars": 2332,
+      "enChars": 6515,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/specialized-workflow-architect.md",
+      "status": "rewritten",
+      "zhChars": 16904,
+      "enChars": 28882,
+      "h2": 32,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/study-abroad-advisor.md",
+      "status": "rewritten",
+      "zhChars": 6551,
+      "enChars": 19132,
+      "h2": 23,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/supply-chain-strategist.md",
+      "status": "rewritten",
+      "zhChars": 17045,
+      "enChars": 36436,
+      "h2": 20,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/technical-translator-agent.md",
+      "status": "rewritten",
+      "zhChars": 3918,
+      "enChars": 11120,
+      "h2": 10,
+      "cjk": 0.0134,
+      "cjkNote": "terminology glossary and translation examples keep Chinese by design"
+    },
+    {
+      "rel": "specialized/travel-planner.md",
+      "status": "rewritten",
+      "zhChars": 2701,
+      "enChars": 9220,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "specialized/zk-steward.md",
+      "status": "rewritten",
+      "zhChars": 5281,
+      "enChars": 13877,
+      "h2": 16,
+      "cjk": 0
+    },
+    {
+      "rel": "supply-chain/supply-chain-garment-factory-planning-engineer.md",
+      "status": "rewritten",
+      "zhChars": 6201,
+      "enChars": 20541,
+      "h2": 10,
+      "cjk": 0
+    },
+    {
+      "rel": "supply-chain/supply-chain-inventory-forecaster.md",
+      "status": "rewritten",
+      "zhChars": 5332,
+      "enChars": 16291,
+      "h2": 18,
+      "cjk": 0
+    },
+    {
+      "rel": "supply-chain/supply-chain-route-optimizer.md",
+      "status": "rewritten",
+      "zhChars": 5351,
+      "enChars": 17478,
+      "h2": 17,
+      "cjk": 0.0002
+    },
+    {
+      "rel": "supply-chain/supply-chain-vendor-evaluator.md",
+      "status": "rewritten",
+      "zhChars": 5282,
+      "enChars": 17389,
+      "h2": 19,
+      "cjk": 0
+    },
+    {
+      "rel": "support/support-analytics-reporter.md",
+      "status": "rewritten",
+      "zhChars": 9336,
+      "enChars": 17791,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "support/support-executive-summary-generator.md",
+      "status": "rewritten",
+      "zhChars": 3613,
+      "enChars": 10285,
+      "h2": 21,
+      "cjk": 0
+    },
+    {
+      "rel": "support/support-finance-tracker.md",
+      "status": "rewritten",
+      "zhChars": 11203,
+      "enChars": 20920,
+      "h2": 15,
+      "cjk": 0
+    },
+    {
+      "rel": "support/support-infrastructure-maintainer.md",
+      "status": "rewritten",
+      "zhChars": 13492,
+      "enChars": 24174,
+      "h2": 15,
+      "cjk": 0
+    },
+    {
+      "rel": "support/support-legal-compliance-checker.md",
+      "status": "rewritten",
+      "zhChars": 15524,
+      "enChars": 29968,
+      "h2": 16,
+      "cjk": 0
+    },
+    {
+      "rel": "support/support-recruitment-specialist.md",
+      "status": "rewritten",
+      "zhChars": 12481,
+      "enChars": 31549,
+      "h2": 25,
+      "cjk": 0
+    },
+    {
+      "rel": "support/support-support-responder.md",
+      "status": "rewritten",
+      "zhChars": 15473,
+      "enChars": 26738,
+      "h2": 15,
+      "cjk": 0
+    },
+    {
+      "rel": "testing/testing-accessibility-auditor.md",
+      "status": "rewritten",
+      "zhChars": 6322,
+      "enChars": 15930,
+      "h2": 24,
+      "cjk": 0
+    },
+    {
+      "rel": "testing/testing-api-tester.md",
+      "status": "rewritten",
+      "zhChars": 4716,
+      "enChars": 11135,
+      "h2": 13,
+      "cjk": 0
+    },
+    {
+      "rel": "testing/testing-embedded-qa-engineer.md",
+      "status": "rewritten",
+      "zhChars": 6225,
+      "enChars": 11760,
+      "h2": 9,
+      "cjk": 0
+    },
+    {
+      "rel": "testing/testing-evidence-collector.md",
+      "status": "rewritten",
+      "zhChars": 2775,
+      "enChars": 7802,
+      "h2": 12,
+      "cjk": 0
+    },
+    {
+      "rel": "testing/testing-performance-benchmarker.md",
+      "status": "rewritten",
+      "zhChars": 3878,
+      "enChars": 8964,
+      "h2": 11,
+      "cjk": 0
+    },
+    {
+      "rel": "testing/testing-reality-checker.md",
+      "status": "rewritten",
+      "zhChars": 1795,
+      "enChars": 5692,
+      "h2": 8,
+      "cjk": 0
+    },
+    {
+      "rel": "testing/testing-test-automation-engineer.md",
+      "status": "rewritten",
+      "zhChars": 1521,
+      "enChars": 4005,
+      "h2": 6,
+      "cjk": 0
+    },
+    {
+      "rel": "testing/testing-test-results-analyzer.md",
+      "status": "rewritten",
+      "zhChars": 5680,
+      "enChars": 13186,
+      "h2": 15,
+      "cjk": 0
+    },
+    {
+      "rel": "testing/testing-tool-evaluator.md",
+      "status": "rewritten",
+      "zhChars": 5595,
+      "enChars": 14513,
+      "h2": 14,
+      "cjk": 0
+    },
+    {
+      "rel": "testing/testing-workflow-optimizer.md",
+      "status": "rewritten",
+      "zhChars": 6106,
+      "enChars": 16448,
+      "h2": 14,
+      "cjk": 0
+    }
+  ]
+}

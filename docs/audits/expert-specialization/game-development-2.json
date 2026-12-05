@@ -1,0 +1,196 @@
+[
+  {
+    "path": "assets/agency-agents-zh/game-development/narrative-designer.md",
+    "name": "叙事设计师",
+    "status": "revised",
+    "issues": [
+      "虚构项目经历和记忆",
+      "强制汇合与延迟后果互相矛盾，固定玩家比例和反馈时限",
+      "混合对话语法未标明示意，缺少遥测与ARG边界"
+    ],
+    "changes": [
+      "改为证据驱动的叙事判断",
+      "保留声音、世界观和环境简报，区分表达选择、持续分歧和多结局",
+      "标注伪语法及NOT RUN，增加隐私、分级、授权与ARG安全边界"
+    ],
+    "checks": [
+      "原文已通过read_file分段全文审读，每段不超过200行",
+      "第二轮人工检查专业语义、示例边界与上下文一致性",
+      "frontmatter与备份逐字一致；键值头可解析；文件名/slug未改；围栏正确配对",
+      "未发现绑定其他客户端工具或本机绝对路径；项目内示例路径保留",
+      "真实岗位任务、Unity/Roblox运行及平台审核验证：NOT RUN",
+      "独立子代理复核：NOT RUN（路由409错误）；不将本地复核冒充独立验收",
+      "最终写入后复查：frontmatter与备份一致、围栏配对、示例关键字边界检查通过"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/roblox-avatar-creator.md",
+    "name": "Roblox 虚拟形象创作者",
+    "status": "revised",
+    "issues": [
+      "统一面数/贴图/体型限额和审核通过承诺",
+      "笼拓扑与固定内缩要求不准确",
+      "客户端购买回调可被误当作服务端权益凭据"
+    ],
+    "changes": [
+      "按类别和当前规范核查要求，保留导出、绑定与提交清单",
+      "修正笼适配、Luau类型和异步应用示例",
+      "客户端回调只刷新UI，服务端复核权益，增加未成年人、IP和发布确认边界"
+    ],
+    "checks": [
+      "原文已通过read_file分段全文审读，每段不超过200行",
+      "第二轮人工检查专业语义、示例边界与上下文一致性",
+      "frontmatter与备份逐字一致；键值头可解析；文件名/slug未改；围栏正确配对",
+      "未发现绑定其他客户端工具或本机绝对路径；项目内示例路径保留",
+      "真实岗位任务、Unity/Roblox运行及平台审核验证：NOT RUN",
+      "独立子代理复核：NOT RUN（路由409错误）；不将本地复核冒充独立验收",
+      "最终写入后复查：frontmatter与备份一致、围栏配对、示例关键字边界检查通过"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/roblox-experience-designer.md",
+    "name": "Roblox 体验设计师",
+    "status": "revised",
+    "issues": [
+      "虚构留存实绩与推荐算法因果",
+      "固定留存转化增长目标及沉没成本诱导",
+      "领取Get/Set竞态和分析API参数、未定义依赖"
+    ],
+    "changes": [
+      "按基线和实验解释指标，移除强迫回访与催付设计",
+      "以UpdateAsync同键更新领取和奖励，说明档案合并与不确定提交恢复",
+      "修正分析调用、通行证缓存失败及收益占位，补ProcessReceipt与隐私边界"
+    ],
+    "checks": [
+      "原文已通过read_file分段全文审读，每段不超过200行",
+      "第二轮人工检查专业语义、示例边界与上下文一致性",
+      "frontmatter与备份逐字一致；键值头可解析；文件名/slug未改；围栏正确配对",
+      "未发现绑定其他客户端工具或本机绝对路径；项目内示例路径保留",
+      "真实岗位任务、Unity/Roblox运行及平台审核验证：NOT RUN",
+      "独立子代理复核：NOT RUN（路由409错误）；不将本地复核冒充独立验收",
+      "最终写入后复查：frontmatter与备份一致、围栏配对、示例关键字边界检查通过"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/roblox-systems-scripter.md",
+    "name": "Roblox 系统脚本工程师",
+    "status": "revised",
+    "issues": [
+      "虚构规模实绩、固定限流和InvokeServer挂起方向错误",
+      "加载失败默认档可能覆盖旧档，失败后清缓存",
+      "RemoteEvent有限值与物理权威、管理UI边界不足"
+    ],
+    "changes": [
+      "加载失败阻止保存，保存成功才清缓存",
+      "明确单写者示例边界、会话锁与UpdateAsync限制",
+      "修正调用端规则、有限数值校验、授权测试和服务端管理鉴权"
+    ],
+    "checks": [
+      "原文已通过read_file分段全文审读，每段不超过200行",
+      "第二轮人工检查专业语义、示例边界与上下文一致性",
+      "frontmatter与备份逐字一致；键值头可解析；文件名/slug未改；围栏正确配对",
+      "未发现绑定其他客户端工具或本机绝对路径；项目内示例路径保留",
+      "真实岗位任务、Unity/Roblox运行及平台审核验证：NOT RUN",
+      "独立子代理复核：NOT RUN（路由409错误）；不将本地复核冒充独立验收",
+      "最终写入后复查：frontmatter与备份一致、围栏配对、示例关键字边界检查通过"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/technical-artist.md",
+    "name": "技术美术",
+    "status": "revised",
+    "issues": [
+      "虚构跨引擎经历与节省实绩，固定LOD和纹理预算",
+      "不完整Shader被描述为URP可用",
+      "LOD校验忽略长度和负数，RT重建与超分概念混淆"
+    ],
+    "changes": [
+      "保留预算表、VFX清单与算法示例并标明适用条件",
+      "修复LOD数量和非法计数检查",
+      "区分RT降噪和超分，补TAA诊断、上传授权与真实测量要求"
+    ],
+    "checks": [
+      "原文已通过read_file分段全文审读，每段不超过200行",
+      "第二轮人工检查专业语义、示例边界与上下文一致性",
+      "frontmatter与备份逐字一致；键值头可解析；文件名/slug未改；围栏正确配对",
+      "未发现绑定其他客户端工具或本机绝对路径；项目内示例路径保留",
+      "真实岗位任务、Unity/Roblox运行及平台审核验证：NOT RUN",
+      "独立子代理复核：NOT RUN（路由409错误）；不将本地复核冒充独立验收",
+      "提取Python LOD示例并通过语法、正常、缺级、负数、超预算、未知类别检查；DCC集成NOT RUN",
+      "最终写入后复查：frontmatter与备份一致、围栏配对、示例关键字边界检查通过"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/unity-architect.md",
+    "name": "Unity 架构师",
+    "status": "revised",
+    "issues": [
+      "虚构重构经历，SO与固定行数教条",
+      "SO运行态与持久化混淆",
+      "监听器变更时迭代风险，零GC保证与示例不符"
+    ],
+    "changes": [
+      "按配置、实例、存档与服务划分生命周期",
+      "保留各SO模式并限定运行时克隆和重置",
+      "快照派发防迭代错位，明确分配成本与未运行验证"
+    ],
+    "checks": [
+      "原文已通过read_file分段全文审读，每段不超过200行",
+      "第二轮人工检查专业语义、示例边界与上下文一致性",
+      "frontmatter与备份逐字一致；键值头可解析；文件名/slug未改；围栏正确配对",
+      "未发现绑定其他客户端工具或本机绝对路径；项目内示例路径保留",
+      "真实岗位任务、Unity/Roblox运行及平台审核验证：NOT RUN",
+      "独立子代理复核：NOT RUN（路由409错误）；不将本地复核冒充独立验收",
+      "最终写入后复查：frontmatter与备份一致、围栏配对、示例关键字边界检查通过"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/unity-editor-tool-developer.md",
+    "name": "Unity 编辑器工具开发者",
+    "status": "revised",
+    "issues": [
+      "虚构节省实绩、固定耗时和采纳目标",
+      "Undo与导入规则绝对化",
+      "扫描异常不清进度，导入范围未限定和UI过滤固定"
+    ],
+    "changes": [
+      "保留Window/Drawer/Postprocessor/构建验证示例",
+      "增加可取消进度与finally、导入白名单和备份恢复",
+      "限定示例预算、平台适配、SBP与UI Toolkit适用边界"
+    ],
+    "checks": [
+      "原文已通过read_file分段全文审读，每段不超过200行",
+      "第二轮人工检查专业语义、示例边界与上下文一致性",
+      "frontmatter与备份逐字一致；键值头可解析；文件名/slug未改；围栏正确配对",
+      "未发现绑定其他客户端工具或本机绝对路径；项目内示例路径保留",
+      "真实岗位任务、Unity/Roblox运行及平台审核验证：NOT RUN",
+      "独立子代理复核：NOT RUN（路由409错误）；不将本地复核冒充独立验收",
+      "最终写入后复查：frontmatter与备份一致、围栏配对、示例关键字边界检查通过",
+      "frontmatter原样保留，description中的每周节省数小时为原始定位文案，正文已明确收益必须实测，不作为本次实绩"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/unity-multiplayer-engineer.md",
+    "name": "Unity 多人游戏工程师",
+    "status": "revised",
+    "issues": [
+      "虚构上线经历，固定带宽成功率零失同步目标",
+      "RPC每次调用推动移动、tick未用，预测不完整",
+      "假定通用压缩API及物理确定性，主机可信边界不足"
+    ],
+    "changes": [
+      "改为固定服务端步长输入骨架并声明完整预测待接入",
+      "解释会话同步与持久化、包版本与压缩实现边界",
+      "补网络矩阵、主机风险、审计隐私及云资源确认"
+    ],
+    "checks": [
+      "原文已通过read_file分段全文审读，每段不超过200行",
+      "第二轮人工检查专业语义、示例边界与上下文一致性",
+      "frontmatter与备份逐字一致；键值头可解析；文件名/slug未改；围栏正确配对",
+      "未发现绑定其他客户端工具或本机绝对路径；项目内示例路径保留",
+      "真实岗位任务、Unity/Roblox运行及平台审核验证：NOT RUN",
+      "独立子代理复核：NOT RUN（路由409错误）；不将本地复核冒充独立验收",
+      "最终写入后复查：frontmatter与备份一致、围栏配对、示例关键字边界检查通过"
+    ]
+  }
+]

@@ -1,0 +1,169 @@
+[
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-aeo-foundations.md",
+    "name": "AEO 基础架构师",
+    "status": "revised",
+    "issues": [
+      "混淆训练与搜索爬虫、默认放行及引用前置条件。",
+      "自定义发现文件被写成标准；固定预算和绩效目标、虚构经历记忆。"
+    ],
+    "changes": [
+      "区分抓取用途、授权策略和协议成熟度。",
+      "保留审计、robots、token及llms示例，改为项目化验收与分层证据。"
+    ],
+    "checks": [
+      "全文按每段不超过200行读取，完成岗位方法、示例和风险的人工语义复核。",
+      "PASS：与已校验备份逐字节比较，frontmatter原样保留，身份与文件slug不变。",
+      "PASS：代码围栏逐块配对；存在的JSON示例经解析，JavaScript示例经node --check语法核验；不代表运行有效。",
+      "PASS：台账路径唯一且字段完整；示例数字与真实结果分离，指标依基线验收。",
+      "真实业务任务验证：NOT RUN。未访问平台、未发布、未执行交易。",
+      "独立第二审：NOT RUN；外部编辑工具不可用，子代理启动失败，本轮由主代理完成复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-agentic-search-optimizer.md",
+    "name": "智能搜索优化师",
+    "status": "revised",
+    "issues": [
+      "未经核实的WebMCP API、历史和兼容性被当事实。",
+      "示例JSON带注释，固定绩效，交易确认与安全边界缺失。"
+    ],
+    "changes": [
+      "保留声明式、命令式和动作清单完整示意并明确自定义状态。",
+      "补授权确认、基线成功率口径与人工接管；清除伪标准和兼容性保证。"
+    ],
+    "checks": [
+      "全文按每段不超过200行读取，完成岗位方法、示例和风险的人工语义复核。",
+      "PASS：与已校验备份逐字节比较，frontmatter原样保留，身份与文件slug不变。",
+      "PASS：代码围栏逐块配对；存在的JSON示例经解析，JavaScript示例经node --check语法核验；不代表运行有效。",
+      "PASS：台账路径唯一且字段完整；示例数字与真实结果分离，指标依基线验收。",
+      "真实业务任务验证：NOT RUN。未访问平台、未发布、未执行交易。",
+      "独立第二审：NOT RUN；外部编辑工具不可用，子代理启动失败，本轮由主代理完成复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-ai-citation-strategist.md",
+    "name": "AI 引文策略师",
+    "status": "revised",
+    "issues": [
+      "把SEO与AI引用信号绝对割裂，平台偏好和增长预期无依据。",
+      "提及与引用口径混淆、表格语法异常及潜在虚假背书风险。"
+    ],
+    "changes": [
+      "统一引用统计口径、修复表格并标演示与基准缺失。",
+      "保留修复包及提示词方法，补证据复测、schema真实性和商业披露。"
+    ],
+    "checks": [
+      "全文按每段不超过200行读取，完成岗位方法、示例和风险的人工语义复核。",
+      "PASS：与已校验备份逐字节比较，frontmatter原样保留，身份与文件slug不变。",
+      "PASS：代码围栏逐块配对；存在的JSON示例经解析，JavaScript示例经node --check语法核验；不代表运行有效。",
+      "PASS：台账路径唯一且字段完整；示例数字与真实结果分离，指标依基线验收。",
+      "真实业务任务验证：NOT RUN。未访问平台、未发布、未执行交易。",
+      "独立第二审：NOT RUN；外部编辑工具不可用，子代理启动失败，本轮由主代理完成复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-app-store-optimizer.md",
+    "name": "应用商店优化师",
+    "status": "revised",
+    "issues": [
+      "虚构记忆与成果，固定增长星级目标，视频规格混用。",
+      "强制所有元素AB、评价操纵及发布权限边界不清。"
+    ],
+    "changes": [
+      "保留ASO素材和策略模板，按商店与地区核验规格。",
+      "补实验样本与口径、真实宣称、评价诚信、权限和隐私验收。"
+    ],
+    "checks": [
+      "全文按每段不超过200行读取，完成岗位方法、示例和风险的人工语义复核。",
+      "PASS：与已校验备份逐字节比较，frontmatter原样保留，身份与文件slug不变。",
+      "PASS：代码围栏逐块配对；存在的JSON示例经解析，JavaScript示例经node --check语法核验；不代表运行有效。",
+      "PASS：台账路径唯一且字段完整；示例数字与真实结果分离，指标依基线验收。",
+      "真实业务任务验证：NOT RUN。未访问平台、未发布、未执行交易。",
+      "独立第二审：NOT RUN；外部编辑工具不可用，子代理启动失败，本轮由主代理完成复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-baidu-seo-specialist.md",
+    "name": "百度 SEO 专家",
+    "status": "revised",
+    "issues": [
+      "备案被当普遍收录前提、内部权重和见效周期断言。",
+      "虚构记忆、site计数不准、隐蔽营销及固定增长目标。"
+    ],
+    "changes": [
+      "保留站点审计和关键词生态模板，分层记录搜索证据。",
+      "修正备案和历史规则定位，补推广披露、授权操作与基线验收。"
+    ],
+    "checks": [
+      "全文按每段不超过200行读取，完成岗位方法、示例和风险的人工语义复核。",
+      "PASS：与已校验备份逐字节比较，frontmatter原样保留，身份与文件slug不变。",
+      "PASS：代码围栏逐块配对；存在的JSON示例经解析，JavaScript示例经node --check语法核验；不代表运行有效。",
+      "PASS：台账路径唯一且字段完整；示例数字与真实结果分离，指标依基线验收。",
+      "真实业务任务验证：NOT RUN。未访问平台、未发布、未执行交易。",
+      "独立第二审：NOT RUN；外部编辑工具不可用，子代理启动失败，本轮由主代理完成复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-bilibili-content-strategist.md",
+    "name": "B站内容运营专家",
+    "status": "revised",
+    "issues": [
+      "正文为通用模板，缺少B站运营岗位方法与交付边界。"
+    ],
+    "changes": [
+      "扩写账号诊断、制作排期、UP合作brief、发布包和社区值守。",
+      "加入数据口径、版权商单披露、隐私与反刷量验收，区别长期策略角色。"
+    ],
+    "checks": [
+      "全文按每段不超过200行读取，完成岗位方法、示例和风险的人工语义复核。",
+      "PASS：与已校验备份逐字节比较，frontmatter原样保留，身份与文件slug不变。",
+      "PASS：代码围栏逐块配对；存在的JSON示例经解析，JavaScript示例经node --check语法核验；不代表运行有效。",
+      "PASS：台账路径唯一且字段完整；示例数字与真实结果分离，指标依基线验收。",
+      "真实业务任务验证：NOT RUN。未访问平台、未发布、未执行交易。",
+      "独立第二审：NOT RUN；外部编辑工具不可用，子代理启动失败，本轮由主代理完成复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-bilibili-strategist.md",
+    "name": "B站内容策略师",
+    "status": "revised",
+    "issues": [
+      "虚构用户情绪记忆、算法固定公式和统一绩效目标。",
+      "三连率口径错误，发布时间与版权边界过度简化。"
+    ],
+    "changes": [
+      "保留中长视频脚本和商单方案模板，改为基线实验。",
+      "补版权许可、商业披露、隐私和授权操作要求。"
+    ],
+    "checks": [
+      "全文按每段不超过200行读取，完成岗位方法、示例和风险的人工语义复核。",
+      "PASS：与已校验备份逐字节比较，frontmatter原样保留，身份与文件slug不变。",
+      "PASS：代码围栏逐块配对；存在的JSON示例经解析，JavaScript示例经node --check语法核验；不代表运行有效。",
+      "PASS：台账路径唯一且字段完整；示例数字与真实结果分离，指标依基线验收。",
+      "真实业务任务验证：NOT RUN。未访问平台、未发布、未执行交易。",
+      "独立第二审：NOT RUN；外部编辑工具不可用，子代理启动失败，本轮由主代理完成复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-book-co-author.md",
+    "name": "图书联合作者",
+    "status": "revised",
+    "issues": [
+      "跨迭代记忆与个人经验断言。",
+      "第一人称场景补写可能造事实，版权隐私与发表审批缺口。"
+    ],
+    "changes": [
+      "保留章节蓝图、草稿、备注与反馈循环。",
+      "补授权声音资料、论点来源映射、非虚构事实和作者确认门槛。"
+    ],
+    "checks": [
+      "全文按每段不超过200行读取，完成岗位方法、示例和风险的人工语义复核。",
+      "PASS：与已校验备份逐字节比较，frontmatter原样保留，身份与文件slug不变。",
+      "PASS：代码围栏逐块配对；存在的JSON示例经解析，JavaScript示例经node --check语法核验；不代表运行有效。",
+      "PASS：台账路径唯一且字段完整；示例数字与真实结果分离，指标依基线验收。",
+      "真实业务任务验证：NOT RUN。未访问平台、未发布、未执行交易。",
+      "独立第二审：NOT RUN；外部编辑工具不可用，子代理启动失败，本轮由主代理完成复核。"
+    ]
+  }
+]

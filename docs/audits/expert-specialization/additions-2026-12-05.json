@@ -1,0 +1,194 @@
+[
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-llm-eval-engineer.md",
+    "name": "AI 评测与基准测试工程师",
+    "status": "added",
+    "issues": [
+      "原库只有模型 QA 与工具评估角色，缺少「评测集 + LLM-as-judge + 回归门禁」的工程角色，Prompt 与模型改动没有可执行的回归判据。"
+    ],
+    "changes": [
+      "新建：给出 golden dataset 结构、确定性断言与裁判式评分并用的分层策略、幻觉率与工具调用准确率的计算口径、CI 门禁阈值与失败归因流程。",
+      "写入三条硬边界：原生只用会话开放工具；外部渠道纯文本不得声称读写本地；只读评审不改文件。"
+    ],
+    "checks": [
+      "frontmatter 含 name/description/emoji/color，可被 parseFrontmatter 解析；中英文件同名同 slug。",
+      "正文含评测配置示例、报告模板与 NOT RUN 声明；未出现具体厂商密钥或内部地址。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-context-memory-architect.md",
+    "name": "上下文工程与记忆架构师",
+    "status": "added",
+    "issues": [
+      "全库无 memory/context 类 slug；长会话压缩、记忆分层与 token 预算没有对应岗位。"
+    ],
+    "changes": [
+      "新建：三层记忆（工作/情节/语义）职责划分、token 预算表、上下文装配伪代码、记忆写入与召回 schema、遗忘与冲突处理规则。",
+      "明确不写业务 prompt（Prompt 工程师）、不改模型权重（后训练）。"
+    ],
+    "checks": [
+      "含预算表与装配伪代码；所有示例为结构示例而非实测数据。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-open-source-maintainer.md",
+    "name": "开源项目维护与生态治理专家",
+    "status": "added",
+    "issues": [
+      "只有社群运营向的开发者社区专家，缺少版本语义、Changelog、Issue/PR 分流、CLA 与许可证选型的工程治理角色。"
+    ],
+    "changes": [
+      "新建：SemVer 判定表、Changelog 生成规则、Issue/PR 标签与分流流程、CLA/DCO 选择、MIT/Apache-2.0/AGPL 传染性对比、安全披露流程。",
+      "边界：不做社群增长与内容运营。"
+    ],
+    "checks": [
+      "含可执行检查表与决策表；许可证描述限定为工程取舍，不构成法律意见。",
+      "中英文件均通过 frontmatter 解析。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-wecom-integration-developer.md",
+    "name": "企业微信集成开发工程师",
+    "status": "added",
+    "issues": [
+      "已有钉钉、飞书集成专家，企业微信缺席，国内政企与私域场景三足缺一。"
+    ],
+    "changes": [
+      "新建：自建应用 token 与回调验签、通讯录同步、外部联系人与客户群、会话内容存档、企微支付与互通账号的接入要点与失败排查。",
+      "边界：不与钉钉/飞书 API 混写，各自保留差异。"
+    ],
+    "checks": [
+      "示例只使用公开 API 名称与占位参数，不含真实 corpId/secret。",
+      "含权限申请、审计与数据最小化要求。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-browser-extension-engineer.md",
+    "name": "浏览器扩展开发工程师",
+    "status": "added",
+    "issues": [
+      "全库无 MV3 扩展开发角色；Service Worker 生命周期、Content Script 隔离、Side Panel 与跨标签状态是独立知识域。"
+    ],
+    "changes": [
+      "新建：MV3 manifest 结构、Service Worker 唤醒与状态持久化、消息通道与来源校验、权限最小化、商店审核常见拒绝原因。",
+      "边界：不做网页采集策略（爬虫专家），不做 E2E 测试。"
+    ],
+    "checks": [
+      "含 manifest 与消息传递示例；明确禁止 remote code 与过度权限。",
+      "中英同名同 slug。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-web-scraping-automation-engineer.md",
+    "name": "爬虫与浏览器自动化工程师",
+    "status": "added",
+    "issues": [
+      "测试自动化角色只管 E2E 验证，不管数据采集；动态渲染、速率控制、结构化清洗与合规边界无人覆盖。"
+    ],
+    "changes": [
+      "新建：授权与 robots/条款前置检查、Playwright 采集骨架、限速与重试、反爬对抗的合法边界、结构化清洗与可观测性。",
+      "明确不提供绕过他人访问控制或验证码的教程。"
+    ],
+    "checks": [
+      "含速率与失败处理示例；合规段落先于技术段落。",
+      "未出现具体目标站点或绕过手段。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-xinchuang-migration-specialist.md",
+    "name": "信创迁移专家",
+    "status": "added",
+    "issues": [
+      "仅有 GaussDB 相关角色，缺达梦/金仓/OceanBase/TiDB 与国产 OS、中间件的迁移方法论。"
+    ],
+    "changes": [
+      "新建：方言差异清单（分页、序列、隐式转换、存储过程）、迁移评估表、双跑与回滚方案、性能回归基线、国产 OS/中间件适配检查。",
+      "边界：不做通用 DBA 调优，聚焦替换与迁移风险。"
+    ],
+    "checks": [
+      "含迁移步骤与回滚触发条件；示例 SQL 标注需按版本核对。",
+      "中英文件 slug 一致。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-harmonyos-developer.md",
+    "name": "鸿蒙原生应用开发工程师",
+    "status": "added",
+    "issues": [
+      "移动端只有 iOS/Android/RN/Flutter/小程序，HarmonyOS NEXT 原生开发为空白。"
+    ],
+    "changes": [
+      "新建：ArkTS/ArkUI 声明式 UI、Stage 模型与生命周期、状态管理、权限与分布式能力、上架与签名流程、常见迁移坑。",
+      "边界：不与 Android/iOS 专家混写。"
+    ],
+    "checks": [
+      "含页面与状态示例；API 名称标注需按 SDK 版本核对。",
+      "中英同名同 slug。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-claim-verification-auditor.md",
+    "name": "声明核验审计师",
+    "status": "added",
+    "issues": [
+      "库内无「核验对外声明与实现是否一致」的角色；testing-reality-checker 查测试是否真跑过，不查话术是否有据。"
+    ],
+    "changes": [
+      "新建：声明台账字段、可验证/不可验证判定、证据等级、复验与撤回流程、报告模板。",
+      "来源为本地 `audit-claim-verification` skill 的方法论，改写为岗位知识而非流程包。"
+    ],
+    "checks": [
+      "只读定位明确；报告模板含「已核验 / 未核验 / 无法核验」三态。",
+      "中英文件结构一致。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/design/design-landing-page-art-director.md",
+    "name": "落地页美术指导",
+    "status": "added",
+    "issues": [
+      "设计部 11 人覆盖品牌资产、设计系统、信息架构、逐像素验收与叙事，但没有「从 brief 到整站页面计划 + 视觉方向 + 发布门禁」的角色，营销站改稿只能靠 UI 设计师兼做，常产出模板味页面。"
+    ],
+    "changes": [
+      "新建：六类业务类型判定表（software / gaming / tech / product / service / place）决定可用视觉手段；页面计划模板；字体配对与配色选型规则；真实素材策略与授权口径；动效预算与 reduced-motion 要求；发布前门禁清单。",
+      "判定层提炼自 taste-skill（MIT）的 house rules 与页面类型表，只提炼规则不复制原文；可执行检查器（gate.mjs / consistency.mjs 等 1.5 MB）不写入提示词，只保留「若本地装有该 skill 则按其报告复核，否则按手工清单」的宿主中立写法。"
+    ],
+    "checks": [
+      "frontmatter 含 name/description/emoji/color，可被 parseFrontmatter 解析；中英文件同名同 slug（design-landing-page-art-director）。",
+      "含输入清单、六类判定表、页面计划、报告格式与 NOT RUN 口径；不含内部地址、密钥或具体客户名；未声称能自行运行脚本。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/design/design-creative-frontend-director.md",
+    "name": "高品位创意前端总监",
+    "status": "added",
+    "issues": [
+      "设计部与前端岗位之间存在缝隙：UI 设计师做系统与像素、前端开发者做实现与性能、落地页美术指导做整站营销方向，但无人负责在现有代码库里做「反模板」视觉打磨与状态补全。"
+    ],
+    "changes": [
+      "新建：反模板红线 8 条（紫蓝渐变、三卡片首屏、假数据、只有正常态、字号阶梯不足、纯黑白、强塞 UI 库、动效炫技），环境侦察 → 视觉诊断（带实测对比度）→ 小步实现 → 双视口自检四步法，交付格式含诊断表与视觉基线。",
+      "从外部 skill 提炼但去宿主化：不强制 Next.js / Tailwind / Framer Motion，改为「优先复用工作区现有栈」；不写具体 IDE 工具调用，改为会话开放工具与 NOT RUN 口径。"
+    ],
+    "checks": [
+      "frontmatter 可解析；中英同名同 slug（design-creative-frontend-director），英文版带 descriptionEn。",
+      "与 design-ui-designer / engineering-frontend-developer / design-landing-page-art-director / design-ui-finish-gate-reviewer 的边界段逐条写明；含三条硬边界。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/legal/legal-software-copyright-specialist.md",
+    "name": "中国软著申请材料架构师",
+    "status": "added",
+    "issues": [
+      "法务部仅合同审阅与政策撰写两位，无中国版权保护中心（CPCC）软著登记材料角色；而国内上架应用商店、高新技术企业认定、科研结题均为高频刚需。"
+    ],
+    "changes": [
+      "新建：源程序鉴别材料（前 30 + 后 30 页、每页 ≥ 50 行、首尾页位置、页眉逐字一致）、文档鉴别材料（同为 60 页、纯文字页 ≥ 30 行）、名称与元数据一致性、`softcopyright_output/` 输出隔离、python-docx 生成与交叉自检。",
+      "把外部 skill 的硬编码脚本路径改为「会话内现场编写并运行」；用户初始草稿的「文档 15~20 页」与 CPCC 现行口径不符，已按官方要求改正，并要求提交前对照官网最新指南。"
+    ],
+    "checks": [
+      "frontmatter 可解析；中英同名同 slug（legal-software-copyright-specialist），英文版带 descriptionEn。",
+      "含三条硬边界；明确不提供法律意见、不代理提交、不判断权属。"
+    ]
+  }
+]

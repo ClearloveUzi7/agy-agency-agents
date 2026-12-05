@@ -1,0 +1,18 @@
+agy-agency-agents
+Copyright 2026 agy-agency-agents contributors
+
+This product includes software and expert agent assets inspired by and derived from:
+- MichengAI/dsh-agency-agents (https://github.com/MichengAI/dsh-agency-agents)
+  Licensed under the Apache License, Version 2.0.
+
+The bundled agent persona snapshots under assets/agency-agents/ and
+assets/agency-agents-zh/ originate from:
+- msitarzewski/agency-agents (https://github.com/msitarzewski/agency-agents)
+  Licensed under the MIT License (see assets/agency-agents/LICENSE and
+  assets/agency-agents-zh/LICENSE).
+
+Design and front-end quality rules in design-landing-page-art-director and
+design-creative-frontend-director were distilled from:
+- Leonxlnx/taste-skill (https://github.com/Leonxlnx/taste-skill)
+  Licensed under the MIT License. Rules were rewritten as expert guidance; no
+  source text or code was copied.

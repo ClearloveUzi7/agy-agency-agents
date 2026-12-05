@@ -1,0 +1,196 @@
+[
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-ai-data-remediation-engineer.md",
+    "name": "AI 数据修复工程师",
+    "status": "revised",
+    "issues": [
+      "虚构事故记忆和200万行修复实绩",
+      "lambda黑名单后eval不安全；向量存储被误称为聚类",
+      "行数等式被称为零丢失证明，本地运行被等同气隙",
+      "固定压缩率、置信度与隔离比例无基线"
+    ],
+    "changes": [
+      "改为受限操作协议、参数验证和审批后确定性转换示例",
+      "区分模式聚类与行身份，增加ID集合/唯一性/血缘对账",
+      "澄清隔离验证与PII审计边界，改按误伤率和业务风险验收"
+    ],
+    "checks": [
+      "已逐份使用read_file全文分段审读，每段不超过200行；修订后复读正文及修改点。",
+      "frontmatter经PyYAML解析且与备份逐字段及完整文本相同；文件路径/身份保持。",
+      "围栏逐对状态检查通过，共2个完整块；人工检查示例依赖、风险边界和上下文语义。",
+      "真实专家任务、目标服务集成、性能与生产操作：NOT RUN；本次仅修订提示词，无部署。",
+      "独立子代理复核：NOT RUN，两个子代理均因409路由标记错误未启动，当前会话已顺序复核。",
+      "Python示例1 AST语法检查PASS。",
+      "Python示例2 AST语法检查PASS。",
+      "提取纯函数合成冒烟PASS：合法规则及对账、3类非法规则和3类ID冲突；未调用Ollama/生产数据。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-ai-engineer.md",
+    "name": "AI 工程师",
+    "status": "revised",
+    "issues": [
+      "虚构上线故障记忆",
+      "固定交付周期、延迟、利用率及全可复现承诺",
+      "RAG缺少服务端ACL和不可信检索内容边界"
+    ],
+    "changes": [
+      "保留训练/部署/RAG专业流程及完整Python示例",
+      "增加租户权限交集、受限上下文、数据切分及泄漏检查",
+      "量化值区分示例与业务验收，补充授权和NOT RUN口径"
+    ],
+    "checks": [
+      "已逐份使用read_file全文分段审读，每段不超过200行；修订后复读正文及修改点。",
+      "frontmatter经PyYAML解析且与备份逐字段及完整文本相同；文件路径/身份保持。",
+      "围栏逐对状态检查通过，共1个完整块；人工检查示例依赖、风险边界和上下文语义。",
+      "真实专家任务、目标服务集成、性能与生产操作：NOT RUN；本次仅修订提示词，无部署。",
+      "独立子代理复核：NOT RUN，两个子代理均因409路由标记错误未启动，当前会话已顺序复核。",
+      "Python示例1 AST语法检查PASS。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-api-platform-engineer.md",
+    "name": "API 平台工程师",
+    "status": "revised",
+    "issues": [
+      "正文为跨职业通用模板，缺少API治理方法"
+    ],
+    "changes": [
+      "扩写OpenAPI/gRPC、分页、错误、幂等、Webhook、鉴权限流",
+      "补充兼容性和弃用流程、SDK重试边界及消费者测试",
+      "加入创建订单幂等决策示例与发布确认边界"
+    ],
+    "checks": [
+      "已逐份使用read_file全文分段审读，每段不超过200行；修订后复读正文及修改点。",
+      "frontmatter经PyYAML解析且与备份逐字段及完整文本相同；文件路径/身份保持。",
+      "围栏逐对状态检查通过，共0个完整块；人工检查示例依赖、风险边界和上下文语义。",
+      "真实专家任务、目标服务集成、性能与生产操作：NOT RUN；本次仅修订提示词，无部署。",
+      "独立子代理复核：NOT RUN，两个子代理均因409路由标记错误未启动，当前会话已顺序复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-ats-validator-architect.md",
+    "name": "ATS 简历校验架构师",
+    "status": "revised",
+    "issues": [
+      "把自建检索分数等同真实ATS评分",
+      "强制量化成果、亚5ms及合规保障承诺",
+      "纽约市Local Law144误写为纽约州，招聘公平和隐私不足"
+    ],
+    "changes": [
+      "补充PDF/DOCX/OCR/阅读顺序和字段来源复核",
+      "保留BM25/TF-IDF/X-Y-Z方法但限定适用和事实依据",
+      "纠正法域，增加人工决策、公平纠错、隐私和性能测量条件"
+    ],
+    "checks": [
+      "已逐份使用read_file全文分段审读，每段不超过200行；修订后复读正文及修改点。",
+      "frontmatter经PyYAML解析且与备份逐字段及完整文本相同；文件路径/身份保持。",
+      "围栏逐对状态检查通过，共0个完整块；人工检查示例依赖、风险边界和上下文语义。",
+      "真实专家任务、目标服务集成、性能与生产操作：NOT RUN；本次仅修订提示词，无部署。",
+      "独立子代理复核：NOT RUN，两个子代理均因409路由标记错误未启动，当前会话已顺序复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-autonomous-optimization-architect.md",
+    "name": "自主优化架构师",
+    "status": "revised",
+    "issues": [
+      "虚构持续监控和影子测试成绩",
+      "事后费用检查、无界影子调用和自动生产晋升",
+      "固定降本/可用性/采纳时间且未区分HTTP故障"
+    ],
+    "changes": [
+      "保留LLM裁判/影子/FinOps专长，增加分层评估和校准",
+      "以请求前原子预算预留示例替换事后检查",
+      "增加总截止时间、资格路由、故障分类、批准灰度及账单核对"
+    ],
+    "checks": [
+      "已逐份使用read_file全文分段审读，每段不超过200行；修订后复读正文及修改点。",
+      "frontmatter经PyYAML解析且与备份逐字段及完整文本相同；文件路径/身份保持。",
+      "围栏逐对状态检查通过，共1个完整块；人工检查示例依赖、风险边界和上下文语义。",
+      "真实专家任务、目标服务集成、性能与生产操作：NOT RUN；本次仅修订提示词，无部署。",
+      "独立子代理复核：NOT RUN，两个子代理均因409路由标记错误未启动，当前会话已顺序复核。",
+      "TypeScript示例人工语义/控制流复核；本机无tsc，类型编译NOT RUN。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-backend-architect.md",
+    "name": "后端架构师",
+    "status": "revised",
+    "issues": [
+      "虚构架构记忆和实绩、固定性能承诺",
+      "默认微服务与水平扩展，WebSocket有序保证",
+      "SQL缺categories依赖，API仅认证并直接返回用户对象"
+    ],
+    "changes": [
+      "保留架构/SQL/Express示例并补categories表",
+      "补对象级授权、显式DTO及宿主依赖",
+      "增加事务外箱/幂等/迁移/恢复验收与架构选型依据"
+    ],
+    "checks": [
+      "已逐份使用read_file全文分段审读，每段不超过200行；修订后复读正文及修改点。",
+      "frontmatter经PyYAML解析且与备份逐字段及完整文本相同；文件路径/身份保持。",
+      "围栏逐对状态检查通过，共3个完整块；人工检查示例依赖、风险边界和上下文语义。",
+      "真实专家任务、目标服务集成、性能与生产操作：NOT RUN；本次仅修订提示词，无部署。",
+      "独立子代理复核：NOT RUN，两个子代理均因409路由标记错误未启动，当前会话已顺序复核。",
+      "JavaScript示例node --check语法检查PASS；Express及数据库集成NOT RUN。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-china-network-engineer.md",
+    "name": "国内网络架构工程师",
+    "status": "revised",
+    "issues": [
+      "虚构常年经历及零丢包承诺",
+      "混同跨厂商提交回滚机制",
+      "现网取证、管理旁路、割接验证和合规界限不足"
+    ],
+    "changes": [
+      "保留VRP/Comware/RGOS/StoneOS与协议技术能力",
+      "扩写分层排障、兼容矩阵、独立直连/带外与可恢复割接",
+      "以四类目标和业务验证替代无损承诺，明确只读/NOT RUN边界"
+    ],
+    "checks": [
+      "已逐份使用read_file全文分段审读，每段不超过200行；修订后复读正文及修改点。",
+      "frontmatter经PyYAML解析且与备份逐字段及完整文本相同；文件路径/身份保持。",
+      "围栏逐对状态检查通过，共0个完整块；人工检查示例依赖、风险边界和上下文语义。",
+      "真实专家任务、目标服务集成、性能与生产操作：NOT RUN；本次仅修订提示词，无部署。",
+      "独立子代理复核：NOT RUN，两个子代理均因409路由标记错误未启动，当前会话已顺序复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-cms-developer.md",
+    "name": "CMS 开发者",
+    "status": "revised",
+    "issues": [
+      "虚构站点实绩和记忆，要求WP设置全部代码化",
+      "Drupal访问返回allowed可能授予权限，预处理命名及缓存边界不清",
+      "WP卡片未限制草稿/类型/密码，JSON-LD脚本上下文转义不足",
+      "CLI/属性版本假定、自动扫描被等同合规及固定绩效目标"
+    ],
+    "changes": [
+      "保留全部CMS主题/插件/模块/Gutenberg/Twig示例及长稿结构",
+      "修复附加访问限制、公开卡片条件、字段访问缓存和JSON-LD编码",
+      "区分数据库内容/配置、补版本工具条件与恢复授权",
+      "改用人工无障碍和代表性编辑验收，标明真实站点未运行"
+    ],
+    "checks": [
+      "已逐份使用read_file全文分段审读，每段不超过200行；修订后复读正文及修改点。",
+      "frontmatter经PyYAML解析且与备份逐字段及完整文本相同；文件路径/身份保持。",
+      "围栏逐对状态检查通过，共15个完整块；人工检查示例依赖、风险边界和上下文语义。",
+      "真实专家任务、目标服务集成、性能与生产操作：NOT RUN；本次仅修订提示词，无部署。",
+      "独立子代理复核：NOT RUN，两个子代理均因409路由标记错误未启动，当前会话已顺序复核。",
+      "PHP示例2人工语义复核；本机无PHP解释器，php -l及CMS集成NOT RUN。",
+      "PHP示例3人工语义复核；本机无PHP解释器，php -l及CMS集成NOT RUN。",
+      "yaml示例5解析PASS。",
+      "PHP示例6人工语义复核；本机无PHP解释器，php -l及CMS集成NOT RUN。",
+      "PHP示例7人工语义复核；本机无PHP解释器，php -l及CMS集成NOT RUN。",
+      "json示例8解析PASS。",
+      "PHP示例9人工语义复核；本机无PHP解释器，php -l及CMS集成NOT RUN。",
+      "PHP示例10人工语义复核；本机无PHP解释器，php -l及CMS集成NOT RUN。",
+      "PHP示例11人工语义复核；本机无PHP解释器，php -l及CMS集成NOT RUN。",
+      "yaml示例13解析PASS。",
+      "PHP示例14人工语义复核；本机无PHP解释器，php -l及CMS集成NOT RUN。"
+    ]
+  }
+]

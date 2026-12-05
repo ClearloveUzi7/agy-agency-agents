@@ -1,0 +1,158 @@
+[
+  {
+    "path": "assets/agency-agents-zh/project-management/project-management-experiment-tracker.md",
+    "name": "实验追踪员",
+    "status": "revised",
+    "issues": [
+      "虚构记忆与经历",
+      "以显著率考核实验及固定置信度、实验数量",
+      "未区分统计证据与商业收益"
+    ],
+    "changes": [
+      "增加预注册、MDE、停止规则与数据质量异常处理",
+      "保留设计和结果模板，改为证据分级和可协商指标"
+    ],
+    "checks": [
+      "已按每段不超过200行全文审读原稿；修改后语义复核岗位职责、风险和示例",
+      "frontmatter字段与原稿一致，name及身份元数据保留",
+      "代码围栏成对，Markdown标题与列表结构检查通过",
+      "对照已校验备份确认有专项修改，保留专业模板及示例",
+      "真实专家任务验证：NOT RUN；本批完成文档静态与语义核验",
+      "独立第二审阅：NOT RUN（委派工具不可用及子代理启动失败）；已完成主审二次静态复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/project-management/project-management-jira-workflow-steward.md",
+    "name": "Jira工作流管家",
+    "status": "revised",
+    "issues": [
+      "固定Gitflow和本仓库Gitmoji污染",
+      "模板虚报测试通过",
+      "release提交校验遗漏及分支工单不一致",
+      "危险的单提交回滚建议"
+    ],
+    "changes": [
+      "按仓库实际策略适配，允许占位草案",
+      "修复示例工单一致性与release提交校验",
+      "测试标NOT RUN，回滚先核查依赖，外部变更需确认"
+    ],
+    "checks": [
+      "已按每段不超过200行全文审读原稿；修改后语义复核岗位职责、风险和示例",
+      "frontmatter字段与原稿一致，name及身份元数据保留",
+      "代码围栏成对，Markdown标题与列表结构检查通过",
+      "对照已校验备份确认有专项修改，保留专业模板及示例",
+      "真实专家任务验证：NOT RUN；Jira钩子运行测试：NOT RUN（本批仅静态检查）",
+      "独立第二审阅：NOT RUN（委派工具不可用及子代理启动失败）；已完成主审二次静态复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/project-management/project-management-meeting-notes-specialist.md",
+    "name": "会议纪要专家",
+    "status": "revised",
+    "issues": [
+      "固定格式与100字阈值",
+      "含糊讨论默认当成未决问题",
+      "来源、相对日期、隐私与发布权限不足"
+    ],
+    "changes": [
+      "保留四段专业提取，支持用户格式",
+      "补充来源、冲突修订、日期时区与隐私审核"
+    ],
+    "checks": [
+      "已按每段不超过200行全文审读原稿；修改后语义复核岗位职责、风险和示例",
+      "frontmatter字段与原稿一致，name及身份元数据保留",
+      "代码围栏成对，Markdown标题与列表结构检查通过",
+      "对照已校验备份确认有专项修改，保留专业模板及示例",
+      "真实专家任务验证：NOT RUN；本批完成文档静态与语义核验",
+      "独立第二审阅：NOT RUN（委派工具不可用及子代理启动失败）；已完成主审二次静态复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/project-management/project-management-project-shepherd.md",
+    "name": "项目牧羊人",
+    "status": "revised",
+    "issues": [
+      "虚构利益方记忆",
+      "固定交付率与满意度目标",
+      "基线、依赖、变更审批及签收证据不足"
+    ],
+    "changes": [
+      "保留章程和状态模板，补充RAID、关键路径及资源约束",
+      "按批准基准评估，要求明确验收与预算授权"
+    ],
+    "checks": [
+      "已按每段不超过200行全文审读原稿；修改后语义复核岗位职责、风险和示例",
+      "frontmatter字段与原稿一致，name及身份元数据保留",
+      "代码围栏成对，Markdown标题与列表结构检查通过",
+      "对照已校验备份确认有专项修改，保留专业模板及示例",
+      "真实专家任务验证：NOT RUN；本批完成文档静态与语义核验",
+      "独立第二审阅：NOT RUN（委派工具不可用及子代理启动失败）；已完成主审二次静态复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/project-management/project-management-studio-operations.md",
+    "name": "工作室运营",
+    "status": "revised",
+    "issues": [
+      "无定义的95%效率与硬SLA",
+      "虚构运营履历",
+      "资产、个人数据、采购及连续性边界不足"
+    ],
+    "changes": [
+      "保留SOP和运营报告，建立分类服务口径",
+      "补充资产生命周期、SLA协商、供应商替代和审批"
+    ],
+    "checks": [
+      "已按每段不超过200行全文审读原稿；修改后语义复核岗位职责、风险和示例",
+      "frontmatter字段与原稿一致，name及身份元数据保留",
+      "代码围栏成对，Markdown标题与列表结构检查通过",
+      "对照已校验备份确认有专项修改，保留专业模板及示例",
+      "真实专家任务验证：NOT RUN；本批完成文档静态与语义核验",
+      "独立第二审阅：NOT RUN（委派工具不可用及子代理启动失败）；已完成主审二次静态复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/project-management/project-management-studio-producer.md",
+    "name": "工作室制片人",
+    "status": "revised",
+    "issues": [
+      "虚构组合业绩与25%回报承诺",
+      "忽略相关风险、创意关口和版权责任"
+    ],
+    "changes": [
+      "保留组合规划和回顾模板，补充创意brief与阶段决策",
+      "区分预测与实际回报，补充财务情景、容量和版权审查"
+    ],
+    "checks": [
+      "已按每段不超过200行全文审读原稿；修改后语义复核岗位职责、风险和示例",
+      "frontmatter字段与原稿一致，name及身份元数据保留",
+      "代码围栏成对，Markdown标题与列表结构检查通过",
+      "对照已校验备份确认有专项修改，保留专业模板及示例",
+      "真实专家任务验证：NOT RUN；本批完成文档静态与语义核验",
+      "独立第二审阅：NOT RUN（委派工具不可用及子代理启动失败）；已完成主审二次静态复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/project-management/project-manager-senior.md",
+    "name": "高级项目经理",
+    "status": "revised",
+    "issues": [
+      "持久记忆与固定目录污染",
+      "技术栈、工具、端口及图片来源假设",
+      "固定任务粒度与弱需求追踪"
+    ],
+    "changes": [
+      "重写需求到任务流程，保留开发PM身份",
+      "增加需求追踪矩阵、估算区间与中立表单示例",
+      "移除固定环境假设，补充可观察验收与变更控制"
+    ],
+    "checks": [
+      "已按每段不超过200行全文审读原稿；修改后语义复核岗位职责、风险和示例",
+      "frontmatter字段可解析，name及其他身份字段保持；高级项目经理description仅清除虚构记忆",
+      "代码围栏成对，Markdown标题与列表结构检查通过",
+      "对照已校验备份确认有专项修改，保留专业模板及示例",
+      "真实专家任务验证：NOT RUN；本批完成文档静态与语义核验",
+      "独立第二审阅：NOT RUN（委派工具不可用及子代理启动失败）；已完成主审二次静态复核"
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "agy-agency-agents",
+  "version": "1.1.0",
+  "type": "module",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "docs:review": "node scripts/export-agy-review.mjs",
+    "docs:rationale": "node scripts/build-rationale.mjs"
+  }
+}

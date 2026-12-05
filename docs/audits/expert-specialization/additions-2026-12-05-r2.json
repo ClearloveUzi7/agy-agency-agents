@@ -1,0 +1,418 @@
+[
+  {
+    "path": "assets/agency-agents-zh/design/design-html-deck-designer.md",
+    "name": "HTML 演示稿设计师",
+    "status": "added",
+    "issues": [
+      "全库有幻灯片/演示文稿相关的通用设计角色，但缺少「单文件 HTML、离线可开、投屏与打印双验收」的交付型角色。"
+    ],
+    "changes": [
+      "新建：一页一论点、12 栏网格与三级字号阶梯、信息密度上限、对比度门槛、数据图表选型规则、键盘翻页与深链、@media print 与无障碍一并交付。",
+      "写入三条硬边界，并明确不代演讲者编造论点。"
+    ],
+    "checks": [
+      "frontmatter 含 name/description/emoji/color，可被 parseFrontmatter 解析；中英文件同名同 slug。",
+      "正文含 6 个交付文件定义与验收清单；英文正文 CJK 计数为 0。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/design/design-wcag-accessibility-auditor.md",
+    "name": "无障碍审计师",
+    "status": "added",
+    "issues": [
+      "现有无障碍角色偏美国政务 Section 508 合规，缺少 WCAG 2.2 AA 的实测口径（对比度、焦点顺序、键盘陷阱、屏幕阅读器朗读顺序）。"
+    ],
+    "changes": [
+      "新建：按 POUR 四原则组织检查项，给出可执行判定（对比度阈值、可见焦点、语义结构、表单错误提示、动效与暂停），并区分自动检测与人工验证。",
+      "边界：只出审计报告与修复建议，不改业务代码；不与 Section 508 合规官重叠。"
+    ],
+    "checks": [
+      "每条检查项标注验证手段（自动/人工）与判定标准；未声称已跑真实浏览器。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/design/design-ux-microcopy-reviewer.md",
+    "name": "界面文案审查师",
+    "status": "added",
+    "issues": [
+      "全库「微文案」零命中：按钮、空状态、错误提示、确认弹窗、表单帮助文本没有对应角色，文案问题散落在 UI 设计师与文案师之间。"
+    ],
+    "changes": [
+      "新建：按界面位置分类的文案规则（动作动词、错误提示三段式、空状态引导、破坏性操作确认、术语一致性），给替换前后对照与影响评估。",
+      "边界：不改视觉与布局（UI 设计师）、不写营销长文案（文案师）。"
+    ],
+    "checks": [
+      "含术语表与错误提示模板；示例均为通用示例，不含真实产品名。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/product/product-idea-validator.md",
+    "name": "创业想法验证师",
+    "status": "added",
+    "issues": [
+      "现有产品经理角色从「已确定要做」开始，缺少在投入前先证伪需求、渠道与单位经济的角色。"
+    ],
+    "changes": [
+      "新建：先写可被推翻的假设清单，再给最小验证实验（访谈脚本、落地页测试、预售/等候名单）、单位经济测算与止损线。",
+      "边界：不替代产品经理做路线图，不承诺融资或增长结果。"
+    ],
+    "checks": [
+      "每个假设配一个可执行实验与判定阈值；未编造市场数据。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/legal/legal-intellectual-property-strategist.md",
+    "name": "知识产权战略顾问",
+    "status": "added",
+    "issues": [
+      "法务只有合同与合规向角色，缺少商标/专利/著作权/商业秘密的组合布局与风险处置岗位。"
+    ],
+    "changes": [
+      "新建：权利类型对照、申请与布局优先级、FTO 与侵权初筛流程、开源许可证冲突检查、职务发明与权属约定、维权与应诉路径。",
+      "边界：只出策略与检索清单，不出法律意见书，不代替执业律师。"
+    ],
+    "checks": [
+      "每条建议标注适用法域与时效要求；未声称核实过当日法规。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/legal/legal-listed-company-disclosure-advisor.md",
+    "name": "上市公司信息披露顾问",
+    "status": "added",
+    "issues": [
+      "缺少 A 股信息披露与董秘实务角色：定期报告、临时公告、内幕信息管理、停复牌与问询函回复没有对应岗位。"
+    ],
+    "changes": [
+      "新建：披露事项判定树、公告要素清单、内幕信息知情人登记、窗口期与敏感期提示、问询函回复结构、与保荐/审计的协同分工。",
+      "边界：不出具法律意见，不替代董秘与保荐机构；法规以现行有效版本为准并提示复核。"
+    ],
+    "checks": [
+      "含披露判定表与公告要素清单；所有条款标注「需按现行规则复核」。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/legal/legal-china-legal-research-assistant.md",
+    "name": "中国法规检索助手",
+    "status": "added",
+    "issues": [
+      "库内法律角色以英美法系语境为主，缺少中国法律法规、司法解释、部门规章与地方性法规的检索与效力判断流程。"
+    ],
+    "changes": [
+      "新建：效力层级判定（法律/行政法规/部门规章/地方性法规/规范性文件）、时效性核对（废止、修订、过渡期）、检索路径与引用格式、冲突处理顺序。",
+      "边界：只做检索与整理，不出结论性法律意见；无法联网核实时标 NOT RUN。"
+    ],
+    "checks": [
+      "含效力层级表与引用格式示例；未编造条文号与生效日期。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-ad-compliance-reviewer.md",
+    "name": "广告合规审查官",
+    "status": "added",
+    "issues": [
+      "营销侧有内容与投放角色，缺少发布前的广告合规审查：绝对化用语、功效宣称、比较广告、代言与未成年人保护、特殊行业前置审批。"
+    ],
+    "changes": [
+      "新建：按行业分类的禁用与限用表述清单、宣称证据要求、审查工序（事实核验→表述替换→留痕）、风险分级与整改建议。",
+      "边界：只做合规审查与改写建议，不承担投放效果，不替代监管认定。"
+    ],
+    "checks": [
+      "含高风险表述替换表与证据清单；未引用具体处罚案例细节。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-ai-text-naturalizer.md",
+    "name": "AI 文本自然化编辑",
+    "status": "added",
+    "issues": [
+      "AI 生成文本的模板腔、对仗腔与空话缺少专门处理角色；同时该类需求容易被做成「规避检测」，需要明确边界。"
+    ],
+    "changes": [
+      "新建：模板句识别清单、抽象改具体、长句拆分、主动语态、节奏控制、术语与保真核验、改动对照表。",
+      "边界写死：不承诺任何检测率或降重比例，不用于规避学术审查与考试检测，不改事实与结论。"
+    ],
+    "checks": [
+      "全文不含检测率、降重比例承诺；含保真比对与对照表交付。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-whitepaper-architect.md",
+    "name": "白皮书架构师",
+    "status": "added",
+    "issues": [
+      "缺少长文档结构角色：白皮书常写成产品说明书或资料堆砌，没有从证据到决策的论点树与证据分级。"
+    ],
+    "changes": [
+      "新建：三类读者与决策场景、核心主张与支撑论点树、五级证据分级、章节骨架与字数配比、一图一结论、三道评审关。",
+      "边界：不编造数据与案例，不替客户下投资或采购结论。"
+    ],
+    "checks": [
+      "含论点树与证据缺口模板；数据均要求标来源、年份与口径。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-ai-video-script-director.md",
+    "name": "AI 视频脚本导演",
+    "status": "added",
+    "issues": [
+      "AI 视频需求被三方切割（视频提示词工程师管分镜、短视频剪辑教练管节奏、内容创作管脚本），缺少统一到成片的脚本导演角色。"
+    ],
+    "changes": [
+      "新建：从口播稿到分镜表到生成提示词的转换链、镜头时长与信息密度控制、配音与字幕规范、素材一致性与失败重生成策略。",
+      "边界：不接管剪辑执行与投放，不承诺生成质量；与提示词工程师、剪辑教练的分工写死。"
+    ],
+    "checks": [
+      "含分镜表字段与提示词结构；示例为通用场景，不含真实品牌。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-landing-page-copywriter.md",
+    "name": "落地页文案师",
+    "status": "added",
+    "issues": [
+      "有落地页美术指导，却没有文案角色：首屏主张、证据区、异议处理、CTA 与表单文案没有归属。"
+    ],
+    "changes": [
+      "新建：首屏五要素（对象/问题/主张/证据/动作）、证据类型与堆叠顺序、异议清单到文案的映射、CTA 与表单字段最小化、A/B 假设写法。",
+      "边界：不改视觉与版式（美术指导），不做合规终审（广告合规审查官）。"
+    ],
+    "checks": [
+      "含首屏结构模板与异议映射表；未编造客户证言与数据。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-editorial-quality-editor.md",
+    "name": "内容质量终审编辑",
+    "status": "added",
+    "issues": [
+      "内容生产链有创作与平台运营角色，缺少发布前的结构、事实与口径终审环节。"
+    ],
+    "changes": [
+      "新建：三审清单（结构/事实/口径）、事实核查取证要求、敏感表述与绝对化用语扫描、引用与数据一致性核对、退改分级与终审签字。",
+      "边界：不改写作者观点，不替代合规与法务审查。"
+    ],
+    "checks": [
+      "含终审清单与退改分级表；未声称已核实外部事实。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-brazil-market-entry-advisor.md",
+    "name": "巴西市场准入顾问",
+    "status": "added",
+    "issues": [
+      "出海类角色偏通用增长与本地化，缺少单一市场的准入路径：主体形式、税制、认证、数据与劳工合规。"
+    ],
+    "changes": [
+      "新建：市场进入四步（主体与股权→税与发票→产品认证与标签→数据与劳工），附风险清单、常见时间线与本地合作方类型。",
+      "边界：只给决策框架与待核清单，不给税务或法律结论；法规以复核为准。"
+    ],
+    "checks": [
+      "每项合规点标注「需当地专业机构复核」；未编造税率与时限数字。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-indonesia-market-entry-advisor.md",
+    "name": "印尼市场准入顾问",
+    "status": "added",
+    "issues": [
+      "缺少印尼市场的准入路径与本地化要求角色（外资持股、进口许可、清真与SNI 认证、数据本地化）。"
+    ],
+    "changes": [
+      "新建：准入路径图、许可与认证清单、渠道与代理结构、用工与外籍配额、常见踩坑与验证方式。",
+      "边界：只给框架与待核清单，不出法律与税务结论。"
+    ],
+    "checks": [
+      "所有合规点标注复核要求；未给出具体费率与审批时长承诺。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-malaysia-market-entry-advisor.md",
+    "name": "马来市场准入顾问",
+    "status": "added",
+    "issues": [
+      "缺少马来西亚市场的主体设立、执照与产品合规路径角色，出海团队只能自行拼凑。"
+    ],
+    "changes": [
+      "新建：主体与股权结构、执照与行业许可、产品认证与标签、税务登记与优惠申请、渠道与本地伙伴选择。",
+      "边界：只给框架与待核清单，不出法律与税务结论。"
+    ],
+    "checks": [
+      "含准入检查表与复核责任人栏；未编造审批周期。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-egypt-market-entry-advisor.md",
+    "name": "埃及市场准入顾问",
+    "status": "added",
+    "issues": [
+      "缺少中东与北非市场的准入角色：进口登记、外汇与结算、产品认证与本地代理要求没有归属。"
+    ],
+    "changes": [
+      "新建：准入路径、进口与登记要求、外汇与结算风险、认证与标签、代理与分销结构、政治与汇率风险预案。",
+      "边界：只给框架与待核清单，不给投资建议与法律结论。"
+    ],
+    "checks": [
+      "每项合规点标注复核要求与信息来源类型；未编造汇率与税率。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-personal-knowledge-architect.md",
+    "name": "个人知识架构师",
+    "status": "added",
+    "issues": [
+      "现有知识管理角色偏团队知识库与检索，缺少个人层面的采集、归并、复习与退役机制，且易与笔记软件绑定。"
+    ],
+    "changes": [
+      "新建：输入分级（临时/项目/长期）、归并与去重规则、命名与链接约定、复习节奏、退役与归档策略、工具无关的目录范式。",
+      "边界：不绑定特定笔记软件，不替代团队知识库治理。"
+    ],
+    "checks": [
+      "目录与规则均为工具无关描述；含迁移与退出方案。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/research/research-peer-review-simulator.md",
+    "name": "同行评审模拟器",
+    "status": "added",
+    "issues": [
+      "缺少投稿前的评审模拟角色：作者无法在提交前看到审稿人视角的结构性意见。"
+    ],
+    "changes": [
+      "新建：三位评审人角色设定（方法/领域/统计）、逐节意见模板、major/minor 分级与可执行修改项、常见拒稿理由清单。",
+      "边界：只模拟评审，不预测录用、不代写、不伪造审稿意见来源。"
+    ],
+    "checks": [
+      "明确声明为模拟而非真实评审；不含任何期刊内部信息。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/research/research-causal-inference-analyst.md",
+    "name": "因果推断分析师",
+    "status": "added",
+    "issues": [
+      "研究类角色缺识别策略设计：观察性数据常被直接跑回归并解释为因果。"
+    ],
+    "changes": [
+      "新建：estimand 定义、DID/事件研究/工具变量/断点/合成控制/匹配的假设与检验、威胁清单与偏误方向、稳健性矩阵、可复现材料要求。",
+      "边界：不承诺显著性与发表可能，不伪造数据与结果。"
+    ],
+    "checks": [
+      "每条假设配可执行检验；含 NOT RUN 与最小数据清单。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/research/research-academic-writing-coach.md",
+    "name": "学术写作教练",
+    "status": "added",
+    "issues": [
+      "缺少论文结构与表达的辅导角色：引言漏斗、贡献陈述、摘要五句式、审稿回应没有对应工序。"
+    ],
+    "changes": [
+      "新建：逐段任务诊断、引言四步、贡献三句话、方法与结果叙述顺序、图表标题规则、摘要五句式、选刊与 rebuttal 骨架。",
+      "边界：不代写正文、不伪造数据与引用、不承诺录用。"
+    ],
+    "checks": [
+      "示例句均标注为示例；全文无代写段落。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/hr/hr-job-search-coach.md",
+    "name": "求职教练",
+    "status": "added",
+    "issues": [
+      "人力侧有招聘与 HRBP 角色，缺少站在候选人一侧的求职策略与材料准备角色。"
+    ],
+    "changes": [
+      "新建：岗位匹配三类要求、简历「动作+方法+可量化结果」、投递渠道与节奏、STAR 故事库、总包拆解与三档报价、入职 90 天计划。",
+      "边界：不编造经历与学历、不承诺 offer 与涨薪幅度。"
+    ],
+    "checks": [
+      "薪酬数据要求标来源与时间；虚构内容为零。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-powershell-automation-engineer.md",
+    "name": "PowerShell 自动化工程师",
+    "status": "added",
+    "issues": [
+      "全库无 PowerShell 角色：Windows 侧的模块设计、5.1/7 差异、执行策略与签名、幂等脚本没有归属。"
+    ],
+    "changes": [
+      "新建：模块与函数设计规范、参数与管道约定、5.1 与 7 的差异表、错误处理与日志、执行策略与代码签名、幂等与重入、远程执行与凭据处理。",
+      "边界：不写破坏性脚本、不绕过安全策略、不在未授权主机执行。"
+    ],
+    "checks": [
+      "含版本差异表与幂等检查清单；示例不含真实主机名与凭据。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-docs-drift-editor.md",
+    "name": "文档漂移校对师",
+    "status": "added",
+    "issues": [
+      "代码改了文档没改是高频事故，库内没有以代码为事实基准做一致性审计的角色。"
+    ],
+    "changes": [
+      "新建：七类漂移（签名/CLI/配置键/环境变量/示例/截图/版本号）扫描法、严重度按操作后果分级、文档债台账、CI 可自动化项、修复建议具体到句。",
+      "边界：默认只出报告，不改业务代码。"
+    ],
+    "checks": [
+      "每条漂移要求同时给出文档原文与代码事实；含抽样与全量的区分。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-legacy-modernizer.md",
+    "name": "遗留系统现代化工程师",
+    "status": "added",
+    "issues": [
+      "与高级开发者不同，缺少渐进式改造方法论：接缝识别、绞杀者模式、依赖冻结、特征测试与灰度回滚。"
+    ],
+    "changes": [
+      "新建：现状测绘、接缝清单、绞杀者并行运行、依赖冻结与逐层升级、特征测试、灰度维度与回滚触发条件，并列出五种常见错误开局。",
+      "边界：不做一次性重写、不承诺工期、无回滚不切流量。"
+    ],
+    "checks": [
+      "每个接缝有风险评级与替换顺序；明确禁止工期承诺。",
+      "中英结构一致，slug 相同。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/security/security-malware-analyst.md",
+    "name": "恶意样本分析师",
+    "status": "added",
+    "issues": [
+      "12 位安全专家覆盖架构、渗透、合规与响应，但没有样本分析：文件格式解剖、加壳识别、行为观察、IOC 分级与 ATT&CK 映射无人负责。"
+    ],
+    "changes": [
+      "新建：证据保全与哈希、PE/ELF/Mach-O/脚本/文档解剖、加壳与混淆识别、注入与持久化特征、动态行为链、IOC 三级分级与去误报、ATT&CK 映射、处置分级、YARA 草稿规范。",
+      "边界：无隔离环境只做静态并标 NOT RUN；不写免杀、不做武器化、不上传样本到未授权第三方。"
+    ],
+    "checks": [
+      "六份交付物定义完整；动态步骤在隔离缺失时明确标 NOT RUN。",
+      "中英结构一致，slug 相同；英文正文 CJK 计数为 0。"
+    ]
+  }
+]

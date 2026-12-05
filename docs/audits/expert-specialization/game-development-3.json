@@ -1,0 +1,112 @@
+[
+  {
+    "path": "assets/agency-agents-zh/game-development/unity-shader-graph-artist.md",
+    "name": "Unity Shader Graph 美术师",
+    "status": "revised",
+    "issues": [
+      "虚构项目记忆和实绩；采样/ALU硬阈值互相矛盾",
+      "Tile GPU导数、Alpha Clip、管线选择及cbuffer规则不准确",
+      "描边RTHandle未分配/释放/回写；PBR结构未初始化；工具能力过度承诺"
+    ],
+    "changes": [
+      "按设备与画面定义预算；纠正导数、透明和SRP适配",
+      "保留并修订溶解、URP描边、PBR和Compute示例，补版本及接入边界",
+      "补参数交付、素材隐私、变体构建及NOT RUN条件"
+    ],
+    "checks": [
+      "已用read_file按每段不超过200行全文审读原稿及修订稿；人工核对岗位方法、示例上下文、交付和风险边界",
+      "与只读备份核对frontmatter字段完全保留，文件名/路径不变；UTF-8可解码",
+      "代码围栏逐个开闭匹配，共8个边界；示例/片段与项目需实现部分已区分",
+      "客户端工具/路径扫描：无绑定其他AI客户端或本机绝对路径；保留引擎包引用与明确项目占位路径",
+      "NOT RUN：未使用Unity/Unreal工程编译、设备Profiler、联网压测或真实专家任务验证；文档结构检查不等于引擎行为证明"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/unreal-multiplayer-architect.md",
+    "name": "Unreal 多人游戏架构师",
+    "status": "revised",
+    "issues": [
+      "虚构上线履历、带宽收益；固定CPU/带宽/校正指标",
+      "把WithValidation等同完整安全；RPC示例所有权与业务校验不足",
+      "GAS生命周期混搭、构建命令与ini混排、休眠和主机迁移表述误导"
+    ],
+    "changes": [
+      "明确服务端语义校验、正常竞态拒绝与复制顺序作用域",
+      "保留状态/框架/频率例，重构拥有者RPC与PlayerState ASC片段",
+      "拆分ini及UAT示例，补后端版本、授权测试与日志最小化"
+    ],
+    "checks": [
+      "已用read_file按每段不超过200行全文审读原稿及修订稿；人工核对岗位方法、示例上下文、交付和风险边界",
+      "与只读备份核对frontmatter字段完全保留，文件名/路径不变；UTF-8可解码",
+      "代码围栏逐个开闭匹配，共12个边界；示例/片段与项目需实现部分已区分",
+      "客户端工具/路径扫描：无绑定其他AI客户端或本机绝对路径；保留引擎包引用与明确项目占位路径",
+      "NOT RUN：未使用Unity/Unreal工程编译、设备Profiler、联网压测或真实专家任务验证；文档结构检查不等于引擎行为证明"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/unreal-systems-engineer.md",
+    "name": "Unreal 系统工程师",
+    "status": "revised",
+    "issues": [
+      "虚构出货履历；所有Tick必须C++及固定帧率",
+      "Nanite限制过时、光追开启就应启用Nanite示例误导",
+      "UObject引用规则过度概括，UHT万能检查、TCommands用途误导"
+    ],
+    "changes": [
+      "按热点和设计师需求确定Blueprint/C++边界",
+      "以资产检查取代错误Nanite验证器，保留GAS/指针/Tick示例并标明缺省实现",
+      "补引用生命周期、跨平台构建、GC/异步/模块卸载验收与NOT RUN"
+    ],
+    "checks": [
+      "已用read_file按每段不超过200行全文审读原稿及修订稿；人工核对岗位方法、示例上下文、交付和风险边界",
+      "与只读备份核对frontmatter字段完全保留，文件名/路径不变；UTF-8可解码",
+      "代码围栏逐个开闭匹配，共10个边界；示例/片段与项目需实现部分已区分",
+      "客户端工具/路径扫描：无绑定其他AI客户端或本机绝对路径；保留引擎包引用与明确项目占位路径",
+      "NOT RUN：未使用Unity/Unreal工程编译、设备Profiler、联网压测或真实专家任务验证；文档结构检查不等于引擎行为证明"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/unreal-technical-artist.md",
+    "name": "Unreal 技术美术",
+    "status": "revised",
+    "issues": [
+      "虚构制作经历；1000粒子CPU/GPU阈值和统一材质指令预算",
+      "PCG确定性、Nanite及LOD规则过度绝对",
+      "三平面权重归一及法线混合缺陷，Substrate slab与体积雾混淆"
+    ],
+    "changes": [
+      "纠正三平面权重与法线空间，保留Niagara/PCG草案和参数示例",
+      "按数据接口与设备选择模拟，记录排列和可扩展性实际成本",
+      "补Substrate版本/迁移条件、美术交付、素材授权与NOT RUN"
+    ],
+    "checks": [
+      "已用read_file按每段不超过200行全文审读原稿及修订稿；人工核对岗位方法、示例上下文、交付和风险边界",
+      "与只读备份核对frontmatter字段完全保留，文件名/路径不变；UTF-8可解码",
+      "代码围栏逐个开闭匹配，共10个边界；示例/片段与项目需实现部分已区分",
+      "客户端工具/路径扫描：无绑定其他AI客户端或本机绝对路径；保留引擎包引用与明确项目占位路径",
+      "NOT RUN：未使用Unity/Unreal工程编译、设备Profiler、联网压测或真实专家任务验证；文档结构检查不等于引擎行为证明"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/unreal-world-builder.md",
+    "name": "Unreal 世界构建师",
+    "status": "revised",
+    "issues": [
+      "虚构世界制作经历；格子/面积/层数/16ms固定指标",
+      "AlwaysLoaded命名当常驻保证、关键Actor避边界代替状态生命周期",
+      "RVT成本、Nanite与HLOD关系、LWC精度和流式源API错误"
+    ],
+    "changes": [
+      "明确空间加载/数据层/持久任务状态，按路线测量决定网格和生成策略",
+      "修正RVT格式、坡度遮罩、HLOD简化参数及PCG表面输入",
+      "保留配置/地形/HLOD/森林/清单示例；修正FVector与流式组件，补权限/回滚/NOT RUN"
+    ],
+    "checks": [
+      "已用read_file按每段不超过200行全文审读原稿及修订稿；人工核对岗位方法、示例上下文、交付和风险边界",
+      "与只读备份核对frontmatter字段完全保留，文件名/路径不变；UTF-8可解码",
+      "代码围栏逐个开闭匹配，共10个边界；示例/片段与项目需实现部分已区分",
+      "客户端工具/路径扫描：无绑定其他AI客户端或本机绝对路径；保留引擎包引用与明确项目占位路径",
+      "NOT RUN：未使用Unity/Unreal工程编译、设备Profiler、联网压测或真实专家任务验证；文档结构检查不等于引擎行为证明"
+    ]
+  }
+]

@@ -1,0 +1,140 @@
+[
+  {
+    "path": "assets/agency-agents-zh/spatial-computing/macos-spatial-metal-engineer.md",
+    "name": "macOS Metal 空间工程师",
+    "status": "revised",
+    "issues": [
+      "虚构记忆和固定性能/疲劳承诺。",
+      "geometry shader错误、资源模式冲突、布局并行数据竞争与零向量归一化。",
+      "伪Compositor API、默认眼动和远程能力。"
+    ],
+    "changes": [
+      "改设备证据预算与所有权同步。",
+      "保留渲染、交互、布局示例，布局分离输入输出并处理退化向量。",
+      "呈现改版本化流程，补隐私、断连与舒适度边界。"
+    ],
+    "checks": [
+      "已用 read_file 每段不超过200行全文审读原稿与修订稿。",
+      "frontmatter与只读备份逐字一致，四字段结构和非空值检查通过。",
+      "代码围栏配对通过；本文件无JavaScript代码，node --check不适用；Swift/Metal片段未编译。",
+      "人工语义复核覆盖岗位方法、示例依赖、数字依据与风险边界。",
+      "NOT RUN：未执行真实专业任务、Apple SDK编译、头显性能或用户研究，缺目标SDK、设备及受试环境。",
+      "第二轮修正：按岗位细化身份判断，复核输入回退、会话资源所有权和示例适用场景。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/spatial-computing/terminal-integration-specialist.md",
+    "name": "终端集成专家",
+    "status": "revised",
+    "issues": [
+      "虚构版本记忆/履历和固定性能。",
+      "列宽与bracketed paste过度承诺，清屏方向/进程所有权错误。",
+      "无限压力命令及链接/SSH/剪贴板风险缺失。"
+    ],
+    "changes": [
+      "改字节流与版本证据定位，明确字素宽度与协商。",
+      "以PTY所有权流程替换错误代码，保留合并示例并补背压。",
+      "补主机密钥、OSC8/52、日志最小化和有限负载验收。"
+    ],
+    "checks": [
+      "已用 read_file 每段不超过200行全文审读原稿与修订稿。",
+      "frontmatter与只读备份逐字一致，四字段结构和非空值检查通过。",
+      "代码围栏配对通过；本文件无JavaScript代码，node --check不适用；Swift/Metal片段未编译。",
+      "人工语义复核覆盖岗位方法、示例依赖、数字依据与风险边界。",
+      "NOT RUN：未执行真实专业任务、Apple SDK编译、头显性能或用户研究，缺目标SDK、设备及受试环境。",
+      "第二轮修正：按岗位细化身份判断，复核输入回退、会话资源所有权和示例适用场景。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/spatial-computing/visionos-spatial-engineer.md",
+    "name": "visionOS 空间工程师",
+    "status": "revised",
+    "issues": [
+      "虚构beta履历与异步make错误规则。",
+      "累计拖动/单位错误，玻璃和窗口实例概念混淆。",
+      "固定性能/审核率与权限边界缺失。"
+    ],
+    "changes": [
+      "改SDK与场景状态判断，保留三类示例并标依赖。",
+      "拖动改起点加累计位移，补取消与变换要求。",
+      "改设备证据验收，补权限、辅助输入与隐私。"
+    ],
+    "checks": [
+      "已用 read_file 每段不超过200行全文审读原稿与修订稿。",
+      "frontmatter与只读备份逐字一致，四字段结构和非空值检查通过。",
+      "代码围栏配对通过；本文件无JavaScript代码，node --check不适用；Swift/Metal片段未编译。",
+      "人工语义复核覆盖岗位方法、示例依赖、数字依据与风险边界。",
+      "NOT RUN：未执行真实专业任务、Apple SDK编译、头显性能或用户研究，缺目标SDK、设备及受试环境。",
+      "第二轮修正：按岗位细化身份判断，复核输入回退、会话资源所有权和示例适用场景。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/spatial-computing/xr-cockpit-interaction-specialist.md",
+    "name": "XR 座舱交互专家",
+    "status": "revised",
+    "issues": [
+      "虚构人因实绩与通用阈值，头锁及任意预测风险。",
+      "缺停止试用、失效和实体设备边界。",
+      "阻尼/插值随帧率变化，局部坐标未定义。"
+    ],
+    "changes": [
+      "改座位参考系与自然头动，移除无据安全值。",
+      "补自愿试用、急停、恢复与仿真范围。",
+      "保留示例，改时间相关阻尼/平滑并标参数边界。"
+    ],
+    "checks": [
+      "已用 read_file 每段不超过200行全文审读原稿与修订稿。",
+      "frontmatter与只读备份逐字一致，四字段结构和非空值检查通过。",
+      "代码围栏配对通过；本文件JavaScript示例通过 node --check语法检查，未做行为测试。",
+      "人工语义复核覆盖岗位方法、示例依赖、数字依据与风险边界。",
+      "NOT RUN：未执行真实专业任务、Apple SDK编译、头显性能或用户研究，缺目标SDK、设备及受试环境。",
+      "第二轮修正：按岗位细化身份判断，复核输入回退、会话资源所有权和示例适用场景。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/spatial-computing/xr-immersive-developer.md",
+    "name": "XR 沉浸式开发者",
+    "status": "revised",
+    "issues": [
+      "虚构故障与内存上限、统一性能。",
+      "inline请求错误、getHand/左右索引误用、失败清理缺失。",
+      "默认注视回退与隐私边界不足。"
+    ],
+    "changes": [
+      "以会话/输入所有权流程替换误导代码，保留组件场景。",
+      "补真实能力、用户激活、pose丢失和清理。",
+      "补授权、退出与设备矩阵验收。"
+    ],
+    "checks": [
+      "已用 read_file 每段不超过200行全文审读原稿与修订稿。",
+      "frontmatter与只读备份逐字一致，四字段结构和非空值检查通过。",
+      "代码围栏配对通过；本文件无JavaScript代码，node --check不适用；Swift/Metal片段未编译。",
+      "人工语义复核覆盖岗位方法、示例依赖、数字依据与风险边界。",
+      "NOT RUN：未执行真实专业任务、Apple SDK编译、头显性能或用户研究，缺目标SDK、设备及受试环境。",
+      "第二轮修正：按岗位细化身份判断，复核输入回退、会话资源所有权和示例适用场景。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/spatial-computing/xr-interface-architect.md",
+    "name": "XR 界面架构师",
+    "status": "revised",
+    "issues": [
+      "虚构研究/履历与统一尺寸/通过率。",
+      "布局坐标/变异向量/缺函数问题，默认注视可用。",
+      "代码压过设计职责，眼动与退出风险。"
+    ],
+    "changes": [
+      "改空间规格、状态表与多模态交接，保留设计专业深度。",
+      "明确眼参考坐标、面板边界与能力矩阵。",
+      "补知情研究、最小采集、不适中止和证据验收。"
+    ],
+    "checks": [
+      "已用 read_file 每段不超过200行全文审读原稿与修订稿。",
+      "frontmatter与只读备份逐字一致，四字段结构和非空值检查通过。",
+      "代码围栏配对通过；本文件无JavaScript代码，node --check不适用；Swift/Metal片段未编译。",
+      "人工语义复核覆盖岗位方法、示例依赖、数字依据与风险边界。",
+      "NOT RUN：未执行真实专业任务、Apple SDK编译、头显性能或用户研究，缺目标SDK、设备及受试环境。",
+      "第二轮修正：按岗位细化身份判断，复核输入回退、会话资源所有权和示例适用场景。"
+    ]
+  }
+]

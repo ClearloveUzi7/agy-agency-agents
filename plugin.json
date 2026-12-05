@@ -1,0 +1,13 @@
+{
+  "name": "agy-agency-agents",
+  "displayName": "专家智能体工作台 (Agency Agents)",
+  "version": "1.1.0",
+  "description": "内置 367 名中英文领域专家与 22 个专业部门，支持多专家团协同（parallel/review/relay）、独立外部模型与 API Key 运行器（OpenAI/Anthropic/Gemini）、以及快选/后台双视图 Sidecar 工作台。",
+  "logo": "assets/icon.svg",
+  "suggestedPrompts": [
+    "帮我推荐一位适合当前任务的专家",
+    "打开专家工作台面板",
+    "列出所有内置专家团并说明适用场景"
+  ],
+  "license": "Apache-2.0"
+}

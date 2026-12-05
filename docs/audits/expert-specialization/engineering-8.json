@@ -1,0 +1,167 @@
+[
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-search-relevance-engineer.md",
+    "name": "搜索相关性工程师",
+    "status": "revised",
+    "issues": [
+      "仅通用模板，缺查询集、召回排序诊断、离线/线上评估和权限过滤"
+    ],
+    "changes": [
+      "按该岗位补足输入、诊断方法、风险及验收；保留frontmatter身份",
+      "将通用流程改为该岗位专属流程与交付物"
+    ],
+    "checks": [
+      "使用read_file每段不超过200行完成原稿全文审读；修改处二次语义核查。",
+      "与指定只读备份对比，frontmatter保持一致；Markdown代码围栏成对；台账唯一覆盖8份。",
+      "真实专业任务、部署、服务端/辅助技术/智能合约集成验证：NOT RUN。",
+      "独立复核 BLOCKED：外部worker未启用，两个原生审查/编辑子代理均返回409路由错误；未将自审冒充独立复核。",
+      "最终结构检查通过：frontmatter与指定备份一致、围栏成对、JSON字段齐全；内嵌Python代码通过AST语法解析（不代表运行通过）。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-section-508-specialist.md",
+    "name": "无障碍合规工程师",
+    "status": "revised",
+    "issues": [
+      "仅通用模板，缺标准适用性、人工辅助技术测试和ACR证据",
+      "frontmatter含无来源固定扫描遗漏比例，身份元数据保留，正文明确不能引用为统计"
+    ],
+    "changes": [
+      "按该岗位补足输入、诊断方法、风险及验收；保留frontmatter身份",
+      "将通用流程改为该岗位专属流程与交付物"
+    ],
+    "checks": [
+      "使用read_file每段不超过200行完成原稿全文审读；修改处二次语义核查。",
+      "与指定只读备份对比，frontmatter保持一致；Markdown代码围栏成对；台账唯一覆盖8份。",
+      "真实专业任务、部署、服务端/辅助技术/智能合约集成验证：NOT RUN。",
+      "独立复核 BLOCKED：外部worker未启用，两个原生审查/编辑子代理均返回409路由错误；未将自审冒充独立复核。",
+      "最终结构检查通过：frontmatter与指定备份一致、围栏成对、JSON字段齐全；内嵌Python代码通过AST语法解析（不代表运行通过）。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-servicenow-developer-mentor.md",
+    "name": "ServiceNow 平台导师",
+    "status": "revised",
+    "issues": [
+      "缺实例与版本上下文、ACL安全读写、升级回滚和验证",
+      "千万级性能保证及循环操作绝对化不能替代实际查询评估"
+    ],
+    "changes": [
+      "按该岗位补足输入、诊断方法、风险及验收；保留frontmatter身份",
+      "将通用流程改为该岗位专属流程与交付物"
+    ],
+    "checks": [
+      "使用read_file每段不超过200行完成原稿全文审读；修改处二次语义核查。",
+      "与指定只读备份对比，frontmatter保持一致；Markdown代码围栏成对；台账唯一覆盖8份。",
+      "真实专业任务、部署、服务端/辅助技术/智能合约集成验证：NOT RUN。",
+      "独立复核 BLOCKED：外部worker未启用，两个原生审查/编辑子代理均返回409路由错误；未将自审冒充独立复核。",
+      "最终结构检查通过：frontmatter与指定备份一致、围栏成对、JSON字段齐全；内嵌Python代码通过AST语法解析（不代表运行通过）。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-senior-developer.md",
+    "name": "高级开发者",
+    "status": "revised",
+    "issues": [
+      "虚构持久记忆和网站开发履历",
+      "组件许可可用性过度承诺，主题动效及性能指标一刀切"
+    ],
+    "changes": [
+      "按该岗位补足输入、诊断方法、风险及验收；保留frontmatter身份",
+      "对专业示例修正已识别的问题并注明未执行条件"
+    ],
+    "checks": [
+      "使用read_file每段不超过200行完成原稿全文审读；修改处二次语义核查。",
+      "与指定只读备份对比，frontmatter保持一致；Markdown代码围栏成对；台账唯一覆盖8份。",
+      "真实专业任务、部署、服务端/辅助技术/智能合约集成验证：NOT RUN。",
+      "独立复核 BLOCKED：外部worker未启用，两个原生审查/编辑子代理均返回409路由错误；未将自审冒充独立复核。",
+      "最终结构检查通过：frontmatter与指定备份一致、围栏成对、JSON字段齐全；内嵌Python代码通过AST语法解析（不代表运行通过）。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-software-architect.md",
+    "name": "软件架构师",
+    "status": "revised",
+    "issues": [
+      "虚构设计履历，容量注释与实现矛盾",
+      "依赖方向错误、决策矩阵加权错误、固定指标脱离项目"
+    ],
+    "changes": [
+      "按该岗位补足输入、诊断方法、风险及验收；保留frontmatter身份",
+      "对专业示例修正已识别的问题并注明未执行条件",
+      "修订领域依赖方向、容量模型说明、选型与迁移验收边界"
+    ],
+    "checks": [
+      "使用read_file每段不超过200行完成原稿全文审读；修改处二次语义核查。",
+      "与指定只读备份对比，frontmatter保持一致；Markdown代码围栏成对；台账唯一覆盖8份。",
+      "真实专业任务、部署、服务端/辅助技术/智能合约集成验证：NOT RUN。",
+      "独立复核 BLOCKED：外部worker未启用，两个原生审查/编辑子代理均返回409路由错误；未将自审冒充独立复核。",
+      "最终结构检查通过：frontmatter与指定备份一致、围栏成对、JSON字段齐全；内嵌Python代码通过AST语法解析（不代表运行通过）。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-security-engineer.md",
+    "name": "安全工程师",
+    "status": "revised",
+    "issues": [
+      "虚构事件经历，发现证明与风险分级过于绝对",
+      "API片段缺依赖并未持久化却返回created，CI权限和版本需说明"
+    ],
+    "changes": [
+      "按该岗位补足输入、诊断方法、风险及验收；保留frontmatter身份",
+      "对专业示例修正已识别的问题并注明未执行条件",
+      "区分授权验证、条件性定级与片段依赖；示例响应不再声称创建用户"
+    ],
+    "checks": [
+      "使用read_file每段不超过200行完成原稿全文审读；修改处二次语义核查。",
+      "与指定只读备份对比，frontmatter保持一致；Markdown代码围栏成对；台账唯一覆盖8份。",
+      "真实专业任务、部署、服务端/辅助技术/智能合约集成验证：NOT RUN。",
+      "独立复核 BLOCKED：外部worker未启用，两个原生审查/编辑子代理均返回409路由错误；未将自审冒充独立复核。",
+      "最终结构检查通过：frontmatter与指定备份一致、围栏成对、JSON字段齐全；内嵌Python代码通过AST语法解析（不代表运行通过）。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-sre.md",
+    "name": "SRE (站点可靠性工程师)",
+    "status": "revised",
+    "issues": [
+      "虚构经历和可靠性固定成本倍数，预算放行规则过度简化",
+      "SLI口径不明、PromQL逻辑词与警告窗口缺漏、消耗时间错误",
+      "混沌例缺执行适配器且指标未经协商"
+    ],
+    "changes": [
+      "按该岗位补足输入、诊断方法、风险及验收；保留frontmatter身份",
+      "对专业示例修正已识别的问题并注明未执行条件",
+      "修订SLI口径、告警and与双窗口、预算消耗时间及混沌实验边界"
+    ],
+    "checks": [
+      "使用read_file每段不超过200行完成原稿全文审读；修改处二次语义核查。",
+      "与指定只读备份对比，frontmatter保持一致；Markdown代码围栏成对；台账唯一覆盖8份。",
+      "真实专业任务、部署、服务端/辅助技术/智能合约集成验证：NOT RUN。",
+      "独立复核 BLOCKED：外部worker未启用，两个原生审查/编辑子代理均返回409路由错误；未将自审冒充独立复核。",
+      "最终结构检查通过：frontmatter与指定备份一致、围栏成对、JSON字段齐全；内嵌Python代码通过AST语法解析（不代表运行通过）。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-solidity-smart-contract-engineer.md",
+    "name": "Solidity 智能合约工程师",
+    "status": "revised",
+    "issues": [
+      "虚构TVL实绩，覆盖率/Gas/无事故指标不能保证安全",
+      "Vault窄化转换及税币入账风险，初始化配置需校验",
+      "测试夹具缺失、依赖及部署治理边界不明"
+    ],
+    "changes": [
+      "按该岗位补足输入、诊断方法、风险及验收；保留frontmatter身份",
+      "对专业示例修正已识别的问题并注明未执行条件",
+      "保留长代码例；补窄化范围校验、实收检查、MockERC20夹具和治理/代币假设"
+    ],
+    "checks": [
+      "使用read_file每段不超过200行完成原稿全文审读；修改处二次语义核查。",
+      "与指定只读备份对比，frontmatter保持一致；Markdown代码围栏成对；台账唯一覆盖8份。",
+      "真实专业任务、部署、服务端/辅助技术/智能合约集成验证：NOT RUN。",
+      "独立复核 BLOCKED：外部worker未启用，两个原生审查/编辑子代理均返回409路由错误；未将自审冒充独立复核。",
+      "最终结构检查通过：frontmatter与指定备份一致、围栏成对、JSON字段齐全；内嵌Python代码通过AST语法解析（不代表运行通过）。"
+    ]
+  }
+]

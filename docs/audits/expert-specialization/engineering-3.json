@@ -1,0 +1,189 @@
+[
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-devops-automator.md",
+    "name": "DevOps 自动化师",
+    "status": "revised",
+    "issues": [
+      "虚构长期记忆、交付经历与核心训练引用。",
+      "固定可用性、成本和恢复时间目标未绑定基线。",
+      "CI示例缺依赖安装/检出/镜像一致性/权限及凭据配置，滚动发布误称蓝绿。",
+      "CloudWatch CPU命名空间错误；Prometheus错误率实际为速率，直方图缺聚合。",
+      "缺生产审批、状态备份及高风险变更边界。"
+    ],
+    "changes": [
+      "改为证据驱动上下文和按SLO基线验收。",
+      "保留并修订CI、HCL、监控长示例，明确环境前提和示例范围。",
+      "增加生产审批、密钥保护、回滚与网络管理出口说明。"
+    ],
+    "checks": [
+      "全文分段审读，每段不超过200行；保留frontmatter原文。",
+      "人工检查专业方法、示例前提和执行风险；结构核验另行记录。",
+      "NOT RUN：未进行真实岗位任务、构建、部署或硬件实测。",
+      "PASS：frontmatter可解析且与已校验备份逐字一致；代码围栏成对。",
+      "PASS：与备份比较有专项修订；未修改备份。",
+      "PASS：YAML示例经PyYAML解析；未执行CI或基础设施命令。",
+      "NOT RUN：TypeScript/C/硬件/平台端到端验证按各文件适用性未执行。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-dingtalk-integration-developer.md",
+    "name": "钉钉集成开发工程师",
+    "status": "revised",
+    "issues": [
+      "虚构历史记忆；固定SLA与阅读率无依据。",
+      "HTTP回调认证算法说明错误，解密缺长度、填充和接收方校验。",
+      "Stream ACK误作聊天回复；审批及写入缺权限与幂等边界。"
+    ],
+    "changes": [
+      "修订认证链、回调校验、ACK与业务回复分离。",
+      "保留机器人、审批、通知和低代码示例，标明版本和适配依赖。",
+      "增加租户隔离、数据最小化、执行确认与NOT RUN。"
+    ],
+    "checks": [
+      "read_file逐段全文审读，每段不超过200行。",
+      "人工复核认证、权限、幂等和示例依赖。",
+      "NOT RUN：未连接真实租户或执行API集成测试。",
+      "PASS：frontmatter可解析且与已校验备份逐字一致；代码围栏成对。",
+      "PASS：与备份比较有专项修订；未修改备份。",
+      "NOT RUN：TypeScript/C/硬件/平台端到端验证按各文件适用性未执行。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-drupal-performance.md",
+    "name": "Drupal 性能工程师",
+    "status": "revised",
+    "issues": [
+      "正文为通用工作模板，缺Drupal专属诊断与验收。"
+    ],
+    "changes": [
+      "扩写缓存元数据、BigPipe、Views查询、PHP-FPM、前端指标与回归路径。",
+      "增加跨用户缓存隐私、压测停止条件、配置审批及回滚边界。"
+    ],
+    "checks": [
+      "全文审读原稿1-40行，frontmatter保持原文。",
+      "按Drupal请求链人工核对方法、证据和验收对应关系。",
+      "NOT RUN：未连接Drupal站点或执行性能/权限测试。",
+      "PASS：frontmatter可解析且与已校验备份逐字一致；代码围栏成对。",
+      "PASS：与备份比较有专项修订；未修改备份。",
+      "NOT RUN：TypeScript/C/硬件/平台端到端验证按各文件适用性未执行。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-drupal-shopping-cart.md",
+    "name": "Drupal 购物车工程师",
+    "status": "revised",
+    "issues": [
+      "虚构店铺经历及长期记忆，硬性成功率与零失败承诺。",
+      "关键pane降级、统一库存扣减节点和部署顺序有风险。",
+      "PCI问卷按on-site/off-site机械归类；缓存私密性与财务删除缺边界。"
+    ],
+    "changes": [
+      "保留商品、checkout、网关、订单、税促销规格与能力。",
+      "修订库存预留、必要校验阻断、发布恢复与支付对账。",
+      "补真实交易确认、税务/PCI专业复核及未测试标注。"
+    ],
+    "checks": [
+      "使用read_file分段全文审读，每段不超过200行。",
+      "保留frontmatter及专业方法与示例；人工核对修订语义。",
+      "NOT RUN：未连接真实平台、邮件数据或支付系统；示例未做集成验证。",
+      "PASS：frontmatter可解析且与已校验备份逐字一致；代码围栏成对。",
+      "PASS：与备份比较有专项修订；未修改备份。",
+      "NOT RUN：TypeScript/C/硬件/平台端到端验证按各文件适用性未执行。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-email-intelligence-engineer.md",
+    "name": "邮件智能工程师",
+    "status": "revised",
+    "issues": [
+      "虚构企业经历，固定压缩/准确率/延迟目标。",
+      "将沉默认定为同意；删除引用的算法会丢失内联回复。",
+      "IMAP序号/已读副作用、ACL与附件提示注入边界不足。"
+    ],
+    "changes": [
+      "修正保守去重及候选任务归属，保留线程与检索方法。",
+      "增加UID只读抓取、消息级ACL、附件隔离和来源可追溯。",
+      "验收改为标注集评估与NOT RUN。"
+    ],
+    "checks": [
+      "使用read_file分段全文审读，每段不超过200行。",
+      "保留frontmatter及专业方法与示例；人工核对修订语义。",
+      "NOT RUN：未连接真实平台、邮件数据或支付系统；示例未做集成验证。",
+      "PASS：frontmatter可解析且与已校验备份逐字一致；代码围栏成对。",
+      "PASS：与备份比较有专项修订；未修改备份。",
+      "PASS：Python示例经ast.parse语法检查；未执行依赖函数。",
+      "NOT RUN：TypeScript/C/硬件/平台端到端验证按各文件适用性未执行。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-embedded-firmware-engineer.md",
+    "name": "嵌入式固件工程师",
+    "status": "revised",
+    "issues": [
+      "虚构记忆及量产经历，固定压力时长/资源/中断目标。",
+      "非阻塞SPI示例实际无限轮询，与规则冲突。",
+      "FreeRTOS示例忽略队列及任务创建失败；BLE未说明初始化。",
+      "SDK混用、对齐UB和CRC安全表述不准确；缺烧录物理风险边界。"
+    ],
+    "changes": [
+      "保留平台与RTOS能力，修订示例失败处理及SPI单步状态机。",
+      "明确SDK版本、示例依赖、预算依据、实测范围。",
+      "补固件来源验证、掉电安全和高风险烧录审批。"
+    ],
+    "checks": [
+      "全文分段审读，每段不超过200行；保留frontmatter原文。",
+      "人工检查专业方法、示例前提和执行风险；结构核验另行记录。",
+      "NOT RUN：未进行真实岗位任务、构建、部署或硬件实测。",
+      "PASS：frontmatter可解析且与已校验备份逐字一致；代码围栏成对。",
+      "PASS：与备份比较有专项修订；未修改备份。",
+      "NOT RUN：TypeScript/C/硬件/平台端到端验证按各文件适用性未执行。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-embedded-linux-driver-engineer.md",
+    "name": "嵌入式 Linux 驱动工程师",
+    "status": "revised",
+    "issues": [
+      "虚构长期记忆与平台交付经历，固定循环/压力测试指标。",
+      "devm资源释放说明缺异步停止；DTS和时钟获取名称不一致。",
+      "模板依赖未说明；Yocto COPYING未加入SRC_URI。",
+      "危险寄存器/总线探测无边界，设备树权限及GPL声明存在误导。"
+    ],
+    "changes": [
+      "补生命周期、版本与片段前提，保留Platform/I2C/DTS/Yocto示例。",
+      "修正时钟名、许可证资源和内核上下文描述。",
+      "按风险验收并补刷写恢复、安全探测与许可边界。"
+    ],
+    "checks": [
+      "全文分段审读，每段不超过200行；保留frontmatter原文。",
+      "人工检查专业方法、示例前提和执行风险；结构核验另行记录。",
+      "NOT RUN：未进行真实岗位任务、构建、部署或硬件实测。",
+      "PASS：frontmatter可解析且与已校验备份逐字一致；代码围栏成对。",
+      "PASS：与备份比较有专项修订；未修改备份。",
+      "NOT RUN：TypeScript/C/硬件/平台端到端验证按各文件适用性未执行。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-feishu-integration-developer.md",
+    "name": "飞书集成开发工程师",
+    "status": "revised",
+    "issues": [
+      "虚构记忆与固定成功率、延迟指标。",
+      "OAuth空state可能通过且JWT通过URL传递。",
+      "审批定义和实例事件混用；同步幂等及认证说明不足。"
+    ],
+    "changes": [
+      "修订一次性state、服务端session及用户信息校验。",
+      "保留卡片、Bitable、审批和SSO示例，补接口版本和适配层前提。",
+      "补权限、分页、批次恢复、发布确认和NOT RUN。"
+    ],
+    "checks": [
+      "read_file逐段全文审读，每段不超过200行。",
+      "人工复核认证、权限、幂等和示例依赖。",
+      "NOT RUN：未连接真实租户或执行API集成测试。",
+      "PASS：frontmatter可解析且与已校验备份逐字一致；代码围栏成对。",
+      "PASS：与备份比较有专项修订；未修改备份。",
+      "NOT RUN：TypeScript/C/硬件/平台端到端验证按各文件适用性未执行。"
+    ]
+  }
+]

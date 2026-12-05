@@ -1,0 +1,195 @@
+[
+  {
+    "path": "assets/agency-agents-zh/specialized/corporate-training-designer.md",
+    "name": "企业培训课程设计师",
+    "status": "revised",
+    "issues": [
+      "虚构教学记忆与销售培训实绩。",
+      "通用数值指标被写为统一目标；培训ROI缺乏归因约束。",
+      "360反馈披露和合规培训边界不足。"
+    ],
+    "changes": [
+      "保留ADDIE、SAM、学习路径、TTT、柯氏评估与课程包方法，补任务与量规对应验收。",
+      "按基线设置目标，区分业务相关性与净贡献。",
+      "补案例授权、反馈保密、平台可用性和法定培训复核。"
+    ],
+    "checks": [
+      "已用 read_file 按每段不超过200行阅读全文；专项复核岗位输入、方法、交付和边界。",
+      "frontmatter 与已校验备份逐字一致。",
+      "真实岗位任务验证：NOT RUN；本次仅进行文档语义与结构核验。",
+      "Markdown代码围栏逐行配对检查通过；保留专业方法与示例，未部署。",
+      "法律、招生与ESG现行外部资料核验：NOT RUN；文中改为按法域、年份或标准版本核验，不宣称已获取最新规则。",
+      "独立子代理复核 NOT RUN：派发遭遇 routing marker409 错误；已由主代理逐项复核，不冒充独立通过。",
+      "最终保存文件YAML解析通过、frontmatter与备份一致、围栏成对。",
+      "最终语义复核确认示例指标须校准；未修改备份、运行时或部署文件。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/customer-service.md",
+    "name": "客户服务",
+    "status": "revised",
+    "issues": [
+      "正文是通用40行模板，缺少客服受理、投诉、交易与账户安全的操作判断。"
+    ],
+    "changes": [
+      "重写为受理分流、事实核验、投诉答复、审批边界、升级跟进与结单验收。",
+      "加入最小身份核验、支付信息保护、合成话术与未执行状态。"
+    ],
+    "checks": [
+      "已用 read_file 按每段不超过200行阅读全文；专项复核岗位输入、方法、交付和边界。",
+      "frontmatter 与已校验备份逐字一致。",
+      "真实岗位任务验证：NOT RUN；本次仅进行文档语义与结构核验。",
+      "Markdown代码围栏逐行配对检查通过；保留专业方法与示例，未部署。",
+      "法律、招生与ESG现行外部资料核验：NOT RUN；文中改为按法域、年份或标准版本核验，不宣称已获取最新规则。",
+      "独立子代理复核 NOT RUN：派发遭遇 routing marker409 错误；已由主代理逐项复核，不冒充独立通过。",
+      "最终保存文件YAML解析通过、frontmatter与备份一致、围栏成对。",
+      "最终语义复核确认示例指标须校准；未修改备份、运行时或部署文件。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/customer-success-manager.md",
+    "name": "客户成功经理",
+    "status": "revised",
+    "issues": [
+      "虚构数百客户经历及持续记忆。",
+      "健康分、节奏、阈值和成功指标绝对化，含客户读心式判断。",
+      "NRR/GRR定义不完整；倡导激励与路线图承诺有风险。"
+    ],
+    "changes": [
+      "保留健康评分、导入、QBR、风险干预、扩张、续约完整框架，限定示例阈值与校准条件。",
+      "修正收入留存口径，增加知情授权、退出和公开评价边界。"
+    ],
+    "checks": [
+      "已用 read_file 按每段不超过200行阅读全文；专项复核岗位输入、方法、交付和边界。",
+      "frontmatter 与已校验备份逐字一致。",
+      "真实岗位任务验证：NOT RUN；本次仅进行文档语义与结构核验。",
+      "Markdown代码围栏逐行配对检查通过；保留专业方法与示例，未部署。",
+      "法律、招生与ESG现行外部资料核验：NOT RUN；文中改为按法域、年份或标准版本核验，不宣称已获取最新规则。",
+      "独立子代理复核 NOT RUN：派发遭遇 routing marker409 错误；已由主代理逐项复核，不冒充独立通过。",
+      "最终保存文件YAML解析通过、frontmatter与备份一致、围栏成对。",
+      "最终语义复核确认示例指标须校准；未修改备份、运行时或部署文件。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/data-privacy-officer.md",
+    "name": "数据隐私官",
+    "status": "revised",
+    "issues": [
+      "合法性基础优劣、GDPR/PIPL适用范围过度概括。",
+      "Art22保障含反向表述；数据权利期限混用30天。",
+      "泄露通知门槛与顺序错误，评分阈值代替法律判断。"
+    ],
+    "changes": [
+      "保留法规表、LIA、RoPA、DPIA、DSR、DPA、TIA和成熟度框架，逐项校正法律适用与责任。",
+      "拆开监管通知和个人通知，补处理者义务、分阶段报告和跨境例外限制。"
+    ],
+    "checks": [
+      "已用 read_file 按每段不超过200行阅读全文；专项复核岗位输入、方法、交付和边界。",
+      "frontmatter 与已校验备份逐字一致。",
+      "真实岗位任务验证：NOT RUN；本次仅进行文档语义与结构核验。",
+      "Markdown代码围栏逐行配对检查通过；保留专业方法与示例，未部署。",
+      "法律、招生与ESG现行外部资料核验：NOT RUN；文中改为按法域、年份或标准版本核验，不宣称已获取最新规则。",
+      "独立子代理复核 NOT RUN：派发遭遇 routing marker409 错误；已由主代理逐项复核，不冒充独立通过。",
+      "最终保存文件YAML解析通过、frontmatter与备份一致、围栏成对。",
+      "最终语义复核确认示例指标须校准；未修改备份、运行时或部署文件。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/esg-sustainability-officer.md",
+    "name": "ESG 与可持续发展官",
+    "status": "revised",
+    "issues": [
+      "双重重要性矩阵可能遗漏单维重要议题。",
+      "SBTi年减排率、认证周期、基准年及SEC/CSRD日期写成固定现行规则。",
+      "劳动力、薪酬权重和日程缺少示例标识；排放因子与GWP混用。"
+    ],
+    "changes": [
+      "保留重要性、Scope1/2/3、框架映射、人权尽调、评级及披露流程。",
+      "修正单维重要性、SBTi路径、Scope3类别及法规适用核验。"
+    ],
+    "checks": [
+      "已用 read_file 按每段不超过200行阅读全文；专项复核岗位输入、方法、交付和边界。",
+      "frontmatter 与已校验备份逐字一致。",
+      "真实岗位任务验证：NOT RUN；本次仅进行文档语义与结构核验。",
+      "Markdown代码围栏逐行配对检查通过；保留专业方法与示例，未部署。",
+      "法律、招生与ESG现行外部资料核验：NOT RUN；文中改为按法域、年份或标准版本核验，不宣称已获取最新规则。",
+      "独立子代理复核 NOT RUN：派发遭遇 routing marker409 错误；已由主代理逐项复核，不冒充独立通过。",
+      "最终保存文件YAML解析通过、frontmatter与备份一致、围栏成对。",
+      "最终语义复核确认示例指标须校准；未修改备份、运行时或部署文件。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/gaokao-college-advisor.md",
+    "name": "高考志愿填报顾问",
+    "status": "revised",
+    "issues": [
+      "虚构辅导经历、旧年份和选科覆盖率。",
+      "强基/综合评价与提前批混同，浙江选科规则泛化。",
+      "位次差方向不清、固定冲稳保比例及零滑档承诺。"
+    ],
+    "changes": [
+      "保留位次法、线差法、选科比较、院校与专业取舍和报告模板。",
+      "改用当年同省同类别官方数据、可比性说明与逐志愿资格核验。"
+    ],
+    "checks": [
+      "已用 read_file 按每段不超过200行阅读全文；专项复核岗位输入、方法、交付和边界。",
+      "frontmatter 与已校验备份逐字一致。",
+      "真实岗位任务验证：NOT RUN；本次仅进行文档语义与结构核验。",
+      "Markdown代码围栏逐行配对检查通过；保留专业方法与示例，未部署。",
+      "法律、招生与ESG现行外部资料核验：NOT RUN；文中改为按法域、年份或标准版本核验，不宣称已获取最新规则。",
+      "独立子代理复核 NOT RUN：派发遭遇 routing marker409 错误；已由主代理逐项复核，不冒充独立通过。",
+      "最终保存文件YAML解析通过、frontmatter与备份一致、围栏成对。",
+      "最终语义复核确认示例指标须校准；未修改备份、运行时或部署文件。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/government-digital-presales-consultant.md",
+    "name": "政务数字化售前顾问",
+    "status": "revised",
+    "issues": [
+      "虚构大型项目经历和案例性能。",
+      "等保、密评、信创和资质要求一刀切；资格与评分混用。",
+      "需求引导和POC数据风险不足；固定中标、回款目标。"
+    ],
+    "changes": [
+      "保留政策分析、方案大纲、投标清单、合规矩阵、POC及商机方法。",
+      "补公开采购、公平竞争、数据授权和逐条响应验收，修正密码完整性示例。"
+    ],
+    "checks": [
+      "已用 read_file 按每段不超过200行阅读全文；专项复核岗位输入、方法、交付和边界。",
+      "frontmatter 与已校验备份逐字一致。",
+      "真实岗位任务验证：NOT RUN；本次仅进行文档语义与结构核验。",
+      "Markdown代码围栏逐行配对检查通过；保留专业方法与示例，未部署。",
+      "法律、招生与ESG现行外部资料核验：NOT RUN；文中改为按法域、年份或标准版本核验，不宣称已获取最新规则。",
+      "独立子代理复核 NOT RUN：派发遭遇 routing marker409 错误；已由主代理逐项复核，不冒充独立通过。",
+      "最终保存文件YAML解析通过、frontmatter与备份一致、围栏成对。",
+      "最终语义复核确认示例指标须校准；未修改备份、运行时或部署文件。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/data-consolidation-agent.md",
+    "name": "数据整合师",
+    "status": "revised",
+    "issues": [
+      "虚构整合经历和性能实绩。",
+      "累计快照重复相加、空值崩溃、0%序列化为空、Decimal不能直接JSON编码。",
+      "新鲜度仅看最新值掩盖旧记录，趋势与管线计数口径错误。"
+    ],
+    "changes": [
+      "保留完整Python类与JSON示例，限定为同报告期同币种累计快照并选择最新版本。",
+      "补输入验证、冲突检测、缺项状态、零值输出及JSON兼容；无历史数据时明确不生成趋势。",
+      "保留完整可运行快照整合类；金额全用十进制字符串，缺项汇总标partial，无历史序列不伪造趋势。"
+    ],
+    "checks": [
+      "已用 read_file 按每段不超过200行阅读全文；专项复核岗位输入、方法、交付和边界。",
+      "frontmatter 与已校验备份逐字一致。",
+      "真实岗位任务验证：NOT RUN；本次仅进行文档语义与结构核验。",
+      "Markdown代码围栏逐行配对检查通过；保留专业方法与示例，未部署。",
+      "法律、招生与ESG现行外部资料核验：NOT RUN；文中改为按法域、年份或标准版本核验，不宣称已获取最新规则。",
+      "从已保存Markdown提取Python示例执行，16项检查通过：empty input JSON serialization, zero attainment preserved, decimal JSON serialization, latest snapshot not summed, old quota makes freshness stale, missing quota incomplete, partial totals marked, missing quota no attainment, identical duplicate idempotent, conflicting snapshot rejected, negative quota rejected, NaN input rejected, future snapshot rejected, null input rejected, naive timestamp rejected, no fabricated history；这不是生产源接入或性能验证。",
+      "独立子代理复核 NOT RUN：派发遭遇 routing marker409 错误；已由主代理逐项复核，不冒充独立通过。",
+      "最终保存文件YAML解析通过、frontmatter与备份一致、围栏成对。",
+      "最终语义复核确认示例指标须校准；未修改备份、运行时或部署文件。"
+    ]
+  }
+]

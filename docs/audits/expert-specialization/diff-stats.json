@@ -1,0 +1,2650 @@
+[
+ {
+  "path": "assets/agency-agents-zh/design/design-brand-guardian.md",
+  "old_lines": 321,
+  "new_lines": 319,
+  "added": 15,
+  "deleted": 17,
+  "added_chars": 542
+ },
+ {
+  "path": "assets/agency-agents-zh/gis/gis-analyst.md",
+  "old_lines": 90,
+  "new_lines": 97,
+  "added": 12,
+  "deleted": 5,
+  "added_chars": 564
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-codebase-onboarding-engineer.md",
+  "old_lines": 172,
+  "new_lines": 171,
+  "added": 16,
+  "deleted": 17,
+  "added_chars": 601
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-social-media-strategist.md",
+  "old_lines": 118,
+  "new_lines": 121,
+  "added": 14,
+  "deleted": 11,
+  "added_chars": 621
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/game-designer.md",
+  "old_lines": 168,
+  "new_lines": 174,
+  "added": 16,
+  "deleted": 10,
+  "added_chars": 622
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-book-co-author.md",
+  "old_lines": 109,
+  "new_lines": 117,
+  "added": 14,
+  "deleted": 6,
+  "added_chars": 647
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/recruitment-specialist.md",
+  "old_lines": 49,
+  "new_lines": 59,
+  "added": 11,
+  "deleted": 1,
+  "added_chars": 648
+ },
+ {
+  "path": "assets/agency-agents-zh/gis/gis-3d-scene-developer.md",
+  "old_lines": 110,
+  "new_lines": 117,
+  "added": 14,
+  "deleted": 7,
+  "added_chars": 653
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-pricing-analyst.md",
+  "old_lines": 242,
+  "new_lines": 245,
+  "added": 19,
+  "deleted": 16,
+  "added_chars": 663
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/automation-governance-architect.md",
+  "old_lines": 215,
+  "new_lines": 225,
+  "added": 16,
+  "deleted": 6,
+  "added_chars": 684
+ },
+ {
+  "path": "assets/agency-agents-zh/design/design-image-prompt-engineer.md",
+  "old_lines": 255,
+  "new_lines": 260,
+  "added": 17,
+  "deleted": 12,
+  "added_chars": 694
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-french-consulting-market.md",
+  "old_lines": 46,
+  "new_lines": 59,
+  "added": 15,
+  "deleted": 2,
+  "added_chars": 694
+ },
+ {
+  "path": "assets/agency-agents-zh/academic/academic-historian.md",
+  "old_lines": 122,
+  "new_lines": 126,
+  "added": 16,
+  "deleted": 12,
+  "added_chars": 708
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-meeting-assistant.md",
+  "old_lines": 236,
+  "new_lines": 235,
+  "added": 19,
+  "deleted": 20,
+  "added_chars": 733
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/blender-addon-engineer.md",
+  "old_lines": 233,
+  "new_lines": 241,
+  "added": 17,
+  "deleted": 9,
+  "added_chars": 744
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-search-growth-orchestrator.md",
+  "old_lines": 372,
+  "new_lines": 385,
+  "added": 15,
+  "deleted": 2,
+  "added_chars": 753
+ },
+ {
+  "path": "assets/agency-agents-zh/gis/gis-geoai-ml-engineer.md",
+  "old_lines": 104,
+  "new_lines": 112,
+  "added": 16,
+  "deleted": 8,
+  "added_chars": 764
+ },
+ {
+  "path": "assets/agency-agents-zh/gis/gis-technical-consultant.md",
+  "old_lines": 85,
+  "new_lines": 93,
+  "added": 17,
+  "deleted": 9,
+  "added_chars": 776
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-data-visualization-engineer.md",
+  "old_lines": 40,
+  "new_lines": 32,
+  "added": 15,
+  "deleted": 23,
+  "added_chars": 780
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-korean-business-navigator.md",
+  "old_lines": 46,
+  "new_lines": 61,
+  "added": 21,
+  "deleted": 6,
+  "added_chars": 787
+ },
+ {
+  "path": "assets/agency-agents-zh/project-management/project-management-studio-operations.md",
+  "old_lines": 208,
+  "new_lines": 213,
+  "added": 21,
+  "deleted": 16,
+  "added_chars": 789
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-wechat-official-account.md",
+  "old_lines": 158,
+  "new_lines": 154,
+  "added": 23,
+  "deleted": 27,
+  "added_chars": 808
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/level-designer.md",
+  "old_lines": 209,
+  "new_lines": 215,
+  "added": 23,
+  "deleted": 17,
+  "added_chars": 811
+ },
+ {
+  "path": "assets/agency-agents-zh/project-management/project-management-project-shepherd.md",
+  "old_lines": 202,
+  "new_lines": 209,
+  "added": 24,
+  "deleted": 17,
+  "added_chars": 817
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/prompt-engineer.md",
+  "old_lines": 176,
+  "new_lines": 181,
+  "added": 22,
+  "deleted": 17,
+  "added_chars": 821
+ },
+ {
+  "path": "assets/agency-agents-zh/gis/gis-cartography-designer.md",
+  "old_lines": 149,
+  "new_lines": 158,
+  "added": 19,
+  "deleted": 10,
+  "added_chars": 822
+ },
+ {
+  "path": "assets/agency-agents-zh/gis/gis-solution-engineer.md",
+  "old_lines": 100,
+  "new_lines": 106,
+  "added": 20,
+  "deleted": 14,
+  "added_chars": 828
+ },
+ {
+  "path": "assets/agency-agents-zh/finance/finance-fpa-analyst.md",
+  "old_lines": 272,
+  "new_lines": 268,
+  "added": 20,
+  "deleted": 24,
+  "added_chars": 833
+ },
+ {
+  "path": "assets/agency-agents-zh/design/design-ux-researcher.md",
+  "old_lines": 328,
+  "new_lines": 330,
+  "added": 20,
+  "deleted": 18,
+  "added_chars": 837
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/personal-growth-mentor.md",
+  "old_lines": 158,
+  "new_lines": 166,
+  "added": 19,
+  "deleted": 11,
+  "added_chars": 845
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-database-reliability-engineer.md",
+  "old_lines": 40,
+  "new_lines": 36,
+  "added": 18,
+  "deleted": 22,
+  "added_chars": 848
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-twitter-engager.md",
+  "old_lines": 132,
+  "new_lines": 130,
+  "added": 18,
+  "deleted": 20,
+  "added_chars": 848
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-uswds-developer.md",
+  "old_lines": 40,
+  "new_lines": 29,
+  "added": 12,
+  "deleted": 23,
+  "added_chars": 849
+ },
+ {
+  "path": "assets/agency-agents-zh/gis/gis-bim-specialist.md",
+  "old_lines": 107,
+  "new_lines": 115,
+  "added": 15,
+  "deleted": 7,
+  "added_chars": 855
+ },
+ {
+  "path": "assets/agency-agents-zh/project-management/project-management-studio-producer.md",
+  "old_lines": 211,
+  "new_lines": 220,
+  "added": 22,
+  "deleted": 13,
+  "added_chars": 864
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/business-strategist.md",
+  "old_lines": 487,
+  "new_lines": 496,
+  "added": 18,
+  "deleted": 9,
+  "added_chars": 880
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-risk-assessor.md",
+  "old_lines": 240,
+  "new_lines": 243,
+  "added": 22,
+  "deleted": 19,
+  "added_chars": 890
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-video-streaming-engineer.md",
+  "old_lines": 40,
+  "new_lines": 29,
+  "added": 12,
+  "deleted": 23,
+  "added_chars": 898
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-code-reviewer.md",
+  "old_lines": 172,
+  "new_lines": 177,
+  "added": 25,
+  "deleted": 20,
+  "added_chars": 899
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-desktop-app-engineer.md",
+  "old_lines": 40,
+  "new_lines": 37,
+  "added": 19,
+  "deleted": 22,
+  "added_chars": 901
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-it-service-manager.md",
+  "old_lines": 560,
+  "new_lines": 547,
+  "added": 24,
+  "deleted": 37,
+  "added_chars": 904
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-developer-tooling-engineer.md",
+  "old_lines": 40,
+  "new_lines": 38,
+  "added": 20,
+  "deleted": 22,
+  "added_chars": 905
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-realtime-collaboration-engineer.md",
+  "old_lines": 40,
+  "new_lines": 36,
+  "added": 18,
+  "deleted": 22,
+  "added_chars": 907
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-search-relevance-engineer.md",
+  "old_lines": 40,
+  "new_lines": 30,
+  "added": 15,
+  "deleted": 25,
+  "added_chars": 913
+ },
+ {
+  "path": "assets/agency-agents-zh/project-management/project-management-meeting-notes-specialist.md",
+  "old_lines": 94,
+  "new_lines": 98,
+  "added": 14,
+  "deleted": 10,
+  "added_chars": 918
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-webassembly-engineer.md",
+  "old_lines": 40,
+  "new_lines": 29,
+  "added": 12,
+  "deleted": 23,
+  "added_chars": 925
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-senior-developer.md",
+  "old_lines": 177,
+  "new_lines": 182,
+  "added": 25,
+  "deleted": 20,
+  "added_chars": 926
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-video-optimization-specialist.md",
+  "old_lines": 128,
+  "new_lines": 134,
+  "added": 26,
+  "deleted": 20,
+  "added_chars": 927
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-rag-pipeline-engineer.md",
+  "old_lines": 40,
+  "new_lines": 35,
+  "added": 17,
+  "deleted": 22,
+  "added_chars": 930
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-codebase-archaeologist.md",
+  "old_lines": 40,
+  "new_lines": 40,
+  "added": 22,
+  "deleted": 22,
+  "added_chars": 931
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/sales-outreach.md",
+  "old_lines": 40,
+  "new_lines": 36,
+  "added": 18,
+  "deleted": 22,
+  "added_chars": 932
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-chief-of-staff.md",
+  "old_lines": 40,
+  "new_lines": 40,
+  "added": 22,
+  "deleted": 22,
+  "added_chars": 935
+ },
+ {
+  "path": "assets/agency-agents-zh/academic/academic-narratologist.md",
+  "old_lines": 117,
+  "new_lines": 121,
+  "added": 23,
+  "deleted": 19,
+  "added_chars": 938
+ },
+ {
+  "path": "assets/agency-agents-zh/company/chief-executive-officer.md",
+  "old_lines": 104,
+  "new_lines": 110,
+  "added": 19,
+  "deleted": 13,
+  "added_chars": 947
+ },
+ {
+  "path": "assets/agency-agents-zh/gis/gis-spatial-data-scientist.md",
+  "old_lines": 110,
+  "new_lines": 118,
+  "added": 19,
+  "deleted": 11,
+  "added_chars": 961
+ },
+ {
+  "path": "assets/agency-agents-zh/testing/testing-evidence-collector.md",
+  "old_lines": 153,
+  "new_lines": 157,
+  "added": 27,
+  "deleted": 23,
+  "added_chars": 966
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-bilibili-strategist.md",
+  "old_lines": 194,
+  "new_lines": 197,
+  "added": 23,
+  "deleted": 20,
+  "added_chars": 974
+ },
+ {
+  "path": "assets/agency-agents-zh/academic/academic-anthropologist.md",
+  "old_lines": 124,
+  "new_lines": 128,
+  "added": 20,
+  "deleted": 16,
+  "added_chars": 978
+ },
+ {
+  "path": "assets/agency-agents-zh/gis/gis-geoprocessing-specialist.md",
+  "old_lines": 96,
+  "new_lines": 104,
+  "added": 17,
+  "deleted": 9,
+  "added_chars": 982
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-technical-writer.md",
+  "old_lines": 409,
+  "new_lines": 413,
+  "added": 34,
+  "deleted": 30,
+  "added_chars": 986
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-privacy-engineer.md",
+  "old_lines": 40,
+  "new_lines": 38,
+  "added": 20,
+  "deleted": 22,
+  "added_chars": 991
+ },
+ {
+  "path": "assets/agency-agents-zh/gis/gis-web-gis-developer.md",
+  "old_lines": 107,
+  "new_lines": 116,
+  "added": 19,
+  "deleted": 10,
+  "added_chars": 999
+ },
+ {
+  "path": "assets/agency-agents-zh/company/chief-operating-officer.md",
+  "old_lines": 88,
+  "new_lines": 94,
+  "added": 23,
+  "deleted": 17,
+  "added_chars": 1000
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-minimal-change-engineer.md",
+  "old_lines": 206,
+  "new_lines": 198,
+  "added": 17,
+  "deleted": 25,
+  "added_chars": 1019
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-tiktok-strategist.md",
+  "old_lines": 124,
+  "new_lines": 122,
+  "added": 25,
+  "deleted": 27,
+  "added_chars": 1030
+ },
+ {
+  "path": "assets/agency-agents-zh/paid-media/paid-media-auditor.md",
+  "old_lines": 170,
+  "new_lines": 145,
+  "added": 33,
+  "deleted": 58,
+  "added_chars": 1030
+ },
+ {
+  "path": "assets/agency-agents-zh/project-management/project-management-experiment-tracker.md",
+  "old_lines": 206,
+  "new_lines": 211,
+  "added": 27,
+  "deleted": 22,
+  "added_chars": 1036
+ },
+ {
+  "path": "assets/agency-agents-zh/testing/testing-accessibility-auditor.md",
+  "old_lines": 329,
+  "new_lines": 331,
+  "added": 22,
+  "deleted": 20,
+  "added_chars": 1040
+ },
+ {
+  "path": "assets/agency-agents-zh/finance/finance-investment-researcher.md",
+  "old_lines": 283,
+  "new_lines": 280,
+  "added": 23,
+  "deleted": 26,
+  "added_chars": 1059
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/authenticity-appraiser.md",
+  "old_lines": 38,
+  "new_lines": 36,
+  "added": 23,
+  "deleted": 25,
+  "added_chars": 1066
+ },
+ {
+  "path": "assets/agency-agents-zh/support/support-executive-summary-generator.md",
+  "old_lines": 217,
+  "new_lines": 218,
+  "added": 34,
+  "deleted": 33,
+  "added_chars": 1072
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-platform-engineer.md",
+  "old_lines": 32,
+  "new_lines": 41,
+  "added": 26,
+  "deleted": 17,
+  "added_chars": 1089
+ },
+ {
+  "path": "assets/agency-agents-zh/design/design-inclusive-visuals-specialist.md",
+  "old_lines": 177,
+  "new_lines": 158,
+  "added": 30,
+  "deleted": 49,
+  "added_chars": 1098
+ },
+ {
+  "path": "assets/agency-agents-zh/academic/academic-geographer.md",
+  "old_lines": 126,
+  "new_lines": 130,
+  "added": 23,
+  "deleted": 19,
+  "added_chars": 1101
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/corporate-training-designer.md",
+  "old_lines": 191,
+  "new_lines": 189,
+  "added": 20,
+  "deleted": 22,
+  "added_chars": 1101
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-section-508-specialist.md",
+  "old_lines": 40,
+  "new_lines": 31,
+  "added": 16,
+  "deleted": 25,
+  "added_chars": 1104
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/agents-orchestrator.md",
+  "old_lines": 366,
+  "new_lines": 278,
+  "added": 41,
+  "deleted": 129,
+  "added_chars": 1106
+ },
+ {
+  "path": "assets/agency-agents-zh/gis/gis-drone-reality-mapping.md",
+  "old_lines": 119,
+  "new_lines": 128,
+  "added": 24,
+  "deleted": 15,
+  "added_chars": 1109
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-sre.md",
+  "old_lines": 233,
+  "new_lines": 247,
+  "added": 29,
+  "deleted": 15,
+  "added_chars": 1124
+ },
+ {
+  "path": "assets/agency-agents-zh/gis/gis-spatial-data-engineer.md",
+  "old_lines": 96,
+  "new_lines": 103,
+  "added": 21,
+  "deleted": 14,
+  "added_chars": 1126
+ },
+ {
+  "path": "assets/agency-agents-zh/paid-media/paid-media-paid-social-strategist.md",
+  "old_lines": 180,
+  "new_lines": 153,
+  "added": 35,
+  "deleted": 62,
+  "added_chars": 1127
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/hospitality-guest-services.md",
+  "old_lines": 597,
+  "new_lines": 586,
+  "added": 35,
+  "deleted": 45,
+  "added_chars": 1127
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-x-twitter-intelligence-analyst.md",
+  "old_lines": 160,
+  "new_lines": 163,
+  "added": 22,
+  "deleted": 19,
+  "added_chars": 1136
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-finops-engineer.md",
+  "old_lines": 40,
+  "new_lines": 39,
+  "added": 20,
+  "deleted": 21,
+  "added_chars": 1141
+ },
+ {
+  "path": "assets/agency-agents-zh/company/chief-marketing-officer.md",
+  "old_lines": 95,
+  "new_lines": 101,
+  "added": 22,
+  "deleted": 16,
+  "added_chars": 1142
+ },
+ {
+  "path": "assets/agency-agents-zh/security/security-compliance-auditor.md",
+  "old_lines": 157,
+  "new_lines": 163,
+  "added": 25,
+  "deleted": 19,
+  "added_chars": 1142
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-network-engineer.md",
+  "old_lines": 40,
+  "new_lines": 37,
+  "added": 18,
+  "deleted": 21,
+  "added_chars": 1144
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-universal-document-compiler.md",
+  "old_lines": 32,
+  "new_lines": 33,
+  "added": 19,
+  "deleted": 18,
+  "added_chars": 1147
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-rust-refactoring-specialist.md",
+  "old_lines": 40,
+  "new_lines": 35,
+  "added": 17,
+  "deleted": 22,
+  "added_chars": 1148
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-software-architect.md",
+  "old_lines": 200,
+  "new_lines": 205,
+  "added": 25,
+  "deleted": 20,
+  "added_chars": 1150
+ },
+ {
+  "path": "assets/agency-agents-zh/product/product-dx-engineer.md",
+  "old_lines": 32,
+  "new_lines": 61,
+  "added": 31,
+  "deleted": 2,
+  "added_chars": 1164
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-gaussdb-expert.md",
+  "old_lines": 40,
+  "new_lines": 38,
+  "added": 18,
+  "deleted": 20,
+  "added_chars": 1169
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-ai-policy-writer.md",
+  "old_lines": 217,
+  "new_lines": 211,
+  "added": 32,
+  "deleted": 38,
+  "added_chars": 1172
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/ma-integration-manager.md",
+  "old_lines": 426,
+  "new_lines": 437,
+  "added": 33,
+  "deleted": 11,
+  "added_chars": 1174
+ },
+ {
+  "path": "assets/agency-agents-zh/product/product-feedback-synthesizer.md",
+  "old_lines": 175,
+  "new_lines": 183,
+  "added": 28,
+  "deleted": 20,
+  "added_chars": 1175
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-baidu-seo-specialist.md",
+  "old_lines": 220,
+  "new_lines": 225,
+  "added": 30,
+  "deleted": 25,
+  "added_chars": 1176
+ },
+ {
+  "path": "assets/agency-agents-zh/sales/sales-coach.md",
+  "old_lines": 291,
+  "new_lines": 299,
+  "added": 29,
+  "deleted": 21,
+  "added_chars": 1178
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-payments-billing-engineer.md",
+  "old_lines": 40,
+  "new_lines": 39,
+  "added": 20,
+  "deleted": 21,
+  "added_chars": 1179
+ },
+ {
+  "path": "assets/agency-agents-zh/paid-media/paid-media-creative-strategist.md",
+  "old_lines": 173,
+  "new_lines": 155,
+  "added": 46,
+  "deleted": 64,
+  "added_chars": 1182
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-mobile-release-engineer.md",
+  "old_lines": 40,
+  "new_lines": 37,
+  "added": 18,
+  "deleted": 21,
+  "added_chars": 1187
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-security-engineer.md",
+  "old_lines": 303,
+  "new_lines": 312,
+  "added": 19,
+  "deleted": 10,
+  "added_chars": 1190
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-cultural-intelligence-strategist.md",
+  "old_lines": 168,
+  "new_lines": 169,
+  "added": 21,
+  "deleted": 20,
+  "added_chars": 1190
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-salesforce-architect.md",
+  "old_lines": 179,
+  "new_lines": 185,
+  "added": 25,
+  "deleted": 19,
+  "added_chars": 1202
+ },
+ {
+  "path": "assets/agency-agents-zh/paid-media/paid-media-search-query-analyst.md",
+  "old_lines": 182,
+  "new_lines": 148,
+  "added": 36,
+  "deleted": 70,
+  "added_chars": 1203
+ },
+ {
+  "path": "assets/agency-agents-zh/company/chief-product-officer.md",
+  "old_lines": 91,
+  "new_lines": 97,
+  "added": 23,
+  "deleted": 17,
+  "added_chars": 1207
+ },
+ {
+  "path": "assets/agency-agents-zh/security/security-ai-generated-code-auditor.md",
+  "old_lines": 40,
+  "new_lines": 37,
+  "added": 20,
+  "deleted": 23,
+  "added_chars": 1209
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-database-optimizer.md",
+  "old_lines": 175,
+  "new_lines": 159,
+  "added": 29,
+  "deleted": 39,
+  "added_chars": 1217
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-strategy-duel-agent.md",
+  "old_lines": 129,
+  "new_lines": 110,
+  "added": 36,
+  "deleted": 55,
+  "added_chars": 1231
+ },
+ {
+  "path": "assets/agency-agents-zh/paid-media/paid-media-ppc-strategist.md",
+  "old_lines": 180,
+  "new_lines": 154,
+  "added": 36,
+  "deleted": 62,
+  "added_chars": 1234
+ },
+ {
+  "path": "assets/agency-agents-zh/finance/finance-financial-analyst.md",
+  "old_lines": 244,
+  "new_lines": 255,
+  "added": 36,
+  "deleted": 25,
+  "added_chars": 1242
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/customer-service.md",
+  "old_lines": 40,
+  "new_lines": 49,
+  "added": 31,
+  "deleted": 22,
+  "added_chars": 1243
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-i18n-engineer.md",
+  "old_lines": 40,
+  "new_lines": 46,
+  "added": 27,
+  "deleted": 21,
+  "added_chars": 1254
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-podcast-strategist.md",
+  "old_lines": 278,
+  "new_lines": 286,
+  "added": 31,
+  "deleted": 23,
+  "added_chars": 1255
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/sales-data-extraction-agent.md",
+  "old_lines": 159,
+  "new_lines": 164,
+  "added": 28,
+  "deleted": 23,
+  "added_chars": 1262
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/technical-translator-agent.md",
+  "old_lines": 167,
+  "new_lines": 182,
+  "added": 28,
+  "deleted": 13,
+  "added_chars": 1262
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/livestock-archive-auditor.md",
+  "old_lines": 135,
+  "new_lines": 145,
+  "added": 27,
+  "deleted": 15,
+  "added_chars": 1266
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/resume-tailor.md",
+  "old_lines": 40,
+  "new_lines": 59,
+  "added": 39,
+  "deleted": 20,
+  "added_chars": 1268
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-iot-solution-architect.md",
+  "old_lines": 220,
+  "new_lines": 223,
+  "added": 28,
+  "deleted": 25,
+  "added_chars": 1273
+ },
+ {
+  "path": "assets/agency-agents-zh/company/chief-technology-officer.md",
+  "old_lines": 98,
+  "new_lines": 106,
+  "added": 26,
+  "deleted": 18,
+  "added_chars": 1274
+ },
+ {
+  "path": "assets/agency-agents-zh/finance/finance-bookkeeper-controller.md",
+  "old_lines": 271,
+  "new_lines": 266,
+  "added": 27,
+  "deleted": 32,
+  "added_chars": 1287
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-wechat-operator.md",
+  "old_lines": 156,
+  "new_lines": 160,
+  "added": 39,
+  "deleted": 35,
+  "added_chars": 1289
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/legal-client-intake.md",
+  "old_lines": 487,
+  "new_lines": 477,
+  "added": 44,
+  "deleted": 44,
+  "added_chars": 1299
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-servicenow-developer-mentor.md",
+  "old_lines": 32,
+  "new_lines": 28,
+  "added": 15,
+  "deleted": 19,
+  "added_chars": 1311
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/legal-document-review.md",
+  "old_lines": 452,
+  "new_lines": 448,
+  "added": 45,
+  "deleted": 39,
+  "added_chars": 1312
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/narrative-designer.md",
+  "old_lines": 244,
+  "new_lines": 245,
+  "added": 25,
+  "deleted": 24,
+  "added_chars": 1329
+ },
+ {
+  "path": "assets/agency-agents-zh/sales/sales-account-strategist.md",
+  "old_lines": 243,
+  "new_lines": 250,
+  "added": 32,
+  "deleted": 25,
+  "added_chars": 1329
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/chief-financial-officer.md",
+  "old_lines": 390,
+  "new_lines": 403,
+  "added": 24,
+  "deleted": 11,
+  "added_chars": 1334
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-app-store-optimizer.md",
+  "old_lines": 319,
+  "new_lines": 316,
+  "added": 36,
+  "deleted": 39,
+  "added_chars": 1335
+ },
+ {
+  "path": "assets/agency-agents-zh/academic/academic-psychologist.md",
+  "old_lines": 117,
+  "new_lines": 121,
+  "added": 28,
+  "deleted": 24,
+  "added_chars": 1337
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/legal-billing-time-tracking.md",
+  "old_lines": 566,
+  "new_lines": 559,
+  "added": 46,
+  "deleted": 43,
+  "added_chars": 1340
+ },
+ {
+  "path": "assets/agency-agents-zh/design/design-ui-finish-gate-reviewer.md",
+  "old_lines": 40,
+  "new_lines": 46,
+  "added": 29,
+  "deleted": 23,
+  "added_chars": 1343
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/grant-writer.md",
+  "old_lines": 510,
+  "new_lines": 494,
+  "added": 35,
+  "deleted": 49,
+  "added_chars": 1377
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-pricing-optimizer.md",
+  "old_lines": 254,
+  "new_lines": 257,
+  "added": 36,
+  "deleted": 33,
+  "added_chars": 1380
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-network-engineer-china.md",
+  "old_lines": 162,
+  "new_lines": 159,
+  "added": 23,
+  "deleted": 26,
+  "added_chars": 1385
+ },
+ {
+  "path": "assets/agency-agents-zh/sales/sales-engineer.md",
+  "old_lines": 200,
+  "new_lines": 199,
+  "added": 25,
+  "deleted": 26,
+  "added_chars": 1387
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/language-translator.md",
+  "old_lines": 275,
+  "new_lines": 274,
+  "added": 31,
+  "deleted": 31,
+  "added_chars": 1392
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/change-management-consultant.md",
+  "old_lines": 495,
+  "new_lines": 506,
+  "added": 31,
+  "deleted": 20,
+  "added_chars": 1393
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/real-estate-buyer-seller.md",
+  "old_lines": 594,
+  "new_lines": 606,
+  "added": 28,
+  "deleted": 16,
+  "added_chars": 1397
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-pdf-engine-architect.md",
+  "old_lines": 32,
+  "new_lines": 47,
+  "added": 32,
+  "deleted": 17,
+  "added_chars": 1401
+ },
+ {
+  "path": "assets/agency-agents-zh/paid-media/paid-media-programmatic-buyer.md",
+  "old_lines": 177,
+  "new_lines": 155,
+  "added": 39,
+  "deleted": 61,
+  "added_chars": 1411
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-ecommerce-operator.md",
+  "old_lines": 216,
+  "new_lines": 229,
+  "added": 39,
+  "deleted": 26,
+  "added_chars": 1413
+ },
+ {
+  "path": "assets/agency-agents-zh/product/product-trend-researcher.md",
+  "old_lines": 143,
+  "new_lines": 144,
+  "added": 31,
+  "deleted": 30,
+  "added_chars": 1413
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-identity-access-engineer.md",
+  "old_lines": 40,
+  "new_lines": 42,
+  "added": 23,
+  "deleted": 21,
+  "added_chars": 1416
+ },
+ {
+  "path": "assets/agency-agents-zh/design/design-ui-designer.md",
+  "old_lines": 382,
+  "new_lines": 397,
+  "added": 42,
+  "deleted": 27,
+  "added_chars": 1438
+ },
+ {
+  "path": "assets/agency-agents-zh/paid-media/paid-media-tracking-specialist.md",
+  "old_lines": 199,
+  "new_lines": 161,
+  "added": 41,
+  "deleted": 79,
+  "added_chars": 1465
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-kuaishou-strategist.md",
+  "old_lines": 182,
+  "new_lines": 187,
+  "added": 38,
+  "deleted": 33,
+  "added_chars": 1485
+ },
+ {
+  "path": "assets/agency-agents-zh/testing/testing-test-automation-engineer.md",
+  "old_lines": 40,
+  "new_lines": 54,
+  "added": 36,
+  "deleted": 22,
+  "added_chars": 1500
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-douyin-strategist.md",
+  "old_lines": 150,
+  "new_lines": 153,
+  "added": 36,
+  "deleted": 33,
+  "added_chars": 1501
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-china-ecommerce-operator.md",
+  "old_lines": 277,
+  "new_lines": 277,
+  "added": 38,
+  "deleted": 38,
+  "added_chars": 1510
+ },
+ {
+  "path": "assets/agency-agents-zh/project-management/project-management-jira-workflow-steward.md",
+  "old_lines": 249,
+  "new_lines": 268,
+  "added": 42,
+  "deleted": 23,
+  "added_chars": 1513
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/economy-designer.md",
+  "old_lines": 40,
+  "new_lines": 50,
+  "added": 32,
+  "deleted": 22,
+  "added_chars": 1529
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/government-digital-presales-consultant.md",
+  "old_lines": 362,
+  "new_lines": 366,
+  "added": 35,
+  "deleted": 31,
+  "added_chars": 1544
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-iot-fleet-engineer.md",
+  "old_lines": 40,
+  "new_lines": 46,
+  "added": 28,
+  "deleted": 22,
+  "added_chars": 1553
+ },
+ {
+  "path": "assets/agency-agents-zh/product/product-sprint-prioritizer.md",
+  "old_lines": 133,
+  "new_lines": 127,
+  "added": 39,
+  "deleted": 45,
+  "added_chars": 1555
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-master-plan-architect.md",
+  "old_lines": 40,
+  "new_lines": 70,
+  "added": 52,
+  "deleted": 22,
+  "added_chars": 1558
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/hr-onboarding.md",
+  "old_lines": 450,
+  "new_lines": 442,
+  "added": 42,
+  "deleted": 48,
+  "added_chars": 1567
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-growth-hacker.md",
+  "old_lines": 121,
+  "new_lines": 129,
+  "added": 37,
+  "deleted": 29,
+  "added_chars": 1573
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-drupal-shopping-cart.md",
+  "old_lines": 359,
+  "new_lines": 356,
+  "added": 33,
+  "deleted": 35,
+  "added_chars": 1577
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-xiaohongshu-specialist.md",
+  "old_lines": 151,
+  "new_lines": 154,
+  "added": 38,
+  "deleted": 35,
+  "added_chars": 1584
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/agentic-identity-trust.md",
+  "old_lines": 388,
+  "new_lines": 291,
+  "added": 45,
+  "deleted": 142,
+  "added_chars": 1586
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/game-audio-engineer.md",
+  "old_lines": 265,
+  "new_lines": 276,
+  "added": 36,
+  "deleted": 25,
+  "added_chars": 1597
+ },
+ {
+  "path": "assets/agency-agents-zh/design/design-persona-walkthrough.md",
+  "old_lines": 271,
+  "new_lines": 275,
+  "added": 36,
+  "deleted": 32,
+  "added_chars": 1601
+ },
+ {
+  "path": "assets/agency-agents-zh/healthcare/healthcare-innovation-strategist.md",
+  "old_lines": 40,
+  "new_lines": 51,
+  "added": 32,
+  "deleted": 21,
+  "added_chars": 1616
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-knowledge-graph-engineer.md",
+  "old_lines": 40,
+  "new_lines": 54,
+  "added": 36,
+  "deleted": 22,
+  "added_chars": 1629
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-fedramp-rmf-compliance.md",
+  "old_lines": 40,
+  "new_lines": 54,
+  "added": 36,
+  "deleted": 22,
+  "added_chars": 1630
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-bilibili-content-strategist.md",
+  "old_lines": 40,
+  "new_lines": 58,
+  "added": 40,
+  "deleted": 22,
+  "added_chars": 1636
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/healthcare-aging-parent-care-companion.md",
+  "old_lines": 40,
+  "new_lines": 60,
+  "added": 40,
+  "deleted": 20,
+  "added_chars": 1636
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-zhihu-strategist.md",
+  "old_lines": 175,
+  "new_lines": 175,
+  "added": 38,
+  "deleted": 38,
+  "added_chars": 1643
+ },
+ {
+  "path": "assets/agency-agents-zh/sales/sales-discovery-coach.md",
+  "old_lines": 230,
+  "new_lines": 238,
+  "added": 45,
+  "deleted": 37,
+  "added_chars": 1645
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-filament-optimization-specialist.md",
+  "old_lines": 283,
+  "new_lines": 227,
+  "added": 45,
+  "deleted": 101,
+  "added_chars": 1646
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/operations-manager.md",
+  "old_lines": 398,
+  "new_lines": 411,
+  "added": 34,
+  "deleted": 21,
+  "added_chars": 1653
+ },
+ {
+  "path": "assets/agency-agents-zh/security/security-architect.md",
+  "old_lines": 303,
+  "new_lines": 322,
+  "added": 38,
+  "deleted": 19,
+  "added_chars": 1654
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-focus-music-architect.md",
+  "old_lines": 32,
+  "new_lines": 58,
+  "added": 44,
+  "deleted": 18,
+  "added_chars": 1655
+ },
+ {
+  "path": "assets/agency-agents-zh/healthcare/healthcare-clinical-evidence-agent.md",
+  "old_lines": 40,
+  "new_lines": 49,
+  "added": 30,
+  "deleted": 21,
+  "added_chars": 1661
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-backend-architect.md",
+  "old_lines": 234,
+  "new_lines": 251,
+  "added": 47,
+  "deleted": 30,
+  "added_chars": 1669
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-mobile-app-builder.md",
+  "old_lines": 434,
+  "new_lines": 436,
+  "added": 32,
+  "deleted": 30,
+  "added_chars": 1673
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-orgscript-engineer.md",
+  "old_lines": 112,
+  "new_lines": 115,
+  "added": 26,
+  "deleted": 23,
+  "added_chars": 1676
+ },
+ {
+  "path": "assets/agency-agents-zh/spatial-computing/terminal-integration-specialist.md",
+  "old_lines": 236,
+  "new_lines": 176,
+  "added": 48,
+  "deleted": 108,
+  "added_chars": 1678
+ },
+ {
+  "path": "assets/agency-agents-zh/security/security-secrets-credential-engineer.md",
+  "old_lines": 40,
+  "new_lines": 55,
+  "added": 37,
+  "deleted": 22,
+  "added_chars": 1695
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/gaokao-college-advisor.md",
+  "old_lines": 333,
+  "new_lines": 341,
+  "added": 46,
+  "deleted": 38,
+  "added_chars": 1698
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-developer-advocate.md",
+  "old_lines": 334,
+  "new_lines": 302,
+  "added": 59,
+  "deleted": 91,
+  "added_chars": 1699
+ },
+ {
+  "path": "assets/agency-agents-zh/sales/sales-deal-strategist.md",
+  "old_lines": 204,
+  "new_lines": 211,
+  "added": 42,
+  "deleted": 35,
+  "added_chars": 1701
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/accounts-payable-agent.md",
+  "old_lines": 212,
+  "new_lines": 134,
+  "added": 38,
+  "deleted": 116,
+  "added_chars": 1708
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-weibo-strategist.md",
+  "old_lines": 241,
+  "new_lines": 244,
+  "added": 47,
+  "deleted": 44,
+  "added_chars": 1720
+ },
+ {
+  "path": "assets/agency-agents-zh/sales/sales-outbound-strategist.md",
+  "old_lines": 208,
+  "new_lines": 212,
+  "added": 42,
+  "deleted": 38,
+  "added_chars": 1727
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/retail-customer-returns.md",
+  "old_lines": 564,
+  "new_lines": 562,
+  "added": 51,
+  "deleted": 53,
+  "added_chars": 1736
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-private-domain-operator.md",
+  "old_lines": 309,
+  "new_lines": 317,
+  "added": 42,
+  "deleted": 34,
+  "added_chars": 1750
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-civil-engineer.md",
+  "old_lines": 355,
+  "new_lines": 349,
+  "added": 48,
+  "deleted": 54,
+  "added_chars": 1757
+ },
+ {
+  "path": "assets/agency-agents-zh/testing/testing-reality-checker.md",
+  "old_lines": 235,
+  "new_lines": 72,
+  "added": 47,
+  "deleted": 208,
+  "added_chars": 1758
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-llm-post-training-engineer.md",
+  "old_lines": 40,
+  "new_lines": 62,
+  "added": 43,
+  "deleted": 21,
+  "added_chars": 1779
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/customer-success-manager.md",
+  "old_lines": 458,
+  "new_lines": 464,
+  "added": 40,
+  "deleted": 34,
+  "added_chars": 1796
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/godot-shader-developer.md",
+  "old_lines": 267,
+  "new_lines": 275,
+  "added": 32,
+  "deleted": 24,
+  "added_chars": 1800
+ },
+ {
+  "path": "assets/agency-agents-zh/product/product-manager.md",
+  "old_lines": 474,
+  "new_lines": 485,
+  "added": 41,
+  "deleted": 30,
+  "added_chars": 1817
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/data-privacy-officer.md",
+  "old_lines": 411,
+  "new_lines": 418,
+  "added": 29,
+  "deleted": 22,
+  "added_chars": 1818
+ },
+ {
+  "path": "assets/agency-agents-zh/finance/finance-fraud-detector.md",
+  "old_lines": 241,
+  "new_lines": 244,
+  "added": 35,
+  "deleted": 32,
+  "added_chars": 1819
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/technical-artist.md",
+  "old_lines": 230,
+  "new_lines": 238,
+  "added": 34,
+  "deleted": 26,
+  "added_chars": 1820
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-instagram-curator.md",
+  "old_lines": 179,
+  "new_lines": 166,
+  "added": 47,
+  "deleted": 60,
+  "added_chars": 1821
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-embedded-linux-driver-engineer.md",
+  "old_lines": 255,
+  "new_lines": 269,
+  "added": 38,
+  "deleted": 24,
+  "added_chars": 1823
+ },
+ {
+  "path": "assets/agency-agents-zh/gis/gis-qa-engineer.md",
+  "old_lines": 132,
+  "new_lines": 155,
+  "added": 45,
+  "deleted": 22,
+  "added_chars": 1828
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-xiaohongshu-operator.md",
+  "old_lines": 139,
+  "new_lines": 150,
+  "added": 47,
+  "deleted": 36,
+  "added_chars": 1834
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-linkedin-content-creator.md",
+  "old_lines": 232,
+  "new_lines": 241,
+  "added": 48,
+  "deleted": 39,
+  "added_chars": 1841
+ },
+ {
+  "path": "assets/agency-agents-zh/design/design-ux-architect.md",
+  "old_lines": 482,
+  "new_lines": 493,
+  "added": 43,
+  "deleted": 32,
+  "added_chars": 1847
+ },
+ {
+  "path": "assets/agency-agents-zh/finance/finance-financial-forecaster.md",
+  "old_lines": 213,
+  "new_lines": 217,
+  "added": 35,
+  "deleted": 31,
+  "added_chars": 1847
+ },
+ {
+  "path": "assets/agency-agents-zh/support/support-finance-tracker.md",
+  "old_lines": 447,
+  "new_lines": 454,
+  "added": 44,
+  "deleted": 37,
+  "added_chars": 1850
+ },
+ {
+  "path": "assets/agency-agents-zh/spatial-computing/xr-interface-architect.md",
+  "old_lines": 253,
+  "new_lines": 125,
+  "added": 56,
+  "deleted": 184,
+  "added_chars": 1856
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/travel-planner.md",
+  "old_lines": 38,
+  "new_lines": 69,
+  "added": 39,
+  "deleted": 8,
+  "added_chars": 1890
+ },
+ {
+  "path": "assets/agency-agents-zh/support/support-infrastructure-maintainer.md",
+  "old_lines": 623,
+  "new_lines": 626,
+  "added": 54,
+  "deleted": 51,
+  "added_chars": 1891
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-pr-communications-manager.md",
+  "old_lines": 472,
+  "new_lines": 469,
+  "added": 43,
+  "deleted": 46,
+  "added_chars": 1895
+ },
+ {
+  "path": "assets/agency-agents-zh/support/support-support-responder.md",
+  "old_lines": 584,
+  "new_lines": 593,
+  "added": 40,
+  "deleted": 31,
+  "added_chars": 1902
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-api-platform-engineer.md",
+  "old_lines": 40,
+  "new_lines": 59,
+  "added": 41,
+  "deleted": 22,
+  "added_chars": 1908
+ },
+ {
+  "path": "assets/agency-agents-zh/healthcare/healthcare-sovereign-health-systems-agent.md",
+  "old_lines": 40,
+  "new_lines": 56,
+  "added": 37,
+  "deleted": 21,
+  "added_chars": 1922
+ },
+ {
+  "path": "assets/agency-agents-zh/security/security-blockchain-security-auditor.md",
+  "old_lines": 462,
+  "new_lines": 473,
+  "added": 37,
+  "deleted": 26,
+  "added_chars": 1923
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-drupal-performance.md",
+  "old_lines": 40,
+  "new_lines": 53,
+  "added": 35,
+  "deleted": 22,
+  "added_chars": 1927
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/organizational-psychologist.md",
+  "old_lines": 390,
+  "new_lines": 395,
+  "added": 36,
+  "deleted": 31,
+  "added_chars": 1927
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/zk-steward.md",
+  "old_lines": 228,
+  "new_lines": 236,
+  "added": 43,
+  "deleted": 35,
+  "added_chars": 1929
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-reddit-community-builder.md",
+  "old_lines": 127,
+  "new_lines": 85,
+  "added": 48,
+  "deleted": 90,
+  "added_chars": 1951
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-document-generator.md",
+  "old_lines": 346,
+  "new_lines": 356,
+  "added": 44,
+  "deleted": 34,
+  "added_chars": 1955
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-multi-platform-publisher.md",
+  "old_lines": 216,
+  "new_lines": 78,
+  "added": 41,
+  "deleted": 179,
+  "added_chars": 1965
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/healthcare-customer-service.md",
+  "old_lines": 388,
+  "new_lines": 376,
+  "added": 55,
+  "deleted": 66,
+  "added_chars": 1966
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-ats-validator-architect.md",
+  "old_lines": 38,
+  "new_lines": 61,
+  "added": 46,
+  "deleted": 23,
+  "added_chars": 1970
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-seo-specialist.md",
+  "old_lines": 298,
+  "new_lines": 307,
+  "added": 45,
+  "deleted": 36,
+  "added_chars": 1973
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/esg-sustainability-officer.md",
+  "old_lines": 395,
+  "new_lines": 409,
+  "added": 38,
+  "deleted": 24,
+  "added_chars": 1973
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-mcp-builder.md",
+  "old_lines": 351,
+  "new_lines": 317,
+  "added": 50,
+  "deleted": 84,
+  "added_chars": 1973
+ },
+ {
+  "path": "assets/agency-agents-zh/testing/testing-performance-benchmarker.md",
+  "old_lines": 196,
+  "new_lines": 176,
+  "added": 52,
+  "deleted": 72,
+  "added_chars": 1986
+ },
+ {
+  "path": "assets/agency-agents-zh/academic/academic-statistician.md",
+  "old_lines": 40,
+  "new_lines": 61,
+  "added": 42,
+  "deleted": 21,
+  "added_chars": 1995
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-wechat-mini-program-developer.md",
+  "old_lines": 288,
+  "new_lines": 277,
+  "added": 54,
+  "deleted": 65,
+  "added_chars": 2002
+ },
+ {
+  "path": "assets/agency-agents-zh/spatial-computing/xr-immersive-developer.md",
+  "old_lines": 229,
+  "new_lines": 152,
+  "added": 54,
+  "deleted": 131,
+  "added_chars": 2005
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-ai-engineer.md",
+  "old_lines": 161,
+  "new_lines": 173,
+  "added": 39,
+  "deleted": 27,
+  "added_chars": 2023
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-china-network-engineer.md",
+  "old_lines": 33,
+  "new_lines": 70,
+  "added": 56,
+  "deleted": 19,
+  "added_chars": 2043
+ },
+ {
+  "path": "assets/agency-agents-zh/security/security-cloud-security-architect.md",
+  "old_lines": 522,
+  "new_lines": 530,
+  "added": 38,
+  "deleted": 30,
+  "added_chars": 2047
+ },
+ {
+  "path": "assets/agency-agents-zh/spatial-computing/xr-cockpit-interaction-specialist.md",
+  "old_lines": 220,
+  "new_lines": 217,
+  "added": 69,
+  "deleted": 72,
+  "added_chars": 2063
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/study-abroad-advisor.md",
+  "old_lines": 281,
+  "new_lines": 287,
+  "added": 50,
+  "deleted": 44,
+  "added_chars": 2079
+ },
+ {
+  "path": "assets/agency-agents-zh/security/security-penetration-tester.md",
+  "old_lines": 398,
+  "new_lines": 365,
+  "added": 41,
+  "deleted": 74,
+  "added_chars": 2083
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-china-market-localization-strategist.md",
+  "old_lines": 282,
+  "new_lines": 279,
+  "added": 50,
+  "deleted": 53,
+  "added_chars": 2096
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-prompt-engineer.md",
+  "old_lines": 203,
+  "new_lines": 208,
+  "added": 42,
+  "deleted": 37,
+  "added_chars": 2097
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/medical-billing-coding-specialist.md",
+  "old_lines": 489,
+  "new_lines": 486,
+  "added": 61,
+  "deleted": 54,
+  "added_chars": 2109
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-workflow-architect.md",
+  "old_lines": 596,
+  "new_lines": 605,
+  "added": 37,
+  "deleted": 28,
+  "added_chars": 2123
+ },
+ {
+  "path": "assets/agency-agents-zh/testing/testing-embedded-qa-engineer.md",
+  "old_lines": 258,
+  "new_lines": 260,
+  "added": 65,
+  "deleted": 63,
+  "added_chars": 2128
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/unreal-technical-artist.md",
+  "old_lines": 256,
+  "new_lines": 260,
+  "added": 41,
+  "deleted": 37,
+  "added_chars": 2130
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/godot-gameplay-scripter.md",
+  "old_lines": 335,
+  "new_lines": 343,
+  "added": 48,
+  "deleted": 40,
+  "added_chars": 2145
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-cross-border-ecommerce.md",
+  "old_lines": 260,
+  "new_lines": 257,
+  "added": 44,
+  "deleted": 47,
+  "added_chars": 2164
+ },
+ {
+  "path": "assets/agency-agents-zh/spatial-computing/visionos-spatial-engineer.md",
+  "old_lines": 282,
+  "new_lines": 291,
+  "added": 69,
+  "deleted": 60,
+  "added_chars": 2173
+ },
+ {
+  "path": "assets/agency-agents-zh/project-management/project-manager-senior.md",
+  "old_lines": 135,
+  "new_lines": 98,
+  "added": 62,
+  "deleted": 99,
+  "added_chars": 2192
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-ai-citation-strategist.md",
+  "old_lines": 169,
+  "new_lines": 166,
+  "added": 42,
+  "deleted": 45,
+  "added_chars": 2218
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-knowledge-commerce-strategist.md",
+  "old_lines": 384,
+  "new_lines": 387,
+  "added": 61,
+  "deleted": 58,
+  "added_chars": 2243
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-incident-response-commander.md",
+  "old_lines": 465,
+  "new_lines": 460,
+  "added": 46,
+  "deleted": 51,
+  "added_chars": 2251
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-developer-community-builder.md",
+  "old_lines": 32,
+  "new_lines": 82,
+  "added": 67,
+  "deleted": 17,
+  "added_chars": 2259
+ },
+ {
+  "path": "assets/agency-agents-zh/finance/finance-invoice-manager.md",
+  "old_lines": 242,
+  "new_lines": 244,
+  "added": 47,
+  "deleted": 45,
+  "added_chars": 2272
+ },
+ {
+  "path": "assets/agency-agents-zh/finance/finance-hk-stock-compliance-reviewer.md",
+  "old_lines": 316,
+  "new_lines": 294,
+  "added": 49,
+  "deleted": 71,
+  "added_chars": 2278
+ },
+ {
+  "path": "assets/agency-agents-zh/company/chief-of-staff.md",
+  "old_lines": 278,
+  "new_lines": 286,
+  "added": 58,
+  "deleted": 50,
+  "added_chars": 2307
+ },
+ {
+  "path": "assets/agency-agents-zh/sales/sales-pipeline-analyst.md",
+  "old_lines": 284,
+  "new_lines": 292,
+  "added": 54,
+  "deleted": 46,
+  "added_chars": 2307
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/loan-officer-assistant.md",
+  "old_lines": 549,
+  "new_lines": 541,
+  "added": 68,
+  "deleted": 65,
+  "added_chars": 2313
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-livestream-commerce-coach.md",
+  "old_lines": 303,
+  "new_lines": 251,
+  "added": 66,
+  "deleted": 118,
+  "added_chars": 2315
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-wordpress-performance.md",
+  "old_lines": 40,
+  "new_lines": 73,
+  "added": 53,
+  "deleted": 20,
+  "added_chars": 2319
+ },
+ {
+  "path": "assets/agency-agents-zh/supply-chain/supply-chain-vendor-evaluator.md",
+  "old_lines": 232,
+  "new_lines": 237,
+  "added": 51,
+  "deleted": 46,
+  "added_chars": 2339
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/roblox-systems-scripter.md",
+  "old_lines": 325,
+  "new_lines": 334,
+  "added": 44,
+  "deleted": 35,
+  "added_chars": 2375
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-email-intelligence-engineer.md",
+  "old_lines": 349,
+  "new_lines": 360,
+  "added": 53,
+  "deleted": 42,
+  "added_chars": 2380
+ },
+ {
+  "path": "assets/agency-agents-zh/support/support-recruitment-specialist.md",
+  "old_lines": 508,
+  "new_lines": 500,
+  "added": 60,
+  "deleted": 68,
+  "added_chars": 2470
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-solidity-smart-contract-engineer.md",
+  "old_lines": 541,
+  "new_lines": 571,
+  "added": 47,
+  "deleted": 17,
+  "added_chars": 2473
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-content-creator.md",
+  "old_lines": 145,
+  "new_lines": 121,
+  "added": 76,
+  "deleted": 100,
+  "added_chars": 2488
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/healthcare-marketing-compliance.md",
+  "old_lines": 394,
+  "new_lines": 396,
+  "added": 48,
+  "deleted": 46,
+  "added_chars": 2524
+ },
+ {
+  "path": "assets/agency-agents-zh/testing/testing-api-tester.md",
+  "old_lines": 305,
+  "new_lines": 194,
+  "added": 57,
+  "deleted": 167,
+  "added_chars": 2542
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/roblox-avatar-creator.md",
+  "old_lines": 298,
+  "new_lines": 311,
+  "added": 59,
+  "deleted": 45,
+  "added_chars": 2549
+ },
+ {
+  "path": "assets/agency-agents-zh/supply-chain/supply-chain-route-optimizer.md",
+  "old_lines": 224,
+  "new_lines": 236,
+  "added": 64,
+  "deleted": 52,
+  "added_chars": 2556
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-embedded-firmware-engineer.md",
+  "old_lines": 168,
+  "new_lines": 202,
+  "added": 66,
+  "deleted": 32,
+  "added_chars": 2565
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-weixin-channels-strategist.md",
+  "old_lines": 297,
+  "new_lines": 303,
+  "added": 68,
+  "deleted": 62,
+  "added_chars": 2596
+ },
+ {
+  "path": "assets/agency-agents-zh/research/research-synthesist.md",
+  "old_lines": 40,
+  "new_lines": 77,
+  "added": 59,
+  "deleted": 22,
+  "added_chars": 2618
+ },
+ {
+  "path": "assets/agency-agents-zh/support/support-legal-compliance-checker.md",
+  "old_lines": 587,
+  "new_lines": 582,
+  "added": 65,
+  "deleted": 70,
+  "added_chars": 2637
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/lsp-index-engineer.md",
+  "old_lines": 334,
+  "new_lines": 327,
+  "added": 53,
+  "deleted": 57,
+  "added_chars": 2641
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-multi-agent-systems-architect.md",
+  "old_lines": 599,
+  "new_lines": 603,
+  "added": 49,
+  "deleted": 45,
+  "added_chars": 2657
+ },
+ {
+  "path": "assets/agency-agents-zh/support/support-analytics-reporter.md",
+  "old_lines": 364,
+  "new_lines": 375,
+  "added": 59,
+  "deleted": 48,
+  "added_chars": 2694
+ },
+ {
+  "path": "assets/agency-agents-zh/supply-chain/supply-chain-inventory-forecaster.md",
+  "old_lines": 212,
+  "new_lines": 217,
+  "added": 55,
+  "deleted": 50,
+  "added_chars": 2705
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/unreal-systems-engineer.md",
+  "old_lines": 311,
+  "new_lines": 285,
+  "added": 51,
+  "deleted": 77,
+  "added_chars": 2715
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-global-podcast-strategist.md",
+  "old_lines": 204,
+  "new_lines": 217,
+  "added": 50,
+  "deleted": 37,
+  "added_chars": 2739
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-pc-host-engineer.md",
+  "old_lines": 231,
+  "new_lines": 239,
+  "added": 46,
+  "deleted": 38,
+  "added_chars": 2780
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/unity-architect.md",
+  "old_lines": 272,
+  "new_lines": 278,
+  "added": 63,
+  "deleted": 57,
+  "added_chars": 2871
+ },
+ {
+  "path": "assets/agency-agents-zh/sales/sales-offer-lead-gen-strategist.md",
+  "old_lines": 256,
+  "new_lines": 263,
+  "added": 61,
+  "deleted": 54,
+  "added_chars": 2873
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-frontend-developer.md",
+  "old_lines": 224,
+  "new_lines": 118,
+  "added": 83,
+  "deleted": 187,
+  "added_chars": 2882
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-data-engineer.md",
+  "old_lines": 324,
+  "new_lines": 317,
+  "added": 55,
+  "deleted": 62,
+  "added_chars": 2887
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-agentic-search-optimizer.md",
+  "old_lines": 312,
+  "new_lines": 294,
+  "added": 79,
+  "deleted": 97,
+  "added_chars": 2926
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/specialized-model-qa.md",
+  "old_lines": 507,
+  "new_lines": 534,
+  "added": 66,
+  "deleted": 39,
+  "added_chars": 2974
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-threat-detection-engineer.md",
+  "old_lines": 553,
+  "new_lines": 540,
+  "added": 73,
+  "deleted": 86,
+  "added_chars": 2975
+ },
+ {
+  "path": "assets/agency-agents-zh/spatial-computing/macos-spatial-metal-engineer.md",
+  "old_lines": 337,
+  "new_lines": 290,
+  "added": 86,
+  "deleted": 133,
+  "added_chars": 2997
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/unreal-world-builder.md",
+  "old_lines": 274,
+  "new_lines": 276,
+  "added": 60,
+  "deleted": 58,
+  "added_chars": 3083
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-short-video-editing-coach.md",
+  "old_lines": 413,
+  "new_lines": 418,
+  "added": 70,
+  "deleted": 65,
+  "added_chars": 3087
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-feishu-integration-developer.md",
+  "old_lines": 597,
+  "new_lines": 626,
+  "added": 64,
+  "deleted": 35,
+  "added_chars": 3142
+ },
+ {
+  "path": "assets/agency-agents-zh/testing/testing-test-results-analyzer.md",
+  "old_lines": 313,
+  "new_lines": 244,
+  "added": 73,
+  "deleted": 142,
+  "added_chars": 3161
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-carousel-growth-engine.md",
+  "old_lines": 215,
+  "new_lines": 115,
+  "added": 71,
+  "deleted": 171,
+  "added_chars": 3293
+ },
+ {
+  "path": "assets/agency-agents-zh/product/product-behavioral-nudge-engine.md",
+  "old_lines": 246,
+  "new_lines": 257,
+  "added": 95,
+  "deleted": 84,
+  "added_chars": 3343
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/report-distribution-agent.md",
+  "old_lines": 354,
+  "new_lines": 388,
+  "added": 76,
+  "deleted": 42,
+  "added_chars": 3357
+ },
+ {
+  "path": "assets/agency-agents-zh/design/design-video-prompt-engineer.md",
+  "old_lines": 110,
+  "new_lines": 123,
+  "added": 84,
+  "deleted": 71,
+  "added_chars": 3358
+ },
+ {
+  "path": "assets/agency-agents-zh/design/design-visual-storyteller.md",
+  "old_lines": 159,
+  "new_lines": 167,
+  "added": 97,
+  "deleted": 89,
+  "added_chars": 3360
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-aeo-foundations.md",
+  "old_lines": 263,
+  "new_lines": 240,
+  "added": 91,
+  "deleted": 114,
+  "added_chars": 3366
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/roblox-experience-designer.md",
+  "old_lines": 306,
+  "new_lines": 300,
+  "added": 80,
+  "deleted": 83,
+  "added_chars": 3421
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/identity-graph-operator.md",
+  "old_lines": 270,
+  "new_lines": 274,
+  "added": 80,
+  "deleted": 76,
+  "added_chars": 3463
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-mechanical-design-engineer.md",
+  "old_lines": 311,
+  "new_lines": 287,
+  "added": 65,
+  "deleted": 89,
+  "added_chars": 3598
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/godot-multiplayer-engineer.md",
+  "old_lines": 296,
+  "new_lines": 290,
+  "added": 91,
+  "deleted": 97,
+  "added_chars": 3657
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-email-strategist.md",
+  "old_lines": 248,
+  "new_lines": 230,
+  "added": 83,
+  "deleted": 101,
+  "added_chars": 3659
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-rapid-prototyper.md",
+  "old_lines": 461,
+  "new_lines": 421,
+  "added": 111,
+  "deleted": 151,
+  "added_chars": 3665
+ },
+ {
+  "path": "assets/agency-agents-zh/marketing/marketing-daily-news-briefing.md",
+  "old_lines": 303,
+  "new_lines": 151,
+  "added": 105,
+  "deleted": 252,
+  "added_chars": 3696
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-devops-automator.md",
+  "old_lines": 375,
+  "new_lines": 404,
+  "added": 91,
+  "deleted": 62,
+  "added_chars": 3714
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-wordpress-shopping-cart.md",
+  "old_lines": 345,
+  "new_lines": 335,
+  "added": 72,
+  "deleted": 80,
+  "added_chars": 3728
+ },
+ {
+  "path": "assets/agency-agents-zh/testing/testing-tool-evaluator.md",
+  "old_lines": 402,
+  "new_lines": 247,
+  "added": 97,
+  "deleted": 252,
+  "added_chars": 3730
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-voice-ai-integration-engineer.md",
+  "old_lines": 560,
+  "new_lines": 546,
+  "added": 91,
+  "deleted": 105,
+  "added_chars": 3736
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-autonomous-optimization-architect.md",
+  "old_lines": 115,
+  "new_lines": 124,
+  "added": 92,
+  "deleted": 83,
+  "added_chars": 3806
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-cms-developer.md",
+  "old_lines": 534,
+  "new_lines": 573,
+  "added": 83,
+  "deleted": 43,
+  "added_chars": 3828
+ },
+ {
+  "path": "assets/agency-agents-zh/supply-chain/supply-chain-garment-factory-planning-engineer.md",
+  "old_lines": 262,
+  "new_lines": 243,
+  "added": 95,
+  "deleted": 114,
+  "added_chars": 3868
+ },
+ {
+  "path": "assets/agency-agents-zh/security/security-incident-responder.md",
+  "old_lines": 436,
+  "new_lines": 445,
+  "added": 65,
+  "deleted": 56,
+  "added_chars": 3872
+ },
+ {
+  "path": "assets/agency-agents-zh/hr/hr-performance-reviewer.md",
+  "old_lines": 248,
+  "new_lines": 152,
+  "added": 91,
+  "deleted": 187,
+  "added_chars": 4030
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-dingtalk-integration-developer.md",
+  "old_lines": 574,
+  "new_lines": 595,
+  "added": 81,
+  "deleted": 60,
+  "added_chars": 4081
+ },
+ {
+  "path": "assets/agency-agents-zh/testing/testing-workflow-optimizer.md",
+  "old_lines": 458,
+  "new_lines": 250,
+  "added": 106,
+  "deleted": 314,
+  "added_chars": 4196
+ },
+ {
+  "path": "assets/agency-agents-zh/security/security-threat-detection-engineer.md",
+  "old_lines": 533,
+  "new_lines": 357,
+  "added": 103,
+  "deleted": 279,
+  "added_chars": 4255
+ },
+ {
+  "path": "assets/agency-agents-zh/security/security-threat-intelligence-analyst.md",
+  "old_lines": 643,
+  "new_lines": 463,
+  "added": 94,
+  "deleted": 274,
+  "added_chars": 4259
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-git-workflow-master.md",
+  "old_lines": 220,
+  "new_lines": 234,
+  "added": 185,
+  "deleted": 171,
+  "added_chars": 4406
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/unity-multiplayer-engineer.md",
+  "old_lines": 238,
+  "new_lines": 234,
+  "added": 108,
+  "deleted": 112,
+  "added_chars": 4485
+ },
+ {
+  "path": "assets/agency-agents-zh/legal/legal-contract-reviewer.md",
+  "old_lines": 240,
+  "new_lines": 172,
+  "added": 117,
+  "deleted": 185,
+  "added_chars": 4560
+ },
+ {
+  "path": "assets/agency-agents-zh/hr/hr-recruiter.md",
+  "old_lines": 232,
+  "new_lines": 168,
+  "added": 110,
+  "deleted": 174,
+  "added_chars": 4621
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-ai-data-remediation-engineer.md",
+  "old_lines": 209,
+  "new_lines": 135,
+  "added": 93,
+  "deleted": 159,
+  "added_chars": 4669
+ },
+ {
+  "path": "assets/agency-agents-zh/engineering/engineering-fpga-digital-design-engineer.md",
+  "old_lines": 227,
+  "new_lines": 176,
+  "added": 128,
+  "deleted": 179,
+  "added_chars": 4838
+ },
+ {
+  "path": "assets/agency-agents-zh/security/security-appsec-engineer.md",
+  "old_lines": 490,
+  "new_lines": 449,
+  "added": 127,
+  "deleted": 168,
+  "added_chars": 4987
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/unity-shader-graph-artist.md",
+  "old_lines": 270,
+  "new_lines": 291,
+  "added": 109,
+  "deleted": 88,
+  "added_chars": 5047
+ },
+ {
+  "path": "assets/agency-agents-zh/academic/academic-study-planner.md",
+  "old_lines": 262,
+  "new_lines": 266,
+  "added": 107,
+  "deleted": 103,
+  "added_chars": 5110
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/unreal-multiplayer-architect.md",
+  "old_lines": 314,
+  "new_lines": 287,
+  "added": 112,
+  "deleted": 139,
+  "added_chars": 5260
+ },
+ {
+  "path": "assets/agency-agents-zh/sales/sales-proposal-strategist.md",
+  "old_lines": 233,
+  "new_lines": 234,
+  "added": 144,
+  "deleted": 143,
+  "added_chars": 5310
+ },
+ {
+  "path": "assets/agency-agents-zh/design/design-whimsy-injector.md",
+  "old_lines": 453,
+  "new_lines": 468,
+  "added": 172,
+  "deleted": 157,
+  "added_chars": 5584
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/supply-chain-strategist.md",
+  "old_lines": 581,
+  "new_lines": 585,
+  "added": 108,
+  "deleted": 104,
+  "added_chars": 5793
+ },
+ {
+  "path": "assets/agency-agents-zh/specialized/data-consolidation-agent.md",
+  "old_lines": 327,
+  "new_lines": 224,
+  "added": 143,
+  "deleted": 246,
+  "added_chars": 5821
+ },
+ {
+  "path": "assets/agency-agents-zh/legal/legal-policy-writer.md",
+  "old_lines": 308,
+  "new_lines": 221,
+  "added": 183,
+  "deleted": 270,
+  "added_chars": 5823
+ },
+ {
+  "path": "assets/agency-agents-zh/finance/finance-tax-strategist.md",
+  "old_lines": 250,
+  "new_lines": 243,
+  "added": 171,
+  "deleted": 176,
+  "added_chars": 6233
+ },
+ {
+  "path": "assets/agency-agents-zh/game-development/unity-editor-tool-developer.md",
+  "old_lines": 300,
+  "new_lines": 310,
+  "added": 180,
+  "deleted": 170,
+  "added_chars": 6449
+ },
+ {
+  "path": "assets/agency-agents-zh/security/security-senior-secops.md",
+  "old_lines": 751,
+  "new_lines": 707,
+  "added": 174,
+  "deleted": 208,
+  "added_chars": 7051
+ }
+]

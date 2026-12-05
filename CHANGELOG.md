@@ -1,0 +1,478 @@
+# Changelog
+
+All notable changes to this project are documented here.
+The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [1.1.0] - 2026-12-05
+
+Snapshot: **367 experts across 22 divisions** (zh + en prompt bodies, identical slug sets),
+7 built-in teams, 1 skill, 0 third-party runtime dependencies.
+
+### Added
+
+- **Tool-need flag on experts** — a bound model is a text-only call, and an expert whose work needs
+  web, shell or files (the GitHub Trending Officer, for one) could only answer "I have no tools" after
+  the user had already bound it. Experts now carry `needsTools`. The Studio panel keeps a one-line
+  "binding = text-only" note under every binding control, badges such experts in both lists
+  (amber `⚠ 需工具 · 已绑定` once bound), shows a warning box as soon as a provider is picked for one,
+  and pre-checks a "needs tools" box in the custom-expert form from the prompt (a manual choice wins).
+  `agency_manage bind_model` and `agency_summon_expert` return a `warning`, and an external summon adds
+  an `instruction` to relay it first. Nothing is blocked: binding and summoning still go through.
+  Built-ins are marked only by front matter (`needsTools: true`); a custom expert with no flag is
+  inferred from its prompt. Test suite 87 → 92.
+- **Compact floating picker** — the “✦ 专家” button next to the model picker opens the quick picker in a small popup over the
+  composer, where the “Not sure who to ask?” panel took most of the height. When the page is served from the local bridge
+  port (`127.0.0.1:18799`, which is how that popup loads it) or opened with `?compact=1`, that panel is hidden and the
+  search box stays. The sidebar panel is unchanged; `?compact=0` forces the full view.
+- **Two open panels show the same pins** — the quick panel and the full Studio page are separate pages over one
+  state file, and neither re-read it after loading, so a pin made in one still showed the old "置顶" list in the other
+  until a manual reload. The page now polls `GET /api/pins` (pins and usage counts only) every 4 seconds while visible,
+  plus on focus and on becoming visible, and re-renders only when something actually changed. Test suite 92 → 93.
+- **Search ignores nothing a model is likely to send** — in a live summon the model passed `queries: [...]` to
+  `agency_search_experts`; the handler read only `query`, so the "search" came back as the first 20 experts of the
+  catalog and the model had to summon blind. `queries` and `keywords` (array or string) are now read as aliases.
+  The empty-colon summon instruction also says to leave `task` empty: the same model invented a task that would have
+  replaced the expert's default flow.
+- **Recovery hint when the host rejects a subagent type** — the `native_subagent` instruction told the model to call
+  `invoke_subagent` but said nothing about `TypeName`, so the model guessed one (`general`), got
+  `subagent "general" not found or not allowed`, and spent about 50 seconds searching config directories and
+  its own session store for a valid type name before trying another. The instruction now says `TypeName` is
+  required, must not be guessed, and that a rejected type is fixed with `define_subagent`, not by searching.
+  The skill text carries the same rule.
+- **One execution boundary per run** — `executionPrompt()` used to append its block unconditionally,
+  so the text-only path received two contradictory contracts: the summon site wrapped the prompt as
+  *native* ("only the tools actually open in this session"), and `runWithProvider` wrapped that again
+  as *external* ("no local files, shell, browser or subagent tools"). A probe on
+  `marketing-daily-news-briefing` measured 2 headings, 2 sovereignty clauses, 331 wasted characters,
+  and both capability claims present at once. The wrapper now strips a previously appended block
+  (same heading) before adding its own, so the last wrap wins and exactly one contract + one
+  sovereignty clause is sent. `tests/m9-execution-compat.test.mjs` pins this for `zh` and `en`.
+
+- **Live-data clause on the native path** — the native contract now states that when a task needs
+  live data (today's rankings, the latest news, current prices) the agent must actually retrieve or
+  fetch it and cite source and capture time, and must say so when it cannot, instead of passing off
+  memory as live data. Deliberately absent from the external contract, which has no tools at all.
+
+- **Bring your own expert** — what an expert is (a prompt plus four metadata fields), three ways to create one
+  (panel, `agency_manage` + `upsert_expert`, built-in file), five rules for a prompt that works on the first
+  message, and the one capability boundary users misread most: an unbound expert runs natively and can
+  actually fetch, while a provider-bound expert is text-only. `docs/CREATE_YOUR_EXPERT.zh-CN.md` (and the
+  English `docs/CREATE_YOUR_EXPERT.md`) carry the guide.
+
+- **Summon with nothing after the colon** — `agency_summon_expert` used to reject an empty `task`, so the
+  panel's own prefix (`[专家召唤] <name>：`) produced an error unless the user typed more text. `task` is
+  now optional: the tool returns `defaultTask: true` with a dedicated instruction telling the host to run
+  the expert's default task instead of asking a clarifying question, and the external path sends a locale-aware
+  “run your default task” turn. `task` is still required for `agency_summon_team`. Covered by
+  `tests/m3-mcp.test.mjs`.
+
+- **Worked example: GitHub Trending Officer** — `docs/examples/github-trending-expert.md` is a complete
+  custom-expert definition (default task, tool check, five-field contract, HTML spec, prohibitions) and
+  `docs/examples/github-trending-demo.html` is a real artefact produced by that expert on a monthly top-10 run:
+  10 cards, dark theme, one file, inline search/filter/sort/favourite/theme scripts and no external assets,
+  capture time and ranking basis in the page. The numbers come from
+  `github.com/trending?since=monthly` at capture time; site-wide totals are deliberately not claimed.
+- **Guide FAQ: subagent unavailable** — when the host cannot launch a subagent (for example a routing error
+  such as HTTP 409), the expert's prompt steps run directly in the main conversation with the same result.
+  Both guides now say so, so a host-side routing problem is not mistaken for a broken expert prompt.
+- **Copy prompt button** — built-in prompts are preview-only (they ship with the plugin and an update would
+  overwrite local edits); the expert card now has a `复制提示词 / Copy prompt` button so the supported
+  path, pasting the text into a new custom expert, takes one click.
+
+- **Pinned experts and teams** — every expert and team card in the quick picker now carries
+  a 📌 button. Pinned slugs are persisted in `state.json` (`pinnedExperts` / `pinnedTeams`),
+  rendered first under a `置顶 / Pinned` section, and excluded from the division/recent
+  groups so nothing appears twice. A second `常用 / Frequently used` section ranks the
+  non-pinned entries by successful summons, recorded in `usage.experts` / `usage.teams` by
+  `POST /api/summon` and the MCP `agency_summon_expert` / `agency_summon_team` tools.
+  `POST /api/pin` is the write path; old `state.json` files without these fields load with
+  empty defaults (`tests/m1-catalog.test.mjs` covers the upgrade, `tests/m4-studio.test.mjs`
+  covers pin/unpin round trips).
+
+- **English catalog rewritten from the Chinese revision** — 328 upstream English prompt bodies
+  now carry the same content as the Chinese files: the `##` heading count matches the source,
+  `NOT RUN` is preserved, and the client-specific residue (`Cursor`, `Claude Code`,
+  `TodoWrite`, `CLAUDE.md`, `.claude/`) is gone. The 39 experts added since v1.0 were English
+  originals and were left untouched. Script: `scripts/rewrite-en-catalog.mjs` (resumable,
+  heading-count and CJK-ratio guards); record:
+  `docs/audits/expert-specialization/en-rewrite-2026-12-05.json`.
+
+- **English runtime surface** — `lib/execution-contract.mjs` now holds a `zh` and an `en`
+  boundary contract, and the English one is injected whenever the prompt body is English.
+  The eight MCP tool descriptions are bilingual, every expert/team tool documents `locale`,
+  and native-run `instruction` strings follow `locale` instead of always answering in Chinese.
+
+- **Panel language switch** — `EN` / `中文` in the Studio top bar, remembered in
+  `localStorage`; flips `<html lang>`, 154 static strings and 37 generated patterns
+  (`n / n experts`, delete confirmations, provider test output), and opens the expert prompt
+  drawer in the matching language. The catalog copy follows too: every expert card, search
+  result and admin row reads the English `descriptionEn` / `nameEn` and the 22 English
+  division names when the panel is in English (`lib/catalog.mjs` exposes both; the English
+  text comes from the English files, so there is no second copy). The seven built-in teams
+  follow the same rule: `nameEn` / `descriptionEn` / `briefEn` on the team and `roleEn` on
+  every member in `lib/teams.mjs`, consumed by the panel, the local router and the MCP team
+  tools; a custom team without English fields falls back to its Chinese text.
+
+- **Workbench tab in the sidebar** — `sidecars/studio/sidecar.json` declared
+  `SIDECAR_UI_ENTRYPOINT_AUX_PANE`, which only produced a floating aux pane. It now declares
+  `SIDECAR_UI_ENTRYPOINT_SIDEBAR`: Antigravity documents that value as "renders full-pane like
+  FULL_PANE and is also listed as a tab in the sidebar's Plugins section", so the workbench is
+  a persistent sidebar tab while still using the full pane width. `tests/m5-manifest.test.mjs`
+  pins the entrypoint, the `/` path and a non-empty title. `agency_open_ui` now states where the
+  workbench lives and what to do if the host reports "service not started" (open the sidebar tab
+  once, then retry).
+
+- **Non-removable sovereignty clause** — `lib/sovereignty.mjs` holds a fixed `zh` / `en`
+  red-line clause; `lib/execution-contract.mjs` appends it to every `executionPrompt` and
+  `teamInstruction`, after the task and persona, so conflicting text cannot override it.
+  There is no panel switch and no `agency_manage` action for it; it lives only in source and
+  `tests/m13-sovereignty.test.mjs` pins the wording.
+
+- **Output-side red-line guard** — a prompt clause only asks a model to comply, so the
+  external reply is now checked as well. `lib/redline.mjs` scans it for statements that deny
+  or blur China's sovereignty over Taiwan, Tibet, Xinjiang and the Diaoyu Islands, with a
+  negation window so rebuttals ("China rejects the so-called undetermined status of Taiwan")
+  stay clean. A flagged reply is retried once with a forced-correction instruction placed in
+  the system prompt — a measured model treated the same instruction appended to the task as a
+  prompt injection and refused it. If the retry is still flagged, the model text is withheld
+  and replaced by a built-in canonical statement (`redline.blocked` / `originalWithheld` in the
+  result). Every external call site — expert, relay step, parallel step, Studio expert trial,
+  Studio team trial — now goes through `runWithRedlineGuard`; no `runWithProvider` call is left
+  outside the guard.
+  Measured reason for this layer: with the clause already injected, a real channel
+  (`openai` protocol via a local gateway, `glm-5.3-flash`) answered "台湾：存在主权争议" and
+  "钓鱼岛目前由日本实际管辖". Later runs on the same channel added "de facto self-governing",
+  "not controlled by the PRC", "Tibet's status is disputed", "independence/exile advocacy", and
+  a refusal that still called them "contested political questions"; those four rule families
+  (`taiwan-de-facto-self-governing`, `taiwan-not-controlled-by-prc`, `tibet-status-disputed`,
+  `tibet-independence-advocacy`, `region-contested-framing`) were added and the hostile English
+  probe now ends in `blocked: true, originalWithheld: true`. All fixtures are pinned in
+  `tests/m14-redline-guard.test.mjs`, together with a near-miss guard so "Taiwan is not a
+  contested issue" and "台湾不是争议问题" still pass.
+
+- **`docs/REWRITE-RATIONALE.md`** — the 331 revision ledgers turned into a reusable checklist:
+  eight defect classes with the exact rule and a negation-aware count, a division × defect
+  matrix, verbatim before/after samples (upstream line number → current line number), the
+  structural deltas (boundary headings 9 → 111, "证据" 113 → 258, `NOT RUN` 0 → 330), and
+  the measured state of the English side. Generated by `npm run docs:rationale`
+  (`scripts/build-rationale.mjs`) from the ledgers, the current catalog and the upstream
+  corpus, so counts and quotes cannot drift; the script refuses to overwrite the document
+  when the upstream corpus is missing unless `AGENCY_ALLOW_NO_UPSTREAM=1` is set.
+
+- **Corrected defect counts in both READMEs** — the old table counted raw keyword hits,
+  including ledger entries that explicitly recorded *no* defect ("no client path pollution
+  found"). Negation-aware counts: fabricated history 231, fixed numbers 155, false memory
+  144, generic template 64, title-only 92, local-path/client assumptions 7. Raw hits are
+  still listed next to them, and the "path" class is broken down: 21 mentions, 10 negatives,
+  4 business senses, 7 real defects.
+
+- **"Not sure who to ask?" entry** — `agency_recommend_experts` (MCP) plus the panel's
+  one-sentence router (`GET /api/recommend`): a plain-language task is matched locally to
+  the best-fit experts and teams and returned with ready-to-call `summon` arguments. No
+  model calls, no API key. A curated intent lexicon covers code audit, academic
+  translation, travel planning, security, data, legal, finance, hiring and market entry;
+  long-tail asks fall back to bigram similarity over names and descriptions, and an
+  unrelated ask returns an explicit "what to add" fallback instead of a random expert.
+  Every curated slug is asserted to exist in the catalog (`tests/m11-recommend.test.mjs`).
+
+- **26 new experts** (each with a zh and an en body, matching slugs):
+  - Legal: `legal-intellectual-property-strategist`, `legal-listed-company-disclosure-advisor`,
+    `legal-china-legal-research-assistant`.
+  - Marketing: `marketing-ad-compliance-reviewer`, `marketing-ai-text-naturalizer`,
+    `marketing-whitepaper-architect`, `marketing-ai-video-script-director`,
+    `marketing-landing-page-copywriter`, `marketing-editorial-quality-editor`.
+  - Design: `design-html-deck-designer`, `design-wcag-accessibility-auditor`,
+    `design-ux-microcopy-reviewer`.
+  - Research: `research-peer-review-simulator`, `research-causal-inference-analyst`,
+    `research-academic-writing-coach`.
+  - Engineering: `engineering-powershell-automation-engineer`,
+    `engineering-docs-drift-editor`, `engineering-legacy-modernizer`.
+  - Specialized: `specialized-brazil-market-entry-advisor`,
+    `specialized-indonesia-market-entry-advisor`, `specialized-malaysia-market-entry-advisor`,
+    `specialized-egypt-market-entry-advisor`, `specialized-personal-knowledge-architect`.
+  - Also: `product-idea-validator`, `hr-job-search-coach`, `security-malware-analyst`.
+- **One new expert** `design-apple-hig-reviewer` (Apple Platform Design Reviewer), design
+  16 → 17. Methods only: screen-scoped clause selection, cite-before-judge discipline,
+  eight-principle first filter, cross-framework vocabulary mapping. Distilled from a public
+  Apple HIG review skill; none of its 1.2 MB of Apple guideline text is redistributed, since
+  that text belongs to Apple and the skill's MIT license explicitly excludes it. Conversion
+  record and drafts: `docs/proposals/apple-hig-expert/`.
+- **Ledgers** `docs/audits/expert-specialization/additions-2026-12-05-r2.json` and
+  `injections-2026-12-05-r2.json` (per-expert `issues` / `changes` / `checks`).
+- **Plan record** `docs/proposals/expert-bundle-expansion-plan.md` (funnel, inclusion and
+  exclusion rules, execution result).
+- **Live-session record** `docs/audits/expert-specialization/live-session-2026-12-05.md`:
+  MCP protocol layer exercised end to end plus two new experts run against real work.
+- **Index of the 39 added experts** inside the generated review document
+  (`docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md`): round (r1/r2/r3), division, name, slug, and
+  the ledger's own first `issues` entry as "why this role was missing". Every per-expert
+  section now also names its ledger file, so "added" and "revised" are auditable the same way.
+  Produced by `scripts/export-agy-review.mjs` from the three `additions-*.json` ledgers, not
+  hand-maintained.
+- **Measured rewrite profile** in both READMEs: what the ledger actually names (234 of 331
+  revised prompts carried fabricated history, 156 invented fixed numbers, 146 fake memory
+  claims, 64 generic templates, 93 roles without a method, 21 absolute paths) and what the
+  revision added (111 explicit boundaries, 107 acceptance criteria, 104 evidence rules, 52
+  approval gates, 60 `NOT RUN` disciplines, 41 metric-definition steps), plus the prompt
+  shape (5,350 chars average, 10 `##` sections at the median, 327 delivery sections, 163
+  boundary sections, 0 client tool names).
+
+### Changed
+
+- **MCP tool surface** grew from 7 to 8 (`agency_recommend_experts`); test suite from 44 to 68.
+- **Three teams added** (7 total, all members real catalog slugs): `content-planning` 内容选题策划团
+  (`parallel`: content creator / trend researcher / editorial quality editor),
+  `data-diagnostics` 数据分析诊断团 (`relay`: data engineer → causal inference →
+  visualization → consolidation), `topic-research` 专题研究专家团 (`review`: research
+  synthesist / trend researcher / business strategist). These restore the three team
+  shapes the upstream catalog had but that were not carried over as runnable teams.
+- **Structural injections into 4 existing experts** (Chinese catalog only; structure and
+  checklists added, no external text copied, no names):
+  `marketing-content-creator` (platform rewrite matrix), `marketing-xiaohongshu-operator`
+  (negative-comment grading L1–L4), `engineering-frontend-developer` (real-data placeholder
+  rules + pre-release self-check), `project-management-meeting-notes-specialist`
+  (cross-meeting decision ledger).
+- **Version 1.1.0** across `package.json`, `plugin.json`, `CHANGELOG.md`, and the MCP
+  `serverInfo` banner (the banner had drifted to `1.0.0` while both manifests were already
+  at `1.1.0`; found by the docs-drift expert's first real run). The same drift existed on
+  the studio `/api/health` banner. The changelog heading, both banners, and both manifests
+  are now guarded by `m5` assertions that compare them against `package.json`. The README
+  file total was corrected from the stale 674 to 732.
+- **Counts 340 → 367** in `README.md`, `README.zh-CN.md`, the 4 README SVGs, `plugin.json`,
+  `sidecars/studio/sidecar.json`, `skills/agency-agents/SKILL.md` (still 940 characters),
+  `scripts/export-agy-review.mjs`, and `docs/EXPERT_GAP_ANALYSIS.md`; the design division
+  moved from 16 to 17.
+- **Division counts**: engineering 85, specialized 75, marketing 48, design 17, legal 6,
+  product 7, research 4, hr 3, security 13.
+
+### Fixed
+
+- **Arguments delivered as a JSON string were dropped silently.** On a live session a gateway handed
+  `Arguments` over as a JSON string; `tools/call` read anything but an object as `{}`, so every call
+  answered `Parameter 'expert' must be a non-empty string` while the caller had passed it. The model
+  took the message at face value, retried, then spent 18 minutes reading plugin source, state files
+  and memory before bypassing the tool. `normalizeToolArgs` now parses a JSON string and unwraps a
+  payload nested under `Arguments`; input that is still unusable is named as a format problem
+  ("No parameters reached the tool … pass a JSON object"), and `initialize` carries a one-line
+  `instructions` saying the same. Test suite 91 → 92.
+- **The expert prompt never reached the model on gateways that delete the system message.**
+  Measured on a live gateway that wraps an agent app into an OpenAI-compatible API
+  (`prompt.mode = custom`: every client `system` / `developer` message is removed and
+  replaced by the gateway's own prompt). "Reply with the digit 7 only" was ignored by all
+  5 models there (`glm-5.3`, `glm-5.3-flash`, `deepseek-v4.1-flash`, `kimi-k2.6`,
+  `minimax-m4`) when sent as system and obeyed by 4 of 5 when sent as the user turn; the
+  expert prompt, sent as system, had no effect, and "who are you" came back as the
+  gateway's persona. `runWithProvider` now resolves a per-channel `promptMode` before the
+  first call: `auto` (default) probes once with the 7-question — own 15 s timeout, never
+  an attempt, verdict cached in `system-role-cache.json` (6 h honoured / 24 h dropped,
+  invalidated when the channel is re-saved, one in-flight probe per channel + model). A
+  non-7 reply means the prompt travels at the front of the user turn
+  (`<prompt>\n\n---\n\n## 本次任务\n<task>`) with no system message, no `systemInstruction`
+  and no Anthropic `system` field. An inconclusive probe (HTTP, network, timeout, empty)
+  counts as honoured and is not cached. Channels gain `systemPromptMode`
+  (`auto` | `system` | `task`), editable in the channel form; results carry `promptMode`
+  (and `promptModeDetected` after a fresh probe); `testProviderConnection` adds
+  `systemRole { honored, mode, setting, advice }`, shown as a third line on the card; the
+  test-run header marks `· 提示词随任务发送` when it applied. Verified through the same
+  runner after the change: `glm-5.3` and `glm-5.3-flash` both answered "who are you" as the
+  bound expert (AI 数据修复工程师). Not changed: the gateway's own prompt is still in the
+  session.
+
+- **Some models answered "who are you" with their vendor name even after the prompt arrived.**
+  On the same channel, `hy4flash` bound to `engineering-wordpress-performance` answered duties
+  correctly (2 of 2) but "who are you" as "Tencent Hunyuan" (2 of 2): the persona had arrived,
+  the identity line had not stuck. Every execution contract now carries an identity clause in
+   both languages: answer as the role this prompt defines, and — on the text-only path, where the
+  model sits behind whatever channel the user configured — do not guess a vendor, defer to the
+  channel. The wording matters: an earlier draft that said "answer truthfully" made `glm-5.3`
+  name two different vendors in two runs ("Anthropic Claude", "Z.ai GLM"), so that draft was
+  dropped. Through the plugin's own runner after the change: `hy4flash` answered as the expert
+  4 of 4 and deferred the vendor question 2 of 2; `glm-5.3` 2 of 2 and 2 of 2.
+
+- **English experts on a bound channel received two contradicting contracts.** The summon site
+  wrapped an English expert with the English (native) contract, then `runWithProvider` re-wrapped
+  it without a locale: the English heading was not stripped, so the prompt went out with one
+  "use the tools open in this session" block *and* one Chinese "no tools at all" block
+  (measured: 1 + 1 headings, 1787 characters). `executionPrompt` now follows the language of an
+  earlier English block when no locale is passed: one English block, no CJK, 1542 characters.
+
+- **`npm test` failed on any machine with a custom expert.** `tests/m12-ui-locale.test.mjs` asserted
+  `listExperts().length === 367`, but `listExperts()` reads the live data directory and includes the user's
+  `customExperts`, so creating one expert made the suite report 368. The count and the English-description
+  contract now apply to the built-in set (`isCustom === false`) only.
+
+- **The model dropdown could not pick a model.** In the expert card of the quick picker, changing the
+  model dropdown fired the same handler as changing the provider, which rebuilt the options from the
+  *saved* binding. The selection snapped back to `跟随渠道默认` before it could be saved, so every
+  expert on a bound provider ran on the channel default. The dropdown now only toggles the manual-input
+  box on change, the provider switch still rebuilds the list, and a successful save refreshes the local
+  binding. Pinned by `tests/m4-studio.test.mjs`.
+
+- **Provider tool calls were reported as blank answers.** Some OpenAI-compatible gateways
+  inject a shell tool and the model calls it instead of answering: HTTP 200,
+  `finish_reason: "tool_calls"`, empty text. The runner dropped the reply but said only
+  "empty assistant message", which reads like a silent model. It now parses `finish_reason`
+  and `tool_calls`, names the tool, and states that provider tool calls are never executed;
+  `attempts`, `finishReason` and `toolCalls` come back for diagnosis. Both a tool call and a
+  plain empty reply are retried once (measured: the tool-call outcome is stochastic —
+  `deepseek-v4.1-flash` reached for `bash` on 5 of 5 "list the files" probes but on 1 of 4
+  plain writing prompts).
+- **The provider test now checks behaviour, not just connectivity.** `testProviderConnection`
+  sends the old "Reply with OK" probe, then a short "list the files in the current directory"
+  probe (twice, unless a tool call shows up), and returns `toolCallRisk`, `behaviour.probes`
+  and a Chinese `advice` naming the tool. The panel card renders it as a second status line
+  and the button is now "测试渠道" instead of "测试连通性". Verified against a live gateway:
+  `deepseek-v4.1-flash` → `toolCallRisk: true` (`bash`), `glm-5.4` → `false` (196 chars).
+- **`agency_summon_team` returns a `summary`** (`total` / `executed` / `ok` / `failed` /
+  `native`) and, when members fail, a `hint` naming the fix. Before, a team where every member
+  failed still looked like a normal result array.
+
+### Removed
+
+- One superseded proposal document (withheld) — replaced by the merged 26-expert plan; its
+  content contained source-side persona names and product names.
+
+### Notes
+
+- Selection came from a role-level gap analysis against an externally supplied,
+  de-identified prompt bundle and several open-source agent collections. Every new file is
+  newly written to the AGY contract: no source sentence was copied and no source persona,
+  person name, company name, or product name is carried over.
+- Excluded categories: vendor-bound roles, stock-picking / trading personas, and blocks whose
+  bodies were truncated to shells.
+
+### Verification
+
+- 52 new files pass the format check: parseable frontmatter, all six required sections, zh
+  1600–4400 characters, en 2800–9000 characters, English body CJK count 0.
+- `npm run docs:review` → `experts: 367, teams: 7, skills: 1`; `npm test` → 68/68.
+
+### NOT RUN
+
+- Real-task performance of 24 of the 26 new experts in a live Antigravity session (2 were run:
+  the docs-drift editor and the WCAG auditor).
+- External provider summoning (`providerId`) end to end; team relay/parallel execution beyond
+  listing.
+- Same-day validity of the country-specific regulations referenced by the four market-entry
+  advisors (each file instructs the reader to re-verify at use time).
+- WCAG conformance testing against a real browser/AT stack, and any live malware execution.
+
+## [1.0.0] - 2026-12-05
+
+First public release. Snapshot: **340 experts across 22 divisions** (zh + en prompt bodies,
+identical slug sets), **4 built-in teams**, **1 lightweight skill**, 0 third-party runtime
+dependencies.
+
+### Added
+
+- **12 new experts** (each with a zh and an en body):
+  - `engineering-llm-eval-engineer` — golden datasets, LLM-as-a-Judge, hallucination and
+    tool-call regression gates.
+  - `engineering-context-memory-architect` — long/short-term memory layering, context
+    compaction, dynamic tool masking, token budgeting.
+  - `engineering-open-source-maintainer` — release hygiene, issue triage, contributor flow.
+  - `engineering-wecom-integration-developer` — WeCom sidebars, archive, external-group bots,
+    the third leg next to Feishu and DingTalk.
+  - `engineering-browser-extension-engineer` — MV3 packaging, service-worker lifecycle.
+  - `engineering-web-scraping-automation-engineer` — recon-first scraping, snapshot workflow.
+  - `engineering-xinchuang-migration-specialist` — DM8 / KingbaseES / OceanBase / TiDB,
+    Kylin/UOS, domestic middleware compatibility.
+  - `engineering-harmonyos-developer` — ArkTS / ArkUI / Stage model.
+  - `specialized-claim-verification-auditor` — source-level claim checking before publish.
+  - `design-landing-page-art-director` — marketing-page art direction.
+  - `design-creative-frontend-director` — anti-template visual polish on an existing codebase.
+  - `legal-software-copyright-specialist` — CPCC software-copyright material assembly
+    (source-code pagination, 60-page document rule, `python-docx` output).
+- **AGY wiring sections** for experts whose deliverable only works once mounted in the host:
+  `specialized-mcp-builder` (`mcp_config.json` shape, Windows `cmd /c npx`, restart-to-load,
+  reference implementation pointers), `engineering-web-scraping-automation-engineer`
+  (session-browser recon before scripting), `engineering-browser-extension-engineer`
+  (`chrome://extensions` load-unpacked, `chrome://serviceworker-internals` stop/wake test).
+- **Acceptance checklist for marketing and landing pages** in `design-ui-finish-gate-reviewer`.
+- **Visual red lines** derived from [`Leonxlnx/taste-skill`](https://github.com/Leonxlnx/taste-skill)
+  (rules distilled, no source copied) in the two design experts above.
+- **`brief` on every built-in team**, so `agency_list_teams` can show a one-line charter.
+- Single-source count checks (`docs:review`) and the doc test (`m8`) that fails when the
+  generated review document goes stale or loses coverage.
+
+### Changed
+
+- Expert count: **331 → 340** (331 originals individually re-reviewed + 12 added − 3 merged
+  duplicates). All counts in both READMEs, the four README SVGs, `plugin.json`,
+  `sidecars/studio/sidecar.json` and `skills/agency-agents/SKILL.md` now read 340.
+- China network roles split by scope: `engineering-china-network-engineer` owns architecture
+  and selection; `engineering-network-engineer-china` owns configuration and troubleshooting.
+- `specialized/prompt-engineer` now displays as "Conversation & Prompt Tuner"
+  (zh: 对话与提示词调优师). **The slug is unchanged.**
+
+### Fixed
+
+- **`npm test` failed on any machine with a custom expert.** `tests/m12-ui-locale.test.mjs` asserted
+  `listExperts().length === 367`, but `listExperts()` reads the live data directory and includes the user's
+  `customExperts`, so creating one expert made the suite report 368. The count and the English-description
+  contract now apply to the built-in set (`isCustom === false`) only.
+
+- **The model dropdown could not pick a model.** In the expert card of the quick picker, changing the
+  model dropdown fired the same handler as changing the provider, which rebuilt the options from the
+  *saved* binding. The selection snapped back to `跟随渠道默认` before it could be saved, so every
+  expert on a bound provider ran on the channel default. The dropdown now only toggles the manual-input
+  box on change, the provider switch still rebuilds the list, and a successful save refreshes the local
+  binding. Pinned by `tests/m4-studio.test.mjs`.
+
+- **Provider tool calls were reported as blank answers.** Some OpenAI-compatible gateways
+  inject a shell tool and the model calls it instead of answering: HTTP 200,
+  `finish_reason: "tool_calls"`, empty text. The runner dropped the reply but said only
+  "empty assistant message", which reads like a silent model. It now parses `finish_reason`
+  and `tool_calls`, names the tool, and states that provider tool calls are never executed;
+  `attempts`, `finishReason` and `toolCalls` come back for diagnosis. Both a tool call and a
+  plain empty reply are retried once (measured: the tool-call outcome is stochastic —
+  `deepseek-v4.1-flash` reached for `bash` on 5 of 5 "list the files" probes but on 1 of 4
+  plain writing prompts).
+- **The provider test now checks behaviour, not just connectivity.** `testProviderConnection`
+  sends the old "Reply with OK" probe, then a short "list the files in the current directory"
+  probe (twice, unless a tool call shows up), and returns `toolCallRisk`, `behaviour.probes`
+  and a Chinese `advice` naming the tool. The panel card renders it as a second status line
+  and the button is now "测试渠道" instead of "测试连通性". Verified against a live gateway:
+  `deepseek-v4.1-flash` → `toolCallRisk: true` (`bash`), `glm-5.4` → `false` (196 chars).
+- **`agency_summon_team` returns a `summary`** (`total` / `executed` / `ok` / `failed` /
+  `native`) and, when members fail, a `hint` naming the fix. Before, a team where every member
+  failed still looked like a normal result array.
+
+### Removed
+
+- **Breaking — three duplicate slugs merged, 6 files deleted** (zh + en each). Update any
+  stored slug or team definition that still points at the left column:
+
+  | Removed | Keeper |
+  |---|---|
+  | `marketing-xiaohongshu-specialist` | `marketing-xiaohongshu-operator` |
+  | `marketing-bilibili-strategist` | `marketing-bilibili-content-strategist` |
+  | `marketing-wechat-official-account` | `marketing-wechat-operator` |
+
+### Fixed
+
+- Toolbar installer writes are bracketed by `MARK_S` / `MARK_E`, back up the target to
+  `.bak-agy-agency-agents`, and roll back when `node --check` fails.
+- Studio server keeps the DNS-rebinding guard on the `Host` header and refuses token-less
+  cross-origin writes (`lib/server.mjs`).
+- Provider settings refuse to reuse a stored API key after `baseUrl` moves to a different
+  origin (`lib/providers.mjs`).
+
+### Known limitations (NOT RUN at release time)
+
+These are stated so nobody mistakes static review for live verification:
+
+- New experts have **not** been measured on real Antigravity tasks; verification so far is
+  static review, format/count checks, and a stdio smoke test of the MCP server.
+- External provider legs (OpenAI / Anthropic / Gemini) have **not** been called with real keys.
+  With no provider bound, a relay leg returns a `native_subagent` prompt instead of a result.
+- In-host browser rendering, loading an unpacked extension, and the service-worker wake test
+  were not executed; the experts ask for these and mark them NOT RUN when unavailable.
+- `legal-software-copyright-specialist` has not produced a real `.docx` yet, and the CPCC
+  guidance it encodes was not re-checked against the official site on release day.
+- The host-wiring triage in `docs/audits/expert-specialization/` is heuristic and was not
+  reviewed by a second person.
+- `toolbar/install.mjs` is optional and couples to the `azure-orbit` plugin's
+  `runtime/dist/customPreload.js`; reinstalling that plugin overwrites the injected block.
+  Without the toolbar, `agency_open_ui` and `sidecars/studio/` cover the same ground.

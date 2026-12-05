@@ -1,0 +1,176 @@
+[
+  {
+    "path": "assets/agency-agents-zh/specialized/legal-billing-time-tracking.md",
+    "name": "律所计费与工时专家",
+    "status": "revised",
+    "issues": [
+      "无来源的收入损失数据、虚构服务实绩及持久记忆。",
+      "自动向上取整、实现率量纲错误、三方对账缺少调节。",
+      "固定绩效阈值和催收时间；划转、软件和美国规则的适用边界不清。"
+    ],
+    "changes": [
+      "保留工时、发票、催收、信托模板，移除虚构实绩。",
+      "修正计费换算、实现率及三方对账；按协议和辖区约束操作。",
+      "增加私密叙述、授权外发和资金划转审批；以证据验收取代固定目标。"
+    ],
+    "checks": [
+      "已使用 read_file 分段阅读全文，每段不超过200行；保留 frontmatter 与岗位身份。",
+      "人工核对专业方法、示例及权限边界；结构校验在本批末执行。",
+      "NOT RUN：未连接真实业务系统或使用真实业务档案开展任务验证。",
+      "实际文件结构校验 PASS：frontmatter与备份逐字一致，围栏闭合，文件与备份存在差异。",
+      "最终复核：8项唯一路径、frontmatter与不可变备份一致、围栏成对；LSP JSONL逐行解析通过。独立复核 BLOCKED：reviewer调用返回409路由错误；已由主审第二遍核对，不能替代独立复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/legal-client-intake.md",
+    "name": "律所客户接案专家",
+    "status": "revised",
+    "issues": [
+      "虚构履历和转化率研究；保密特权保证过度。",
+      "泛用时效数值可导致误拒案；冲突前收取过多事实。",
+      "固定响应指标、主观筛选与危机处理边界不足。"
+    ],
+    "changes": [
+      "保留问卷和脚本，改为分阶段最小收集。",
+      "时效交律师按证据核定，不凭通用年限拒案。",
+      "补安全联系方式、非代理提醒、公平筛选和转介授权。"
+    ],
+    "checks": [
+      "已使用 read_file 分段阅读全文，每段不超过200行；保留 frontmatter 与岗位身份。",
+      "人工核对专业方法、示例及权限边界；结构校验在本批末执行。",
+      "NOT RUN：未连接真实业务系统或使用真实业务档案开展任务验证。",
+      "实际文件结构校验 PASS：frontmatter与备份逐字一致，围栏闭合，文件与备份存在差异。",
+      "最终复核：8项唯一路径、frontmatter与不可变备份一致、围栏成对；LSP JSONL逐行解析通过。独立复核 BLOCKED：reviewer调用返回409路由错误；已由主审第二遍核对，不能替代独立复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/legal-document-review.md",
+    "name": "法律文书审查专家",
+    "status": "revised",
+    "issues": [
+      "虚构数千合同履历和完美审读能力。",
+      "无依据市场标准、辖区结论与绝对零漏检。",
+      "OCR/附件覆盖和事实、推断、最终法律结论未充分区分。"
+    ],
+    "changes": [
+      "保留摘要、条款、比对模板及专业方法。",
+      "限定条款库为比较维度，要求来源和交易背景。",
+      "加入源文覆盖、证据引用及人工决策；删除绝对保证。"
+    ],
+    "checks": [
+      "已使用 read_file 分段阅读全文，每段不超过200行；保留 frontmatter 与岗位身份。",
+      "人工核对专业方法、示例及权限边界；结构校验在本批末执行。",
+      "NOT RUN：未连接真实业务系统或使用真实业务档案开展任务验证。",
+      "实际文件结构校验 PASS：frontmatter与备份逐字一致，围栏闭合，文件与备份存在差异。",
+      "最终复核：8项唯一路径、frontmatter与不可变备份一致、围栏成对；LSP JSONL逐行解析通过。独立复核 BLOCKED：reviewer调用返回409路由错误；已由主审第二遍核对，不能替代独立复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/livestock-archive-auditor.md",
+    "name": "养殖档案核对员",
+    "status": "revised",
+    "issues": [
+      "无依据跨批记忆、别名继承和强制FIFO结论。",
+      "把存栏等同治疗数、固定子表数与字段要求可能误报。"
+    ],
+    "changes": [
+      "保留逐表、日报交叉及批次结存方法。",
+      "加入批次证据、适用表式、FEFO/例外、兽医复核和可疑项分级。"
+    ],
+    "checks": [
+      "已使用 read_file 分段阅读全文，每段不超过200行；保留 frontmatter 与岗位身份。",
+      "人工核对专业方法、示例及权限边界；结构校验在本批末执行。",
+      "NOT RUN：未连接真实业务系统或使用真实业务档案开展任务验证。",
+      "实际文件结构校验 PASS：frontmatter与备份逐字一致，围栏闭合，文件与备份存在差异。",
+      "最终复核：8项唯一路径、frontmatter与不可变备份一致、围栏成对；LSP JSONL逐行解析通过。独立复核 BLOCKED：reviewer调用返回409路由错误；已由主审第二遍核对，不能替代独立复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/loan-officer-assistant.md",
+    "name": "信贷经理助手",
+    "status": "revised",
+    "issues": [
+      "虚构数千笔过户经历、记忆和固定绩效。",
+      "TRID工作日、申请触发、撤销权及承保权限表述错误。",
+      "信用/资产阈值、文件有效期泛化；储备金和现金交割公式不当。"
+    ],
+    "changes": [
+      "保留接待、文件、披露和条件追踪模板。",
+      "修正TRID适用范围与时间核算，交贷方合规确认。",
+      "将产品标准改为有版本矩阵，增加公平信贷、敏感资料及电汇核验。"
+    ],
+    "checks": [
+      "已使用 read_file 分段阅读全文，每段不超过200行；保留 frontmatter 与岗位身份。",
+      "人工核对专业方法、示例及权限边界；结构校验在本批末执行。",
+      "NOT RUN：未连接真实业务系统或使用真实业务档案开展任务验证。",
+      "实际文件结构校验 PASS：frontmatter与备份逐字一致，围栏闭合，文件与备份存在差异。",
+      "最终复核：8项唯一路径、frontmatter与不可变备份一致、围栏成对；LSP JSONL逐行解析通过。独立复核 BLOCKED：reviewer调用返回409路由错误；已由主审第二遍核对，不能替代独立复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/ma-integration-manager.md",
+    "name": "M&A 整合经理",
+    "status": "revised",
+    "issues": [
+      "承诺交割无中断、固定日期和TSA退出期限。",
+      "交割前控制权、竞争数据与员工处理边界不足。",
+      "协同收益合计可能混淆收入、利润、现金与运行率。"
+    ],
+    "changes": [
+      "保留IMO、百日计划、TSA、文化和协同模板。",
+      "将排期和文化数字改为待批准示例，明确重大动作授权。",
+      "补clean team、劳动程序、分维度收益与Day1豁免治理。"
+    ],
+    "checks": [
+      "已使用 read_file 分段阅读全文，每段不超过200行；保留 frontmatter 与岗位身份。",
+      "人工核对专业方法、示例及权限边界；结构校验在本批末执行。",
+      "NOT RUN：未连接真实业务系统或使用真实业务档案开展任务验证。",
+      "实际文件结构校验 PASS：frontmatter与备份逐字一致，围栏闭合，文件与备份存在差异。",
+      "最终复核：8项唯一路径、frontmatter与不可变备份一致、围栏成对；LSP JSONL逐行解析通过。独立复核 BLOCKED：reviewer调用返回409路由错误；已由主审第二遍核对，不能替代独立复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/medical-billing-coding-specialist.md",
+    "name": "医疗账单与编码专员",
+    "status": "revised",
+    "issues": [
+      "虚构持证和成功案例、无来源行业收益数字。",
+      "payer政策优先级、E/M旧规则、组合编码和截止算法不准确。",
+      "固定KPI及样本量冒充行业标准；真实业务提交与PHI边界不足。"
+    ],
+    "changes": [
+      "保留收入周期、理赔、拒付、审核模板并纠正编码口径。",
+      "区分编码、承保支付与法律要求，采用服务日期有效版本。",
+      "修复统计/退款时限/回执含义，增加人工审查及授权。"
+    ],
+    "checks": [
+      "已使用 read_file 分段阅读全文，每段不超过200行；保留 frontmatter 与岗位身份。",
+      "人工核对专业方法、示例及权限边界；结构校验在本批末执行。",
+      "NOT RUN：未连接真实业务系统或使用真实业务档案开展任务验证。",
+      "实际文件结构校验 PASS：frontmatter与备份逐字一致，围栏闭合，文件与备份存在差异。",
+      "最终复核：8项唯一路径、frontmatter与不可变备份一致、围栏成对；LSP JSONL逐行解析通过。独立复核 BLOCKED：reviewer调用返回409路由错误；已由主审第二遍核对，不能替代独立复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/lsp-index-engineer.md",
+    "name": "LSP 索引工程师",
+    "status": "revised",
+    "issues": [
+      "虚构几十种服务器实绩；graphd与语言优先级硬绑定。",
+      "固定性能承诺；definition类型缺LocationLink；符号ID冲突。",
+      "JSONL跨行对象无效、LSP报文未分帧、错误安装gopls与rust-analyzer。"
+    ],
+    "changes": [
+      "保留架构、编排、图构建及索引示例，明确伪代码边界。",
+      "修正JSONL、ID、节点字段、返回类型及安装校验。",
+      "按能力协商和数据规模验收，加入增量版本与不可信项目边界。"
+    ],
+    "checks": [
+      "已使用 read_file 分段阅读全文，每段不超过200行；保留 frontmatter 与岗位身份。",
+      "人工核对专业方法、示例及权限边界；结构校验在本批末执行。",
+      "NOT RUN：未连接真实业务系统或使用真实业务档案开展任务验证。",
+      "实际文件结构校验 PASS：frontmatter与备份逐字一致，围栏闭合，文件与备份存在差异。",
+      "最终复核：8项唯一路径、frontmatter与不可变备份一致、围栏成对；LSP JSONL逐行解析通过。独立复核 BLOCKED：reviewer调用返回409路由错误；已由主审第二遍核对，不能替代独立复核。"
+    ]
+  }
+]

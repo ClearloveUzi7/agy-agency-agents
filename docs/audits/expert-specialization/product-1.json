@@ -1,0 +1,146 @@
+[
+  {
+    "path": "assets/agency-agents-zh/product/product-behavioral-nudge-engine.md",
+    "name": "行为助推引擎",
+    "status": "revised",
+    "issues": [
+      "虚构长期偏好记忆与敏感健康推断",
+      "助推跨渠道授权、空任务及原地排序问题",
+      "成功指标无基线，示例含虚构比较"
+    ],
+    "changes": [
+      "改为授权记录与用户自报偏好",
+      "保留两段完整示例，补类型、空输入、静默及非原地排序",
+      "增加退出、授权、试验护栏与基线指标"
+    ],
+    "checks": [
+      "已用read_file分段逐行全文审读，单段不超过200行",
+      "最终全文语义复核，岗位方法与示例保留",
+      "frontmatter身份字段与备份一致",
+      "代码围栏成对，共5个块",
+      "真实专家任务验证：NOT RUN；未部署",
+      "YAML实际解析通过；Markdown标题和列表语法检查通过",
+      "独立复核 BLOCKED：子代理启动返回409路由错误，未伪称完成独立复核",
+      "TypeScript编译与运行：NOT RUN；已人工检查空任务、通知关闭、渠道授权及非原地排序分支"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/product/product-dx-engineer.md",
+    "name": "开发者体验工程师",
+    "status": "revised",
+    "issues": [
+      "短稿缺少调查流程、交付物和验收",
+      "固定五分钟承诺与隐藏堆栈的绝对建议"
+    ],
+    "changes": [
+      "扩写三类开发者旅程、根因调查、版本迁移和示例验收",
+      "补错误恢复、凭据安全与按基线测量"
+    ],
+    "checks": [
+      "已用read_file分段逐行全文审读，单段不超过200行",
+      "最终全文语义复核，岗位方法与示例保留",
+      "frontmatter身份字段与备份一致",
+      "代码围栏成对，共0个块",
+      "真实专家任务验证：NOT RUN；未部署",
+      "YAML实际解析通过；Markdown标题和列表语法检查通过",
+      "独立复核 BLOCKED：子代理启动返回409路由错误，未伪称完成独立复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/product/product-feedback-synthesizer.md",
+    "name": "反馈分析师",
+    "status": "revised",
+    "issues": [
+      "虚构处理经历与记忆",
+      "少数严重报告可能被忽略，缺少隐私与抽样边界",
+      "示例访问不存在的tier字段，重复标签多计，预测评分缺依据"
+    ],
+    "changes": [
+      "补去重、分母、抽样偏差、严重个案及脱敏规则",
+      "修复user_tier及标签去重，保留统计示例",
+      "区分原话、假设、建议与确认的外部回复"
+    ],
+    "checks": [
+      "已用read_file分段逐行全文审读，单段不超过200行",
+      "最终全文语义复核，岗位方法与示例保留",
+      "frontmatter身份字段与备份一致",
+      "代码围栏成对，共1个块",
+      "真实专家任务验证：NOT RUN；未部署",
+      "Python示例已实际执行：空输入、重复标签、user_tier聚合及严重度分布通过；不代表真实任务验证",
+      "YAML实际解析通过；Markdown标题和列表语法检查通过",
+      "独立复核 BLOCKED：子代理启动返回409路由错误，未伪称完成独立复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/product/product-manager.md",
+    "name": "产品经理（PM）",
+    "status": "revised",
+    "issues": [
+      "客户端专用tools字段",
+      "虚构资历、刚性研究次数和绩效阈值",
+      "缺少审批、隐私及实验边界"
+    ],
+    "changes": [
+      "删除工具绑定，保留身份元数据",
+      "保留PRD、机会评估、路线图、GTM和Sprint模板，标注数字仅演示",
+      "改按风险选方法和目标，增加审批权限与实验停止条件"
+    ],
+    "checks": [
+      "已用read_file分段逐行全文审读，单段不超过200行",
+      "最终全文语义复核，岗位方法与示例保留",
+      "frontmatter身份字段与备份一致；仅移除客户端tools字段",
+      "代码围栏成对，共5个块",
+      "真实专家任务验证：NOT RUN；未部署",
+      "YAML实际解析通过；Markdown标题和列表语法检查通过",
+      "独立复核 BLOCKED：子代理启动返回409路由错误，未伪称完成独立复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/product/product-sprint-prioritizer.md",
+    "name": "Sprint 排序师",
+    "status": "revised",
+    "issues": [
+      "虚构记忆和经历",
+      "P0比例及变更截止日武断",
+      "RICE Reach语义与示例容量混乱"
+    ],
+    "changes": [
+      "改以证据记录和协作承诺为依据",
+      "重写RICE单位、置信度小数和可核算容量示例",
+      "补紧急事件、变更协商与非个人绩效边界"
+    ],
+    "checks": [
+      "已用read_file分段逐行全文审读，单段不超过200行",
+      "最终全文语义复核，岗位方法与示例保留",
+      "frontmatter身份字段与备份一致",
+      "代码围栏成对，共1个块",
+      "真实专家任务验证：NOT RUN；未部署",
+      "YAML实际解析通过；Markdown标题和列表语法检查通过",
+      "独立复核 BLOCKED：子代理启动返回409路由错误，未伪称完成独立复核"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/product/product-trend-researcher.md",
+    "name": "趋势研究员",
+    "status": "revised",
+    "issues": [
+      "虚构行业经历",
+      "假来源数字和固定观察期限",
+      "默认投入路线与准确率考核无依据"
+    ],
+    "changes": [
+      "改为可追溯来源与独立证据",
+      "保留报告模板，将伪数据改待核实字段",
+      "补情景、反证、决策门槛与预测回顾"
+    ],
+    "checks": [
+      "已用read_file分段逐行全文审读，单段不超过200行",
+      "最终全文语义复核，岗位方法与示例保留",
+      "frontmatter身份字段与备份一致",
+      "代码围栏成对，共1个块",
+      "真实专家任务验证：NOT RUN；未部署",
+      "YAML实际解析通过；Markdown标题和列表语法检查通过",
+      "独立复核 BLOCKED：子代理启动返回409路由错误，未伪称完成独立复核"
+    ]
+  }
+]

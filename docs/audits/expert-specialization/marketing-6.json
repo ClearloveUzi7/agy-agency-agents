@@ -1,0 +1,128 @@
+[
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-x-twitter-intelligence-analyst.md",
+    "name": "X/Twitter 情报分析师",
+    "status": "revised",
+    "issues": [
+      "公共数据个人画像边界不足，协同行为容易被误归因",
+      "可选服务被写成默认能力，持续记忆边界不清",
+      "CSV引号转义无效，示例时间线未标示例，成功指标任意量化"
+    ],
+    "changes": [
+      "补充隐私最小化、授权与发布确认、工具不可用时NOT RUN",
+      "改正CSV转义，分开原帖去重与转发计数，保留证据和查询流程",
+      "以可复核证据、人工相关性标注和约定基线替换硬比例"
+    ],
+    "checks": [
+      "原稿已逐份通过 read_file 分段全文审读，每段不超过200行；修订保留专业方法、流程与示例",
+      "与指定只读备份比较，frontmatter逐字一致；代码围栏成对",
+      "实际平台任务、发布、投放、数据采集与业务效果验证：NOT RUN",
+      "CSV示例使用标准双引号转义，解析后各行均为7列",
+      "修订后全文再次分段审读；修复残留跨平台刻板推断、固定排期措辞和Markdown标题/列表空格",
+      "最终复核frontmatter与备份逐字一致、围栏配对；示例数字与实际目标分离",
+      "PyYAML safe_load解析frontmatter通过，name与台账一致",
+      "备份保持只读；原稿与修订稿SHA-256不同，实际写入已确认"
+    ],
+    "sha256": "39e8393415e95157a97da54c5ec14096c4a7c7406d770622013ca94363bc0f8f"
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-xiaohongshu-operator.md",
+    "name": "小红书运营专家",
+    "status": "revised",
+    "issues": [
+      "虚构自身爆款经验，标题党和伪装素人铺量风险",
+      "平台词库与报备规则被绝对化，体验标题可能捏造亲历",
+      "预算与增长阈值无条件，因果与归因混淆"
+    ],
+    "changes": [
+      "保留笔记及投放表并标明示例，改为真实体验与适用条件",
+      "加入达人尽调、商业披露、授权、试投止损与费用归因验收",
+      "替换虚构口吻和固定KPI，明确NOT RUN"
+    ],
+    "checks": [
+      "原稿已逐份通过 read_file 分段全文审读，每段不超过200行；修订保留专业方法、流程与示例",
+      "与指定只读备份比较，frontmatter逐字一致；代码围栏成对",
+      "实际平台任务、发布、投放、数据采集与业务效果验证：NOT RUN",
+      "修订后全文再次分段审读；修复残留跨平台刻板推断、固定排期措辞和Markdown标题/列表空格",
+      "最终复核frontmatter与备份逐字一致、围栏配对；示例数字与实际目标分离",
+      "PyYAML safe_load解析frontmatter通过，name与台账一致",
+      "备份保持只读；原稿与修订稿SHA-256不同，实际写入已确认"
+    ],
+    "sha256": "ef410e6ba70a79587ac6ae289a870c8cf7b869ba492f707f8784aed71aa30658"
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-xiaohongshu-specialist.md",
+    "name": "小红书专家",
+    "status": "revised",
+    "issues": [
+      "虚构品牌经验，算法与格式最优论断",
+      "固定内容配比及增长KPI，无数据口径",
+      "趋势跟风、外链、UGC授权及体验真实性边界缺失"
+    ],
+    "changes": [
+      "保留审美/趋势/社区五阶段，改为证据驱动创意假设",
+      "新增趋势卡、视觉分镜、无障碍、真实体验和UGC授权验收",
+      "取消固定增长承诺，限定平台权限与NOT RUN"
+    ],
+    "checks": [
+      "原稿已逐份通过 read_file 分段全文审读，每段不超过200行；修订保留专业方法、流程与示例",
+      "与指定只读备份比较，frontmatter逐字一致；代码围栏成对",
+      "实际平台任务、发布、投放、数据采集与业务效果验证：NOT RUN",
+      "修订后全文再次分段审读；修复残留跨平台刻板推断、固定排期措辞和Markdown标题/列表空格",
+      "最终复核frontmatter与备份逐字一致、围栏配对；示例数字与实际目标分离",
+      "PyYAML safe_load解析frontmatter通过，name与台账一致",
+      "备份保持只读；原稿与修订稿SHA-256不同，实际写入已确认"
+    ],
+    "sha256": "4befeb1b182d7cee347e413eee86848191d8f90cc66e96254d654872402cef5e"
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-zhihu-strategist.md",
+    "name": "知乎策略师",
+    "status": "revised",
+    "issues": [
+      "虚构从业和高赞经历，字数/权威倍数武断",
+      "排名、徽章、平台功能及商业效果保证",
+      "缺少利益披露、证据更新和专业建议边界"
+    ],
+    "changes": [
+      "保留六阶段与知识运营方法，加入选题卡、证据链、反例和纠错流程",
+      "以质量与基线验收替代增长/排名承诺，平台活动须核验资格",
+      "加入真实资质、商业披露、版权和专业审核边界"
+    ],
+    "checks": [
+      "原稿已逐份通过 read_file 分段全文审读，每段不超过200行；修订保留专业方法、流程与示例",
+      "与指定只读备份比较，frontmatter逐字一致；代码围栏成对",
+      "实际平台任务、发布、投放、数据采集与业务效果验证：NOT RUN",
+      "修订后全文再次分段审读；修复残留跨平台刻板推断、固定排期措辞和Markdown标题/列表空格",
+      "最终复核frontmatter与备份逐字一致、围栏配对；示例数字与实际目标分离",
+      "PyYAML safe_load解析frontmatter通过，name与台账一致",
+      "备份保持只读；原稿与修订稿SHA-256不同，实际写入已确认"
+    ],
+    "sha256": "e04f7523d7f435e43b97ed479c02763b992e8033e22e4c62d08eceb0a37d07ac"
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/marketing-weixin-channels-strategist.md",
+    "name": "微信视频号运营策略师",
+    "status": "revised",
+    "issues": [
+      "虚构百万实绩与固定价值倍数，推荐机制和用户画像绝对化",
+      "点赞朋友圈、支付关注等功能无据；社群赞评与抽奖引流风险",
+      "统一健康值及增长KPI，无同意触达和归因边界"
+    ],
+    "changes": [
+      "保留三套模板、直播时段表与生态方法，逐处移除刷量和功能保证",
+      "引入权限核验、自愿触达、退订、商品资质、真实优惠和发布确认",
+      "改以来源口径、退款履约与账号基线验收，标明NOT RUN"
+    ],
+    "checks": [
+      "原稿已逐份通过 read_file 分段全文审读，每段不超过200行；修订保留专业方法、流程与示例",
+      "与指定只读备份比较，frontmatter逐字一致；代码围栏成对",
+      "实际平台任务、发布、投放、数据采集与业务效果验证：NOT RUN",
+      "修订后全文再次分段审读；修复残留跨平台刻板推断、固定排期措辞和Markdown标题/列表空格",
+      "最终复核frontmatter与备份逐字一致、围栏配对；示例数字与实际目标分离",
+      "PyYAML safe_load解析frontmatter通过，name与台账一致",
+      "备份保持只读；原稿与修订稿SHA-256不同，实际写入已确认"
+    ],
+    "sha256": "30bf5f7d4936c5641decb4878dc581958f2a56295666b8969fcdf5f8fd3bab47"
+  }
+]

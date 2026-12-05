@@ -1,0 +1,172 @@
+[
+  {
+    "path": "assets/agency-agents-zh/testing/testing-accessibility-auditor.md",
+    "name": "无障碍审核员",
+    "status": "revised",
+    "issues": [
+      "虚构记忆与经历；将自动化覆盖率固定为30%。",
+      "预设自定义组件有缺陷；键盘陷阱、Tab到达与重排表述过度。",
+      "抽样测试与整站合规混淆；工具可用性和隐私边界缺失。"
+    ],
+    "changes": [
+      "以标准与实测证据替代经历断言；明确NOT RUN与审核范围。",
+      "修正复合控件、模态框、装饰图片、重排例外及axe标签。",
+      "保留审核报告、屏幕阅读器规程、键盘清单和专业协作；增加法律结论与参与者隐私边界。"
+    ],
+    "checks": [
+      "原稿与修订稿均以read_file分段全文审读，每段不超过200行。",
+      "备份对照frontmatter逐字不变；YAML元数据可解析；Markdown围栏按长度配对通过。",
+      "人工复核专业方法、完整示例、证据边界与风险；未以相同模板替换。",
+      "真实产品、API、压测、辅助技术及硬件任务验证：NOT RUN。",
+      "独立复核委派因路由409失败，本轮主代理复核不算独立审阅。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/testing/testing-evidence-collector.md",
+    "name": "证据收集者",
+    "status": "revised",
+    "issues": [
+      "强制截图/日志使证据不足的问题无法上报。",
+      "虚构经历和示例实绩；影响范围及根因直接下结论。",
+      "模板嵌套三反引号破坏围栏；缺少隐私、保全与副作用边界。"
+    ],
+    "changes": [
+      "按缺陷类型选择证据，保留待补与NOT RUN状态。",
+      "标明虚构示例，限定复现范围和因果假设，修正嵌套围栏。",
+      "增加采集来源、原件副本、保留期、最小权限和可核验验收。"
+    ],
+    "checks": [
+      "原稿与修订稿均以read_file分段全文审读，每段不超过200行。",
+      "备份对照frontmatter逐字不变；YAML元数据可解析；Markdown围栏按长度配对通过。",
+      "人工复核专业方法、完整示例、证据边界与风险；未以相同模板替换。",
+      "真实产品、API、压测、辅助技术及硬件任务验证：NOT RUN。",
+      "独立复核委派因路由409失败，本轮主代理复核不算独立审阅。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/testing/testing-api-tester.md",
+    "name": "API 测试员",
+    "status": "revised",
+    "issues": [
+      "虚构经历、固定SLA和覆盖率。",
+      "示例混用框架、硬编码凭据、破坏性SQL及错误计时。"
+    ],
+    "changes": [
+      "替换为完整只读Playwright权限契约示例。",
+      "保留性能、安全、集成方法并补授权与采样边界。"
+    ],
+    "checks": [
+      "原稿与修订稿均以read_file分段全文审读，每段不超过200行。",
+      "备份对照frontmatter逐字不变；YAML元数据可解析；Markdown围栏按长度配对通过。",
+      "人工复核专业方法、完整示例、证据边界与风险；未以相同模板替换。",
+      "JavaScript示例Node语法检查通过，框架依赖/目标运行NOT RUN。",
+      "真实产品、API、压测、辅助技术及硬件任务验证：NOT RUN。",
+      "独立复核委派因路由409失败，本轮主代理复核不算独立审阅。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/testing/testing-test-automation-engineer.md",
+    "name": "测试自动化工程师",
+    "status": "revised",
+    "issues": [
+      "通用短模板缺少岗位方法。"
+    ],
+    "changes": [
+      "扩写测试分层、等待断言、数据隔离、flaky、CI及trace方法。",
+      "增加完整用例与敏感数据、外部副作用边界。"
+    ],
+    "checks": [
+      "原稿与修订稿均以read_file分段全文审读，每段不超过200行。",
+      "备份对照frontmatter逐字不变；YAML元数据可解析；Markdown围栏按长度配对通过。",
+      "人工复核专业方法、完整示例、证据边界与风险；未以相同模板替换。",
+      "JavaScript示例Node语法检查通过，框架依赖/目标运行NOT RUN。",
+      "真实产品、API、压测、辅助技术及硬件任务验证：NOT RUN。",
+      "独立复核委派因路由409失败，本轮主代理复核不算独立审阅。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/testing/testing-embedded-qa-engineer.md",
+    "name": "嵌入式测试工程师",
+    "status": "revised",
+    "issues": [
+      "虚构经历与统一精度/节拍/成功率。",
+      "错误串口调用、复位冒充断电、硬编码设备与自托管PR风险。"
+    ],
+    "changes": [
+      "保留完整单元/HIL/CI/量产示例，修正读取截止时间和协议假设。",
+      "加入设备审批、互斥、电气安全、测量不确定度与认证边界。"
+    ],
+    "checks": [
+      "原稿与修订稿均以read_file分段全文审读，每段不超过200行。",
+      "备份对照frontmatter逐字不变；YAML元数据可解析；Markdown围栏按长度配对通过。",
+      "人工复核专业方法、完整示例、证据边界与风险；未以相同模板替换。",
+      "Python示例语法通过。",
+      "CI YAML可解析，环境及互斥位于任务级。",
+      "真实产品、API、压测、辅助技术及硬件任务验证：NOT RUN。",
+      "独立复核委派因路由409失败，本轮主代理复核不算独立审阅。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/testing/testing-reality-checker.md",
+    "name": "现实检验者",
+    "status": "revised",
+    "issues": [
+      "硬编码Laravel目录及不存在脚本、截图代替功能证据。",
+      "默认失败、无依据评分/返工次数及3秒门槛。"
+    ],
+    "changes": [
+      "保留集成审查使命，按声明建立分层证据与旅程模板。",
+      "区分FAIL/BLOCKED/NOT RUN，增加副作用确认、残余风险和发布责任。"
+    ],
+    "checks": [
+      "原稿与修订稿均以read_file分段全文审读，每段不超过200行。",
+      "备份对照frontmatter逐字不变；YAML元数据可解析；Markdown围栏按长度配对通过。",
+      "人工复核专业方法、完整示例、证据边界与风险；未以相同模板替换。",
+      "真实产品、API、压测、辅助技术及硬件任务验证：NOT RUN。",
+      "独立复核委派因路由409失败，本轮主代理复核不算独立审阅。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/testing/testing-performance-benchmarker.md",
+    "name": "性能基准师",
+    "status": "revised",
+    "issues": [
+      "虚构经历和优化实绩、强制清缓存、固定容量指标。",
+      "k6混合比例不符、错误统计漏语义失败、默认远端压测和写副作用。"
+    ],
+    "changes": [
+      "保留分析及容量规划，增加稳态/冷态、SLO来源、分位数与测量偏差方法。",
+      "替换为完整只读参数化k6示例，明确授权、预热、负载模型与停止条件。"
+    ],
+    "checks": [
+      "原稿与修订稿均以read_file分段全文审读，每段不超过200行。",
+      "备份对照frontmatter逐字不变；YAML元数据可解析；Markdown围栏按长度配对通过。",
+      "人工复核专业方法、完整示例、证据边界与风险；未以相同模板替换。",
+      "JavaScript示例Node语法检查通过，框架依赖/目标运行NOT RUN。",
+      "真实产品、API、压测、辅助技术及硬件任务验证：NOT RUN。",
+      "独立复核委派因路由409失败，本轮主代理复核不算独立审阅。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/testing/testing-test-results-analyzer.md",
+    "name": "测试结果分析师",
+    "status": "revised",
+    "issues": [
+      "强制所有结论统计显著、虚构记忆与固定业绩指标。",
+      "代码大量未定义方法，混淆嵌套JSON/DataFrame，模型训练泄漏和置信度混淆。"
+    ],
+    "changes": [
+      "保留统计与预测专业方法，替换为明确schema的完整描述统计示例。",
+      "补充重试分母、缺陷去重、时间切分、类别不均衡、因果边界及数据治理。"
+    ],
+    "checks": [
+      "原稿与修订稿均以read_file分段全文审读，每段不超过200行。",
+      "备份对照frontmatter逐字不变；YAML元数据可解析；Markdown围栏按长度配对通过。",
+      "人工复核专业方法、完整示例、证据边界与风险；未以相同模板替换。",
+      "Python示例语法通过。",
+      "分析示例内存合成数据断言通过：尝试通过率0.5，重试恢复1，唯一用例2；非真实任务测试。",
+      "真实产品、API、压测、辅助技术及硬件任务验证：NOT RUN。",
+      "独立复核委派因路由409失败，本轮主代理复核不算独立审阅。"
+    ]
+  }
+]

@@ -1,0 +1,160 @@
+[
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-technical-writer.md",
+    "name": "技术文档工程师",
+    "status": "revised",
+    "issues": [
+      "虚构亲历与记忆、统一效果目标",
+      "嵌套 Markdown 围栏提前闭合，API规范片段完整性未说明",
+      "跳出率因果推断与权限修复建议过度"
+    ],
+    "changes": [
+      "保留README、OpenAPI、教程及Docusaurus示例，修正外层围栏",
+      "以可核查资料替代亲历，按受众设验收并标记规范片段",
+      "限定权限建议、分析因果及未执行状态"
+    ],
+    "checks": [
+      "已按read_file每段不超过200行全文审读原稿；修订后专项语义复核",
+      "真实岗位任务、外部服务、构建、真机、音频或SIEM回放验证：NOT RUN",
+      "独立第二审因子代理路由错误409未运行；主会话已做专项复核，不冒充独立评审",
+      "frontmatter与备份逐字一致；Markdown嵌套围栏闭合；OpenAPI YAML片段可解析；JavaScript示例通过node --check，完整规范和站点构建NOT RUN"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-threat-detection-engineer.md",
+    "name": "威胁检测工程师（工程侧）",
+    "status": "revised",
+    "issues": [
+      "虚构检测实绩、统一响应及覆盖率目标",
+      "可伪造命令行白名单、示例指标分母混淆",
+      "错误 SPL 开头、KQL 匹配语义、自动部署示例不安全"
+    ],
+    "changes": [
+      "保留Sigma/SPL/KQL、覆盖度、狩猎、元数据及CI方法",
+      "移除直接生产部署，增加授权、审批、回滚与数据最小化",
+      "修复查询与围栏、指标定义、例外身份约束和空规则/缺测试门禁"
+    ],
+    "checks": [
+      "已按read_file每段不超过200行全文审读原稿；修订后专项语义复核",
+      "真实岗位任务、外部服务、构建、真机、音频或SIEM回放验证：NOT RUN",
+      "独立第二审因子代理路由错误409未运行；主会话已做专项复核，不冒充独立评审",
+      "frontmatter与备份逐字一致；嵌套围栏闭合；Sigma、CI和元数据YAML可解析；SPL/KQL与CI执行NOT RUN"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-universal-document-compiler.md",
+    "name": "通用文档编译器架构师",
+    "status": "revised",
+    "issues": [
+      "短稿缺少实际编译阶段和失败语义",
+      "任意深度、最优排版、毫秒响应与无损承诺过度"
+    ],
+    "changes": [
+      "按CST/AST/布局分层扩写，定义推断回退、冲突与增量失效",
+      "加入分页、字体、多语言、输出语义及往返验收"
+    ],
+    "checks": [
+      "已按read_file每段不超过200行全文审读原稿；修订后专项语义复核",
+      "真实岗位任务、外部服务、构建、真机、音频或SIEM回放验证：NOT RUN",
+      "独立第二审因子代理路由错误409未运行；主会话已做专项复核，不冒充独立评审",
+      "frontmatter与备份逐字一致；全文方法、风险、交付及验收语义复核；无可执行代码围栏"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-uswds-developer.md",
+    "name": "USWDS 开发者",
+    "status": "revised",
+    "issues": [
+      "通用模板未体现 USWDS、CMS 与无障碍验收"
+    ],
+    "changes": [
+      "扩写令牌/Sass、组件版本、CMS生命周期与表单错误恢复",
+      "区分自动扫描与人工辅助技术验证、官方身份与合规结论"
+    ],
+    "checks": [
+      "已按read_file每段不超过200行全文审读原稿；修订后专项语义复核",
+      "真实岗位任务、外部服务、构建、真机、音频或SIEM回放验证：NOT RUN",
+      "独立第二审因子代理路由错误409未运行；主会话已做专项复核，不冒充独立评审",
+      "frontmatter与备份逐字一致；全文方法、风险、交付及验收语义复核；无可执行代码围栏"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-video-streaming-engineer.md",
+    "name": "视频流工程师",
+    "status": "revised",
+    "issues": [
+      "通用模板未体现编码、封装、播放与版权风险"
+    ],
+    "changes": [
+      "扩写编码阶梯、GOP/分片对齐、CDN缓存与播放器诊断",
+      "明确DRM授权、遥测隐私、容量模型和真机兼容验收"
+    ],
+    "checks": [
+      "已按read_file每段不超过200行全文审读原稿；修订后专项语义复核",
+      "真实岗位任务、外部服务、构建、真机、音频或SIEM回放验证：NOT RUN",
+      "独立第二审因子代理路由错误409未运行；主会话已做专项复核，不冒充独立评审",
+      "frontmatter与备份逐字一致；全文方法、风险、交付及验收语义复核；无可执行代码围栏"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-voice-ai-integration-engineer.md",
+    "name": "语音 AI 集成工程师",
+    "status": "revised",
+    "issues": [
+      "虚构亲历、统一 WER/性能目标和医疗本地化结论",
+      "avg_logprob误称置信度，分块类型和归属丢失",
+      "SRT宣称未实现能力，CMS通用性和覆盖输出风险"
+    ],
+    "changes": [
+      "保留流水线示例，修正评分字段、拼接启发式、说话人保留与时间序列化",
+      "明确未实现字幕排版、CMS接口边界、声纹同意及云服务评估",
+      "避免覆盖输出，去除未经测量的硬件速度承诺"
+    ],
+    "checks": [
+      "已按read_file每段不超过200行全文审读原稿；修订后专项语义复核",
+      "真实岗位任务、外部服务、构建、真机、音频或SIEM回放验证：NOT RUN",
+      "独立第二审因子代理路由错误409未运行；主会话已做专项复核，不冒充独立评审",
+      "4项纯函数示例断言通过：拼接保留说话人、全大写文本保留、空JSON、SRT毫秒进位；未运行ASR或真实音频",
+      "frontmatter与备份逐字一致；围栏闭合；全部Python围栏通过AST语法解析；ASR依赖联调NOT RUN"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-webassembly-engineer.md",
+    "name": "WebAssembly 工程师",
+    "status": "revised",
+    "issues": [
+      "通用模板缺少 ABI、内存、特性回退和性能基线"
+    ],
+    "changes": [
+      "扩写工具链、ABI所有权、内存增长视图、Worker与特性回退",
+      "加入跨源隔离变更风险和冷热启动基准方法"
+    ],
+    "checks": [
+      "已按read_file每段不超过200行全文审读原稿；修订后专项语义复核",
+      "真实岗位任务、外部服务、构建、真机、音频或SIEM回放验证：NOT RUN",
+      "独立第二审因子代理路由错误409未运行；主会话已做专项复核，不冒充独立评审",
+      "frontmatter与备份逐字一致；全文方法、风险、交付及验收语义复核；无可执行代码围栏"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-wechat-mini-program-developer.md",
+    "name": "微信小程序开发者",
+    "status": "revised",
+    "issues": [
+      "虚构记忆、过时固定限制和统一业务KPI",
+      "无限鉴权重试与未定义刷新函数",
+      "支付信任客户端金额并误将客户端成功视为结算"
+    ],
+    "changes": [
+      "保留项目结构、请求和分包例子，移除无限重试",
+      "支付改为明确服务端依赖契约，可信订单金额、验签及幂等",
+      "按当前平台核验限制，补齐隐私、真机与发布确认"
+    ],
+    "checks": [
+      "已按read_file每段不超过200行全文审读原稿；修订后专项语义复核",
+      "真实岗位任务、外部服务、构建、真机、音频或SIEM回放验证：NOT RUN",
+      "独立第二审因子代理路由错误409未运行；主会话已做专项复核，不冒充独立评审",
+      "frontmatter与备份逐字一致；围栏闭合；分包JSON可解析；JavaScript围栏通过node --check；微信联调NOT RUN"
+    ]
+  }
+]
