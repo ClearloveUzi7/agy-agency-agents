@@ -34,6 +34,19 @@ A general assistant knows a little about everything and goes generic once the qu
 
 An Antigravity plugin that puts **367 domain experts across 22 divisions** into your chat: pick one, bind it to your own model provider, or run it on Antigravity's native subagents. Bilingual prompt bodies (`zh` / `en`), seven built-in teams, a quick picker and an admin studio — all with zero third-party runtime dependencies.
 
+**Quick start in 30 seconds**: needs Node.js >= 20. Clone into the Antigravity plugins directory, fully quit and restart Antigravity, then summon in a chat:
+
+```bash
+git clone https://github.com/ClearloveUzi7/agy-agency-agents ~/.gemini/config/plugins/agy-agency-agents
+```
+
+```text
+[专家召唤] engineering-code-reviewer: Review the changes on the current branch
+[专家团召唤] tech-review: Review our schema and service boundaries before launch
+```
+
+On Windows (PowerShell): `git clone https://github.com/ClearloveUzi7/agy-agency-agents "$env:USERPROFILE\.gemini\config\plugins\agy-agency-agents"`. Full Windows command, using your own model and checking the source: [Quick start](#quick-start).
+
 The point is not the count. A prompt collection becomes useful only when each prompt stops claiming things the runtime cannot deliver: memories it does not have, tools that are not there, numbers nobody measured. This repository is that correction, done 331 times and documented 370 times.
 
 This repository is a **port and a rewrite**, not a copy: the interface lineage comes from [`MichengAI/dsh-agency-agents`](https://github.com/MichengAI/dsh-agency-agents), the persona snapshots come from [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents) — and all 367 Chinese prompts were rewritten or re-reviewed for how Antigravity actually executes work.

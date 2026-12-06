@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **README: a 30-second quick start near the top** — both READMEs now carry a compact clone-and-summon block right
+  after the opening description, ahead of the review tables and audit numbers. The full quick start section, with the
+  Windows command, own-model setup and source verification, stays where it was. Also fixed a bold phrase in the Chinese
+  README that rendered as literal asterisks (`**这不等于什么：**`).
 - **README: an opening that says what this is** — both READMEs now start, before the contents list, with a
   one-sentence description and the two problems the plugin solves (finding the right expert; getting answers
   that respect what the Antigravity runtime can actually do).

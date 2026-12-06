@@ -34,6 +34,19 @@
 
 把 **22 个部门、367 位领域专家**放进 Antigravity 的对话框：可以挑一位直接召唤，也可以绑定你自己的模型渠道，或者交给 Antigravity 的原生子智能体执行。中英双份提示词、7 支内置专家团、快选面板与后台管理面板，运行时零第三方依赖。
 
+**30 秒上手**：需要 Node.js >= 20。克隆到 Antigravity 插件目录，完全退出并重启 Antigravity，然后在对话框里召唤：
+
+```bash
+git clone https://github.com/ClearloveUzi7/agy-agency-agents ~/.gemini/config/plugins/agy-agency-agents
+```
+
+```text
+[专家召唤] 代码审查员：审一下当前分支的改动
+[专家团召唤] tech-review：上线前会审当前的数据库表与服务边界
+```
+
+Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency-agents "$env:USERPROFILE\.gemini\config\plugins\agy-agency-agents"`。Windows 完整命令、用自己的模型、验证源码，见[快速开始](#quick-start)。
+
 重点不在数量。提示词库真正有用的前提，是每一份都不再宣称运行时给不了的东西：不存在的记忆、不存在的工具、没人测过的数字。这个仓库做的就是这件事——改了 331 份，留了 370 条台账。
 
 这个仓库是**移植 + 重写**，不是搬运：界面与工作台形态沿自 [`MichengAI/dsh-agency-agents`](https://github.com/MichengAI/dsh-agency-agents)，专家人设快照源自 [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents)；而这 367 份中文提示词，都按 Antigravity 的实际执行方式重写或重审过。
@@ -450,7 +463,7 @@ agy-agency-agents/
 
 </details>
 
-**这不等于什么：**不等于 367 位专家在真实任务上都表现良好。审计覆盖的是内容、边界与格式；逐人在真实 Antigravity 会话里的任务质量仍未实测。
+**这不等于什么**：不等于 367 位专家在真实任务上都表现良好。审计覆盖的是内容、边界与格式；逐人在真实 Antigravity 会话里的任务质量仍未实测。
 
 ## <a id="verification"></a>验证
 
