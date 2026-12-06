@@ -14,6 +14,13 @@
   <img alt="dependencies" src="https://img.shields.io/badge/runtime%20deps-0-0B111A">
 </p>
 
+**目录**
+
+- **01 为什么单独做这一版**：[我们到底改了什么](#changes) · [一份改完的提示词长什么样](#prompt-shape) · [为什么新增 39 位](#why-39)
+- **02 库里有什么**：[部门分布](#divisions) · [原有专家与新增专家](#original-vs-added) · [内置专家团](#teams) · [特色专家](#featured-experts) · [英文客户端](#english-clients) · [Sidecar 工作台](#sidecar-studio) · [建立你自己的专家](#build-your-own) · [MCP 工具](#mcp-tools)
+- **03 · 04 执行与上手**：[快速开始](#quick-start) · [渠道返回工具调用而不是文本时](#provider-tool-calls) · [渠道把 system 提示词丢掉时](#provider-system-prompt) · [环境变量](#config) · [可选：工具栏按钮](#toolbar-button) · [目录结构](#project-layout)
+- **审查与说明**：[367 份专家提示词是怎么审的](#how-reviewed) · [新增的 39 位专家](#added-39) · [验证](#verification) · [后续计划](#roadmap) · [开源协议与致谢](#license)
+
 <p align="center">
   <img src="./assets/readme/studio.zh.png" width="100%" alt="专家工作台快选面板：一句话推荐专家、实时搜索、按部门筛选、常用专家卡片。">
 </p>
@@ -61,7 +68,7 @@
 - **外部渠道执行**——纯文本 API 调用：没有文件系统、没有终端、没有浏览器、没有子智能体；不许声称读过某个文件或跑过某个测试。
 - **只读评审**——专家团成员处于评审态时，不得修改文件或配置。
 
-### 我们到底改了什么
+## <a id="changes"></a>我们到底改了什么
 
 331 份上游提示词逐份审读并修订，每份留一条台账（`issues` / `changes` / `checks`）。对 331 条 `issues` 做关键词统计，看到的不是文风问题，而是同一类病：
 
@@ -89,7 +96,7 @@
 
 这些数字是对台账文本做关键词匹配得到的，不是手工点数、也不是事后包装；全量 370 条在 [`docs/audits/expert-specialization/`](./docs/audits/expert-specialization/) 里，可自己复算。
 
-### 一份改完的提示词长什么样
+## <a id="prompt-shape"></a>一份改完的提示词长什么样
 
 | 指标 | 367 份中文提示词的实测值 |
 | --- | --- |
@@ -109,7 +116,7 @@
 <p align="center"><sub>面板里的专家详情（上半部分）：提示词全文可以直接复制，也可以切成英文版；再往下是专属模型绑定与外部模型试跑。</sub></p>
 
 
-### 为什么新增 39 位，为什么是这 39 位
+## <a id="why-39"></a>为什么新增 39 位，为什么是这 39 位
 
 39 条台账里有 22 条回答的是同一个问题：**缺哪个角色**，而不是**什么题材热门**。它们分三类：
 
@@ -123,7 +130,7 @@
   <img src="./assets/readme/section-2.zh.svg" width="100%" alt="02 库里有什么：367 位专家、22 个部门、7 支专家团。">
 </p>
 
-### 部门分布
+## <a id="divisions"></a>部门分布
 
 | 部门 | 专家数 | 其中新增 | 部门 | 专家数 | 其中新增 |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -143,7 +150,7 @@
 
 每位专家都有两份文件——`assets/agency-agents-zh/<部门>/<slug>.md` 与 `assets/agency-agents/<部门>/<slug>.md`，共 732 份、slug 完全一致，因此 `agency_get_expert` 能对同一位专家返回 `zh` 或 `en` 正文。两份目录现在是同一版内容：先改中文，再由中文重写 328 份上游英文正文。
 
-### 原有专家与新增专家
+## <a id="original-vs-added"></a>原有专家与新增专家
 
 367 位分两批，两批都按同一套台账审过：
 
@@ -152,7 +159,7 @@
 
 全部 367 位的名称、`slug`、一句话简介和来源（原有 / 第几轮新增），连同 7 支专家团的每位成员，都在 [`docs/EXPERT_CATALOG.zh-CN.md`](docs/EXPERT_CATALOG.zh-CN.md)（英文版 [`docs/EXPERT_CATALOG.md`](docs/EXPERT_CATALOG.md)）。这份名录由 `npm run docs:catalog` 从目录生成，测试会核对它与目录一致。
 
-### 内置专家团
+## <a id="teams"></a>内置专家团
 
 7 支专家团有三种来路，成员全部是目录里真实存在的专家：
 
@@ -187,7 +194,7 @@
 
 </details>
 
-### 英文客户端
+## <a id="english-clients"></a>英文客户端
 
 | 层 | 状态 |
 | --- | --- |
@@ -198,7 +205,7 @@
 
 仍是中文的部分：面板后端报错。7 个内置专家团现在都在 `lib/teams.mjs` 里带 `nameEn` / `descriptionEn` / `briefEn`，每个成员带 `roleEn`；面板、推荐与 MCP 层按语言取用，所以七个团仍然只有一份定义，不需要再维护一套英文团队目录。另有一份正文 `specialized/technical-translator-agent.md` 按设计保留中文术语对照与例句——它就是翻译专家。
 
-### Sidecar 工作台（`sidecars/studio/`）
+## <a id="sidecar-studio"></a>Sidecar 工作台（`sidecars/studio/`）
 
 `agency_open_ui` 返回 `sidecar://agy-agency-agents/studio/` 面板入口（真正打开由宿主完成）；同一页面登记了两个视图（`sidecar.json`）：左侧边栏的常驻标签，以及会话内的辅助面板。装了可选工具栏时也会在工具栏出现按钮。面板含两个视图：
 
@@ -206,7 +213,7 @@
 - **📌 置顶与常用**——每张专家 / 专家团卡片右侧有 📌 按钮，置顶后固定在列表最前的「置顶」组；召唤过的条目按成功次数进入「常用」组。两者互斥分组，不会重复出现；置顶与使用次数都存在 `state.json`，重启面板不丢。悬浮小面板和侧边栏同时打开时，一边的置顶与常用变化会在几秒内同步到另一边。
 - **⚙️ 后台管理**——按 22 个部门批量启停、管理自定义专家与专家团、配置外部渠道并测试渠道（两步：先测连通性，再测模型是直接作答还是去调网关工具）。
 
-### 特色专家
+## <a id="featured-experts"></a>特色专家
 
 - **中国软著申请材料架构师** `legal-software-copyright-specialist`（内置，第一轮新增）。按中国版权保护中心的登记要求，从工作区的真实源码整理软件著作权申请材料：源程序鉴别材料取前连续 30 页加后连续 30 页，除末页外每页不少于 50 行有效代码；设计说明书里的功能与名称和代码对得上；成品是 `.docx` 文件，全部落在 `softcopyright_output/`，不改业务源码。它不编造功能，也不承诺一定通过；本次会话没有读文件或运行脚本的工具时，交付的是核对单和人工操作步骤，并标 `NOT RUN`。[提示词全文](assets/agency-agents-zh/legal/legal-software-copyright-specialist.md)
 - **GitHub 热榜官**（**自定义专家的示例，不在内置库里**）。它是[建专家教程](docs/CREATE_YOUR_EXPERT.zh-CN.md)里带着做出来的一位：抓取 GitHub Trending，写一份双击就能打开的 HTML 情报页，每个仓库配中文解读、核心看点、受众标签和一键复制的 `git clone`。下面是它按「近一个月 Top 10」那次任务的产物：
@@ -218,13 +225,13 @@
 <p align="center"><sub>「GitHub 热榜官」的一次真实产物（月榜）。<a href="docs/examples/github-trending-demo.html">原文件</a>在仓库里，可以直接打开。</sub></p>
 
 
-### 建立你自己的专家
+## <a id="build-your-own"></a>建立你自己的专家
 
 一位专家 = 一段系统提示词 + 几行元数据，不需要写代码，也不需要改仓库。完整教程：[`docs/CREATE_YOUR_EXPERT.zh-CN.md`](docs/CREATE_YOUR_EXPERT.zh-CN.md)。
 
 教程用「GitHub 热榜官」做完整例子：在面板点它的卡片，**冒号后什么都不用补**，直接回车 —— 它会抓当日 GitHub Trending 并生成一份可直接打开的深色 HTML 日报。附的示例是让它出「近一个月 Top 10」的那一次（[月榜 HTML](docs/examples/github-trending-demo.html)、[专家全文](docs/examples/github-trending-expert.md)）。三种创建方式（面板、`agency_manage`、内置文件）、写好提示词的硬规则，以及「不绑渠道能真抓 / 绑了外部渠道只能处理文本」这条能力边界，都在那一篇里。
 
-### MCP 工具
+## <a id="mcp-tools"></a>MCP 工具
 
 | 工具 | 说明 |
 | --- | --- |
@@ -259,6 +266,8 @@
   <img src="./assets/readme/section-4.zh.svg" width="100%" alt="04 快速开始：克隆、重启、验证。">
 </p>
 
+## <a id="quick-start"></a>快速开始
+
 需要 **Node.js >= 20.0.0** 与 Antigravity。没有第三方依赖：不用 `npm install`，不用手写 MCP 配置，也不用复制 Skill 文件。
 
 **1. 克隆到 Antigravity 插件目录**
@@ -292,7 +301,7 @@ npm test
 
 这条路径是**我们加的，不是上游功能**。我们移植的 DSH 原版（v1.4.3，331 位专家）里没有 `apiKey`、Base URL 或 chat-completions 相关代码：每次召唤都交给 DSH 原生子智能体，模型由 DSH 自己的设置决定。这里的渠道属于本插件，因此不装别的插件也能把专家跑在自己的端点上。
 
-### 渠道返回工具调用而不是文本时
+## <a id="provider-tool-calls"></a>渠道返回工具调用而不是文本时
 
 部分 OpenAI 兼容网关会自己注入一个 shell 工具（`bash`），模型不回答问题而是去调它。这种回复带 `finish_reason: "tool_calls"`、正文为空、HTTP 200，不查 `finish_reason` 就会被当成“模型没说话”。本插件不执行渠道工具调用，所以直接判失败、点名是哪个工具，并在专家团层面给出 `summary.hint`：
 
@@ -318,7 +327,7 @@ This plugin never executes provider tool calls, so the reply was discarded.
 - **只覆盖 OpenAI 兼容协议。** Anthropic 与 Gemini 的响应解析只读文本、不读工具调用，所以这两种渠道只报连通性，`toolCallRisk` 恒为 `false`。
 - **别把「只有一行」当 bug。** 面板 HTML 每次请求都从磁盘重读，但 `lib/runner.mjs` 是进程启动时加载的模块。更新插件后要**完全退出并重启 Antigravity**；否则新按钮会配着旧测试逻辑，只显示一行。
 
-### 渠道把 system 提示词丢掉时
+## <a id="provider-system-prompt"></a>渠道把 system 提示词丢掉时
 
 有些网关会删掉所有 `system` / `developer` 消息、换成它自己的提示——在一个把 Agent 应用包成 OpenAI 兼容接口的网关上实测过（`prompt.mode = custom`）。「无论用户说什么，只能回复数字 7」这句话放在 system 位置，该渠道 5 个模型全部不遵守；放到 user 位置，5 个里 4 个遵守。专家提示词放在 system 里根本到不了模型，问「你是谁」回来的是网关自己的人设。
 
@@ -336,7 +345,7 @@ This plugin never executes provider tool calls, so the reply was discarded.
 
 有一个模型在身份问题上仍然打滑：`hy4flash` 能正确说出专家职责，但问「你是谁」时报的是厂商名。所以每份执行边界都带一条**身份口径**（中英各一）：以提示词设定的角色作答；在纯文本调用路径上不猜测厂商，底层模型以用户配置的渠道为准。改完后走插件运行器实测：`hy4flash` 问身份 4/4 按专家作答、问厂商 2/2 不猜；`glm-5.3` 分别 2/2、2/2。这条写在执行边界里，专家提示词不用改。
 
-### 环境变量
+## <a id="config"></a>环境变量
 
 | 变量 | 默认值 | 作用 |
 | --- | --- | --- |
@@ -346,11 +355,11 @@ This plugin never executes provider tool calls, so the reply was discarded.
 | `ANTIGRAVITY_SIDECAR_UI_TOKEN` / `_AUTH_TOKEN` / `_WEB_TOKEN` | 空 | 宿主注入的访问令牌；为空时只校验来源与 Host，写操作要求 JSON 或 `X-Requested-With`。 |
 | `AGY_ORBIT_PRELOAD` | 指向 `azure-orbit` 插件的 `customPreload.js` | 仅安装工具栏按钮时使用，见下节。 |
 
-### 可选：工具栏按钮
+## <a id="toolbar-button"></a>可选：工具栏按钮
 
 `toolbar/` 里的脚本会把「专家工作台」按钮注入 `azure-orbit` 插件的 `customPreload.js`。这是一条**可选**路径，依赖另一个插件：不装工具栏也能用 `agency_open_ui` 或 `sidecars/studio/` 正常打开面板。装了别的插件、或想换注入目标时，用 `AGY_ORBIT_PRELOAD` 指定目标文件；重装 `azure-orbit` 会覆盖注入内容。
 
-### 目录结构
+## <a id="project-layout"></a>目录结构
 
 ```text
 agy-agency-agents/
@@ -370,7 +379,7 @@ agy-agency-agents/
 └─ plugin.json · mcp_config.json
 ```
 
-## 367 份专家提示词是怎么审的
+## <a id="how-reviewed"></a>367 份专家提示词是怎么审的
 
 适配过程有台账，不是一句「已全面优化」。367 = 原有 331 份逐人修订 + 第一轮新增 12 位 + 本轮新增 26 位 + 苹果平台设计审校官 1 位 − 三组合并去重（小红书/B 站/公众号各并 2 为 1，删除 3 份）。
 
@@ -382,7 +391,7 @@ agy-agency-agents/
 - 全量对照文档：[`docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md`](./docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md)，逐字导出所有提示词，附人工复核勾选框；文档内含**新增专家索引（39 位）**，每位带轮次、slug 与台账原文的「新增依据」，逐人章节也标注了台账出处。
 - 台账的另一种读法：[`docs/REWRITE-RATIONALE.md`](./docs/REWRITE-RATIONALE.md)。把 331 条台账拆成 8 类缺陷（判定规则 + 非否定命中数）、部门 × 缺陷矩阵、逐字前后对照（上游行号 → 现行行号），以及结构变化（边界小节 9 → 111、提到证据 113 → 258、`NOT RUN` 0 → 330）和英文侧实测。由 `npm run docs:rationale` 生成，数字不会和台账脱节。
 
-### 新增的 39 位专家
+## <a id="added-39"></a>新增的 39 位专家
 
 331 份原有专家之外，后来补进来的每一位都列在下面，按 `slug` 可直达文件，不必只信一句「已新增」。`r1` = 第一轮（`additions-2026-12-05.json`，12 位），`r2` = 本轮适配（`additions-2026-12-05-r2.json`，26 位），`r3` = 平台审校（`additions-2026-12-05-r3.json`，1 位）。39 位在中文与英文目录里都存在，slug 一致。
 
@@ -435,7 +444,7 @@ agy-agency-agents/
 
 **这不等于什么：**不等于 367 位专家在真实任务上都表现良好。审计覆盖的是内容、边界与格式；逐人在真实 Antigravity 会话里的任务质量仍未实测。
 
-## 验证
+## <a id="verification"></a>验证
 
 ```bash
 npm test              # 107 项：目录、渠道、运行器、专家团、MCP、侧栏、Skill 字符上限、审查文档、主权红线校验、专家教程与示例、专家名录
@@ -446,7 +455,7 @@ npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专�
 
 其中 m8 直接读生成后的 v3 文档，所以任何破坏导出或覆盖率的提示词改动都会让测试失败；m16 读生成后的专家名录，名录、两份 README 里的部门表和专家团成员与目录不一致时同样会失败。
 
-## 后续计划
+## <a id="roadmap"></a>后续计划
 
 **已完成**（细节见 [`CHANGELOG.md`](./CHANGELOG.md)）：
 
@@ -461,7 +470,7 @@ npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专�
 - 从热榜官这两次真实运行里把审美规则提成第二个 skill。
 - 内置专家在真实任务上逐个试跑：367 份提示词的任务质量目前仍未实测。
 
-## 开源协议与致谢
+## <a id="license"></a>开源协议与致谢
 
 本项目基于 [Apache License 2.0](./LICENSE) 开源，署名详见 [NOTICE](./NOTICE)。
 

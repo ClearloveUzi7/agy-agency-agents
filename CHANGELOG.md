@@ -8,6 +8,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **README: table of contents and larger section headings** — both READMEs open with a contents list under
+  the badges that links to every section (22 in-page anchors with explicit ids). The 21 sub-sections
+  that were third-level headings are now second-level, so they render larger and with a rule on GitHub;
+  the quick start gained its own heading. Text content is unchanged.
 - **Removable example sentences** — every example under "Not sure who to ask?" in the quick picker now has
   an × that removes it. Removed sentences are listed in `state.json` (`hiddenRouterExamples`), so they stay
   gone across restarts and match in both open panels; a "Restore default examples" button appears once

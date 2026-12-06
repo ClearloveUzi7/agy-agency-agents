@@ -14,6 +14,13 @@
   <img alt="dependencies" src="https://img.shields.io/badge/runtime%20deps-0-0B111A">
 </p>
 
+**Contents**
+
+- **01 Why this fork** — [What the rewrite actually changed](#changes) · [What a finished prompt looks like](#prompt-shape) · [Why 39 new experts](#why-39)
+- **02 What's inside** — [Divisions](#divisions) · [Original and added experts](#original-vs-added) · [Teams](#teams) · [Featured experts](#featured-experts) · [English clients](#english-clients) · [Sidecar Studio](#sidecar-studio) · [Build your own expert](#build-your-own) · [MCP tools](#mcp-tools)
+- **03 · 04 How it runs, how to start** — [Quick start](#quick-start) · [When a channel answers with a tool call](#provider-tool-calls) · [When a channel drops the system prompt](#provider-system-prompt) · [Configuration](#config) · [Optional: toolbar button](#toolbar-button) · [Project layout](#project-layout)
+- **Review and notes** — [How the 367 prompts were reviewed](#how-reviewed) · [The 39 added experts](#added-39) · [Verification](#verification) · [Roadmap](#roadmap) · [License & acknowledgments](#license)
+
 <p align="center">
   <img src="./assets/readme/studio.en.png" width="100%" alt="Expert Studio quick picker: one-sentence recommendation, live search, division filter and frequently used expert cards.">
 </p>
@@ -61,7 +68,7 @@ Three boundaries are injected into every summon, so an expert cannot pretend to 
 - **External provider run** — text-only API call: no filesystem, no shell, no browser, no subagents; never claim to have read a file or run a test.
 - **Read-only review** — when a team member is reviewing, it may not modify files or configuration.
 
-### What the rewrite actually changed
+## <a id="changes"></a>What the rewrite actually changed
 
 Every one of the 331 upstream prompts was read and revised, and each revision left a ledger entry with `issues` / `changes` / `checks`. Counting keyword hits across those 331 `issues` fields shows what was actually wrong, and it was rarely style:
 
@@ -89,7 +96,7 @@ The revisions that followed cluster the same way, which is the actual design int
 
 These counts are keyword matches over the ledger text, not a hand-tallied audit. They are reproducible: [`docs/audits/expert-specialization/`](./docs/audits/expert-specialization/) holds all 370 entries.
 
-### What a finished prompt looks like
+## <a id="prompt-shape"></a>What a finished prompt looks like
 
 | Property | Measured over the 367 Chinese prompts |
 | --- | --- |
@@ -109,7 +116,7 @@ The only remaining `Claude` / `Cursor` hits in the Chinese catalog are domain te
 <p align="center"><sub>The expert drawer: the full prompt with copy and language switch, model binding (a bound model runs as a text-only call), and a test run through the provider. Shown with the global default provider selected.</sub></p>
 
 
-### Why 39 new experts, and why these 39
+## <a id="why-39"></a>Why 39 new experts, and why these 39
 
 22 of the 39 ledger entries answer one question: *which role is missing?* — not *what is trending*. They fall into three groups:
 
@@ -132,7 +139,7 @@ Each new prompt was written in both languages, with identical slugs, and a ledge
   <img src="./assets/readme/section-2.en.svg" width="100%" alt="02 What's inside: 367 experts across 22 divisions, 7 teams.">
 </p>
 
-### Divisions
+## <a id="divisions"></a>Divisions
 
 | Division | Experts | Added | Division | Experts | Added |
 | --- | ---: | ---: | --- | ---: | ---: |
@@ -152,7 +159,7 @@ Each new prompt was written in both languages, with identical slugs, and a ledge
 
 Each expert exists twice — `assets/agency-agents-zh/<division>/<slug>.md` and `assets/agency-agents/<division>/<slug>.md` — 732 prompt files with identical slugs, so `agency_get_expert` can return the `zh` or `en` body for the same expert. Both catalogs now carry the same revision: the Chinese files were revised first, then the 328 upstream English bodies were rewritten from them.
 
-### Original experts and added experts
+## <a id="original-vs-added"></a>Original experts and added experts
 
 The 367 fall into two groups, both reviewed against the same ledger format:
 
@@ -161,7 +168,7 @@ The 367 fall into two groups, both reviewed against the same ledger format:
 
 Every expert's name, `slug`, one-line description and origin (original, or which round added it), together with the members of all seven teams, is in [`docs/EXPERT_CATALOG.md`](docs/EXPERT_CATALOG.md) (Chinese: [`docs/EXPERT_CATALOG.zh-CN.md`](docs/EXPERT_CATALOG.zh-CN.md)). That roster is generated from the catalog by `npm run docs:catalog`, and a test checks that it matches.
 
-### Teams
+## <a id="teams"></a>Teams
 
 The seven teams come from three places, and every member is a real expert in the catalog:
 
@@ -196,7 +203,7 @@ The first four were in v1.0.0; the last three arrived in v1.1.0. The seven teams
 
 </details>
 
-### English clients
+## <a id="english-clients"></a>English clients
 
 | Layer | State |
 | --- | --- |
@@ -207,7 +214,7 @@ The first four were in v1.0.0; the last three arrived in v1.1.0. The seven teams
 
 Still Chinese on purpose: panel API error messages. Every built-in team now carries `nameEn` / `descriptionEn` / `briefEn` and a `roleEn` on each member in `lib/teams.mjs`; the panel, router and MCP layer pick them by locale, so the seven teams still have one definition rather than a parallel English catalog. One prompt body, `specialized/technical-translator-agent.md`, keeps Chinese term/example pairs by design — it is the translation expert.
 
-### Sidecar Studio (`sidecars/studio/`)
+## <a id="sidecar-studio"></a>Sidecar Studio (`sidecars/studio/`)
 
 `agency_open_ui` returns the `sidecar://agy-agency-agents/studio/` panel entry (the host does the actual opening); the same page is declared twice in `sidecar.json`, as a persistent sidebar tab and as an in-conversation aux pane. If you install the optional toolbar, a button appears there too. The panel has two views:
 
@@ -215,7 +222,7 @@ Still Chinese on purpose: panel API error messages. Every built-in team now carr
 - **📌 Pinned and frequently used** — every expert and team card has a 📌 button; pinned entries sit in a `Pinned` group at the top, while summoned entries are ranked into a `Frequently used` group by success count. The two groups never overlap, and both survive a panel restart because they are stored in `state.json`. With the floating picker and the sidebar open at the same time, a pin or usage change on one side reaches the other within a few seconds.
 - **⚙️ Admin Studio** — batch enable/disable 22 divisions, manage custom experts and teams, configure providers, and test a channel with two probes: connectivity, then whether the model answers in text or calls a gateway tool.
 
-### Featured experts
+## <a id="featured-experts"></a>Featured experts
 
 - **China Software Copyright Specialist** `legal-software-copyright-specialist` (built in, added in the first round). It prepares China software copyright registration material from the real source code in your workspace, following the China Copyright Protection Center's requirements: the source-code extract is the first 30 pages plus the last 30 pages, with at least 50 lines of effective code per page except the last; the design manual's features and names match the code; the deliverables are `.docx` files, all written to `softcopyright_output/` without touching business code. It invents no features and promises no approval; when the session has no tools to read files or run scripts, it delivers a checklist and manual steps marked `NOT RUN`. [Full prompt](assets/agency-agents-zh/legal/legal-software-copyright-specialist.md)
 - **GitHub Trending Officer** (**a custom-expert example, not part of the built-in catalog**). This is the expert the [build-your-own guide](docs/CREATE_YOUR_EXPERT.md) walks you through: it fetches GitHub Trending and writes an HTML brief you can open by double-click, with a Chinese summary, key takeaways, audience tags and a copy-ready `git clone` for every repository. Below is a screenshot of its output for the "top 10 over the last month" task:
@@ -227,13 +234,13 @@ Still Chinese on purpose: panel API error messages. Every built-in team now carr
 <p align="center"><sub>A real artefact of the GitHub Trending Officer (monthly list). The <a href="docs/examples/github-trending-demo.html">original file</a> is in the repository and opens directly.</sub></p>
 
 
-### Build your own expert
+## <a id="build-your-own"></a>Build your own expert
 
 One expert is a system prompt plus a few metadata fields: no code, no repository edit. Full guide: [`docs/CREATE_YOUR_EXPERT.md`](docs/CREATE_YOUR_EXPERT.md).
 
 The guide walks through a working example, the **GitHub Trending Officer**: click its card in the picker, **add nothing after the colon**, press Enter — it fetches today's trending page and writes a dark-theme HTML brief you can open by double-click (the sample linked here is from a monthly top-10 run: [monthly HTML](docs/examples/github-trending-demo.html), [full definition](docs/examples/github-trending-expert.md)). The three creation paths (panel, `agency_manage`, built-in file), the prompt rules, and the one capability boundary that matters — a native run can actually fetch, a provider-bound run only handles the text you give it — all live there.
 
-### MCP tools
+## <a id="mcp-tools"></a>MCP tools
 
 | Tool | Description |
 | --- | --- |
@@ -268,6 +275,8 @@ The same expert prompt drives both paths, so the output shape and permission lim
   <img src="./assets/readme/section-4.en.svg" width="100%" alt="04 Quick start: clone, restart, verify.">
 </p>
 
+## <a id="quick-start"></a>Quick start
+
 Requires **Node.js >= 20.0.0** and Antigravity. There are no third-party dependencies: no `npm install`, no hand-written MCP configuration, no Skill file to copy.
 
 **1. Clone into the Antigravity plugins directory**
@@ -301,7 +310,7 @@ To use your own model instead of native subagents, open **⚙️ Admin Studio �
 
 This path is an addition, not an upstream feature. The DSH original we ported (v1.4.3, 331 experts) contains no `apiKey` / base-URL / chat-completions code: every summon is handed to a native DSH subagent and the model comes from DSH's own settings. Here the channel lives in this plugin, so an expert can run on your own endpoint without installing another plugin.
 
-### When a channel answers with a tool call instead of text
+## <a id="provider-tool-calls"></a>When a channel answers with a tool call instead of text
 
 Some OpenAI-compatible gateways inject a shell tool (`bash`) and the model calls it instead of answering. The reply then carries `finish_reason: "tool_calls"`, no text, and no error — indistinguishable from a blank answer unless you look at `finish_reason`. This plugin never executes provider tool calls, so it fails that call explicitly, names the tool, and returns a `summary.hint` on the team level:
 
@@ -327,7 +336,7 @@ Two limits are worth knowing:
 - **OpenAI-compatible only.** The Anthropic and Gemini response parsers read text but not tool calls, so for those providers the button reports connectivity and leaves `toolCallRisk` at `false`.
 - **Restart before calling it a bug.** The panel's HTML is re-read from disk on every request, but `lib/runner.mjs` is loaded once per process. After updating the plugin, fully quit and restart Antigravity; otherwise a new button can sit on top of the old test logic and show one line instead of two.
 
-### When a channel drops the system prompt
+## <a id="provider-system-prompt"></a>When a channel drops the system prompt
 
 Some gateways delete every `system` / `developer` message and substitute their own prompt — measured on one that wraps an agent app into an OpenAI-compatible API with `prompt.mode = custom`. The instruction "reply with the digit 7 only" was ignored by all 5 models on that channel when sent as system and obeyed by 4 of 5 when sent as the user turn; an expert prompt sent as system never reached the model, and "who are you" came back as the gateway's own persona.
 
@@ -345,7 +354,7 @@ What it does and does not fix: the expert now behaves as its prompt says — on 
 
 One model still slipped on the identity question: `hy4flash` described the expert's duties correctly but answered "who are you" with its vendor name. Every execution contract therefore also carries an **identity clause** (both languages): answer as the role the prompt defines, and on the text-only path never guess a vendor — the underlying model is whatever channel the user configured. Measured through the runner after the change: `hy4flash` answered as the expert 4 of 4 and deferred the vendor question 2 of 2; `glm-5.3` 2 of 2 and 2 of 2. The clause is part of the contract block, so there is nothing to edit in the expert prompt.
 
-### Configuration
+## <a id="config"></a>Configuration
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
@@ -355,11 +364,11 @@ One model still slipped on the identity question: `hy4flash` described the exper
 | `ANTIGRAVITY_SIDECAR_UI_TOKEN` / `_AUTH_TOKEN` / `_WEB_TOKEN` | empty | Host-injected access token. When empty, only origin and Host are checked, and writes must carry a JSON body or `X-Requested-With`. |
 | `AGY_ORBIT_PRELOAD` | the `azure-orbit` plugin's `customPreload.js` | Optional toolbar install only, see below. |
 
-### Optional: toolbar button
+## <a id="toolbar-button"></a>Optional: toolbar button
 
 Scripts under `toolbar/` inject a “Studio” button into the `azure-orbit` plugin's `customPreload.js`. This path is **optional** and depends on another plugin: without it, `agency_open_ui` and `sidecars/studio/` still open the panel. Point `AGY_ORBIT_PRELOAD` at a different file to change the injection target; reinstalling `azure-orbit` overwrites the injected block.
 
-### Project layout
+## <a id="project-layout"></a>Project layout
 
 ```text
 agy-agency-agents/
@@ -379,7 +388,7 @@ agy-agency-agents/
 └─ plugin.json · mcp_config.json
 ```
 
-## How the 367 expert prompts were reviewed
+## <a id="how-reviewed"></a>How the 367 expert prompts were reviewed
 
 The compatibility pass is documented, one ledger entry per expert, not asserted in a changelog. 367 = the original 331 individually revised + 12 new experts from the first round + 26 new experts from this round + 1 Apple platform design reviewer − 3 duplicate groups merged.
 
@@ -391,7 +400,7 @@ The compatibility pass is documented, one ledger entry per expert, not asserted 
 - The compiled review document is [`docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md`](./docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md) — every prompt verbatim, with checkboxes for manual review. It also carries an **index of the 39 added experts** (round, slug, and the ledger's own "why this role was missing"), and every per-expert section names its ledger file.
 - [`docs/REWRITE-RATIONALE.md`](./docs/REWRITE-RATIONALE.md) is the defect ledger turned into a checklist: eight defect classes with their exact rule and count, a division × defect matrix, verbatim before/after samples (upstream line → current line), the structural deltas (boundary sections 9 → 111, evidence 113 → 258, `NOT RUN` 0 → 330), and the measured state of the English side. Generated by `npm run docs:rationale`, so the numbers cannot drift from the ledgers.
 
-### The 39 experts added since v1.0
+## <a id="added-39"></a>The 39 experts added since v1.0
 
 Every expert added after the 331 reviewed upstream ones is listed here by slug, so you can open the file and read the prompt instead of trusting a summary. `r1` = first round (`additions-2026-12-05.json`, 12), `r2` = compatibility round (`additions-2026-12-05-r2.json`, 26), `r3` = platform reviewer (`additions-2026-12-05-r3.json`, 1). All 39 exist in both catalogs with identical slugs.
 
@@ -444,7 +453,7 @@ Every expert added after the 331 reviewed upstream ones is listed here by slug, 
 
 **What this does not prove:** it does not prove that all 367 experts perform well on real tasks. Content, boundaries, and formatting were audited statically; per-expert task quality in a live Antigravity session remains unmeasured.
 
-## Verification
+## <a id="verification"></a>Verification
 
 ```bash
 npm test          # 107 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster
@@ -455,7 +464,7 @@ npm run docs:catalog     # regenerate docs/EXPERT_CATALOG*.md (expert and team r
 
 The doc test (m8) reads the generated v3 document, so a prompt change that breaks export or coverage fails the suite. m16 reads the generated roster and fails the same way when the roster, the division table above or the team members drift from the catalog.
 
-## Roadmap
+## <a id="roadmap"></a>Roadmap
 
 **Done** (details in [`CHANGELOG.md`](./CHANGELOG.md)):
 
@@ -470,7 +479,7 @@ The doc test (m8) reads the generated v3 document, so a prompt change that break
 - Promote the taste rules into a second shipped skill, drawn from the Trending Officer's two real runs.
 - Run the built-in experts on real tasks one by one: the task quality of all 367 prompts is still unmeasured.
 
-## License & acknowledgments
+## <a id="license"></a>License & acknowledgments
 
 Licensed under the [Apache License 2.0](./LICENSE). See [NOTICE](./NOTICE) for attribution.
 
