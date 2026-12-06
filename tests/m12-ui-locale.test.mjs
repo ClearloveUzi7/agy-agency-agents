@@ -23,7 +23,8 @@ test('studio panel ships a zh/en switch that keeps the document language in sync
   assert.match(html, /data-i18n-skip/);
   assert.match(html, /agyStudioLocale/);
   assert.match(html, /document\.documentElement\.lang = lang/);
-  assert.match(html, /<html lang="zh-CN">/);
+  // The tag also carries the theme preference slot the server fills in before serving.
+  assert.match(html, /<html lang="zh-CN" data-theme-pref="auto">/);
 });
 
 test('UI dictionary swaps chrome only and survives a round trip', () => {

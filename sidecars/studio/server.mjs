@@ -34,6 +34,8 @@ import {
   saveState,
   setPinned,
   setRouterExampleHidden,
+  setTheme,
+  THEME_MODES,
   setExpertEnabled,
   setExpertModel,
   upsertCustomExpert
@@ -582,7 +584,11 @@ export function createStudioServer(options = {}) {
           sendText(res, 404, "index.html not found");
           return;
         }
-        const html = fs.readFileSync(INDEX_HTML_PATH, "utf8");
+        // The saved theme preference goes into the <html> tag, so the page picks its colors
+        // before anything is painted.
+        const html = fs
+          .readFileSync(INDEX_HTML_PATH, "utf8")
+          .replace(/(<html\b[^>]*\bdata-theme-pref=")[^"]*(")/, `$1${loadState().theme}$2`);
         sendText(res, 200, html, "text/html; charset=utf-8");
         return;
       }
@@ -622,6 +628,7 @@ export function createStudioServer(options = {}) {
         sendJson(res, 200, {
         pinned: { experts: state.pinnedExperts, teams: state.pinnedTeams },
         hiddenRouterExamples: state.hiddenRouterExamples || [],
+        theme: state.theme,
         usage: {
         experts: state.usage && state.usage.experts ? state.usage.experts : {},
         teams: state.usage && state.usage.teams ? state.usage.teams : {}
@@ -816,6 +823,18 @@ export function createStudioServer(options = {}) {
           });
           return;
         }
+
+        // POST /api/theme — "auto" follows the system setting; "light" / "dark" pin the panel colors
+        if (pathname === "/api/theme" && method === "POST") {
+          const body = await readJsonBody(req);
+          if (!THEME_MODES.includes(body?.theme)) {
+            sendJson(res, 400, { error: `Field "theme" must be one of: ${THEME_MODES.join(", ")}` });
+            return;
+          }
+          sendJson(res, 200, { ok: true, theme: setTheme(body.theme).theme });
+          return;
+        }
+
 
         // POST /api/router-example — hide (hidden: true) or restore (hidden: false) one example sentence
         if (pathname === "/api/router-example" && method === "POST") {

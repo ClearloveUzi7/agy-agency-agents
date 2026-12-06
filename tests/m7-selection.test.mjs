@@ -40,9 +40,9 @@ describe("M7 Executable expert selection commands", () => {
     assert.ok(expert.prompt.length > 0);
   });
 
-  it("uses a thin dark scrollbar for the division strip", () => {
-    assert.match(html, /scrollbar-color:\s*#3f3f46 transparent/);
+  it("uses a thin scrollbar for the division strip that follows the theme", () => {
+    assert.match(html, /scrollbar-color:\s*var\(--scrollbar-thumb\) transparent/);
     assert.match(html, /\.division-strip::-webkit-scrollbar\s*\{\s*height:\s*4px/);
-    assert.match(html, /\.division-strip::-webkit-scrollbar-thumb\s*\{[^}]*background:\s*#3f3f46/s);
+    assert.match(html, /\.division-strip::-webkit-scrollbar-thumb\s*\{[^}]*background:\s*var\(--scrollbar-thumb\)/s);
   });
 });

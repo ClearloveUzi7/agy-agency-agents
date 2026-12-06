@@ -1,11 +1,22 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme-pref="auto">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>专家工作台 · Agency Agents Studio</title>
-  <style>
+  <script>
+    // Decide the colors before anything is painted, so the panel never flashes:
+    // the server fills data-theme-pref from state.json; "auto" follows the system setting.
+    (function () {
+      var pref = document.documentElement.getAttribute("data-theme-pref") || "auto";
+      var dark = Boolean(window.matchMedia) && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      document.documentElement.setAttribute("data-theme", pref === "light" || pref === "dark" ? pref : dark ? "dark" : "light");
+    })();
+  </script>
+
+      <style>
     :root {
+      color-scheme: dark;
       --bg: #18181b;
       --bg-elevated: #1f1f23;
       --surface: #27272a;
@@ -16,23 +27,108 @@
       --text: #f4f4f5;
       --text-secondary: #a1a1aa;
       --text-muted: #71717a;
+      --topbar-bg: rgba(24, 24, 27, 0.92);
+      --scrollbar-thumb: #3f3f46;
+      --scrollbar-thumb-hover: #52525b;
+      --fill-subtle: rgba(255, 255, 255, 0.04);
+      --fill-soft: rgba(255, 255, 255, 0.05);
+      --fill: rgba(255, 255, 255, 0.08);
+      --fill-strong: rgba(255, 255, 255, 0.16);
+      --on-accent: #ffffff;
+      --brand-gradient: linear-gradient(135deg, #6366f1, #3b82f6);
       --blue: #3b82f6;
       --blue-hover: #2563eb;
       --blue-soft: rgba(59, 130, 246, 0.16);
       --blue-ring: rgba(59, 130, 246, 0.32);
+      --blue-focus: #60a5fa;
+      --blue-text: #93c5fd;
+      --blue-border: rgba(59, 130, 246, 0.3);
+      --blue-border-strong: rgba(59, 130, 246, 0.5);
+      --blue-glow: rgba(59, 130, 246, 0.35);
       --green: #10b981;
       --green-soft: rgba(16, 185, 129, 0.15);
+      --green-text: #6ee7b7;
+      --green-border: rgba(16, 185, 129, 0.4);
       --amber: #f59e0b;
       --amber-soft: rgba(245, 158, 11, 0.15);
+      --amber-text: #fcd34d;
+      --amber-border: rgba(245, 158, 11, 0.35);
+      --amber-border-strong: rgba(245, 158, 11, 0.45);
+      --amber-fill: rgba(245, 158, 11, 0.1);
+      --amber-fill-strong: rgba(245, 158, 11, 0.14);
       --red: #ef4444;
       --red-soft: rgba(239, 68, 68, 0.15);
+      --red-text: #fca5a5;
+      --red-border: rgba(239, 68, 68, 0.35);
+      --red-border-strong: rgba(239, 68, 68, 0.7);
       --purple: #8b5cf6;
       --purple-soft: rgba(139, 92, 246, 0.16);
+      --purple-text: #c4b5fd;
+      --pin: #f5c451;
+      --backdrop: rgba(0, 0, 0, 0.65);
+      --toast-bg: #111827;
+      --toast-error-bg: #2b1215;
       --radius-sm: 6px;
       --radius-md: 10px;
       --radius-lg: 12px;
       --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
       --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    /* Light theme: same token names, values picked for a light surface. */
+    :root[data-theme="light"] {
+      color-scheme: light;
+      --bg: #fafafa;
+      --bg-elevated: #ffffff;
+      --surface: #f0f0f2;
+      --surface-hover: #e7e7ea;
+      --surface-active: #dcdce1;
+      --border: #d4d4d8;
+      --border-subtle: rgba(0, 0, 0, 0.08);
+      --text: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --topbar-bg: rgba(255, 255, 255, 0.88);
+      --scrollbar-thumb: #c4c4cb;
+      --scrollbar-thumb-hover: #a1a1aa;
+      --fill-subtle: rgba(0, 0, 0, 0.03);
+      --fill-soft: rgba(0, 0, 0, 0.04);
+      --fill: rgba(0, 0, 0, 0.06);
+      --fill-strong: rgba(0, 0, 0, 0.1);
+      --blue: #2563eb;
+      --blue-hover: #1d4ed8;
+      --blue-soft: rgba(37, 99, 235, 0.1);
+      --blue-ring: rgba(37, 99, 235, 0.28);
+      --blue-focus: #2563eb;
+      --blue-text: #1d4ed8;
+      --blue-border: rgba(37, 99, 235, 0.35);
+      --blue-border-strong: rgba(37, 99, 235, 0.55);
+      --blue-glow: rgba(37, 99, 235, 0.25);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.12);
+      --green-text: #047857;
+      --green-border: rgba(5, 150, 105, 0.45);
+      --amber: #d97706;
+      --amber-soft: rgba(217, 119, 6, 0.12);
+      --amber-text: #b45309;
+      --amber-border: rgba(217, 119, 6, 0.4);
+      --amber-border-strong: rgba(217, 119, 6, 0.55);
+      --amber-fill: rgba(217, 119, 6, 0.1);
+      --amber-fill-strong: rgba(217, 119, 6, 0.14);
+      --red: #dc2626;
+      --red-soft: rgba(220, 38, 38, 0.08);
+      --red-text: #b91c1c;
+      --red-border: rgba(220, 38, 38, 0.4);
+      --red-border-strong: rgba(220, 38, 38, 0.6);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.1);
+      --purple-text: #6d28d9;
+      --pin: #d97706;
+      --backdrop: rgba(24, 24, 27, 0.45);
+      --toast-bg: #ffffff;
+      --toast-error-bg: #fef2f2;
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.16);
     }
 
     * {
@@ -58,11 +154,11 @@
       background: transparent;
     }
     ::-webkit-scrollbar-thumb {
-      background: #3f3f46;
+      background: var(--scrollbar-thumb);
       border-radius: 999px;
     }
     ::-webkit-scrollbar-thumb:hover {
-      background: #52525b;
+      background: var(--scrollbar-thumb-hover);
     }
 
     button, input, select, textarea {
@@ -82,7 +178,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(24, 24, 27, 0.92);
+      background: var(--topbar-bg);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border-subtle);
       padding: 10px 14px;
@@ -104,13 +200,13 @@
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      background: linear-gradient(135deg, #6366f1, #3b82f6);
+      background: var(--brand-gradient);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       font-size: 15px;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(59, 130, 246, 0.35);
+      box-shadow: 0 2px 8px var(--blue-glow);
     }
 
     .brand-title {
@@ -154,13 +250,13 @@
 
     .view-btn:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.04);
+      background: var(--fill-subtle);
     }
 
     .view-btn.active {
       background: var(--surface);
       color: var(--text);
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+      box-shadow: var(--shadow-sm);
     }
 
     .main-content {
@@ -211,8 +307,8 @@
 
     .picker-tab.active {
       background: var(--blue);
-      color: #fff;
-      box-shadow: 0 2px 10px rgba(59, 130, 246, 0.35);
+      color: var(--on-accent);
+      box-shadow: 0 2px 10px var(--blue-glow);
     }
 
     .search-wrap {
@@ -249,8 +345,8 @@
     }
 
     .search-input:focus {
-      border-color: #60a5fa;
-      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.42);
+      border-color: var(--blue-focus);
+      box-shadow: 0 0 0 4px var(--blue-border-strong);
     }
 
     .search-clear {
@@ -260,7 +356,7 @@
       height: 22px;
       border: none;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.08);
+      background: var(--fill);
       color: var(--text-secondary);
       cursor: pointer;
       display: inline-flex;
@@ -271,7 +367,7 @@
     }
 
     .search-clear:hover {
-      background: rgba(255, 255, 255, 0.16);
+      background: var(--fill-strong);
       color: var(--text);
     }
 
@@ -283,7 +379,7 @@
       padding: 2px 0 6px 0;
       margin-bottom: 10px;
       scrollbar-width: thin;
-      scrollbar-color: #3f3f46 transparent;
+      scrollbar-color: var(--scrollbar-thumb) transparent;
     }
 
     .division-strip::-webkit-scrollbar {
@@ -295,12 +391,12 @@
     }
 
     .division-strip::-webkit-scrollbar-thumb {
-      background: #3f3f46;
+      background: var(--scrollbar-thumb);
       border-radius: 999px;
     }
 
     .division-strip::-webkit-scrollbar-thumb:hover {
-      background: #52525b;
+      background: var(--scrollbar-thumb-hover);
     }
 
     .div-chip {
@@ -325,7 +421,7 @@
     .div-chip.active {
       background: var(--blue-soft);
       border-color: var(--blue);
-      color: #93c5fd;
+      color: var(--blue-text);
     }
 
     .section-group {
@@ -381,7 +477,7 @@
 
     .expert-card:hover {
       background: var(--surface-hover);
-      border-color: rgba(59, 130, 246, 0.5);
+      border-color: var(--blue-border-strong);
       transform: translateY(-1px);
     }
 
@@ -436,8 +532,8 @@
       padding: 1px 6px;
       border-radius: 999px;
       background: var(--blue-soft);
-      color: #93c5fd;
-      border: 1px solid rgba(59, 130, 246, 0.3);
+      color: var(--blue-text);
+      border: 1px solid var(--blue-border);
       white-space: nowrap;
       max-width: 96px;
       overflow: hidden;
@@ -446,7 +542,7 @@
     }
 
     .model-badge.default-badge {
-      background: rgba(255, 255, 255, 0.05);
+      background: var(--fill-soft);
       color: var(--text-muted);
       border-color: var(--border-subtle);
     }
@@ -455,15 +551,15 @@
       font-size: 10px;
       padding: 1px 6px;
       border-radius: 999px;
-      background: rgba(245, 158, 11, 0.14);
-      color: #fbbf24;
-      border: 1px solid rgba(245, 158, 11, 0.35);
+      background: var(--amber-fill-strong);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     .tool-need-badge.needs-only {
-      background: rgba(245, 158, 11, 0.06);
+      background: var(--amber-fill);
       color: var(--text-muted);
       border-color: var(--border-subtle);
     }
@@ -481,9 +577,9 @@
       margin-top: 8px;
       padding: 8px 10px;
       border-radius: 8px;
-      background: rgba(245, 158, 11, 0.1);
-      border: 1px solid rgba(245, 158, 11, 0.35);
-      color: #fbbf24;
+      background: var(--amber-fill);
+      border: 1px solid var(--amber-border);
+      color: var(--amber-text);
     }
 
     .custom-badge {
@@ -491,7 +587,7 @@
       padding: 1px 5px;
       border-radius: 4px;
       background: var(--purple-soft);
-      color: #c4b5fd;
+      color: var(--purple-text);
       flex-shrink: 0;
     }
 
@@ -529,7 +625,7 @@
     .mini-icon-btn:hover {
       background: var(--blue);
       border-color: var(--blue);
-      color: #fff;
+      color: var(--on-accent);
     }
 
     /* Compact picker (the small floating panel over the composer): keep the search box, drop the router panel. */
@@ -538,8 +634,8 @@
     }
 
     .pin-btn.is-pinned {
-      color: #f5c451;
-      border-color: #f5c451;
+      color: var(--pin);
+      border-color: var(--pin);
     }
 
     /* Team Card */
@@ -563,7 +659,7 @@
 
     .team-card:hover {
       background: var(--surface-hover);
-      border-color: rgba(59, 130, 246, 0.5);
+      border-color: var(--blue-border-strong);
     }
 
     .team-card-top {
@@ -582,9 +678,9 @@
       letter-spacing: 0.03em;
       flex-shrink: 0;
     }
-    .mode-parallel { background: var(--blue-soft); color: #93c5fd; }
-    .mode-review { background: var(--amber-soft); color: #fcd34d; }
-    .mode-relay { background: var(--green-soft); color: #6ee7b7; }
+    .mode-parallel { background: var(--blue-soft); color: var(--blue-text); }
+    .mode-review { background: var(--amber-soft); color: var(--amber-text); }
+    .mode-relay { background: var(--green-soft); color: var(--green-text); }
 
     .member-pills {
       display: flex;
@@ -631,7 +727,7 @@
     .studio-tab.active {
       background: var(--blue-soft);
       border-color: var(--blue);
-      color: #93c5fd;
+      color: var(--blue-text);
     }
 
     .toolbar {
@@ -670,7 +766,7 @@
 
     .btn:hover:not(:disabled) {
       background: var(--surface-hover);
-      border-color: #52525b;
+      border-color: var(--scrollbar-thumb-hover);
     }
 
     .btn:disabled {
@@ -681,7 +777,7 @@
     .btn-primary {
       background: var(--blue);
       border-color: var(--blue);
-      color: #fff;
+      color: var(--on-accent);
     }
 
     .btn-primary:hover:not(:disabled) {
@@ -691,14 +787,14 @@
 
     .btn-danger {
       background: var(--red-soft);
-      border-color: rgba(239, 68, 68, 0.35);
-      color: #fca5a5;
+      border-color: var(--red-border);
+      color: var(--red-text);
     }
 
     .btn-danger:hover:not(:disabled) {
       background: var(--red);
       border-color: var(--red);
-      color: #fff;
+      color: var(--on-accent);
     }
 
     .btn-sm {
@@ -817,7 +913,7 @@
       position: absolute;
       cursor: pointer;
       inset: 0;
-      background: #3f3f46;
+      background: var(--scrollbar-thumb);
       border-radius: 999px;
       transition: 0.2s;
     }
@@ -829,7 +925,7 @@
       width: 13px;
       left: 3px;
       bottom: 3px;
-      background: #fff;
+      background: var(--on-accent);
       border-radius: 50%;
       transition: 0.2s;
     }
@@ -891,21 +987,21 @@
     }
 
     .provider-test-status.ok {
-      border-color: rgba(16, 185, 129, 0.4);
+      border-color: var(--green-border);
       background: var(--green-soft);
-      color: #6ee7b7;
+      color: var(--green-text);
     }
 
     .provider-test-status.err {
-      border-color: rgba(239, 68, 68, 0.4);
+      border-color: var(--red-border);
       background: var(--red-soft);
-      color: #fca5a5;
+      color: var(--red-text);
     }
 
     .provider-test-status.warn {
-      border-color: rgba(245, 158, 11, 0.45);
+      border-color: var(--amber-border-strong);
       background: var(--amber-soft);
-      color: #fcd34d;
+      color: var(--amber-text);
     }
 
     /* Modal / Drawer */
@@ -913,7 +1009,7 @@
       position: fixed;
       inset: 0;
       z-index: 60;
-      background: rgba(0, 0, 0, 0.65);
+      background: var(--backdrop);
       backdrop-filter: blur(4px);
       display: flex;
       align-items: center;
@@ -1068,10 +1164,10 @@
     }
 
     .toast {
-      background: #111827;
-      color: #f4f4f5;
-      border: 1px solid rgba(59, 130, 246, 0.5);
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      background: var(--toast-bg);
+      color: var(--text);
+      border: 1px solid var(--blue-border-strong);
+      box-shadow: var(--shadow-lg);
       padding: 8px 14px;
       border-radius: 999px;
       font-size: 12px;
@@ -1084,9 +1180,9 @@
     }
 
     .toast.error {
-      border-color: rgba(239, 68, 68, 0.7);
-      background: #2b1215;
-      color: #fecaca;
+      border-color: var(--red-border-strong);
+      background: var(--toast-error-bg);
+      color: var(--red-text);
     }
 
     @keyframes toastIn {
@@ -1149,7 +1245,7 @@
         cursor: pointer;
       }
       .router-example-remove { line-height: 1; opacity: 0.6; padding: 0 1px; }
-      .router-example-remove:hover { opacity: 1; color: #f87171; }
+      .router-example-remove:hover { opacity: 1; color: var(--red-text); }
       .router-example-restore { border-style: dashed; }
       .router-results { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
       .router-why { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
@@ -1168,6 +1264,7 @@
         <button id="navQuickBtn" class="view-btn active" type="button">⚡ 快选面板</button>
         <button id="navStudioBtn" class="view-btn" type="button">⚙️ 后台管理</button>
         <button id="langToggle" class="view-btn" type="button" data-i18n-skip title="切换界面语言 / Switch UI language">EN</button>
+        <button id="themeToggle" class="view-btn" type="button" data-i18n-skip title="切换主题：自动 / 浅色 / 深色 · Switch theme: auto / light / dark">主题: 自动</button>
       </nav>
     </header>
 
@@ -1302,6 +1399,7 @@
         pinnedExperts: [],
         pinnedTeams: [],
         hiddenRouterExamples: [],
+        theme: "auto",
         usage: { experts: {}, teams: {} },
         providers: [],
         providerTestResults: {},
@@ -1538,6 +1636,32 @@ try {
         }
       }
 
+      // Theme: "auto" follows the system setting (prefers-color-scheme); "light" and "dark" pin it.
+      // The preference lives in state.json, so the sidebar and the floating picker agree.
+      const THEME_ORDER = ["auto", "light", "dark"];
+      const systemDarkQuery = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+      function applyTheme(pref) {
+        state.theme = THEME_ORDER.includes(pref) ? pref : "auto";
+        const dark = state.theme === "dark" || (state.theme === "auto" && Boolean(systemDarkQuery && systemDarkQuery.matches));
+        document.documentElement.setAttribute("data-theme", dark ? "dark" : "light");
+        const toggle = document.getElementById("themeToggle");
+        if (toggle) {
+          toggle.textContent = pickLocalized(`主题: ${{ auto: "自动", light: "浅色", dark: "深色" }[state.theme]}`, `Theme: ${{ auto: "Auto", light: "Light", dark: "Dark" }[state.theme]}`);
+        }
+      }
+
+      async function cycleTheme() {
+        const next = THEME_ORDER[(THEME_ORDER.indexOf(state.theme) + 1) % THEME_ORDER.length];
+        applyTheme(next);
+        try {
+          const res = await apiFetch("/api/theme", { method: "POST", body: JSON.stringify({ theme: next }) });
+          if (res && typeof res.theme === "string") applyTheme(res.theme);
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      }
+
+
       async function apiFetch(url, options = {}) {
         const headers = { ...(options.headers || {}) };
         // Marks the request as a deliberate same-origin call; the token-less
@@ -1624,7 +1748,7 @@ try {
 
       function showConfirmModal(message, onConfirm) {
         const errorBox = el("div", {
-          style: { color: "#f87171", fontSize: "12px", marginTop: "10px", display: "none" }
+          style: { color: "var(--red-text)", fontSize: "12px", marginTop: "10px", display: "none" }
         });
         let busy = false;
         const okBtn = el("button", {
@@ -1722,6 +1846,7 @@ try {
       if (res.usage?.experts && typeof res.usage.experts === "object") state.usage.experts = res.usage.experts;
       if (res.usage?.teams && typeof res.usage.teams === "object") state.usage.teams = res.usage.teams;
       if (Array.isArray(res.hiddenRouterExamples)) state.hiddenRouterExamples = res.hiddenRouterExamples;
+        if (typeof res.theme === "string" && res.theme !== state.theme) applyTheme(res.theme);
       // Only re-render when something really changed, so an open search box or drawer is left alone.
       if (sharedStateSignature() !== before) renderAll();
       } catch {
@@ -3267,13 +3392,13 @@ try {
             marginTop: "6px",
             maxHeight: "180px",
             overflowY: "auto",
-            border: "1px solid rgba(255,255,255,0.08)",
+            border: "1px solid var(--border-subtle)",
             borderRadius: "8px",
-            background: "rgba(0,0,0,0.2)"
+            background: "var(--fill)"
           }
         });
         const modelStatus = el("div", {
-          style: { marginTop: "4px", fontSize: "11px", color: "#a1a1aa" },
+          style: { marginTop: "4px", fontSize: "11px", color: "var(--text-secondary)" },
           text: existing
             ? "点击「获取模型」自动拉取该渠道支持的模型列表"
             : "保存渠道后，即可一键获取该渠道支持的模型列表"
@@ -3318,8 +3443,8 @@ try {
                 padding: "6px 10px",
                 cursor: "pointer",
                 fontSize: "12px",
-                color: "#e4e4e7",
-                borderBottom: "1px solid rgba(255,255,255,0.05)"
+                color: "var(--text)",
+                borderBottom: "1px solid var(--border-subtle)"
               }
             }, [checkbox, el("span", { text: m })]);
             modelListBox.appendChild(item);
@@ -3478,7 +3603,7 @@ try {
             el("div", { class: "form-field" }, [
               el("label", { class: "form-label", text: "专家提示词发送方式" }),
               promptModeSelect,
-              el("div", { style: { marginTop: "4px", fontSize: "11px", color: "#a1a1aa" }, text: "某些网关会丢弃 system 消息；自动检测发现后会改为随任务发送。" })
+              el("div", { style: { marginTop: "4px", fontSize: "11px", color: "var(--text-secondary)" }, text: "某些网关会丢弃 system 消息；自动检测发现后会改为随任务发送。" })
             ]),
             el("label", { style: { display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "12px", cursor: "pointer" } }, [
               enabledCheck,
@@ -3567,6 +3692,7 @@ try {
       // division names) in the target language; the switcher then re-applies static UI strings.
       window.__agyStudioRerender = (locale) => {
         document.documentElement.lang = locale === "en" ? "en" : "zh-CN";
+        applyTheme(state.theme);
         try {
           populateDivisionFilter();
           renderAll();
@@ -3585,6 +3711,15 @@ try {
       compactParam === "1" ||
       (compactParam !== "0" && window.location.protocol === "http:" && window.location.port === "18799");
       if (isCompactPicker) document.body.classList.add("is-compact");
+
+      applyTheme(document.documentElement.getAttribute("data-theme-pref") || "auto");
+      const themeToggleBtn = document.getElementById("themeToggle");
+      if (themeToggleBtn) themeToggleBtn.addEventListener("click", () => cycleTheme());
+      if (systemDarkQuery) {
+        systemDarkQuery.addEventListener("change", () => {
+          if (state.theme === "auto") applyTheme("auto");
+        });
+      }
 
       window.addEventListener("focus", () => {
       refreshSharedState();

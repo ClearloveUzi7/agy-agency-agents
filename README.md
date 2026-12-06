@@ -131,7 +131,7 @@ Each new prompt was written in both languages, with identical slugs, and a ledge
 
 - **Ledger counts** — each `*-N.json` under `docs/audits/expert-specialization/` holds one object per expert with `path`, `status`, `issues[]` and `changes[]`. The numbers above are keyword matches over those two arrays (for example "虚构" in `issues`, "验收" in `changes`). 331 `revised` + 39 `added` = 370 entries.
 - **Prompt shape** — read every `assets/agency-agents-zh/**/*.md`, strip the frontmatter block, count characters and `##` headings. Median and range are over the 367 files.
-- **Coverage** — `npm run docs:review` exports every prompt verbatim; `npm test` (107 tests) fails if the exported document stops containing any built-in prompt.
+- **Coverage** — `npm run docs:review` exports every prompt verbatim; `npm test` (113 tests) fails if the exported document stops containing any built-in prompt.
 
 </details>
 
@@ -221,6 +221,7 @@ Still Chinese on purpose: panel API error messages. Every built-in team now carr
 - **⚡ Quick Picker** — a "Not sure who to ask?" box at the top turns one sentence into a local expert/team recommendation (no model calls), followed by division browsing, live search and one-click summon prompts. Each example sentence under the box has an × that removes it (remembered in `state.json`), and a “Restore default examples” button brings them all back. The small floating picker (opened from the optional toolbar button) keeps the search box and drops the “Not sure who to ask?” box.
 - **📌 Pinned and frequently used** — every expert and team card has a 📌 button; pinned entries sit in a `Pinned` group at the top, while summoned entries are ranked into a `Frequently used` group by success count. The two groups never overlap, and both survive a panel restart because they are stored in `state.json`. With the floating picker and the sidebar open at the same time, a pin or usage change on one side reaches the other within a few seconds.
 - **⚙️ Admin Studio** — batch enable/disable 22 divisions, manage custom experts and teams, configure providers, and test a channel with two probes: connectivity, then whether the model answers in text or calls a gateway tool.
+- **🎨 Theme** — the panel follows the system light/dark setting by default; the **Theme** button in the top bar cycles auto / light / dark. The choice is stored in `state.json`, and the sidebar and the floating picker stay in sync.
 
 ## <a id="featured-experts"></a>Featured experts
 
@@ -382,7 +383,7 @@ agy-agency-agents/
 ├─ skills/agency-agents/     the <1,000-character router skill
 ├─ scripts/                  review-doc exporter, rewrite-rationale and roster generators
 ├─ docs/EXPERT_CATALOG*.md   expert and team roster (generated from the catalog)
-├─ tests/                    m1–m17 suites (17 files / 107 tests, node:test)
+├─ tests/                    m1–m18 suites (18 files / 113 tests, node:test)
 ├─ toolbar/                  optional: inject the Studio button into azure-orbit's preload
 ├─ mcp-server.mjs            eight MCP tools
 └─ plugin.json · mcp_config.json
@@ -456,7 +457,7 @@ Every expert added after the 331 reviewed upstream ones is listed here by slug, 
 ## <a id="verification"></a>Verification
 
 ```bash
-npm test          # 107 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster
+npm test          # 113 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster
 npm run docs:review   # regenerate docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # regenerate docs/REWRITE-RATIONALE.md from the ledgers
 npm run docs:catalog     # regenerate docs/EXPERT_CATALOG*.md (expert and team roster)

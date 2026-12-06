@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Panel light/dark theme** — the Studio follows the system light/dark setting (`prefers-color-scheme`) by
+  default and no longer ships dark colors only. A **Theme** button in the top bar cycles auto / light / dark; the
+  choice is stored in `state.json` (`theme`), injected into the `<html>` tag when the page is served so it never
+  flashes the wrong colors, and shared by the sidebar and the floating picker (`GET /api/pins` returns it,
+  `POST /api/theme` sets it). Every color in the stylesheet is now a token: `:root` holds the dark set and
+  `:root[data-theme="light"]` overrides it; literal colors in JavaScript were replaced by the same tokens. Covered
+  by `tests/m18-theme.test.mjs` (6 tests, total 113).
 - **README: table of contents and larger section headings** — both READMEs open with a contents list under
   the badges that links to every section (22 in-page anchors with explicit ids). The 21 sub-sections
   that were third-level headings are now second-level, so they render larger and with a rule on GitHub;
