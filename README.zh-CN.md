@@ -14,6 +14,10 @@
   <img alt="dependencies" src="https://img.shields.io/badge/runtime%20deps-0-0B111A">
 </p>
 
+<p align="center">
+  <img src="./assets/readme/studio.zh.png" width="100%" alt="专家工作台快选面板：一句话推荐专家、实时搜索、按部门筛选、常用专家卡片。">
+</p>
+
 把 **22 个部门、367 位领域专家**放进 Antigravity 的对话框：可以挑一位直接召唤，也可以绑定你自己的模型渠道，或者交给 Antigravity 的原生子智能体执行。中英双份提示词、7 支内置专家团、快选面板与后台管理面板，运行时零第三方依赖。
 
 重点不在数量。提示词库真正有用的前提，是每一份都不再宣称运行时给不了的东西：不存在的记忆、不存在的工具、没人测过的数字。这个仓库做的就是这件事——改了 331 份，留了 370 条台账。
@@ -25,6 +29,21 @@
 </p>
 
 大多数「专家库」本质是提示词堆：它们默认了某个客户端、某个工具名、某台机器上的目录。直接丢进 Antigravity，这些默认值会变成静默失败——专家让你调用一个不存在的工具，或者去改别人机器上的路径。
+
+把上游素材原样搬进 Antigravity 会得到什么、这一版换成了什么，对照如下。左边的数字是对 331 条修订台账做关键词统计的结果，算法和逐字对照见下文：
+
+| | 把提示词库原样搬进 Antigravity | 这一版 |
+| --- | --- | --- |
+| 履历与战绩 | 231 份写着「上次上线我们就这么干的」这类编造经历 | 删掉；方法留下，生平不要 |
+| 数字 | 155 份带着没人测过的延迟、吞吐、压缩率、覆盖率 | 拆成「示例值」与「验收阀值」；没有基准的数字标为假设 |
+| 记忆 | 144 份写着「记得每次会话」「你知道这个项目」 | 换成：先读工作区与项目约定，再动手 |
+| 客户端专属指令 | 指向 Claude / Cursor / Codex 的路径，以及 `TodoWrite` 这类工具名 | 367 份中文提示词里残留 **0** |
+| 能力边界 | 默认另一位客户端的工具与目录；换到 Antigravity 就是让你调一个不存在的工具 | 每次召唤注入三条边界：原生执行只用本次真实开放且获准的工具；绑定外部渠道 = 纯文本；评审态不改文件 |
+| 没跑过的步骤 | 上游提示词里标 `NOT RUN` 的是 0 份，「测试已通过」可以随口说 | 366 份提示词要求没执行就标 `NOT RUN`；缺工具就报阻塞 |
+| 找人 | 367 个名字靠记 | 快选面板：一句话本地推荐（不耗模型额度）、按部门浏览、实时搜索、置顶与常用 |
+| 第二个视角 | 一次只有一位专家 | 7 支内置专家团，`parallel` / `review` / `relay` 三种形态，成员都是目录里的专家 |
+| 用自己的模型 | 模型跟着客户端的设置走 | 自建外部渠道：`openai` / `anthropic` / `gemini` 三种协议，按专家或专家团绑定，不依赖其他插件 |
+
 
 所以这一版没有停在翻译，而是对着 Antigravity 的真实执行模型做了一轮**适配改造**：
 
@@ -82,6 +101,13 @@
 | 提到客户专属工具名（`TodoWrite`、`Codex`、`CLAUDE.md`） | **0** |
 
 中文库里剩下的 `Claude` / `Cursor` 全是领域词，不是客户端指令：AEO 提示词里的爬虫 UA `ClaudeBot`、ArcGIS 的 `da.SearchCursor`、讲「prompt 在模型间迁移」时提到的模型家族。没有任何一份让你去开 Claude 或 Cursor 的窗口。
+
+<p align="center">
+  <img src="./assets/readme/prompt-drawer.zh.png" width="620" alt="专家详情抽屉（上半部分）：提示词全文，右上角是「复制提示词」与「切换英文 (EN)」。">
+</p>
+
+<p align="center"><sub>面板里的专家详情（上半部分）：提示词全文可以直接复制，也可以切成英文版；再往下是专属模型绑定与外部模型试跑。</sub></p>
+
 
 ### 为什么新增 39 位，为什么是这 39 位
 
@@ -180,6 +206,18 @@
 - **📌 置顶与常用**——每张专家 / 专家团卡片右侧有 📌 按钮，置顶后固定在列表最前的「置顶」组；召唤过的条目按成功次数进入「常用」组。两者互斥分组，不会重复出现；置顶与使用次数都存在 `state.json`，重启面板不丢。悬浮小面板和侧边栏同时打开时，一边的置顶与常用变化会在几秒内同步到另一边。
 - **⚙️ 后台管理**——按 22 个部门批量启停、管理自定义专家与专家团、配置外部渠道并测试渠道（两步：先测连通性，再测模型是直接作答还是去调网关工具）。
 
+### 特色专家
+
+- **中国软著申请材料架构师** `legal-software-copyright-specialist`（内置，第一轮新增）。按中国版权保护中心的登记要求，从工作区的真实源码整理软件著作权申请材料：源程序鉴别材料取前连续 30 页加后连续 30 页，除末页外每页不少于 50 行有效代码；设计说明书里的功能与名称和代码对得上；成品是 `.docx` 文件，全部落在 `softcopyright_output/`，不改业务源码。它不编造功能，也不承诺一定通过；本次会话没有读文件或运行脚本的工具时，交付的是核对单和人工操作步骤，并标 `NOT RUN`。[提示词全文](assets/agency-agents-zh/legal/legal-software-copyright-specialist.md)
+- **GitHub 热榜官**（**自定义专家的示例，不在内置库里**）。它是[建专家教程](docs/CREATE_YOUR_EXPERT.zh-CN.md)里带着做出来的一位：抓取 GitHub Trending，写一份双击就能打开的 HTML 情报页，每个仓库配中文解读、核心看点、受众标签和一键复制的 `git clone`。下面是它按「近一个月 Top 10」那次任务的产物：
+
+<p align="center">
+  <img src="./assets/readme/trending-demo.png" width="100%" alt="GitHub 月度热榜 Top 10 页面：概览数字、风向解读，以及逐个仓库的中文介绍。">
+</p>
+
+<p align="center"><sub>「GitHub 热榜官」的一次真实产物（月榜）。<a href="docs/examples/github-trending-demo.html">原文件</a>在仓库里，可以直接打开。</sub></p>
+
+
 ### 建立你自己的专家
 
 一位专家 = 一段系统提示词 + 几行元数据，不需要写代码，也不需要改仓库。完整教程：[`docs/CREATE_YOUR_EXPERT.zh-CN.md`](docs/CREATE_YOUR_EXPERT.zh-CN.md)。
@@ -221,10 +259,11 @@
   <img src="./assets/readme/section-4.zh.svg" width="100%" alt="04 快速开始：克隆、重启、验证。">
 </p>
 
-需要 **Node.js >= 20.0.0** 与 Antigravity。
+需要 **Node.js >= 20.0.0** 与 Antigravity。没有第三方依赖：不用 `npm install`，不用手写 MCP 配置，也不用复制 Skill 文件。
+
+**1. 克隆到 Antigravity 插件目录**
 
 ```bash
-# 1. 克隆到 Antigravity 插件目录
 git clone https://github.com/ClearloveUzi7/agy-agency-agents ~/.gemini/config/plugins/agy-agency-agents
 ```
 
@@ -233,24 +272,22 @@ git clone https://github.com/ClearloveUzi7/agy-agency-agents ~/.gemini/config/pl
 git clone https://github.com/ClearloveUzi7/agy-agency-agents "$env:USERPROFILE\.gemini\config\plugins\agy-agency-agents"
 ```
 
-```bash
-# 2. 重启 Antigravity，加载 plugin.json、mcp_config.json、
-#    sidecars/studio/sidecar.json 与 skills/agency-agents/SKILL.md
+**2. 完全退出并重启 Antigravity**，让它加载 `plugin.json`、`mcp_config.json`、`sidecars/studio/sidecar.json` 与 `skills/agency-agents/SKILL.md`。
 
-# 3. 验证源码
+**3. 在对话框里召唤一位内置专家。** 方括号里的触发词后面跟专家名，冒号后是任务：
+
+```text
+[专家召唤] 代码审查员：审一下当前分支的改动
+[专家团召唤] tech-review：上线前会审当前的数据库表与服务边界
+打开专家工作台
+```
+
+想先核对源码（可选）：
+
+```bash
 cd ~/.gemini/config/plugins/agy-agency-agents
 npm test
 ```
-
-然后在对话框里：
-
-```text
-推荐一位适合做 RAG 评测的专家        → 先检索，再弹卡片让你选
-召唤 安全合规审计师                   → 单个专家
-用技术方案评审团审一下当前设计         → 专家团 review 模式
-打开专家工作台面板                    → Sidecar 工作台
-```
-
 想用自己的模型而不是原生子智能体：打开 **⚙️ 后台管理 → 外部渠道**，填协议、Base URL、API Key、模型，绑定到专家或召唤时传 `providerId`，再点一次 **测试渠道**。密钥只留在本地数据目录，界面与接口一律脱敏显示。
 
 这条路径是**我们加的，不是上游功能**。我们移植的 DSH 原版（v1.4.3，331 位专家）里没有 `apiKey`、Base URL 或 chat-completions 相关代码：每次召唤都交给 DSH 原生子智能体，模型由 DSH 自己的设置决定。这里的渠道属于本插件，因此不装别的插件也能把专家跑在自己的端点上。
@@ -321,7 +358,7 @@ agy-agency-agents/
 │  ├─ agency-agents-zh/      367 份中文专家提示词，22 个部门
 │  ├─ agency-agents/         367 份英文专家提示词，slug 一致
 │  ├─ branding/              头像
-│  └─ readme/                本页用到的 SVG
+│  └─ readme/                本页用到的 SVG 与截图
 ├─ lib/                      目录、frontmatter、渠道、运行器、状态、专家团、执行契约
 ├─ sidecars/studio/          快选面板 + 后台管理
 ├─ skills/agency-agents/     1,000 字符以内的路由 Skill

@@ -8,6 +8,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **README: screenshots and a faster first read** — both READMEs now open with a real screenshot of the
+  quick picker (Chinese panel in `README.zh-CN.md`, English panel in `README.md`). Section 01 gained a
+  side-by-side table (a prompt collection dropped into Antigravity as-is vs this version) in which every
+  number comes from the revision ledgers. A new featured-experts section shows what two experts deliver:
+  the built-in China Software Copyright Specialist, and the GitHub Trending Officer, labelled as the
+  custom-expert example, with a screenshot of its monthly HTML. The quick start is three steps (clone into
+  the plugins directory, restart, summon a built-in expert) and states that no `npm install`, hand-written
+  MCP configuration or Skill copy is needed. Images live under `assets/readme/*.png`; the panel shots
+  were cropped to remove the local expert counter and the Pinned row, and the drawer shot showing a
+  provider name is not shipped.
 - **Expert and team roster** — `docs/EXPERT_CATALOG.zh-CN.md` and `docs/EXPERT_CATALOG.md` list
   all 367 experts by division with name, slug, a one-line description and their origin (328 original,
   39 added in r1/r2/r3), followed by the seven built-in teams with every member's role and origin.

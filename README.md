@@ -14,6 +14,10 @@
   <img alt="dependencies" src="https://img.shields.io/badge/runtime%20deps-0-0B111A">
 </p>
 
+<p align="center">
+  <img src="./assets/readme/studio.en.png" width="100%" alt="Expert Studio quick picker: one-sentence recommendation, live search, division filter and frequently used expert cards.">
+</p>
+
 An Antigravity plugin that puts **367 domain experts across 22 divisions** into your chat: pick one, bind it to your own model provider, or run it on Antigravity's native subagents. Bilingual prompt bodies (`zh` / `en`), seven built-in teams, a quick picker and an admin studio — all with zero third-party runtime dependencies.
 
 The point is not the count. A prompt collection becomes useful only when each prompt stops claiming things the runtime cannot deliver: memories it does not have, tools that are not there, numbers nobody measured. This repository is that correction, done 331 times and documented 370 times.
@@ -25,6 +29,21 @@ This repository is a **port and a rewrite**, not a copy: the interface lineage c
 </p>
 
 Most "agent collections" are prompt dumps: they assume a specific client, a specific tool name, a specific directory layout. Dropped into Antigravity, those assumptions turn into silent failures — an expert tells you to call a tool that does not exist, or to edit a path from someone else's machine.
+
+What you get by carrying the upstream material into Antigravity as-is, next to what this version does instead. The numbers on the left are keyword counts over the 331 revision ledgers; how they are produced and verbatim before/after pairs are in the next section:
+
+| | A prompt collection dropped into Antigravity as-is | This version |
+| --- | --- | --- |
+| Track record | 231 prompts claim invented history ("last time we shipped this") | Removed; the method stays, the biography goes |
+| Numbers | 155 prompts carry latency, throughput, compression or coverage figures nobody measured | Split into example values and acceptance thresholds; a number without a baseline is marked as an assumption |
+| Memory | 144 prompts say "remember every session" or "you already know this project" | Replaced with: read the workspace and the project rules first, then act |
+| Client-specific instructions | Claude / Cursor / Codex paths and tool names such as `TodoWrite` | **0** left across the 367 Chinese prompts |
+| Capability limits | Prompts assume another client's tools and directories; in Antigravity that becomes being told to call a tool that does not exist | Three boundaries injected into every summon: native runs use only tools actually open and approved in the session; a provider-bound run is text-only; reviewers modify nothing |
+| Unexecuted steps | 0 upstream prompts mark anything `NOT RUN`, so "tests passed" can be asserted | 366 prompts require `NOT RUN` for anything unexecuted; a missing tool is reported as a block |
+| Finding the right expert | 367 names to remember | Quick picker: one-sentence local recommendation (no model calls), browsing by division, live search, pinned and frequently used |
+| A second opinion | One expert at a time | Seven built-in teams in `parallel` / `review` / `relay` form, every member a catalog expert |
+| Your own model | The model is whatever the client is set to | Self-hosted providers: `openai` / `anthropic` / `gemini` protocols, bound per expert or team, no other plugin required |
+
 
 So this fork does not stop at translation. The work is a **compatibility pass against Antigravity's real execution model**:
 
@@ -82,6 +101,13 @@ These counts are keyword matches over the ledger text, not a hand-tallied audit.
 | Mentions client-owned tool names (`TodoWrite`, `Codex`, `CLAUDE.md`) | **0** |
 
 The only remaining `Claude` / `Cursor` hits in the Chinese catalog are domain terms, not client instructions: `ClaudeBot` as a crawler user-agent in AEO prompts, `da.SearchCursor` as an ArcGIS API, and model families when a prompt is about migrating prompts between models. There is no prompt that tells you to open a Claude or Cursor window.
+
+<p align="center">
+  <img src="./assets/readme/prompt-drawer.en.png" width="620" alt="Expert drawer: full prompt with copy and language switch, model binding, and a test run through the provider.">
+</p>
+
+<p align="center"><sub>The expert drawer: the full prompt with copy and language switch, model binding (a bound model runs as a text-only call), and a test run through the provider. Shown with the global default provider selected.</sub></p>
+
 
 ### Why 39 new experts, and why these 39
 
@@ -189,6 +215,18 @@ Still Chinese on purpose: panel API error messages. Every built-in team now carr
 - **📌 Pinned and frequently used** — every expert and team card has a 📌 button; pinned entries sit in a `Pinned` group at the top, while summoned entries are ranked into a `Frequently used` group by success count. The two groups never overlap, and both survive a panel restart because they are stored in `state.json`. With the floating picker and the sidebar open at the same time, a pin or usage change on one side reaches the other within a few seconds.
 - **⚙️ Admin Studio** — batch enable/disable 22 divisions, manage custom experts and teams, configure providers, and test a channel with two probes: connectivity, then whether the model answers in text or calls a gateway tool.
 
+### Featured experts
+
+- **China Software Copyright Specialist** `legal-software-copyright-specialist` (built in, added in the first round). It prepares China software copyright registration material from the real source code in your workspace, following the China Copyright Protection Center's requirements: the source-code extract is the first 30 pages plus the last 30 pages, with at least 50 lines of effective code per page except the last; the design manual's features and names match the code; the deliverables are `.docx` files, all written to `softcopyright_output/` without touching business code. It invents no features and promises no approval; when the session has no tools to read files or run scripts, it delivers a checklist and manual steps marked `NOT RUN`. [Full prompt](assets/agency-agents-zh/legal/legal-software-copyright-specialist.md)
+- **GitHub Trending Officer** (**a custom-expert example, not part of the built-in catalog**). This is the expert the [build-your-own guide](docs/CREATE_YOUR_EXPERT.md) walks you through: it fetches GitHub Trending and writes an HTML brief you can open by double-click, with a Chinese summary, key takeaways, audience tags and a copy-ready `git clone` for every repository. Below is a screenshot of its output for the "top 10 over the last month" task:
+
+<p align="center">
+  <img src="./assets/readme/trending-demo.png" width="100%" alt="GitHub monthly trending top-10 page: overview numbers, trend notes and a Chinese write-up of each repository.">
+</p>
+
+<p align="center"><sub>A real artefact of the GitHub Trending Officer (monthly list). The <a href="docs/examples/github-trending-demo.html">original file</a> is in the repository and opens directly.</sub></p>
+
+
 ### Build your own expert
 
 One expert is a system prompt plus a few metadata fields: no code, no repository edit. Full guide: [`docs/CREATE_YOUR_EXPERT.md`](docs/CREATE_YOUR_EXPERT.md).
@@ -230,10 +268,11 @@ The same expert prompt drives both paths, so the output shape and permission lim
   <img src="./assets/readme/section-4.en.svg" width="100%" alt="04 Quick start: clone, restart, verify.">
 </p>
 
-Requires **Node.js >= 20.0.0** and Antigravity.
+Requires **Node.js >= 20.0.0** and Antigravity. There are no third-party dependencies: no `npm install`, no hand-written MCP configuration, no Skill file to copy.
+
+**1. Clone into the Antigravity plugins directory**
 
 ```bash
-# 1. clone into the Antigravity plugins directory
 git clone https://github.com/ClearloveUzi7/agy-agency-agents ~/.gemini/config/plugins/agy-agency-agents
 ```
 
@@ -242,24 +281,22 @@ git clone https://github.com/ClearloveUzi7/agy-agency-agents ~/.gemini/config/pl
 git clone https://github.com/ClearloveUzi7/agy-agency-agents "$env:USERPROFILE\.gemini\config\plugins\agy-agency-agents"
 ```
 
-```bash
-# 2. restart Antigravity so plugin.json, mcp_config.json,
-#    sidecars/studio/sidecar.json and skills/agency-agents/SKILL.md load
+**2. Fully quit and restart Antigravity** so that it loads `plugin.json`, `mcp_config.json`, `sidecars/studio/sidecar.json` and `skills/agency-agents/SKILL.md`.
 
-# 3. verify the source tree
+**3. Summon a built-in expert in a chat.** The bracketed trigger is the summon prefix the picker inserts; the expert (name or slug) follows, and the task goes after the colon:
+
+```text
+[专家召唤] engineering-code-reviewer: Review the changes on the current branch
+[专家团召唤] tech-review: Review our schema and service boundaries before launch
+打开专家工作台
+```
+
+To check the source tree first (optional):
+
+```bash
 cd ~/.gemini/config/plugins/agy-agency-agents
 npm test
 ```
-
-Then, in a chat:
-
-```text
-推荐一位适合做 RAG 评测的专家        → search + ask_question picker
-召唤 安全合规审计师                   → single expert
-用技术方案评审团审一下当前设计         → team, review mode
-打开专家工作台面板                    → Sidecar Studio
-```
-
 To use your own model instead of native subagents, open **⚙️ Admin Studio → Providers**, add a provider (protocol, base URL, API key, model), bind it to an expert or pass `providerId`, then press **Test channel**. Keys stay in the local data directory and are only ever displayed masked.
 
 This path is an addition, not an upstream feature. The DSH original we ported (v1.4.3, 331 experts) contains no `apiKey` / base-URL / chat-completions code: every summon is handed to a native DSH subagent and the model comes from DSH's own settings. Here the channel lives in this plugin, so an expert can run on your own endpoint without installing another plugin.
@@ -330,7 +367,7 @@ agy-agency-agents/
 │  ├─ agency-agents-zh/      367 Chinese expert prompts, 22 divisions
 │  ├─ agency-agents/         367 English expert prompts, same slugs
 │  ├─ branding/              avatars
-│  └─ readme/                README SVGs (this page)
+│  └─ readme/                README SVGs and screenshots
 ├─ lib/                      catalog, frontmatter, providers, runner, state, teams, execution contract
 ├─ sidecars/studio/          quick picker + admin studio
 ├─ skills/agency-agents/     the <1,000-character router skill
