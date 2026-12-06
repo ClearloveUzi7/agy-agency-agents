@@ -98,7 +98,7 @@ Each new prompt was written in both languages, with identical slugs, and a ledge
 
 - **Ledger counts** — each `*-N.json` under `docs/audits/expert-specialization/` holds one object per expert with `path`, `status`, `issues[]` and `changes[]`. The numbers above are keyword matches over those two arrays (for example "虚构" in `issues`, "验收" in `changes`). 331 `revised` + 39 `added` = 370 entries.
 - **Prompt shape** — read every `assets/agency-agents-zh/**/*.md`, strip the frontmatter block, count characters and `##` headings. Median and range are over the 367 files.
-- **Coverage** — `npm run docs:review` exports every prompt verbatim; `npm test` (94 tests) fails if the exported document stops containing any built-in prompt.
+- **Coverage** — `npm run docs:review` exports every prompt verbatim; `npm test` (102 tests) fails if the exported document stops containing any built-in prompt.
 
 </details>
 
@@ -108,33 +108,67 @@ Each new prompt was written in both languages, with identical slugs, and a ledge
 
 ### Divisions
 
-| Division | Experts | Division | Experts |
-| --- | ---: | --- | ---: |
-| `engineering` | 85 | `sales` | 9 |
-| `specialized` | 75 | `academic` | 7 |
-| `marketing` | 48 | `paid-media` | 7 |
-| `game-development` | 21 | `project-management` | 7 |
-| `gis` | 13 | `support` | 7 |
-| `security` | 13 | `company` | 6 |
-| `design` | 17 | `product` | 7 |
-| `testing` | 10 | `spatial-computing` | 6 |
-| `finance` | 9 | `supply-chain` | 4 |
-| `healthcare` | 3 | `hr` | 3 |
-| `legal` | 6 | `research` | 4 |
+| Division | Experts | Added | Division | Experts | Added |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `engineering` | 85 | 11 | `sales` | 9 | 0 |
+| `specialized` | 75 | 6 | `academic` | 7 | 0 |
+| `marketing` | 48 | 6 | `paid-media` | 7 | 0 |
+| `game-development` | 21 | 0 | `project-management` | 7 | 0 |
+| `gis` | 13 | 0 | `support` | 7 | 0 |
+| `security` | 13 | 1 | `company` | 6 | 0 |
+| `design` | 17 | 6 | `product` | 7 | 1 |
+| `testing` | 10 | 0 | `spatial-computing` | 6 | 0 |
+| `finance` | 9 | 0 | `supply-chain` | 4 | 0 |
+| `healthcare` | 3 | 0 | `hr` | 3 | 1 |
+| `legal` | 6 | 4 | `research` | 4 | 3 |
+
+`Added` counts the experts added after the port; the rest of each division is original.
 
 Each expert exists twice — `assets/agency-agents-zh/<division>/<slug>.md` and `assets/agency-agents/<division>/<slug>.md` — 732 prompt files with identical slugs, so `agency_get_expert` can return the `zh` or `en` body for the same expert. Both catalogs now carry the same revision: the Chinese files were revised first, then the 328 upstream English bodies were rewritten from them.
 
+### Original experts and added experts
+
+The 367 fall into two groups, both reviewed against the same ledger format:
+
+- **328 original experts** — the 331 prompts carried over from the DSH plugin this project ported; three duplicate pairs (Xiaohongshu, Bilibili and WeChat Official Account operation) were each merged into one expert. They cover all 22 divisions, the largest being Engineering (74), Specialized (69), Marketing (42) and Game Development (21): backend architects, frontend developers, code reviewers and SREs in engineering; content, growth, SEO and platform operators in marketing; Unity, Unreal and Godot specialists in game development; GIS analysis and Web GIS development in GIS. Every one was read and revised individually; what the revision changed is in "What the rewrite actually changed" above.
+- **39 added experts** — roles that were missing after the port: 11 in engineering, 6 each in design, marketing and specialized, 4 in legal, 3 in research, and 1 each in security, product and HR. They were chosen by asking which role was missing; the reasoning is in "Why 39 new experts, and why these 39" above, and every name is listed under "The 39 experts added since v1.0" at the end of this page.
+
+Every expert's name, `slug`, one-line description and origin (original, or which round added it), together with the members of all seven teams, is in [`docs/EXPERT_CATALOG.md`](docs/EXPERT_CATALOG.md) (Chinese: [`docs/EXPERT_CATALOG.zh-CN.md`](docs/EXPERT_CATALOG.zh-CN.md)). That roster is generated from the catalog by `npm run docs:catalog`, and a test checks that it matches.
+
 ### Teams
 
-| Team | Shape | Use it for |
-| --- | --- | --- |
-| `tech-review` 技术方案评审团 | `review` | Architecture, backend data flow, security boundary, and SRE reliability |
-| `product-launch` 产品上线评审团 | `parallel` | Scope, UX, frontend delivery, launch readiness, growth |
-| `security-audit` 安全红蓝对抗团 | `review` | Red-team paths, appsec audit, detection coverage, defense priority |
-| `fullstack-delivery` 全栈交付接力组 | `relay` | Scope → UI → backend contract → frontend → API test, with handoffs |
-| `content-planning` 内容选题策划团 | `parallel` | Audience fit, platform shape, topic → title → outline, plus the facts still missing |
-| `data-diagnostics` 数据分析诊断团 | `relay` | Metric review and anomaly triage: data quality → attribution → charts and report views |
-| `topic-research` 专题研究专家团 | `review` | Source quality, trend windows, cross-option trade-offs, executable advice |
+The seven teams come from three places, and every member is a real expert in the catalog:
+
+- **Four carried over from DSH** — the DSH plugin already had teams with these names: the Technical Design Review Board, Content Planning Team, Data Diagnostics Team and Topic Research Panel. Name and purpose are unchanged; the members were re-planned for how Antigravity runs teams (each DSH team had three).
+- **One reshaped** — the Product Launch Review Board. DSH's "Product Review Team" had three members and reviewed requirements; this one has 5 and runs from scope through launch quality to growth.
+- **Two new here** — the Red/Blue Security Audit Team and the Full-Stack Delivery Relay have no DSH counterpart.
+
+The first four were in v1.0.0; the last three arrived in v1.1.0. The seven teams hold 28 seats filled by 24 different experts (4 experts, the product manager and the trend researcher among them, sit in two teams); 2 of them are added experts (Editorial Quality Editor, Causal Inference Analyst).
+
+| Team | Shape | Origin | Members | Use it for |
+| --- | --- | --- | ---: | --- |
+| `tech-review` 技术方案评审团 | `review` | carried over from DSH | 4 | Reviews a technical design across system architecture, backend data flow, security boundaries and SRE reliability |
+| `product-launch` 产品上线评审团 | `parallel` | reshaped from DSH's Product Review Team | 5 | Assesses product scope, user experience, frontend delivery, launch quality and growth readiness in parallel |
+| `security-audit` 安全红蓝对抗团 | `review` | new in this plugin | 4 | Red-team penetration paths and code audit paired with blue-team detection and response for a closed-loop review |
+| `fullstack-delivery` 全栈交付接力组 | `relay` | new in this plugin | 5 | A pipeline relay from requirement breakdown and interface design through backend architecture and frontend development to API testing |
+| `content-planning` 内容选题策划团 | `parallel` | carried over from DSH | 3 | Turns audience needs, platform behaviour and available material into topics, headlines and outlines, marking what facts still need sourcing |
+| `data-diagnostics` 数据分析诊断团 | `relay` | carried over from DSH | 4 | Metric review, anomaly triage and reporting: verify data quality and definitions first, then explain the business change, then deliver conclusions, chart plans and open questions |
+| `topic-research` 专题研究专家团 | `review` | carried over from DSH | 3 | Topic research, trend assessment and decision options: trace credible sources, judge change factors and compare options into actionable advice |
+
+<details>
+<summary>Show the members of each team</summary>
+
+| Team | Members (role in the team in brackets) |
+| --- | --- |
+| `tech-review` | Software Architect `engineering-software-architect` (Overall architecture and evolution review); Backend Architect `engineering-backend-architect` (Backend services and data-consistency review); Security Engineering Consultant `engineering-security-engineer` (Security threats and permission-boundary review); SRE (Site Reliability Engineer) `engineering-sre` (High availability, observability and disaster-recovery review) |
+| `product-launch` | Product Manager `product-manager` (Product goals and release scope); UX Architect `design-ux-architect` (Interaction experience and user journeys); Frontend Developer `engineering-frontend-developer` (Frontend implementation and performance); Reality Checker `testing-reality-checker` (Launch readiness and blocking defects); Growth Hacker `marketing-growth-hacker` (Acquisition funnel and launch growth strategy) |
+| `security-audit` | Penetration Tester `security-penetration-tester` (Red-team attack paths and exploit surface); Application Security Engineer `security-appsec-engineer` (Application code and API vulnerability audit); Threat Detection Engineer `security-threat-detection-engineer` (Blue-team detection rules and alert coverage); Security Architect `security-architect` (Defense-in-depth architecture and remediation priority) |
+| `fullstack-delivery` | Product Manager `product-manager` (Requirement breakdown and acceptance criteria); UI Designer `design-ui-designer` (Interface standards and component visual design); Backend Architect `engineering-backend-architect` (Backend API contracts and core logic); Frontend Developer `engineering-frontend-developer` (Frontend page architecture and state integration); API Tester `testing-api-tester` (API integration tests and acceptance checklist) |
+| `content-planning` | Content Creator `marketing-content-creator` (Topic direction and multi-platform framing); Trend Researcher `product-trend-researcher` (Audience needs and trend signals); Editorial Quality Editor `marketing-editorial-quality-editor` (Headline, outline and factual sourcing review) |
+| `data-diagnostics` | Data Engineer `engineering-data-engineer` (Data sources, quality and metric definitions); Causal Inference Analyst `research-causal-inference-analyst` (Change attribution and identification strategy); Data Visualization Engineer `engineering-data-visualization-engineer` (Chart selection and visualization design); Data Consolidation Agent `data-consolidation-agent` (Metric roll-up and report views) |
+| `topic-research` | Research Synthesist `research-synthesist` (Source evaluation and evidence synthesis); Trend Researcher `product-trend-researcher` (Trend assessment and timing window); Business Strategist `business-strategist` (Option trade-offs and execution advice) |
+
+</details>
 
 ### English clients
 
@@ -149,7 +183,7 @@ Still Chinese on purpose: panel API error messages. Every built-in team now carr
 
 ### Sidecar Studio (`sidecars/studio/`)
 
-`agency_open_ui` returns the `sidecar://agy-agency-agents/studio/` panel entry (the host does the actual opening); if you install the optional toolbar, a button appears there too. The panel has two views:
+`agency_open_ui` returns the `sidecar://agy-agency-agents/studio/` panel entry (the host does the actual opening); the same page is declared twice in `sidecar.json`, as a persistent sidebar tab and as an in-conversation aux pane. If you install the optional toolbar, a button appears there too. The panel has two views:
 
 - **⚡ Quick Picker** — a "Not sure who to ask?" box at the top turns one sentence into a local expert/team recommendation (no model calls), followed by division browsing, live search and one-click summon prompts. The small floating picker (opened from the optional toolbar button) keeps the search box and drops the “Not sure who to ask?” box.
 - **📌 Pinned and frequently used** — every expert and team card has a 📌 button; pinned entries sit in a `Pinned` group at the top, while summoned entries are ranked into a `Frequently used` group by success count. The two groups never overlap, and both survive a panel restart because they are stored in `state.json`. With the floating picker and the sidebar open at the same time, a pin or usage change on one side reaches the other within a few seconds.
@@ -300,8 +334,9 @@ agy-agency-agents/
 ├─ lib/                      catalog, frontmatter, providers, runner, state, teams, execution contract
 ├─ sidecars/studio/          quick picker + admin studio
 ├─ skills/agency-agents/     the <1,000-character router skill
-├─ scripts/                  AGY review-doc exporter
-├─ tests/                    m1–m15 suites (15 files / 94 tests, node:test)
+├─ scripts/                  review-doc exporter, rewrite-rationale and roster generators
+├─ docs/EXPERT_CATALOG*.md   expert and team roster (generated from the catalog)
+├─ tests/                    m1–m16 suites (16 files / 102 tests, node:test)
 ├─ toolbar/                  optional: inject the Studio button into azure-orbit's preload
 ├─ mcp-server.mjs            eight MCP tools
 └─ plugin.json · mcp_config.json
@@ -375,12 +410,13 @@ Every expert added after the 331 reviewed upstream ones is listed here by slug, 
 ## Verification
 
 ```bash
-npm test          # 94 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide
+npm test          # 102 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster
 npm run docs:review   # regenerate docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # regenerate docs/REWRITE-RATIONALE.md from the ledgers
+npm run docs:catalog     # regenerate docs/EXPERT_CATALOG*.md (expert and team roster)
 ```
 
-The doc test (m8) reads the generated v3 document, so a prompt change that breaks export or coverage fails the suite.
+The doc test (m8) reads the generated v3 document, so a prompt change that breaks export or coverage fails the suite. m16 reads the generated roster and fails the same way when the roster, the division table above or the team members drift from the catalog.
 
 ## Roadmap
 

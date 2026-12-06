@@ -65,6 +65,16 @@ describe("M5 Plugin Manifests, Lightweight Skill, and Docs", () => {
     // sidebar's Plugins section."
     assert.equal(sidecar.ui_config.views[0].entrypoint, "SIDECAR_UI_ENTRYPOINT_SIDEBAR");
     assert.equal(sidecar.ui_config.views[0].path, "/");
+  // The same page must also be an aux-pane view. Antigravity's built-in pill skill only lists
+  // plugins that have an AUX_PANE view in the composer's plugin menu and `sidecar://` pills,
+  // and a pill toggles the aux pane. Without this view the workbench was missing from that
+  // menu and its link opened whichever aux pane was shown last.
+  const entrypoints = sidecar.ui_config.views.map((view) => view.entrypoint);
+  assert.ok(entrypoints.includes("SIDECAR_UI_ENTRYPOINT_AUX_PANE"), "needs an AUX_PANE view for the composer plugin menu");
+  for (const view of sidecar.ui_config.views) {
+    assert.equal(view.path, "/", "both views serve the same page");
+    assert.equal(view.title, sidecar.display_name);
+  }
     assert.ok(sidecar.ui_config.views[0].title && sidecar.ui_config.views[0].title.length > 0);
   });
 

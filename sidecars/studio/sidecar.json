@@ -15,6 +15,11 @@
         "title": "专家工作台",
         "path": "/",
         "entrypoint": "SIDECAR_UI_ENTRYPOINT_SIDEBAR"
+      },
+      {
+        "title": "专家工作台",
+        "path": "/",
+        "entrypoint": "SIDECAR_UI_ENTRYPOINT_AUX_PANE"
       }
     ]
   }

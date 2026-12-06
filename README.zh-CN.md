@@ -99,33 +99,67 @@
 
 ### 部门分布
 
-| 部门 | 专家数 | 部门 | 专家数 |
-| --- | ---: | --- | ---: |
-| `engineering` 工程 | 85 | `sales` 销售 | 9 |
-| `specialized` 垂直专项 | 75 | `academic` 学术 | 7 |
-| `marketing` 营销 | 48 | `paid-media` 付费媒体 | 7 |
-| `game-development` 游戏开发 | 21 | `project-management` 项目管理 | 7 |
-| `gis` 地理信息 | 13 | `support` 客户支持 | 7 |
-| `security` 安全 | 13 | `company` 公司运营 | 6 |
-| `design` 设计 | 17 | `product` 产品 | 7 |
-| `testing` 测试 | 10 | `spatial-computing` 空间计算 | 6 |
-| `finance` 财务 | 9 | `supply-chain` 供应链 | 4 |
-| `healthcare` 医疗健康 | 3 | `hr` 人力 | 3 |
-| `legal` 法务 | 6 | `research` 研究 | 4 |
+| 部门 | 专家数 | 其中新增 | 部门 | 专家数 | 其中新增 |
+| --- | ---: | ---: | --- | ---: | ---: |
+| `engineering` 工程 | 85 | 11 | `sales` 销售 | 9 | 0 |
+| `specialized` 垂直专项 | 75 | 6 | `academic` 学术 | 7 | 0 |
+| `marketing` 营销 | 48 | 6 | `paid-media` 付费媒体 | 7 | 0 |
+| `game-development` 游戏开发 | 21 | 0 | `project-management` 项目管理 | 7 | 0 |
+| `gis` 地理信息 | 13 | 0 | `support` 客户支持 | 7 | 0 |
+| `security` 安全 | 13 | 1 | `company` 公司运营 | 6 | 0 |
+| `design` 设计 | 17 | 6 | `product` 产品 | 7 | 1 |
+| `testing` 测试 | 10 | 0 | `spatial-computing` 空间计算 | 6 | 0 |
+| `finance` 财务 | 9 | 0 | `supply-chain` 供应链 | 4 | 0 |
+| `healthcare` 医疗健康 | 3 | 0 | `hr` 人力 | 3 | 1 |
+| `legal` 法务 | 6 | 4 | `research` 研究 | 4 | 3 |
+
+「其中新增」是移植后补进来的 39 位里属于该部门的人数，其余为原有专家。
 
 每位专家都有两份文件——`assets/agency-agents-zh/<部门>/<slug>.md` 与 `assets/agency-agents/<部门>/<slug>.md`，共 732 份、slug 完全一致，因此 `agency_get_expert` 能对同一位专家返回 `zh` 或 `en` 正文。两份目录现在是同一版内容：先改中文，再由中文重写 328 份上游英文正文。
 
+### 原有专家与新增专家
+
+367 位分两批，两批都按同一套台账审过：
+
+- **原有 328 位**：移植时从 DSH 原版插件带来的 331 份提示词，其中小红书、B 站、公众号运营三组各有 2 份内容重复，各并成 1 位，所以是 328。它们铺满 22 个部门，最多的是工程 74、垂直专项 69、营销 42、游戏开发 21：工程里有后端架构师、前端开发工程师、代码审查员、SRE；营销里有内容创作、增长黑客、SEO 和各平台运营；游戏开发覆盖 Unity、Unreal、Godot；地理信息有 GIS 分析和 Web GIS 开发。每一位都逐份审读并修订，改了什么见上文「我们到底改了什么」。
+- **新增 39 位**：移植之后补的角色，原有库里没有。工程 11，设计、营销、垂直专项各 6，法务 4，研究 3，安全、产品、人力各 1。选人的依据是「缺哪个角色」，见上文「为什么新增 39 位，为什么是这 39 位」；逐人名单见文末「新增的 39 位专家」。
+
+全部 367 位的名称、`slug`、一句话简介和来源（原有 / 第几轮新增），连同 7 支专家团的每位成员，都在 [`docs/EXPERT_CATALOG.zh-CN.md`](docs/EXPERT_CATALOG.zh-CN.md)（英文版 [`docs/EXPERT_CATALOG.md`](docs/EXPERT_CATALOG.md)）。这份名录由 `npm run docs:catalog` 从目录生成，测试会核对它与目录一致。
+
 ### 内置专家团
 
-| 专家团 | 形态 | 适用 |
-| --- | --- | --- |
-| `tech-review` 技术方案评审团 | `review` | 架构、后端数据流、安全边界、SRE 可靠性四面会审 |
-| `product-launch` 产品上线评审团 | `parallel` | 范围、体验、前端交付、上线质量、增长并行评估 |
-| `security-audit` 安全红蓝对抗团 | `review` | 红队路径、应用审计、检测覆盖、防御优先级 |
-| `fullstack-delivery` 全栈交付接力组 | `relay` | 需求 → 界面 → 后端契约 → 前端 → 接口测试，逐棒交接 |
-| `content-planning` 内容选题策划团 | `parallel` | 受众匹配、平台形态、选题→标题→大纲，并列出仍需补充的事实 |
-| `data-diagnostics` 数据分析诊断团 | `relay` | 指标复盘与异常排查：数据质量 → 归因 → 图表与报表视图 |
-| `topic-research` 专题研究专家团 | `review` | 信源质量、趋势时间窗、多方案利弊、可执行建议 |
+7 支专家团有三种来路，成员全部是目录里真实存在的专家：
+
+- **原版沿用 4 支**：DSH 原版插件里就有同名的团——技术方案评审团、内容选题策划团、数据分析诊断团、专题研究专家团。团名和用途不变，成员按 Antigravity 的执行方式重新编排（原版每团 3 人）。
+- **原版改造 1 支**：产品上线评审团。原版叫「产品方案评审团」，3 人，只评需求；这里扩到 5 人，从范围一直评到上线质量和增长。
+- **本项目新增 2 支**：安全红蓝对抗团、全栈交付接力组，原版没有对应的团。
+
+技术方案评审团、产品上线评审团、安全红蓝对抗团、全栈交付接力组在 v1.0.0 就有；后 3 支是 v1.1.0 加的。7 支团共 28 个席位，去掉重复后是 24 位专家（产品经理、趋势研究员等 4 位各在两支团里）；其中 2 位是新增专家（内容质量终审编辑、因果推断分析师）。
+
+| 专家团 | 形态 | 来路 | 成员 | 适用 |
+| --- | --- | --- | ---: | --- |
+| `tech-review` 技术方案评审团 | `review` | 原版沿用 | 4 | 从系统架构、后端数据流、安全边界与 SRE 可靠性多维度会审技术方案 |
+| `product-launch` 产品上线评审团 | `parallel` | 原版改造（原「产品方案评审团」） | 5 | 并行评估产品范围、用户体验、前端交付、上线质量与增长准备度 |
+| `security-audit` 安全红蓝对抗团 | `review` | 本项目新增 | 4 | 红队渗透推演与代码审计结合蓝队检测响应，形成攻防闭环评审 |
+| `fullstack-delivery` 全栈交付接力组 | `relay` | 本项目新增 | 5 | 按需求拆解、界面设计、后端架构、前端开发到接口测试的流水线接力交付 |
+| `content-planning` 内容选题策划团 | `parallel` | 原版沿用 | 3 | 结合受众需求、平台传播特点与素材依据，产出选题、标题与大纲，并标明需补充的事实材料 |
+| `data-diagnostics` 数据分析诊断团 | `relay` | 原版沿用 | 4 | 指标复盘、异常排查与报表分析：先核对数据质量与统计口径，再解释业务变化，最后给结论、图表方案与待验证问题 |
+| `topic-research` 专题研究专家团 | `review` | 原版沿用 | 3 | 专题调研、趋势判断与方案决策：梳理可信来源、变化因素与不同方案的利弊，形成可执行建议 |
+
+<details>
+<summary>展开每支团的成员</summary>
+
+| 专家团 | 成员（括号内是团内分工） |
+| --- | --- |
+| `tech-review` | 软件架构师 `engineering-software-architect`（总体架构与演进评审）；后端架构师 `engineering-backend-architect`（后端服务与数据一致性评审）；安全工程师 `engineering-security-engineer`（安全威胁与权限边界评审）；SRE (站点可靠性工程师) `engineering-sre`（高可用、可观测性与容灾评审） |
+| `product-launch` | 产品经理（PM） `product-manager`（产品目标与发布范围评估）；UX 架构师 `design-ux-architect`（交互体验与用户路径评估）；前端开发者 `engineering-frontend-developer`（前端实现与性能体验评估）；现实检验者 `testing-reality-checker`（上线就绪度与阻断缺陷核验）；增长黑客 `marketing-growth-hacker`（获客漏斗与发布增长策略） |
+| `security-audit` | 渗透测试员 `security-penetration-tester`（红队攻击路径与利用面推演）；应用安全工程师 `security-appsec-engineer`（应用代码与接口漏洞审计）；威胁检测工程师（安全运营） `security-threat-detection-engineer`（蓝队检测规则与告警覆盖评估）；安全架构师 `security-architect`（纵深防御架构与修复优先级收敛） |
+| `fullstack-delivery` | 产品经理（PM） `product-manager`（需求拆解与验收标准输出）；UI 设计师 `design-ui-designer`（界面规范与组件视觉设计）；后端架构师 `engineering-backend-architect`（后端接口契约与核心逻辑设计）；前端开发者 `engineering-frontend-developer`（前端页面架构与状态对接）；API 测试员 `testing-api-tester`（接口集成测试与验收清单） |
+| `content-planning` | 内容创作者 `marketing-content-creator`（选题方向与多平台表达策划）；趋势研究员 `product-trend-researcher`（受众需求与趋势信号判断）；内容质量终审编辑 `marketing-editorial-quality-editor`（标题大纲与事实依据收口） |
+| `data-diagnostics` | 数据工程师 `engineering-data-engineer`（数据源、质量与统计口径核对）；因果推断分析师 `research-causal-inference-analyst`（变化归因与识别策略）；数据可视化工程师 `engineering-data-visualization-engineer`（图表选型与可视化方案）；数据整合师 `data-consolidation-agent`（指标汇总与报表视图） |
+| `topic-research` | 研究证据综合专家 `research-synthesist`（信源评价与证据综合）；趋势研究员 `product-trend-researcher`（趋势判断与时间窗口）；商业战略家 `business-strategist`（方案取舍与落地建议） |
+
+</details>
 
 ### 英文客户端
 
@@ -140,7 +174,7 @@
 
 ### Sidecar 工作台（`sidecars/studio/`）
 
-`agency_open_ui` 返回 `sidecar://agy-agency-agents/studio/` 面板入口（真正打开由宿主完成）；装了可选工具栏时也会在工具栏出现按钮。面板含两个视图：
+`agency_open_ui` 返回 `sidecar://agy-agency-agents/studio/` 面板入口（真正打开由宿主完成）；同一页面登记了两个视图（`sidecar.json`）：左侧边栏的常驻标签，以及会话内的辅助面板。装了可选工具栏时也会在工具栏出现按钮。面板含两个视图：
 
 - **⚡ 快选面板**——顶部「不知道找谁？」输入一句话即可本地推荐专家与专家团（不消耗模型额度），下方按部门浏览、实时搜索、一键复制召唤口令。悬浮在对话框上的小面板（工具栏按钮打开）保留搜索框，不显示「不知道找谁？」。
 - **📌 置顶与常用**——每张专家 / 专家团卡片右侧有 📌 按钮，置顶后固定在列表最前的「置顶」组；召唤过的条目按成功次数进入「常用」组。两者互斥分组，不会重复出现；置顶与使用次数都存在 `state.json`，重启面板不丢。悬浮小面板和侧边栏同时打开时，一边的置顶与常用变化会在几秒内同步到另一边。
@@ -291,8 +325,9 @@ agy-agency-agents/
 ├─ lib/                      目录、frontmatter、渠道、运行器、状态、专家团、执行契约
 ├─ sidecars/studio/          快选面板 + 后台管理
 ├─ skills/agency-agents/     1,000 字符以内的路由 Skill
-├─ scripts/                  AGY 审查文档导出器
-├─ tests/                    m1–m15 测试（15 个文件，94 项，node:test）
+├─ scripts/                  审查文档导出器、改写依据与专家名录生成器
+├─ docs/EXPERT_CATALOG*.md   专家名录与专家团名单（由目录生成）
+├─ tests/                    m1–m16 测试（16 个文件，102 项，node:test）
 ├─ toolbar/                  可选：把工作台按钮注入 azure-orbit 的 preload
 ├─ mcp-server.mjs            8 个 MCP 工具
 └─ plugin.json · mcp_config.json
@@ -366,12 +401,13 @@ agy-agency-agents/
 ## 验证
 
 ```bash
-npm test              # 94 项：目录、渠道、运行器、专家团、MCP、侧栏、Skill 字符上限、审查文档、主权红线校验、专家教程与示例
+npm test              # 102 项：目录、渠道、运行器、专家团、MCP、侧栏、Skill 字符上限、审查文档、主权红线校验、专家教程与示例、专家名录
 npm run docs:review   # 重新生成 docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # 从台账重新生成 docs/REWRITE-RATIONALE.md
+npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专家名录与专家团名单）
 ```
 
-其中 m8 直接读生成后的 v3 文档，所以任何破坏导出或覆盖率的提示词改动都会让测试失败。
+其中 m8 直接读生成后的 v3 文档，所以任何破坏导出或覆盖率的提示词改动都会让测试失败；m16 读生成后的专家名录，名录、两份 README 里的部门表和专家团成员与目录不一致时同样会失败。
 
 ## 后续计划
 
