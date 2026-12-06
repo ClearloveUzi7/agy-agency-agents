@@ -1138,6 +1138,19 @@
         cursor: pointer;
       }
       .router-example:hover { color: var(--text); border-color: var(--blue); }
+      .router-example { display: inline-flex; align-items: center; gap: 3px; }
+      .router-example-text,
+      .router-example-remove {
+        font: inherit;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        padding: 0;
+        cursor: pointer;
+      }
+      .router-example-remove { line-height: 1; opacity: 0.6; padding: 0 1px; }
+      .router-example-remove:hover { opacity: 1; color: #f87171; }
+      .router-example-restore { border-style: dashed; }
       .router-results { margin-top: 10px; display: flex; flex-direction: column; gap: 8px; }
       .router-why { font-size: 11px; color: var(--text-secondary); margin-top: 3px; }
       .router-note { font-size: 12px; color: var(--text-secondary); line-height: 1.65; }
@@ -1288,6 +1301,7 @@
         teamsAvailable: true,
         pinnedExperts: [],
         pinnedTeams: [],
+        hiddenRouterExamples: [],
         usage: { experts: {}, teams: {} },
         providers: [],
         providerTestResults: {},
@@ -1437,6 +1451,31 @@
               ? pickLocalized("已置顶", "Pinned to top")
               : pickLocalized("已取消置顶", "Unpinned")
           );
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      }
+
+      async function removeRouterExample(sample) {
+        try {
+          const res = await apiFetch("/api/router-example", {
+            method: "POST",
+            body: JSON.stringify({ text: sample, hidden: true })
+          });
+          state.hiddenRouterExamples = res.hiddenRouterExamples || [];
+          renderRouter();
+          showToast(pickLocalized("已删除这条示例，可点「恢复默认示例」找回", "Example removed — “Restore default examples” brings it back"));
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      }
+
+      async function restoreRouterExamples() {
+        try {
+          const res = await apiFetch("/api/router-examples/reset", { method: "POST", body: "{}" });
+          state.hiddenRouterExamples = res.hiddenRouterExamples || [];
+          renderRouter();
+          showToast(pickLocalized("已恢复默认示例", "Default examples restored"));
         } catch (err) {
           showToast(err.message, true);
         }
@@ -1670,7 +1709,7 @@ try {
       // The quick panel and the full Studio page are two separate pages over one state file.
       // Re-read pins and usage so a change made in the other page shows up here without a manual reload.
       function sharedStateSignature() {
-      return JSON.stringify([state.pinnedExperts, state.pinnedTeams, state.usage.experts, state.usage.teams]);
+      return JSON.stringify([state.pinnedExperts, state.pinnedTeams, state.usage.experts, state.usage.teams, state.hiddenRouterExamples]);
       }
 
       async function refreshSharedState() {
@@ -1682,6 +1721,7 @@ try {
       if (Array.isArray(res.pinned?.teams)) state.pinnedTeams = res.pinned.teams;
       if (res.usage?.experts && typeof res.usage.experts === "object") state.usage.experts = res.usage.experts;
       if (res.usage?.teams && typeof res.usage.teams === "object") state.usage.teams = res.usage.teams;
+      if (Array.isArray(res.hiddenRouterExamples)) state.hiddenRouterExamples = res.hiddenRouterExamples;
       // Only re-render when something really changed, so an open search box or drawer is left alone.
       if (sharedStateSignature() !== before) renderAll();
       } catch {
@@ -1740,16 +1780,38 @@ try {
         if (!elCache.routerResults) return;
 
         clearNode(elCache.routerExamples);
-        for (const sample of ROUTER_EXAMPLES) {
+        // Example sentences the user removed stay removed (state.json) until "restore defaults".
+        const hiddenExamples = state.hiddenRouterExamples || [];
+        for (const sample of ROUTER_EXAMPLES.filter((item) => !hiddenExamples.includes(item))) {
+          elCache.routerExamples.appendChild(
+            el("span", { class: "router-example" }, [
+              el("button", {
+                type: "button",
+                class: "router-example-text",
+                text: sample,
+                onClick: () => {
+                  elCache.routerInput.value = sample;
+                  submitRouter();
+                }
+              }),
+              el("button", {
+                type: "button",
+                class: "router-example-remove",
+                text: "×",
+                title: pickLocalized("删除这条示例", "Remove this example"),
+                "aria-label": pickLocalized("删除这条示例", "Remove this example"),
+                onClick: () => removeRouterExample(sample)
+              })
+            ])
+          );
+        }
+        if (hiddenExamples.length > 0) {
           elCache.routerExamples.appendChild(
             el("button", {
               type: "button",
-              class: "router-example",
-              text: sample,
-              onClick: () => {
-                elCache.routerInput.value = sample;
-                submitRouter();
-              }
+              class: "router-example router-example-restore",
+              text: pickLocalized("恢复默认示例", "Restore default examples"),
+              onClick: restoreRouterExamples
             })
           );
         }

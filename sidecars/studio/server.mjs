@@ -30,8 +30,10 @@ import {
   deleteCustomExpert,
   loadState,
   recordUsage,
+  resetRouterExamples,
   saveState,
   setPinned,
+  setRouterExampleHidden,
   setExpertEnabled,
   setExpertModel,
   upsertCustomExpert
@@ -619,6 +621,7 @@ export function createStudioServer(options = {}) {
         const state = loadState();
         sendJson(res, 200, {
         pinned: { experts: state.pinnedExperts, teams: state.pinnedTeams },
+        hiddenRouterExamples: state.hiddenRouterExamples || [],
         usage: {
         experts: state.usage && state.usage.experts ? state.usage.experts : {},
         teams: state.usage && state.usage.teams ? state.usage.teams : {}
@@ -811,6 +814,36 @@ export function createStudioServer(options = {}) {
             pinnedExperts: next.pinnedExperts,
             pinnedTeams: next.pinnedTeams
           });
+          return;
+        }
+
+        // POST /api/router-example — hide (hidden: true) or restore (hidden: false) one example sentence
+        if (pathname === "/api/router-example" && method === "POST") {
+          const body = await readJsonBody(req);
+          const text = typeof body?.text === "string" ? body.text : "";
+          if (text.trim() === "") {
+            sendJson(res, 400, { error: 'Field "text" is required' });
+            return;
+          }
+          if (typeof body.hidden !== "boolean") {
+            sendJson(res, 400, { error: 'Field "hidden" must be a boolean' });
+            return;
+          }
+          let next;
+          try {
+            next = setRouterExampleHidden(text, body.hidden);
+          } catch (err) {
+            sendJson(res, 400, { error: err?.message || String(err) });
+            return;
+          }
+          sendJson(res, 200, { ok: true, text: text.trim(), hidden: body.hidden, hiddenRouterExamples: next.hiddenRouterExamples });
+          return;
+        }
+
+        // POST /api/router-examples/reset — bring back every removed example sentence
+        if (pathname === "/api/router-examples/reset" && method === "POST") {
+          const next = resetRouterExamples();
+          sendJson(res, 200, { ok: true, hiddenRouterExamples: next.hiddenRouterExamples });
           return;
         }
 

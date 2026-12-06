@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Removable example sentences** — every example under "Not sure who to ask?" in the quick picker now has
+  an × that removes it. Removed sentences are listed in `state.json` (`hiddenRouterExamples`), so they stay
+  gone across restarts and match in both open panels; a "Restore default examples" button appears once
+  anything is removed. New routes: `POST /api/router-example` and `POST /api/router-examples/reset`; the
+  hidden list is also returned by `GET /api/pins`. Covered by `tests/m17-router-examples.test.mjs` (5 tests,
+  total 107).
 - **README: screenshots and a faster first read** — both READMEs now open with a real screenshot of the
   quick picker (Chinese panel in `README.zh-CN.md`, English panel in `README.md`). Section 01 gained a
   side-by-side table (a prompt collection dropped into Antigravity as-is vs this version) in which every

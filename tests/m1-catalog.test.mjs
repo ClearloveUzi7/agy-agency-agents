@@ -165,6 +165,7 @@ describe("state persistence and custom experts", () => {
       favorites: [],
       pinnedExperts: [],
       pinnedTeams: [],
+      hiddenRouterExamples: [],
       usage: { experts: {}, teams: {} },
       expertModels: {},
       customExperts: []
