@@ -14,6 +14,13 @@
   <img alt="dependencies" src="https://img.shields.io/badge/runtime%20deps-0-0B111A">
 </p>
 
+**In one sentence: a workbench of 367 domain experts for Antigravity — say what you need done, get the right expert, and let it start.**
+
+A general assistant knows a little about everything and goes generic once the question gets specific: ask it for China software-copyright paperwork, a database tuning plan or a production incident, and the answer is often broad rather than usable. **This repository fixes two things:**
+
+- **Finding the right person** — 367 experts across 22 divisions. Type one sentence in the panel and it recommends who to ask, locally (no model quota), so you never memorise 367 names.
+- **Getting work you can act on** — all 367 expert prompts were rewritten or re-reviewed for how Antigravity actually runs: no pretend memory, no calls to tools that are not there, and any step that was not executed has to be marked.
+
 **Contents**
 
 - **01 Why this fork** — [What the rewrite actually changed](#changes) · [What a finished prompt looks like](#prompt-shape) · [Why 39 new experts](#why-39)

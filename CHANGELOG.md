@@ -6,6 +6,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **README: an opening that says what this is** — both READMEs now start, before the contents list, with a
+  one-sentence description and the two problems the plugin solves (finding the right expert; getting answers
+  that respect what the Antigravity runtime can actually do).
+
 ## [1.2.0] - 2026-12-07
 
 ### Added
