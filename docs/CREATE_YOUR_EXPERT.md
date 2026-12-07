@@ -163,6 +163,25 @@ The page has a header (capture time, source, ranking basis), an overview card (t
 
 One rule specific to this plugin: **never write "you may browse the web freely" into a prompt.** Whether it can browse depends on which execution path this run takes (next section), and a hard promise only produces fabrication.
 
+### 4.1 Adapting someone else's prompt: borrow two things, then take five steps
+
+There are well-written prompts in public persona libraries (the ones on `prompts.chat/bots`, for example). They are worth learning from, but they have to be changed, not carried over. Two habits are worth taking directly:
+
+1. **Collect the inputs once, up front (ask once).** The opening paragraph names what the expert needs before it starts, instead of letting it ask one question per turn for ten turns. Missing items go into a "still needed" list that says which part of the conclusion they affect.
+2. **Close with an approval gate.** "Without an explicit yes from the user, send nothing, buy nothing, delete nothing, change nothing." Anything irreversible or outward-facing needs a human to confirm, and that has to be in the prompt itself, not only in the execution contract.
+
+Every adaptation takes the same five steps:
+
+| Step | What to do | How to tell it worked |
+| --- | --- | --- |
+| 1. Change the subject | Turn "help the user with a small life task" into "produce a deliverable for a role" | You can name who this role serves |
+| 2. Turn actions into decision points | Action list becomes an input contract plus what must be aligned before what is computed | Scramble the order and the output goes wrong, so the order is a real constraint |
+| 3. Fix the shape of the deliverable | Not "give advice" but "four tables, each with these columns" | A missing table is visible at a glance |
+| 4. Turn boundaries into refusal conditions | Not "mind privacy" but "never send compensation data out" | You can tell whether it was done |
+| 5. Add the two hard constraints | Anything unexecuted is `NOT RUN`; confirm before any outward action | Both markers are findable in the output |
+
+The common thread is **checkability**: every requirement can be held against the output by a third party. Two complete samples, with the reasoning behind each change, are in [`PROMPT-WASH-SAMPLES.zh-CN.md`](PROMPT-WASH-SAMPLES.zh-CN.md) (Chinese).
+
 ---
 
 ## 5. Two execution paths
