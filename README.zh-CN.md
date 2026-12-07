@@ -544,6 +544,7 @@ npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专�
 
 - 做第二条审计轴（「验收动作依赖宿主能力、却没写怎么验」），覆盖前端 / 测试 / GIS / 可视化几类。
 - 从热榜官这两次真实运行里把审美规则提成第二个 skill。
+- 把 prompts.chat 上筛出的外部人设改编进库：94 条里 14 条补的是真实空缺（人力 3、研究 2、运维健康度 3、提示词注入筛查、SOP 架构师）。评估结论、放弃理由与两份成品样张都已入库——[评估](docs/PROMPT-WASH-PLAN.zh-CN.md) · [样张](docs/PROMPT-WASH-SAMPLES.zh-CN.md)。
 - 评判真实任务上的专家级任务质量：行为纪律已经测过，逐人的任务质量仍是下一步。
 
 ## <a id="license"></a>开源协议与致谢

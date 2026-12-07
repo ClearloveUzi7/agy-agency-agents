@@ -4,6 +4,7 @@
 > 目的：证明「别人的生活/工具型人设」能按我们的四要素（**角色 / 方法 / 交付物 / 边界**）重写成可验收的职业专家。
 > 要正式入库时，把正文落到 `assets/agency-agents-zh/<部门>/<slug>.md` 与 `assets/agency-agents/<部门>/<slug>.md`，再跑 `npm run docs:catalog && npm test`。
 > 原始灵感来源已在评估报告中标明；**正文为原创重写，未复制原文任何句子**。
+> 完整评估（94 条的四档结论、为什么放弃另外几条、建议执行批次）：[`PROMPT-WASH-PLAN.zh-CN.md`](PROMPT-WASH-PLAN.zh-CN.md)。
 
 ---
 

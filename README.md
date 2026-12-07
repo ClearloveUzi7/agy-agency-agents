@@ -546,6 +546,7 @@ Outside the test suite, two measured reports live in the repository:
 
 - A second audit axis (“does an expert's acceptance step rely on a host capability it never says how to verify?”) covering the frontend / testing / GIS / visualization clusters.
 - Promote the taste rules into a second shipped skill, drawn from the Trending Officer's two real runs.
+- Adapt the external personas surveyed on prompts.chat into the catalog: 14 of the 94 fill real gaps (3 in HR, 2 in research, 3 in on-call health, prompt-injection screening, an SOP builder). The survey, the discard reasons and two finished samples are already in the repository: [plan](docs/PROMPT-WASH-PLAN.zh-CN.md) · [samples](docs/PROMPT-WASH-SAMPLES.zh-CN.md) (Chinese).
 - Judge expert-level task quality on real tasks: behaviour discipline is measured now, task quality per expert is still the next step.
 
 ## <a id="license"></a>License & acknowledgments
