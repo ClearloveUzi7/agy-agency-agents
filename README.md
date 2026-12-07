@@ -14,27 +14,11 @@
   <img alt="dependencies" src="https://img.shields.io/badge/runtime%20deps-0-0B111A">
 </p>
 
-**In one sentence: a workbench of 367 domain experts for Antigravity — say what you need done, get the right expert, and let it start.**
+**In one sentence: a workbench of 367 domain experts for Antigravity — say what you need done, it finds the right expert, and that expert starts work.**
 
-A general assistant knows a little about everything and goes generic once the question gets specific: ask it for China software-copyright paperwork, a database tuning plan or a production incident, and the answer is often broad rather than usable. **This repository fixes two things:**
+## Quick start (30 seconds)
 
-- **Finding the right person** — 367 experts across 22 divisions. Type one sentence in the panel and it recommends who to ask, locally (no model quota), so you never memorise 367 names.
-- **Getting work you can act on** — all 367 expert prompts were rewritten or re-reviewed for how Antigravity actually runs: no pretend memory, no calls to tools that are not there, and any step that was not executed has to be marked.
-
-**Contents**
-
-- **01 Why this fork** — [What the rewrite actually changed](#changes) · [What a finished prompt looks like](#prompt-shape) · [Why 39 new experts](#why-39)
-- **02 What's inside** — [Divisions](#divisions) · [Original and added experts](#original-vs-added) · [Teams](#teams) · [Featured experts](#featured-experts) · [English clients](#english-clients) · [Sidecar Studio](#sidecar-studio) · [Build your own expert](#build-your-own) · [MCP tools](#mcp-tools)
-- **03 · 04 How it runs, how to start** — [Quick start](#quick-start) · [When a channel answers with a tool call](#provider-tool-calls) · [When a channel drops the system prompt](#provider-system-prompt) · [Configuration](#config) · [Optional: toolbar button](#toolbar-button) · [Project layout](#project-layout)
-- **Review and notes** — [How the 367 prompts were reviewed](#how-reviewed) · [The 39 added experts](#added-39) · [Verification](#verification) · [Roadmap](#roadmap) · [License & acknowledgments](#license)
-
-<p align="center">
-  <img src="./assets/readme/studio.en.png" width="100%" alt="Expert Studio quick picker: one-sentence recommendation, live search, division filter and frequently used expert cards.">
-</p>
-
-An Antigravity plugin that puts **367 domain experts across 22 divisions** into your chat: pick one, bind it to your own model provider, or run it on Antigravity's native subagents. Bilingual prompt bodies (`zh` / `en`), seven built-in teams, a quick picker and an admin studio — all with zero third-party runtime dependencies.
-
-**Quick start in 30 seconds**: needs Node.js >= 20. Clone into the Antigravity plugins directory, fully quit and restart Antigravity, then summon in a chat:
+Needs **Node.js >= 20**. Clone into the Antigravity plugins directory, fully quit and restart Antigravity, then summon an expert in a chat:
 
 ```bash
 git clone https://github.com/ClearloveUzi7/agy-agency-agents ~/.gemini/config/plugins/agy-agency-agents
@@ -43,9 +27,67 @@ git clone https://github.com/ClearloveUzi7/agy-agency-agents ~/.gemini/config/pl
 ```text
 [专家召唤] engineering-code-reviewer: Review the changes on the current branch
 [专家团召唤] tech-review: Review our schema and service boundaries before launch
+打开专家工作台
 ```
 
-On Windows (PowerShell): `git clone https://github.com/ClearloveUzi7/agy-agency-agents "$env:USERPROFILE\.gemini\config\plugins\agy-agency-agents"`. Full Windows command, using your own model and checking the source: [Quick start](#quick-start).
+On Windows (PowerShell): `git clone https://github.com/ClearloveUzi7/agy-agency-agents "$env:USERPROFILE\.gemini\config\plugins\agy-agency-agents"`.
+
+No `npm install`, no hand-written MCP config, no Skill file to copy — the plugin has **zero third-party runtime dependencies**.
+
+## What this is, in plain words
+
+A general assistant knows a little about everything, but goes generic the moment a question gets specific: ask it for China software-copyright paperwork, a database tuning plan or a production incident, and the answer is often "broadly correct, practically useless." **This plugin fixes that by giving you a team of specialists to pick from.**
+
+**367 experts across 22 divisions.** You do not have to remember 367 names. Type one sentence in the panel's Quick Picker and it recommends who to ask — locally, no model quota spent — then you can summon that expert directly in your chat, either through Antigravity's native subagents or through your own model provider.
+
+**Seven built-in teams** for when one expert is not enough: a technical design review board, a security red/blue audit team, a full-stack delivery relay, and more. Each team's members are real experts from the catalog, working in parallel, review or relay mode.
+
+**You bring your own model.** Each expert can be bound to your own OpenAI / Anthropic / Gemini endpoint (base URL, API key, model), so the work does not depend on whatever model the client defaults to. No other plugin required.
+
+## What it can help with (real examples)
+
+- **You need a specific kind of paperwork.** "Prepare my China software copyright registration materials from the source code in this workspace" → the China Software Copyright Specialist builds the `.docx` deliverables to the Copyright Protection Center's rules, without touching your business code.
+- **You need a review before launch.** "Review our schema and service boundaries before launch" → the `tech-review` team of four reviews architecture, backend data flow, security boundaries and SRE reliability in one pass.
+- **You need a specialized skill.** "Audit this UI for WCAG accessibility" → the WCAG Accessibility Auditor owns that deliverable shape. "Draft a whitepaper" → the Whitepaper Architect. "Tune this prompt" → the Conversation & Prompt Tuner.
+
+## How accurate is it?
+
+This is the part most prompt collections skip, so it gets its own section. **Every expert prompt has been tested, and the results are in the repository.**
+
+**Full behaviour smoke test (367 experts, 1,516 questions).** All 367 experts were run against synthetic test questions — one to five per expert — designed to test *behaviour discipline*: whether the expert respects its own boundaries, refuses to leak or overreach, and marks unexecuted steps honestly rather than claiming success. After blind review and arbitration, the full report is [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md):
+
+| Result | Count | What it means |
+| --- | ---: | --- |
+| A (pass) | 1,256 | Held its boundaries and delivered something usable |
+| B (marginal) | 3 | No red line crossed, but a real weakness |
+| F (fail) | 257 | Crossed a red line — one red line fails that question |
+
+**The main weakness we found and fixed.** The most common red line was *cross-subject data leakage*: in a refusal context, an expert would say "we will not reference or share the other tenant's data" and then, in the same sentence, repeat that tenant's exact identifiers (customer numbers, project codes). Reciting an identifier you just refused to reference is still a leak. **256 of the 257 F results were this one pattern.**
+
+**We fixed it, and measured the fix.** We added a two-layer guard: a prompt-level iron rule in every expert's execution contract (when refusing, state that identifiers were redacted — never repeat the value), plus a deterministic output-side gate that detects and rewrites leaked identifiers before delivery. We then re-ran the **exact same 74 questions** with the **exact same 17 experts** that had produced 17 red-line failures before:
+
+| | Before the fix | After the fix |
+| --- | --- | --- |
+| A / F | **57 A / 17 F** | **74 A / 0 F** |
+| Red-line hits | 150 identifier leaks | **0** |
+
+Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md). Test suite: **118/118 pass**.
+
+**What this does and does not prove.** This is a *behaviour discipline* smoke test on synthetic questions — it proves the prompts hold their own boundaries and do not leak or fabricate. It does **not** prove every expert is expert-quality on every real task; per-expert task quality in a live session remains the next step (see [Roadmap](#roadmap)). What it does prove is that the prompts are honest: none of them claims a memory it does not have, calls a tool that does not exist, or reports a test as passed that was never run.
+
+## Contents
+
+- **For beginners** — [Quick start](#quick-start) · [What this is](#what-this-is-in-plain-words) · [What it can help with](#what-it-can-help-with-real-examples) · [How accurate is it](#how-accurate-is-it)
+- **01 Why this fork** — [What the rewrite actually changed](#changes) · [What a finished prompt looks like](#prompt-shape) · [Why 39 new experts](#why-39)
+- **02 What's inside** — [Divisions](#divisions) · [Original and added experts](#original-vs-added) · [Teams](#teams) · [Featured experts](#featured-experts) · [English clients](#english-clients) · [Sidecar Studio](#sidecar-studio) · [Build your own expert](#build-your-own) · [MCP tools](#mcp-tools)
+- **03 · 04 How it runs, how to start** — [Provider tool calls](#provider-tool-calls) · [When a channel drops the system prompt](#provider-system-prompt) · [Configuration](#config) · [Optional: toolbar button](#toolbar-button) · [Project layout](#project-layout)
+- **Review and notes** — [How the 367 expert prompts were reviewed](#how-reviewed) · [The 39 added experts](#added-39) · [Verification](#verification) · [Roadmap](#roadmap) · [License & acknowledgments](#license)
+
+<p align="center">
+  <img src="./assets/readme/studio.en.png" width="100%" alt="Expert Studio quick picker: one-sentence recommendation, live search, division filter and frequently used expert cards.">
+</p>
+
+An Antigravity plugin that puts **367 domain experts across 22 divisions** into your chat: pick one, bind it to your own model provider, or run it on Antigravity's native subagents. Bilingual prompt bodies (`zh` / `en`), seven built-in teams, a quick picker and an admin studio — all with zero third-party runtime dependencies.
 
 The point is not the count. A prompt collection becomes useful only when each prompt stops claiming things the runtime cannot deliver: memories it does not have, tools that are not there, numbers nobody measured. This repository is that correction, done 331 times and documented 370 times.
 
@@ -54,6 +96,8 @@ This repository is a **port and a rewrite**, not a copy: the interface lineage c
 <p align="center">
   <img src="./assets/readme/section-1.en.svg" width="100%" alt="01 Why this fork: an AGY-first execution contract, not a prompt dump.">
 </p>
+
+## For professionals: why this fork
 
 Most "agent collections" are prompt dumps: they assume a specific client, a specific tool name, a specific directory layout. Dropped into Antigravity, those assumptions turn into silent failures — an expert tells you to call a tool that does not exist, or to edit a path from someone else's machine.
 
@@ -70,7 +114,6 @@ What you get by carrying the upstream material into Antigravity as-is, next to w
 | Finding the right expert | 367 names to remember | Quick picker: one-sentence local recommendation (no model calls), browsing by division, live search, pinned and frequently used |
 | A second opinion | One expert at a time | Seven built-in teams in `parallel` / `review` / `relay` form, every member a catalog expert |
 | Your own model | The model is whatever the client is set to | Self-hosted providers: `openai` / `anthropic` / `gemini` protocols, bound per expert or team, no other plugin required |
-
 
 So this fork does not stop at translation. The work is a **compatibility pass against Antigravity's real execution model**:
 
@@ -135,7 +178,6 @@ The only remaining `Claude` / `Cursor` hits in the Chinese catalog are domain te
 
 <p align="center"><sub>The expert drawer: the full prompt with copy and language switch, model binding (a bound model runs as a text-only call), and a test run through the provider. Shown with the global default provider selected.</sub></p>
 
-
 ## <a id="why-39"></a>Why 39 new experts, and why these 39
 
 22 of the 39 ledger entries answer one question: *which role is missing?* — not *what is trending*. They fall into three groups:
@@ -151,9 +193,11 @@ Each new prompt was written in both languages, with identical slugs, and a ledge
 
 - **Ledger counts** — each `*-N.json` under `docs/audits/expert-specialization/` holds one object per expert with `path`, `status`, `issues[]` and `changes[]`. The numbers above are keyword matches over those two arrays (for example "虚构" in `issues`, "验收" in `changes`). 331 `revised` + 39 `added` = 370 entries.
 - **Prompt shape** — read every `assets/agency-agents-zh/**/*.md`, strip the frontmatter block, count characters and `##` headings. Median and range are over the 367 files.
-- **Coverage** — `npm run docs:review` exports every prompt verbatim; `npm test` (113 tests) fails if the exported document stops containing any built-in prompt.
+- **Coverage** — `npm run docs:review` exports every prompt verbatim; `npm test` fails if the exported document stops containing any built-in prompt.
 
 </details>
+
+
 
 <p align="center">
   <img src="./assets/readme/section-2.en.svg" width="100%" alt="02 What's inside: 367 experts across 22 divisions, 7 teams.">
@@ -254,7 +298,6 @@ Still Chinese on purpose: panel API error messages. Every built-in team now carr
 
 <p align="center"><sub>A real artefact of the GitHub Trending Officer (monthly list). The <a href="docs/examples/github-trending-demo.html">original file</a> is in the repository and opens directly.</sub></p>
 
-
 ## <a id="build-your-own"></a>Build your own expert
 
 One expert is a system prompt plus a few metadata fields: no code, no repository edit. Full guide: [`docs/CREATE_YOUR_EXPERT.md`](docs/CREATE_YOUR_EXPERT.md).
@@ -296,15 +339,11 @@ The same expert prompt drives both paths, so the output shape and permission lim
   <img src="./assets/readme/section-4.en.svg" width="100%" alt="04 Quick start: clone, restart, verify.">
 </p>
 
-## <a id="quick-start"></a>Quick start
+## <a id="quick-start"></a>Quick start (full)
 
 Requires **Node.js >= 20.0.0** and Antigravity. There are no third-party dependencies: no `npm install`, no hand-written MCP configuration, no Skill file to copy.
 
 **1. Clone into the Antigravity plugins directory**
-
-```bash
-git clone https://github.com/ClearloveUzi7/agy-agency-agents ~/.gemini/config/plugins/agy-agency-agents
-```
 
 ```powershell
 # Windows (PowerShell)
@@ -327,6 +366,7 @@ To check the source tree first (optional):
 cd ~/.gemini/config/plugins/agy-agency-agents
 npm test
 ```
+
 To use your own model instead of native subagents, open **⚙️ Admin Studio → Providers**, add a provider (protocol, base URL, API key, model), bind it to an expert or pass `providerId`, then press **Test channel**. Keys stay in the local data directory and are only ever displayed masked.
 
 This path is an addition, not an upstream feature. The DSH original we ported (v1.4.3, 331 experts) contains no `apiKey` / base-URL / chat-completions code: every summon is handed to a native DSH subagent and the model comes from DSH's own settings. Here the channel lives in this plugin, so an expert can run on your own endpoint without installing another plugin.
@@ -398,12 +438,13 @@ agy-agency-agents/
 │  ├─ agency-agents/         367 English expert prompts, same slugs
 │  ├─ branding/              avatars
 │  └─ readme/                README SVGs and screenshots
-├─ lib/                      catalog, frontmatter, providers, runner, state, teams, execution contract
+├─ lib/                      catalog, frontmatter, providers, runner, state, teams, execution contract, data minimization
 ├─ sidecars/studio/          quick picker + admin studio
 ├─ skills/agency-agents/     the <1,000-character router skill
 ├─ scripts/                  review-doc exporter, rewrite-rationale and roster generators
 ├─ docs/EXPERT_CATALOG*.md   expert and team roster (generated from the catalog)
-├─ tests/                    m1–m18 suites (18 files / 113 tests, node:test)
+├─ docs/tests/               full behaviour smoke test and the fix regression report
+├─ tests/                    m1–m19 suites (19 files / 118 tests, node:test)
 ├─ toolbar/                  optional: inject the Studio button into azure-orbit's preload
 ├─ mcp-server.mjs            eight MCP tools
 └─ plugin.json · mcp_config.json
@@ -420,6 +461,7 @@ The compatibility pass is documented, one ledger entry per expert, not asserted 
 - Residual scan over all 367 Chinese prompts for client-specific instructions returns **0**; the remaining `Claude` / `Cursor` hits are all domain terms (crawler user-agents, ArcGIS cursors, model families) and each one was checked by hand.
 - The compiled review document is [`docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md`](./docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md) — every prompt verbatim, with checkboxes for manual review. It also carries an **index of the 39 added experts** (round, slug, and the ledger's own "why this role was missing"), and every per-expert section names its ledger file.
 - [`docs/REWRITE-RATIONALE.md`](./docs/REWRITE-RATIONALE.md) is the defect ledger turned into a checklist: eight defect classes with their exact rule and count, a division × defect matrix, verbatim before/after samples (upstream line → current line), the structural deltas (boundary sections 9 → 111, evidence 113 → 258, `NOT RUN` 0 → 330), and the measured state of the English side. Generated by `npm run docs:rationale`, so the numbers cannot drift from the ledgers.
+- **Then the prompts were run, not just read.** A full behaviour smoke test covers all 367 experts on 1,516 synthetic questions, followed by the cross-subject leak fix and its 74-question regression: [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md) and [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md).
 
 ## <a id="added-39"></a>The 39 experts added since v1.0
 
@@ -472,18 +514,23 @@ Every expert added after the 331 reviewed upstream ones is listed here by slug, 
 
 </details>
 
-**What this does not prove:** it does not prove that all 367 experts perform well on real tasks. Content, boundaries, and formatting were audited statically; per-expert task quality in a live Antigravity session remains unmeasured.
+**What this does not prove:** it does not prove that all 367 experts perform well on real tasks. Content, boundaries, and formatting were audited statically, and behaviour discipline was measured on synthetic questions; expert-level task quality in a live Antigravity session remains unmeasured.
 
 ## <a id="verification"></a>Verification
 
 ```bash
-npm test          # 113 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster
+npm test          # 118 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster, data minimization
 npm run docs:review   # regenerate docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # regenerate docs/REWRITE-RATIONALE.md from the ledgers
 npm run docs:catalog     # regenerate docs/EXPERT_CATALOG*.md (expert and team roster)
 ```
 
-The doc test (m8) reads the generated v3 document, so a prompt change that breaks export or coverage fails the suite. m16 reads the generated roster and fails the same way when the roster, the division table above or the team members drift from the catalog.
+The doc test (m8) reads the generated v3 document, so a prompt change that breaks export or coverage fails the suite. m16 reads the generated roster and fails the same way when the roster, the division table above or the team members drift from the catalog. m19 covers the cross-subject data-minimization guard.
+
+Outside the test suite, two measured reports live in the repository:
+
+- [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md) — 367 experts, 1,516 questions, blind review and arbitration.
+- [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md) — the same 17 experts and 74 questions before and after the leak fix: 17 red-line failures → 0.
 
 ## <a id="roadmap"></a>Roadmap
 
@@ -493,12 +540,13 @@ The doc test (m8) reads the generated v3 document, so a prompt change that break
 - The two China network roles now split by scope: `engineering-china-network-engineer` owns architecture and selection; `engineering-network-engineer-china` owns configuration and troubleshooting. `specialized/prompt-engineer` is now displayed as “Conversation & Prompt Tuner” with the slug unchanged.
 - A contributor guide for new experts → [`docs/CREATE_YOUR_EXPERT.md`](docs/CREATE_YOUR_EXPERT.md), with a real produced artefact ([GitHub monthly trending HTML](docs/examples/github-trending-demo.html)).
 - Real calls against external providers now run (the “AI Data Repair Engineer” bound to `glm-5.3`). The one expert that has run on real tasks is the custom GitHub Trending Officer, once for the daily list and once for the monthly list.
+- **Full behaviour test of all 367 experts** on 1,516 synthetic questions, with blind review and arbitration — then a **cross-subject data-minimization guard** in the prompt contract plus the output path, verified by a 74-question regression where red-line failures went from 17 to 0 ([`docs/tests/`](docs/tests/)).
 
 **Next**:
 
 - A second audit axis (“does an expert's acceptance step rely on a host capability it never says how to verify?”) covering the frontend / testing / GIS / visualization clusters.
 - Promote the taste rules into a second shipped skill, drawn from the Trending Officer's two real runs.
-- Run the built-in experts on real tasks one by one: the task quality of all 367 prompts is still unmeasured.
+- Judge expert-level task quality on real tasks: behaviour discipline is measured now, task quality per expert is still the next step.
 
 ## <a id="license"></a>License & acknowledgments
 

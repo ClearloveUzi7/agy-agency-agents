@@ -498,6 +498,7 @@ async function handleSummonExpert(args = {}) {
     defaultTask: usesDefaultTask,
     latencyMs: result.latencyMs,
     ...(result.redline !== undefined ? { redline: result.redline } : {}),
+    ...(result.dataMinimization !== undefined ? { dataMinimization: result.dataMinimization } : {}),
     ...(result.usage !== undefined ? { usage: result.usage } : {}),
     ...externalWarning(expertData)
   };
@@ -636,6 +637,7 @@ async function handleSummonTeam(args = {}) {
         ...(res.finishReason !== undefined ? { finishReason: res.finishReason } : {}),
         ...(res.toolCalls !== undefined ? { toolCalls: res.toolCalls } : {}),
         ...(res.redline !== undefined ? { redline: res.redline } : {}),
+        ...(res.dataMinimization !== undefined ? { dataMinimization: res.dataMinimization } : {}),
         ...(res.usage !== undefined ? { usage: res.usage } : {}),
         ...(res.error !== undefined ? { error: res.error } : {})
       });
@@ -678,6 +680,7 @@ async function handleSummonTeam(args = {}) {
         ...(res.finishReason !== undefined ? { finishReason: res.finishReason } : {}),
         ...(res.toolCalls !== undefined ? { toolCalls: res.toolCalls } : {}),
         ...(res.redline !== undefined ? { redline: res.redline } : {}),
+        ...(res.dataMinimization !== undefined ? { dataMinimization: res.dataMinimization } : {}),
         ...(res.usage !== undefined ? { usage: res.usage } : {}),
         ...(res.error !== undefined ? { error: res.error } : {})
       };

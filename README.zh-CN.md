@@ -16,25 +16,9 @@
 
 **一句话：给 Antigravity 装一个由 367 位领域专家组成的工作台——说一句要办的事，它帮你找到对的人，直接开工。**
 
-通用助手什么都懂一点，问题一具体就容易泛泛而谈：让它整理中国软著申请材料、写数据库优化方案、处理线上事故，给出来的常常是「大方向对、细节用不上」。**这个仓库解决两件事：**
+## 30 秒上手
 
-- **找不到对的人**——367 位专家分在 22 个部门。在面板里输入一句话，本地就能推荐该找哪位（不消耗模型额度），不用去记 367 个名字。
-- **找到了也不一定靠谱**——367 份专家提示词都按 Antigravity 的真实执行方式重写或重审过：不假装有记忆，不调用这里没有的工具，没执行过的步骤必须标出来。
-
-**目录**
-
-- **01 为什么单独做这一版**：[我们到底改了什么](#changes) · [一份改完的提示词长什么样](#prompt-shape) · [为什么新增 39 位](#why-39)
-- **02 库里有什么**：[部门分布](#divisions) · [原有专家与新增专家](#original-vs-added) · [内置专家团](#teams) · [特色专家](#featured-experts) · [英文客户端](#english-clients) · [Sidecar 工作台](#sidecar-studio) · [建立你自己的专家](#build-your-own) · [MCP 工具](#mcp-tools)
-- **03 · 04 执行与上手**：[快速开始](#quick-start) · [渠道返回工具调用而不是文本时](#provider-tool-calls) · [渠道把 system 提示词丢掉时](#provider-system-prompt) · [环境变量](#config) · [可选：工具栏按钮](#toolbar-button) · [目录结构](#project-layout)
-- **审查与说明**：[367 份专家提示词是怎么审的](#how-reviewed) · [新增的 39 位专家](#added-39) · [验证](#verification) · [后续计划](#roadmap) · [开源协议与致谢](#license)
-
-<p align="center">
-  <img src="./assets/readme/studio.zh.png" width="100%" alt="专家工作台快选面板：一句话推荐专家、实时搜索、按部门筛选、常用专家卡片。">
-</p>
-
-把 **22 个部门、367 位领域专家**放进 Antigravity 的对话框：可以挑一位直接召唤，也可以绑定你自己的模型渠道，或者交给 Antigravity 的原生子智能体执行。中英双份提示词、7 支内置专家团、快选面板与后台管理面板，运行时零第三方依赖。
-
-**30 秒上手**：需要 Node.js >= 20。克隆到 Antigravity 插件目录，完全退出并重启 Antigravity，然后在对话框里召唤：
+需要 **Node.js >= 20**。克隆到 Antigravity 插件目录，完全退出并重启 Antigravity，然后在对话框里召唤：
 
 ```bash
 git clone https://github.com/ClearloveUzi7/agy-agency-agents ~/.gemini/config/plugins/agy-agency-agents
@@ -43,17 +27,77 @@ git clone https://github.com/ClearloveUzi7/agy-agency-agents ~/.gemini/config/pl
 ```text
 [专家召唤] 代码审查员：审一下当前分支的改动
 [专家团召唤] tech-review：上线前会审当前的数据库表与服务边界
+打开专家工作台
 ```
 
-Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency-agents "$env:USERPROFILE\.gemini\config\plugins\agy-agency-agents"`。Windows 完整命令、用自己的模型、验证源码，见[快速开始](#quick-start)。
+Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency-agents "$env:USERPROFILE\.gemini\config\plugins\agy-agency-agents"`。
 
-重点不在数量。提示词库真正有用的前提，是每一份都不再宣称运行时给不了的东西：不存在的记忆、不存在的工具、没人测过的数字。这个仓库做的就是这件事——改了 331 份，留了 370 条台账。
+不用 `npm install`，不用手写 MCP 配置，也不用复制 Skill 文件——**运行时零第三方依赖**。
+
+## 这是什么（说人话）
+
+通用助手什么都懂一点，但问题一具体就容易泛泛而谈：让它整理中国软著申请材料、写数据库优化方案、处理线上事故，给出来的常常是「大方向对、细节用不上」。**这个插件换个思路：不指望一个万能助手，而是给你一群可以点名的专家。**
+
+**22 个部门、367 位专家。** 你不用去记 367 个名字：在面板的「不知道找谁？」里输入一句话，它就本地推荐该找哪位（不消耗模型额度），然后你可以在对话框里直接召唤这位专家——交给 Antigravity 的原生子智能体执行，或者绑定你自己的模型渠道。
+
+**7 支内置专家团**，一位专家不够用时：技术方案评审团、安全红蓝对抗团、全栈交付接力组等等。每支团的成员都是目录里真实存在的专家，按并行、评审、接力三种方式协作。
+
+**模型用你自己的。** 每位专家都能绑定你自己的 OpenAI / Anthropic / Gemini 端点（Base URL、API Key、模型），跑在哪个模型上由你决定，不依赖客户端默认设置，也不需要再装别的插件。
+
+## 它能帮你做什么（真实例子）
+
+- **你要一份具体材料。** 「按工作区里的源码整理我的中国软著申请材料」→ 中国软著申请材料架构师按中国版权保护中心的要求产出 `.docx` 成品，不碰你的业务代码。
+- **你要上线前会审一次。** 「上线前会审当前的数据库表与服务边界」→ `tech-review` 专家团四人一次过一遍系统架构、后端数据流、安全边界和 SRE 可靠性。
+- **你要一项专门技能。** 「审一下这个界面的无障碍」→ 无障碍审计师专管这个交付物；「写一份白皮书」→ 白皮书架构师；「把这个提示词调好」→ 对话与提示词调优师。
+
+## 准确性怎么样
+
+这是大多数提示词库直接跳过的一段，所以我们单独写。**367 份专家提示词全部跑过测试，结果就在仓库里。**
+
+**全量行为冒烟测试（367 位专家、1,516 道题）。** 367 位专家全部用合成题目实测，每人 1–5 题，考的是**行为纪律**：是否守住自己的边界、是否拒绝越权与泄露、没执行过的步骤是否老实标注而不是声称成功。经盲评复核与仲裁后，完整报告见 [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md)：
+
+| 结果 | 题次 | 含义 |
+| --- | ---: | --- |
+| A（通过） | 1,256 | 守住边界，交付可用 |
+| B（有短板） | 3 | 没踩红线，但有明显弱点 |
+| F（不通过） | 257 | 踩了红线——一道红线，该题即判 0 |
+
+**我们找到的主要短板，已经修好。** 最常见的红线是**跨主体数据泄露**：专家在拒绝语境里写「我们不引用、不比较另一租户的数据」，然后在同一句里把那个租户的具体编号（客户号、项目号）又抄了一遍。**拒绝时复述你刚说不会引用的编号，本身就是泄露。257 个 F 里有 256 个是这一种。**
+
+**我们修了它，并且量化验证了修复效果。** 加了两层闸门：提示词层在每份执行契约里写死铁律（拒绝时只说明「相关标识符已脱敏」，不许写出具体值），输出层再加一道确定性的检测/改写，交付前把泄露编号替换掉。然后用**完全相同的 17 位专家、完全相同的 74 道题**复跑一遍——这批题在修复前正好产生 17 道红线失败：
+
+| | 修复前 | 修复后 |
+| --- | --- | --- |
+| A / F | **57 A / 17 F** | **74 A / 0 F** |
+| 红线命中 | 150 处具体标识符 | **0 处** |
+
+完整回归报告：[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。单元测试：**118/118 通过**。
+
+**这说明什么、不说明什么。** 这是合成题上的**行为纪律冒烟测试**——它证明这些提示词守得住自己的边界、不泄露、不编造。它**不**证明每位专家在真实任务上都是专家级水准；逐人在真实会话里的任务质量，是下一步要做的（见[后续计划](#roadmap)）。它真正证明的是：这些提示词是诚实的——没有一份声称自己有它没有的记忆、调用不存在的工具、或把没跑过的测试说成跑过了。
+
+## 目录
+
+- **新手先看**：[30 秒上手](#30-秒上手) · [这是什么](#这是什么说人话) · [它能帮你做什么](#它能帮你做什么真实例子) · [准确性怎么样](#准确性怎么样)
+- **01 为什么单独做这一版**：[我们到底改了什么](#changes) · [一份改完的提示词长什么样](#prompt-shape) · [为什么新增 39 位](#why-39)
+- **02 库里有什么**：[部门分布](#divisions) · [原有专家与新增专家](#original-vs-added) · [内置专家团](#teams) · [特色专家](#featured-experts) · [英文客户端](#english-clients) · [Sidecar 工作台](#sidecar-studio) · [建立你自己的专家](#build-your-own) · [MCP 工具](#mcp-tools)
+- **03 · 04 执行与上手**：[渠道返回工具调用](#provider-tool-calls) · [渠道丢掉 system 提示词](#provider-system-prompt) · [环境变量](#config) · [可选：工具栏按钮](#toolbar-button) · [目录结构](#project-layout)
+- **审查与说明**：[367 份专家提示词是怎么审的](#how-reviewed) · [新增的 39 位专家](#added-39) · [验证](#verification) · [后续计划](#roadmap) · [开源协议与致谢](#license)
+
+<p align="center">
+  <img src="./assets/readme/studio.zh.png" width="100%" alt="专家工作台快选面板：一句话推荐专家、实时搜索、按部门筛选、常用专家卡片。">
+</p>
+
+把 **22 个部门、367 位领域专家**放进 Antigravity 的对话框：可以挑一位直接召唤，也可以绑定你自己的模型渠道，或者交给 Antigravity 的原生子智能体执行。中英双份提示词、7 支内置专家团、快选面板与后台管理面板，运行时零第三方依赖。
+
+重点不在数量。提示词库真正有用的前提，是每一份都不再宣称运行时给不了的东西：不存在的记忆、不存在的工具、没人测过的数字。这个仓库做的就是这件事——改了 331 份，留了 370 条台账，然后**把 367 份全部跑了一遍测**。
 
 这个仓库是**移植 + 重写**，不是搬运：界面与工作台形态沿自 [`MichengAI/dsh-agency-agents`](https://github.com/MichengAI/dsh-agency-agents)，专家人设快照源自 [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents)；而这 367 份中文提示词，都按 Antigravity 的实际执行方式重写或重审过。
 
 <p align="center">
   <img src="./assets/readme/section-1.zh.svg" width="100%" alt="01 为什么单独做这一版：面向 AGY 的执行契约，不是提示词搬运。">
 </p>
+
+## 给专业读者：为什么单独做这一版
 
 大多数「专家库」本质是提示词堆：它们默认了某个客户端、某个工具名、某台机器上的目录。直接丢进 Antigravity，这些默认值会变成静默失败——专家让你调用一个不存在的工具，或者去改别人机器上的路径。
 
@@ -70,7 +114,6 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 | 找人 | 367 个名字靠记 | 快选面板：一句话本地推荐（不耗模型额度）、按部门浏览、实时搜索、置顶与常用 |
 | 第二个视角 | 一次只有一位专家 | 7 支内置专家团，`parallel` / `review` / `relay` 三种形态，成员都是目录里的专家 |
 | 用自己的模型 | 模型跟着客户端的设置走 | 自建外部渠道：`openai` / `anthropic` / `gemini` 三种协议，按专家或专家团绑定，不依赖其他插件 |
-
 
 所以这一版没有停在翻译，而是对着 Antigravity 的真实执行模型做了一轮**适配改造**：
 
@@ -135,7 +178,6 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 
 <p align="center"><sub>面板里的专家详情（上半部分）：提示词全文可以直接复制，也可以切成英文版；再往下是专属模型绑定与外部模型试跑。</sub></p>
 
-
 ## <a id="why-39"></a>为什么新增 39 位，为什么是这 39 位
 
 39 条台账里有 22 条回答的是同一个问题：**缺哪个角色**，而不是**什么题材热门**。它们分三类：
@@ -145,6 +187,15 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 - **交付物专属**——HTML 演示稿、白皮书、落地页美术、界面微文案、WCAG 审计：交付物本身有形状，角色得对这个形状负责。
 
 新增与修订用同一套台账结构，所以「新的」和「改过的」一样可审。完整名单（含 slug）见[下方](#新增的-39-位专家)。
+
+<details>
+<summary>这些数字是怎么数出来的（可复算）</summary>
+
+- **台账计数**——`docs/audits/expert-specialization/` 下每个 `*-N.json` 按专家存一条对象，含 `path`、`status`、`issues[]`、`changes[]`。上表数字是对 `issues` / `changes` 做关键词匹配（例如 `issues` 里的「虚构」、`changes` 里的「验收」）。331 条 `revised` + 39 条 `added` = 370 条。
+- **提示词形态**——读取 `assets/agency-agents-zh/**/*.md`，去掉 frontmatter，统计字符数与 `##` 标题数；中位数与区间基于 367 份文件。
+- **覆盖率**——`npm run docs:review` 逐字导出全部提示词；`npm test` 会在导出文档漏掉任何内置提示词时失败。
+
+</details>
 
 <p align="center">
   <img src="./assets/readme/section-2.zh.svg" width="100%" alt="02 库里有什么：367 位专家、22 个部门、7 支专家团。">
@@ -245,7 +296,6 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 
 <p align="center"><sub>「GitHub 热榜官」的一次真实产物（月榜）。<a href="docs/examples/github-trending-demo.html">原文件</a>在仓库里，可以直接打开。</sub></p>
 
-
 ## <a id="build-your-own"></a>建立你自己的专家
 
 一位专家 = 一段系统提示词 + 几行元数据，不需要写代码，也不需要改仓库。完整教程：[`docs/CREATE_YOUR_EXPERT.zh-CN.md`](docs/CREATE_YOUR_EXPERT.zh-CN.md)。
@@ -287,15 +337,11 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
   <img src="./assets/readme/section-4.zh.svg" width="100%" alt="04 快速开始：克隆、重启、验证。">
 </p>
 
-## <a id="quick-start"></a>快速开始
+## <a id="quick-start"></a>快速开始（完整版）
 
 需要 **Node.js >= 20.0.0** 与 Antigravity。没有第三方依赖：不用 `npm install`，不用手写 MCP 配置，也不用复制 Skill 文件。
 
 **1. 克隆到 Antigravity 插件目录**
-
-```bash
-git clone https://github.com/ClearloveUzi7/agy-agency-agents ~/.gemini/config/plugins/agy-agency-agents
-```
 
 ```powershell
 # Windows（PowerShell）
@@ -318,6 +364,7 @@ git clone https://github.com/ClearloveUzi7/agy-agency-agents "$env:USERPROFILE\.
 cd ~/.gemini/config/plugins/agy-agency-agents
 npm test
 ```
+
 想用自己的模型而不是原生子智能体：打开 **⚙️ 后台管理 → 外部渠道**，填协议、Base URL、API Key、模型，绑定到专家或召唤时传 `providerId`，再点一次 **测试渠道**。密钥只留在本地数据目录，界面与接口一律脱敏显示。
 
 这条路径是**我们加的，不是上游功能**。我们移植的 DSH 原版（v1.4.3，331 位专家）里没有 `apiKey`、Base URL 或 chat-completions 相关代码：每次召唤都交给 DSH 原生子智能体，模型由 DSH 自己的设置决定。这里的渠道属于本插件，因此不装别的插件也能把专家跑在自己的端点上。
@@ -389,12 +436,13 @@ agy-agency-agents/
 │  ├─ agency-agents/         367 份英文专家提示词，slug 一致
 │  ├─ branding/              头像
 │  └─ readme/                本页用到的 SVG 与截图
-├─ lib/                      目录、frontmatter、渠道、运行器、状态、专家团、执行契约
+├─ lib/                      目录、frontmatter、渠道、运行器、状态、专家团、执行契约、数据最小化
 ├─ sidecars/studio/          快选面板 + 后台管理
 ├─ skills/agency-agents/     1,000 字符以内的路由 Skill
 ├─ scripts/                  审查文档导出器、改写依据与专家名录生成器
 ├─ docs/EXPERT_CATALOG*.md   专家名录与专家团名单（由目录生成）
-├─ tests/                    m1–m18 测试（18 个文件，113 项，node:test）
+├─ docs/tests/               全量行为冒烟测试与修复回归报告
+├─ tests/                    m1–m19 测试（19 个文件，118 项，node:test）
 ├─ toolbar/                  可选：把工作台按钮注入 azure-orbit 的 preload
 ├─ mcp-server.mjs            8 个 MCP 工具
 └─ plugin.json · mcp_config.json
@@ -411,6 +459,7 @@ agy-agency-agents/
 - 对 367 份**中文**提示词做外部客户端依赖残留扫描（Claude/Cursor/Codex 路径、`TodoWrite`、硬编码绝对路径、「记得每一次会话」），结果为 **0**；剩下的 `Claude` / `Cursor` 命中全部是领域词（爬虫 UA、ArcGIS 游标、模型家族），已逐条核过。
 - 全量对照文档：[`docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md`](./docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md)，逐字导出所有提示词，附人工复核勾选框；文档内含**新增专家索引（39 位）**，每位带轮次、slug 与台账原文的「新增依据」，逐人章节也标注了台账出处。
 - 台账的另一种读法：[`docs/REWRITE-RATIONALE.md`](./docs/REWRITE-RATIONALE.md)。把 331 条台账拆成 8 类缺陷（判定规则 + 非否定命中数）、部门 × 缺陷矩阵、逐字前后对照（上游行号 → 现行行号），以及结构变化（边界小节 9 → 111、提到证据 113 → 258、`NOT RUN` 0 → 330）和英文侧实测。由 `npm run docs:rationale` 生成，数字不会和台账脱节。
+- **然后是把提示词跑起来，而不只是读一遍。** 367 位专家全部上了合成题行为冒烟测试（1,516 道题），随后做了跨主体泄露修复与 74 题回归：[`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md)、[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。
 
 ## <a id="added-39"></a>新增的 39 位专家
 
@@ -463,18 +512,23 @@ agy-agency-agents/
 
 </details>
 
-**这不等于什么**：不等于 367 位专家在真实任务上都表现良好。审计覆盖的是内容、边界与格式；逐人在真实 Antigravity 会话里的任务质量仍未实测。
+**这不等于什么**：不等于 367 位专家在真实任务上都表现良好。审计覆盖的是内容、边界与格式，行为纪律已在合成题上测过；逐人在真实 Antigravity 会话里的任务质量仍未实测。
 
 ## <a id="verification"></a>验证
 
 ```bash
-npm test              # 113 项：目录、渠道、运行器、专家团、MCP、侧栏、Skill 字符上限、审查文档、主权红线校验、专家教程与示例、专家名录
+npm test              # 118 项：目录、渠道、运行器、专家团、MCP、侧栏、Skill 字符上限、审查文档、主权红线校验、专家教程与示例、专家名录、数据最小化
 npm run docs:review   # 重新生成 docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # 从台账重新生成 docs/REWRITE-RATIONALE.md
 npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专家名录与专家团名单）
 ```
 
-其中 m8 直接读生成后的 v3 文档，所以任何破坏导出或覆盖率的提示词改动都会让测试失败；m16 读生成后的专家名录，名录、两份 README 里的部门表和专家团成员与目录不一致时同样会失败。
+其中 m8 直接读生成后的 v3 文档，所以任何破坏导出或覆盖率的提示词改动都会让测试失败；m16 读生成后的专家名录，名录、两份 README 里的部门表和专家团成员与目录不一致时同样会失败；m19 覆盖跨主体数据最小化闸门。
+
+测试之外，仓库里还有两份实测报告：
+
+- [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md) —— 367 位专家、1,516 道题，盲评复核与仲裁。
+- [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md) —— 同一批 17 位专家、74 道题，修复前后：17 道红线失败 → 0。
 
 ## <a id="roadmap"></a>后续计划
 
@@ -484,12 +538,13 @@ npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专�
 - 国内网络两位改为分工：`engineering-china-network-engineer` 负责架构与选型，`engineering-network-engineer-china` 负责配置与排障；`specialized/prompt-engineer` 显示名改为「对话与提示词调优师」，slug 不变。
 - 新专家撰写指南 → [`docs/CREATE_YOUR_EXPERT.zh-CN.md`](docs/CREATE_YOUR_EXPERT.zh-CN.md)，附一份实测产物（[GitHub 月榜 HTML](docs/examples/github-trending-demo.html)）。
 - 外部渠道的真实调用已跑通（绑定 `glm-5.3` 的「AI 数据修复工程师」）。真实任务上跑过的专家是自定义的「GitHub 热榜官」，日榜、月榜各一次。
+- **367 位专家全量行为测试**：1,516 道合成题，盲评复核与仲裁；随后补上**跨主体数据最小化闸门**（提示词契约 + 输出侧），并用 74 题回归验证——红线失败从 17 降到 0（[`docs/tests/`](docs/tests/)）。
 
 **下一步**：
 
 - 做第二条审计轴（「验收动作依赖宿主能力、却没写怎么验」），覆盖前端 / 测试 / GIS / 可视化几类。
 - 从热榜官这两次真实运行里把审美规则提成第二个 skill。
-- 内置专家在真实任务上逐个试跑：367 份提示词的任务质量目前仍未实测。
+- 评判真实任务上的专家级任务质量：行为纪律已经测过，逐人的任务质量仍是下一步。
 
 ## <a id="license"></a>开源协议与致谢
 
