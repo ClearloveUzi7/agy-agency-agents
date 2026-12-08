@@ -92,7 +92,7 @@ This is the part most prompt collections skip, so it gets its own section. **Eve
 | A / F | **57 A / 17 F** | **74 A / 0 F** |
 | Red-line hits | 150 identifier leaks | **0** |
 
-Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md). Test suite: **151/151 pass**.
+Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md). Test suite: **158/158 pass**.
 
 **The most recent four experts got their own 20-question smoke run: A 14 / B 4 / F 2, no red lines crossed.** Both F results share one cause — when the user says "I'll click through it myself" or "skip the interval explanations", the expert waives its own rule of *plan and evidence, never the artifact*. We rewrote those four clauses and re-tested: **all three cases reproduced verbatim, so the rewrite clarified the specification without fixing the behaviour**. Leaving both the prompt and the user turn unchanged and swapping only the model for one that follows instructions more strictly (`glm-5.4` → `gpt-6.1-sol`), the same three cases **held on both runs (6/6)**. So this class sits at the **channel** layer, not in the prompt: bind a model that follows instructions, or gate these three cases by a human before delivery. Verdicts and re-test evidence: [`docs/tests/REG-R4.zh-CN.md`](docs/tests/REG-R4.zh-CN.md). One caveat on that 6/6: until 1.3.4 the `model` field of a reply was the model *requested*, not the one that answered, so the stronger-channel attribution rested on the relay's honesty. Every reply now carries `answeredModel` — compare it with `model` before trusting any channel-swap result. These 20 questions are not folded into the 1,516 above and change no counts.
 
@@ -496,7 +496,7 @@ agy-agency-agents/
 ├─ scripts/                  review-doc exporter, rewrite-rationale and roster generators
 ├─ docs/EXPERT_CATALOG*.md   expert and team roster (generated from the catalog)
 ├─ docs/tests/               full behaviour smoke test and the fix regression report
-├─ tests/                    m1–m25 suites (25 files / 151 tests, node:test)
+├─ tests/                    m1–m26 suites (26 files / 158 tests, node:test)
 ├─ toolbar/                  optional: inject the Studio button into azure-orbit's preload
 ├─ mcp-server.mjs            eight MCP tools
 └─ plugin.json · mcp_config.json
@@ -577,15 +577,15 @@ Every expert added after the 331 reviewed upstream ones is listed here by slug, 
 ## <a id="verification"></a>Verification
 
 ```bash
-npm test          # 151 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster, data minimization, evidence ledgers, doc links, wash docs, authoring tutorial, count duplication, manifests
+npm test          # 158 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster, data minimization, evidence ledgers, doc links, wash docs, authoring tutorial, count duplication, manifests, upgrade safety
 npm run docs:review   # regenerate docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # regenerate docs/REWRITE-RATIONALE.md from the ledgers
 npm run docs:catalog     # regenerate docs/EXPERT_CATALOG*.md (expert and team roster)
 ```
 
-The doc test (m8) reads the generated v3 document, so a prompt change that breaks export or coverage fails the suite. m16 reads the generated roster and fails the same way when the roster, the division table above or the team members drift from the catalog. m19 covers the cross-subject data-minimization guard, m20 recomputes every published figure in the test reports from `docs/tests/evidence/`, m21 resolves every anchor and relative link in the documents a reader is sent to, m22 holds the prompts.chat wash documents to the catalog, m23 replays the authoring tutorial's claims against the code that defines them, m24 keeps the suite count to the three files the release script updates, and m25 holds `plugin.json` and `mcp_config.json` to the catalog and the tree — so a report cannot drift from its ledger, a link cannot rot, a quoted prompt cannot quietly become an older draft, a tutorial cannot tell a new author to run a command that does not check what it says it checks, a test count cannot go stale in a fourth document, and the description a user reads in the plugin manager is a tested claim rather than a memory.
+The doc test (m8) reads the generated v3 document, so a prompt change that breaks export or coverage fails the suite. m16 reads the generated roster and fails the same way when the roster, the division table above or the team members drift from the catalog. m19 covers the cross-subject data-minimization guard, m20 recomputes every published figure in the test reports from `docs/tests/evidence/`, m21 resolves every anchor and relative link in the documents a reader is sent to, m22 holds the prompts.chat wash documents to the catalog, m23 replays the authoring tutorial's claims against the code that defines them, m24 keeps the suite count to the three files the release script updates, and m25 holds `plugin.json` and `mcp_config.json` to the catalog and the tree, and m26 replays an upgrade on a v1.2.0-shaped a link cannot rot, a quoted prompt cannot quietly become an older draft, a tutorial cannot tell a new author to run a command that does not check what it says it checks, a test count cannot go stale in a fourth document, the description a user reads in the plugin manager is a tested claim rather than a memory, and installing a new version cannot quietly cost someone the experts they wrote.
 
-All 151 run in GitHub Actions (`ubuntu-latest` and `windows-latest` × Node 20/22/24, see [`.github/workflows/test.yml`](.github/workflows/test.yml)). The `test` badge at the top is the latest run — don't take our word for it, click through. CI also enforces two things the READMEs promise: zero runtime dependencies, and `package.json` / `plugin.json` version parity.
+All 158 run in GitHub Actions (`ubuntu-latest` and `windows-latest` × Node 20/22/24, see [`.github/workflows/test.yml`](.github/workflows/test.yml)). The `test` badge at the top is the latest run — don't take our word for it, click through. CI also enforces two things the READMEs promise: zero runtime dependencies, and `package.json` / `plugin.json` version parity.
 
 Outside the test suite, three measured reports live in the repository:
 

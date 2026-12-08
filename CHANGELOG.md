@@ -6,6 +6,28 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.12] - 2026-12-08
+
+### Added
+
+- **`tests/m26-upgrade-state.test.mjs` — an upgrade cannot silently eat a user's custom experts.** The plugin's data lives
+  outside its directory (`~/.gemini/config/agy-agency-agents-data/state.json`), written by whichever version was installed
+  before, and nothing tested that the next version reads it and writes it back. Seven assertions on a fixture shaped like what
+  v1.2.0 wrote on a real machine: `AGY_AGENCY_DATA_DIR` is honoured (the suite must never touch the real data directory);
+  every top-level key survives load; `customExperts` stays an array of full entries with a **byte-identical** prompt body; one
+  `saveState({})` round-trip keeps every key, entry and channel binding; the migrated expert is still summonable by slug and by
+  display name; a malformed usage record is dropped rather than written back as nonsense; and an empty file invents nothing.
+  Suite 151 → 158, 25 → 26 files.
+
+### Notes
+
+- Written to answer a concrete question during a real 1.2.0 → 1.3.11 swap on this machine: run against a copy of that
+  machine's actual `state.json`, it confirmed all nine keys load, `customExperts` is byte-identical, and the one custom expert
+  still resolves by name. The test file keeps the fixture, not the machine's data.
+- Mutation-tested four ways (drop `pinnedExperts` on read, flatten `customExperts` to an object, truncate the prompt to 20
+  characters, drop `expertModels`): each goes red. The first draft of the prompt assertion used `includes(...)` and **survived**
+  truncation — a 20-character prefix still contains the expert's name. Byte equality replaced it.
+
 ## [1.3.11] - 2026-12-08
 
 ### Added
