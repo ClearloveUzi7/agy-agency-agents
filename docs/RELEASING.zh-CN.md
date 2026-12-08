@@ -32,6 +32,13 @@ npm test                 # 期望 119/119
 # 4. 提交并推送
 git add -A && git commit -m "chore: release X.Y.Z ..." && git push origin main
 
+# 4b. 推送后确认 CI 绿（推送即触发；4 个 job 约 1–2 分钟）
+gh run list --workflow test.yml --limit 3
+```
+
+第 4b 步不是可选项：`.github/workflows/test.yml` 会在 `ubuntu-latest` 与 `windows-latest` × Node 20/22 上重跑一遍，README 顶部那枚 `test` 徽章就是它的结果。本机绿不等于 CI 绿——1.3.1 之前那次「干净克隆必红」就是本机一直绿、换个环境才暴露。CI 红了先修再打标签。
+
+```bash
 # 5. 打标签并推送（与历史一致：轻量标签）
 git tag vX.Y.Z && git push origin vX.Y.Z
 

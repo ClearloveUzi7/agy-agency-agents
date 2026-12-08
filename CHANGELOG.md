@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **CI on GitHub Actions** — `.github/workflows/test.yml` runs the full suite on `ubuntu-latest` and `windows-latest`
+  across Node 20 and 22, plus two cheap guard steps: runtime dependencies must stay at zero, and `package.json` /
+  `plugin.json` versions must agree. Both READMEs now carry a `test` badge. Until now "119/119" was a claim a visitor had
+  to take on faith; the badge is the same claim, verifiable without cloning. This is also the cheapest defence against the
+  clean-clone regression class fixed in 1.3.1 — a fresh checkout on a foreign OS is exactly what CI does on every push.
+
 ## [1.3.1] - 2026-12-08
 
 ### Fixed

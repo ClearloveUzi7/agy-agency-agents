@@ -1,0 +1,49 @@
+name: test
+
+# 这个仓库的卖点之一是「119 项测试全绿」。徽章必须能自己证明这件事，
+# 而不是让人相信 README 里的一行字。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: node ${{ matrix.node }} · ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ["20", "22"]
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+
+      - name: Confirm zero runtime dependencies
+        shell: bash
+        run: |
+          node -e "const p=require('./package.json'); const n=Object.keys(p.dependencies||{}).length; console.log('runtime deps:', n); if (n!==0) process.exit(1)"
+
+      - name: Confirm manifest versions agree
+        shell: bash
+        run: |
+          node -e "
+            const fs=require('fs');
+            const pkg=require('./package.json').version;
+            const plugin=JSON.parse(fs.readFileSync('plugin.json','utf8')).version;
+            console.log('package.json', pkg, '| plugin.json', plugin);
+            if (pkg!==plugin) process.exit(1);
+          "
+
+      - name: Run the full suite
+        run: npm test
