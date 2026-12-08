@@ -91,7 +91,7 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 
 把 **22 个部门、371 位领域专家**放进 Antigravity 的对话框：可以挑一位直接召唤，也可以绑定你自己的模型渠道，或者交给 Antigravity 的原生子智能体执行。中英双份提示词、7 支内置专家团、快选面板与后台管理面板，运行时零第三方依赖。
 
-重点不在数量。提示词库真正有用的前提，是每一份都不再宣称运行时给不了的东西：不存在的记忆、不存在的工具、没人测过的数字。这个仓库做的就是这件事——改了 331 份，留了 370 条台账，然后**把 367 份全部跑了一遍测（另有 4 位从外部人设改编而来，未参与那轮全量测试）**。
+重点不在数量。提示词库真正有用的前提，是每一份都不再宣称运行时给不了的东西：不存在的记忆、不存在的工具、没人测过的数字。这个仓库做的就是这件事——改了 331 份，留了 374 条台账，然后**把 367 份全部跑了一遍测（另有 4 位从外部人设改编而来，未参与那轮全量测试）**。
 
 这个仓库是**移植 + 重写**，不是搬运：界面与工作台形态沿自 [`MichengAI/dsh-agency-agents`](https://github.com/MichengAI/dsh-agency-agents)，专家人设快照源自 [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents)；而这 371 份中文提示词，都按 Antigravity 的实际执行方式重写或重审过。
 
@@ -159,7 +159,7 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 | 未执行的 `NOT RUN` 纪律 | **60** | 不许把没跑过的测试说成跑过了 |
 | 先对齐指标口径再分析 | **41** | 否则两位专家给出两个不兼容的答案 |
 
-这些数字是对台账文本做关键词匹配得到的，不是手工点数、也不是事后包装；全量 370 条在 [`docs/audits/expert-specialization/`](./docs/audits/expert-specialization/) 里，可自己复算。
+这些数字是对台账文本做关键词匹配得到的，不是手工点数、也不是事后包装；全量 374 条在 [`docs/audits/expert-specialization/`](./docs/audits/expert-specialization/) 里，可自己复算。
 
 ## <a id="prompt-shape"></a>一份改完的提示词长什么样
 
@@ -193,7 +193,7 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 <details>
 <summary>这些数字是怎么数出来的（可复算）</summary>
 
-- **台账计数**——`docs/audits/expert-specialization/` 下每个 `*-N.json` 按专家存一条对象，含 `path`、`status`、`issues[]`、`changes[]`。上表数字是对 `issues` / `changes` 做关键词匹配（例如 `issues` 里的「虚构」、`changes` 里的「验收」）。331 条 `revised` + 39 条 `added` = 370 条。
+- **台账计数**——`docs/audits/expert-specialization/` 下每个 `*-N.json` 按专家存一条对象，含 `path`、`status`、`issues[]`、`changes[]`。上表数字是对 `issues` / `changes` 做关键词匹配（例如 `issues` 里的「虚构」、`changes` 里的「验收」）。331 条 `revised` + 43 条 `added` = 374 条。
 - **提示词形态**——读取 `assets/agency-agents-zh/**/*.md`，去掉 frontmatter，统计字符数与 `##` 标题数；中位数与区间基于当年那 367 份文件。
 - **覆盖率**——`npm run docs:review` 逐字导出全部提示词；`npm test` 会在导出文档漏掉任何内置提示词时失败。
 

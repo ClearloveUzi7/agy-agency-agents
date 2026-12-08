@@ -91,7 +91,7 @@ Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.m
 
 An Antigravity plugin that puts **371 domain experts across 22 divisions** into your chat: pick one, bind it to your own model provider, or run it on Antigravity's native subagents. Bilingual prompt bodies (`zh` / `en`), seven built-in teams, a quick picker and an admin studio — all with zero third-party runtime dependencies.
 
-The point is not the count. A prompt collection becomes useful only when each prompt stops claiming things the runtime cannot deliver: memories it does not have, tools that are not there, numbers nobody measured. This repository is that correction, done 331 times and documented 370 times.
+The point is not the count. A prompt collection becomes useful only when each prompt stops claiming things the runtime cannot deliver: memories it does not have, tools that are not there, numbers nobody measured. This repository is that correction, done 331 times and documented 374 times.
 
 This repository is a **port and a rewrite**, not a copy: the interface lineage comes from [`MichengAI/dsh-agency-agents`](https://github.com/MichengAI/dsh-agency-agents), the persona snapshots come from [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents) — and all 371 Chinese prompts were rewritten or re-reviewed for how Antigravity actually executes work.
 
@@ -159,7 +159,7 @@ The revisions that followed cluster the same way, which is the actual design int
 | `NOT RUN` discipline for anything unexecuted | **60** | No claiming a test passed that was never run |
 | Metric definitions agreed before analysis | **41** | Otherwise two experts produce two incompatible answers |
 
-These counts are keyword matches over the ledger text, not a hand-tallied audit. They are reproducible: [`docs/audits/expert-specialization/`](./docs/audits/expert-specialization/) holds all 370 entries.
+These counts are keyword matches over the ledger text, not a hand-tallied audit. They are reproducible: [`docs/audits/expert-specialization/`](./docs/audits/expert-specialization/) holds all 374 entries.
 
 ## <a id="prompt-shape"></a>What a finished prompt looks like
 
@@ -193,7 +193,7 @@ Each new prompt was written in both languages, with identical slugs, and a ledge
 <details>
 <summary>How the counts were produced (reproducible)</summary>
 
-- **Ledger counts** — each `*-N.json` under `docs/audits/expert-specialization/` holds one object per expert with `path`, `status`, `issues[]` and `changes[]`. The numbers above are keyword matches over those two arrays (for example "虚构" in `issues`, "验收" in `changes`). 331 `revised` + 39 `added` = 370 entries.
+- **Ledger counts** — each `*-N.json` under `docs/audits/expert-specialization/` holds one object per expert with `path`, `status`, `issues[]` and `changes[]`. The numbers above are keyword matches over those two arrays (for example "虚构" in `issues`, "验收" in `changes`). 331 `revised` + 43 `added` = 374 entries.
 - **Prompt shape** — read every `assets/agency-agents-zh/**/*.md`, strip the frontmatter block, count characters and `##` headings. Median and range are over the 371 files.
 - **Coverage** — `npm run docs:review` exports every prompt verbatim; `npm test` fails if the exported document stops containing any built-in prompt.
 
