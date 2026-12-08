@@ -14,6 +14,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   to take on faith; the badge is the same claim, verifiable without cloning. This is also the cheapest defence against the
   clean-clone regression class fixed in 1.3.1 — a fresh checkout on a foreign OS is exactly what CI does on every push.
 
+### Fixed
+
+- **`npm test` could not run on Windows + Node 20, the minimum version the READMEs promise.** The script was
+  `node --test tests/*.test.mjs`. A POSIX shell expands that glob before Node sees it, and Node 21+ expands it natively,
+  so the command worked on Linux, on macOS, and on any newer Node — but on Windows with Node 20 Node received the literal
+  string and exited with `Could not find '...\tests\*.test.mjs'`. Found by the new CI matrix on its first run: three of
+  four jobs green, `node 20 · windows-latest` red. `scripts/run-tests.mjs` now lists `tests/*.test.mjs` itself and passes
+  explicit paths, which Node 20 supports everywhere. Verified locally: 119/119.
+
 ## [1.3.1] - 2026-12-08
 
 ### Fixed
