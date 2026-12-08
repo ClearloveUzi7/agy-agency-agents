@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.14] - 2026-12-08
+
+### Changed
+
+- **`docs/tests/FULL.zh-CN.md` now says which day it describes.** The report opens with "367 experts, 1516 questions"
+  and the product ships 371 — both true, because the report is a dated record of a run, not a live count. A reader who
+  lands on it first had no way to tell the difference. It now says so at the top, points at `REG-R4` for the experts added
+  afterwards, and points at the README for the current totals. The numbers themselves are untouched: rewriting a dated
+  report to match today's catalog would destroy the evidence it exists to provide.
+
 ## [1.3.13] - 2026-12-08
 
 ### Added
