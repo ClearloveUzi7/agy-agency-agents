@@ -51,23 +51,23 @@ function readTeamMembers(text) {
 describe("M16 Expert catalog document and README roster", () => {
   const data = buildData();
 
-  it("splits the 371 built-ins into 328 original and 43 added experts", () => {
+  it("splits the 374 built-ins into 328 original and 46 added experts", () => {
     assert.equal(listExperts().filter((e) => !e.isCustom).length, data.totals.experts);
-    assert.equal(data.totals.experts, 371);
+    assert.equal(data.totals.experts, 374);
     assert.equal(data.totals.original, 328);
-    assert.equal(data.totals.added, 43);
+    assert.equal(data.totals.added, 46);
     assert.equal(data.totals.original + data.totals.added, data.totals.experts);
     assert.equal(data.divisions.length, 22);
     assert.equal(data.divisions.reduce((n, d) => n + d.total, 0), data.totals.experts);
     assert.equal(data.divisions.reduce((n, d) => n + d.added, 0), data.totals.added);
   });
 
-  it("takes the added set from the four ledgers (12 + 26 + 1 + 4, no overlap)", () => {
+  it("takes the added set from the five ledgers (12 + 26 + 1 + 4 + 3, no overlap)", () => {
     const added = loadAddedSlugs();
-    assert.equal(added.size, 43);
+    assert.equal(added.size, 46);
     for (const round of ROUNDS) {
       const inRound = [...added.values()].filter((x) => x.round === round.id);
-      const expected = { r1: 12, r2: 26, r3: 1, r4: 4 }[round.id];
+      const expected = { r1: 12, r2: 26, r3: 1, r4: 4, r5: 3 }[round.id];
       assert.equal(inRound.length, expected, round.id);
       assert.ok(inRound.every((x) => x.file === round.file));
     }
@@ -125,8 +125,8 @@ describe("M16 Expert catalog document and README roster", () => {
   });
 
   for (const [rel, original, added] of [
-    ["README.zh-CN.md", "328", "43"],
-    ["README.md", "328", "43"]
+    ["README.zh-CN.md", "328", "46"],
+    ["README.md", "328", "46"]
   ]) {
     it(`keeps the division table and team members in ${rel} in step with the catalog`, () => {
       const text = read(rel);

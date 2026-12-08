@@ -87,7 +87,7 @@ describe("M22 the wash documents describe what actually shipped", () => {
     }
   });
 
-  it("counts the same candidates the plan claims, with 4 of them shipped", () => {
+  it("counts the same candidates the plan claims, with 7 of them shipped", () => {
     const planned = plannedSlugs();
     const text = readDoc(PLAN);
     const headline = /## 2\. 直接可洗：建议新增（(\d+) 条）/.exec(text);
@@ -102,8 +102,8 @@ describe("M22 the wash documents describe what actually shipped", () => {
     const shipped = planned.filter((slugName) => zh.has(slugName));
     assert.equal(
       shipped.length,
-      4,
-      `4 of the candidates are shipped (batch 1); found ${shipped.length}: ${shipped.join(", ") || "none"}`,
+      7,
+      `7 of the candidates have shipped (batch 1 plus the three engineering roles added in this release); found ${shipped.length}: ${shipped.join(", ") || "none"}`,
     );
 
     for (const proposal of planned.filter((slugName) => !zh.has(slugName))) {

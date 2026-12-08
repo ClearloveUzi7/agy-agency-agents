@@ -45,7 +45,8 @@ const ADDITION_LEDGERS = [
   ["additions-2026-12-05.json", "r1"],
   ["additions-2026-12-05-r2.json", "r2"],
   ["additions-2026-12-05-r3.json", "r3"],
-  ["additions-2026-12-08-r4.json", "r4"]
+  ["additions-2026-12-08-r4.json", "r4"],
+  ["additions-2026-12-08-r5.json", "r5"]
 ];
 const additions = new Map();
 const roundCounts = new Map();
@@ -97,7 +98,7 @@ lines.push(
   `> 生成时间：${new Date().toISOString()}  `,
   `> 范围：${experts.length} 个内置中文专家、${teams.length} 个内置专家团、${skillFiles.length} 个 Skill。  `,
   "> 本版正文为当前源提示词原样导出；" +
-    `${experts.length - addedTotal} 位原有专家均经逐人审读并留下修订台账，后续四轮新增 ${addedTotal} 位按同一结构原创、3 组重复角色已合并（\`docs/audits/expert-specialization/\`）。` +
+    `${experts.length - addedTotal} 位原有专家均经逐人审读并留下修订台账，后续各轮新增 ${addedTotal} 位按同一结构原创、3 组重复角色已合并（\`docs/audits/expert-specialization/\`）。` +
     "结构、覆盖与静态检查已通过，真实岗位任务表现未逐人实测。不会收录 API Key、用户模型配置或自定义专家数据。",
   "",
   "## 使用说明",

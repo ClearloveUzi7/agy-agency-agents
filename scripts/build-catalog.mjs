@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Generates docs/EXPERT_CATALOG.zh-CN.md and docs/EXPERT_CATALOG.md from the live catalog.
 // Nothing in those two documents is hand-written: expert rows come from listExperts(), team rows
-// from BUILTIN_TEAMS, and "original / added" from the three additions ledgers.
+// from BUILTIN_TEAMS, and "original / added" from the additions ledgers.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -14,7 +14,8 @@ export const ROUNDS = Object.freeze([
   { id: "r1", file: "additions-2026-12-05.json", labelZh: "第一轮", labelEn: "round 1" },
   { id: "r2", file: "additions-2026-12-05-r2.json", labelZh: "第二轮", labelEn: "round 2" },
   { id: "r3", file: "additions-2026-12-05-r3.json", labelZh: "第三轮", labelEn: "round 3" },
-  { id: "r4", file: "additions-2026-12-08-r4.json", labelZh: "第四轮", labelEn: "round 4" }
+  { id: "r4", file: "additions-2026-12-08-r4.json", labelZh: "第四轮", labelEn: "round 4" },
+  { id: "r5", file: "additions-2026-12-08-r5.json", labelZh: "第五轮", labelEn: "round 5" }
 ]);
 
 /** Display order of the 22 divisions: the left column of the README table, then the right one. */

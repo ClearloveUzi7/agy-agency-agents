@@ -3,7 +3,7 @@
   "args": ["server.mjs"],
   "restart_policy": "always",
   "display_name": "专家工作台",
-  "description": "371 位多领域专家与专家团快选面板及后台管理工作台：一键复制召唤口令、按 22 个领域管理专家与专属模型、编排协作团队与外部模型渠道。",
+  "description": "374 位多领域专家与专家团快选面板及后台管理工作台：一键复制召唤口令、按 22 个领域管理专家与专属模型、编排协作团队与外部模型渠道。",
   "has_web_ui": true,
   "agent_permissions": {
     "allows_user_interactions": true

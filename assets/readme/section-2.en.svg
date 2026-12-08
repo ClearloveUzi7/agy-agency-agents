@@ -2,6 +2,6 @@
   <rect width="1280" height="96" fill="#0B111A"/>
   <text x="72" y="62" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="26" fill="#E8C07D" letter-spacing="2">02</text>
   <text x="140" y="58" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="30" font-weight="700" fill="#F4EFE6">What's inside</text>
-  <text x="140" y="82" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#8FA0B6">371 experts × 2 languages, 22 divisions, 7 teams</text>
+  <text x="140" y="82" font-family="'Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#8FA0B6">374 experts × 2 languages, 22 divisions, 7 teams</text>
   <line x1="72" y1="90" x2="1208" y2="90" stroke="#7FE0C3" stroke-opacity="0.35" stroke-width="2"/>
 </svg>

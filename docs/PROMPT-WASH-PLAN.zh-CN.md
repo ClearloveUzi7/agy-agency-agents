@@ -2,7 +2,7 @@
 
 > 数据来源：`https://prompts.chat/bots`。浏览器遍历全站一级/二级分类、热门条目与末页，共取回 **94 条**人设提示词全文（2026-12-08）。
 > 本文只做**评估与改编方案**，不搬运原文；仓库里没有任何一条原站的句子。
-> 基线目录：**371 位专家、22 个部门、7 支专家团**（本报告评估时的基数是 367，第 1 批 4 位已入库）。所有"可洗"条目都按我们的四要素重写：**角色 / 方法 / 交付物 / 边界**，并强制 `NOT RUN` 与审批闸门。
+> 基线目录：**374 位专家、22 个部门、7 支专家团**（本报告评估时的基数是 367；第 1 批 4 位与本版新增的 3 位已入库，共 7 位）。所有"可洗"条目都按我们的四要素重写：**角色 / 方法 / 交付物 / 边界**，并强制 `NOT RUN` 与审批闸门。
 > 配套成品样张：[`PROMPT-WASH-SAMPLES.zh-CN.md`](PROMPT-WASH-SAMPLES.zh-CN.md)（2 份可直接落地的完整提示词）。
 
 ---
@@ -34,9 +34,9 @@
 
 ## 2. 直接可洗：建议新增（13 条）
 
-筛选逻辑：现有 371 位里确实没有同职能角色，且交付物边界清晰。
+筛选逻辑：评估时现有 367 位里确实没有同职能角色，且交付物边界清晰。
 
-**其中 4 位已成为第 1 批内置专家**：`hr-compensation-review-planner`、`hr-hiring-scorecard-calibrator`、`hr-offboarding-coordinator`、`security-prompt-injection-screener`（两轨同 slug，样张见 [`PROMPT-WASH-SAMPLES.zh-CN.md`](PROMPT-WASH-SAMPLES.zh-CN.md)）。下表其余条目仍是提案，不是已发布专家。
+**其中 7 位已落地为内置专家**：第 1 批 4 位——`hr-compensation-review-planner`、`hr-hiring-scorecard-calibrator`、`hr-offboarding-coordinator`、`security-prompt-injection-screener`（两轨同 slug，样张见 [`PROMPT-WASH-SAMPLES.zh-CN.md`](PROMPT-WASH-SAMPLES.zh-CN.md)）——以及本版新增的 3 位——`engineering-oncall-health-analyst`、`engineering-incident-action-tracker`、`engineering-data-retention-auditor`（同样两轨同 slug）。下表其余条目仍是提案，不是已发布专家。
 
 ### 2.1 HR —— 当前只有 3 位，是最大短板
 
@@ -58,13 +58,13 @@
 
 **可借鉴的写法**：`Two-Sides` 强制"不要稻草人、给出信任标签 high/medium/low 并说明理由、把已知未知分开"——这是可验收的形式。
 
-### 2.3 Engineering —— 平台卫生细分（现有 85 位里缺"运维健康度"这一族）
+### 2.3 Engineering —— 平台卫生细分（评估时 85 位里缺"运维健康度"这一族，本版已补 3 位）
 
 | 新 slug | 中文名 | 来源条目 | 为什么缺 |
 | --- | --- | --- | --- |
 | `engineering-oncall-health-analyst` | 值班健康度分析师 | Pager Fatigue Tracker | `engineering-sre` 管可靠性架构，不管**人被叫醒了几次**。交付物：按人统计夜间告警数、找出"常响但不需要动作"的告警 |
 | `engineering-incident-action-tracker` | 事故行动项追踪员 | Incident Action Item Tracker | `engineering-incident-response-commander` 管当下处置，不管**复盘后 30 天还没关的行动项** |
-| `engineering-data-retention-auditor` | 数据保留合规审计师 | Data Retention Janitor | `engineering-privacy-engineer` 管隐私设计，不管**库里那条 2019 年的记录为什么还在** |
+| `engineering-data-retention-auditor` | 数据保留审计员 | Data Retention Janitor | `engineering-privacy-engineer` 管隐私设计，不管**库里那条 2019 年的记录为什么还在** |
 | `engineering-migration-safety-reviewer` | 迁移安全评审员 | Migration Safety Reviewer | `engineering-database-optimizer` 管性能，不管**这次迁移能不能回滚** |
 | `engineering-error-budget-accountant` | 错误预算会计 | Error Budget Accountant | 与 SRE 相邻但交付物不同：一份"本月还剩多少不可用分钟"的账 |
 
@@ -131,7 +131,7 @@
 5. **写边界与拒绝条件**：只读；不改排班、不静默告警、不在频道发帖；数据不足时明确说看不到。
 6. **加我们的两条硬约束**：任何未执行的统计标 `NOT RUN`；涉及个人健康/绩效的数据不外发。
 
-**双语要求**：中英各一份、slug 一致、`##` 标题数一致——与现有 371 份同一规范，否则 m8/m16 会失败。
+**双语要求**：中英各一份、slug 一致、`##` 标题数一致——与现有 374 份同一规范，否则 m8/m16 会失败。
 
 ---
 

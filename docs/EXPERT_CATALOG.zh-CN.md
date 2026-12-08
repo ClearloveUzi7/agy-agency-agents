@@ -1,14 +1,14 @@
 # 专家名录与专家团名单
 
-> 本页由 `npm run docs:catalog`（`scripts/build-catalog.mjs`）从目录生成，不要手改。专家行取自 `listExperts()`，专家团行取自 `lib/teams.mjs`，「原有 / 新增」取自 4 份新增台账。
+> 本页由 `npm run docs:catalog`（`scripts/build-catalog.mjs`）从目录生成，不要手改。专家行取自 `listExperts()`，专家团行取自 `lib/teams.mjs`，「原有 / 新增」取自 5 份新增台账。
 
-共 **371 位专家**：原有 **328 位**（移植自 DSH 原版插件的 331 份，其中 3 组重复各并成 1 位，保留 328 份），新增 **43 位**（第一轮 12、第二轮 26、第三轮 1、第四轮 4）。共 **7 支内置专家团**：原版沿用 4 支、原版改造 1 支、本项目新增 2 支。
+共 **374 位专家**：原有 **328 位**（移植自 DSH 原版插件的 331 份，其中 3 组重复各并成 1 位，保留 328 份），新增 **46 位**（第一轮 12、第二轮 26、第三轮 1、第四轮 4、第五轮 3）。共 **7 支内置专家团**：原版沿用 4 支、原版改造 1 支、本项目新增 2 支。
 
 ## 按部门
 
 | 部门 | 合计 | 原有 | 新增 |
 | --- | ---: | ---: | ---: |
-| `engineering` 工程 | 85 | 74 | 11 |
+| `engineering` 工程 | 88 | 74 | 14 |
 | `specialized` 垂直专项 | 75 | 69 | 6 |
 | `marketing` 营销 | 48 | 42 | 6 |
 | `game-development` 游戏开发 | 21 | 21 | 0 |
@@ -30,10 +30,10 @@
 | `supply-chain` 供应链 | 4 | 4 | 0 |
 | `hr` 人力 | 6 | 2 | 4 |
 | `research` 研究 | 4 | 1 | 3 |
-| **合计** | **371** | **328** | **43** |
+| **合计** | **374** | **328** | **46** |
 
 <details>
-<summary><code>engineering</code> 工程 · 85 位（原有 74 · 新增 11）</summary>
+<summary><code>engineering</code> 工程 · 88 位（原有 74 · 新增 14）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
@@ -50,6 +50,7 @@
 | 代码库入职引导工程师 | `engineering-codebase-onboarding-engineer` | 专业的开发者入职引导专家，帮助新工程师快速理解陌生代码库，通过阅读源码、追踪代码路径，只陈述基于代码的事实 | 原有 |
 | 上下文工程与记忆架构师 | `engineering-context-memory-architect` | 设计长短期记忆分层、上下文压缩与 token 预算的架构专家，让 Agent 在长会话里既不遗忘关键约束，也不把窗口塞满噪声 | 新增 r1 |
 | 数据工程师 | `engineering-data-engineer` | 专注于构建可靠数据管线、湖仓架构和可扩展数据基础设施的数据工程专家 | 原有 |
+| 数据保留审计员 | `engineering-data-retention-auditor` | 盘点保留期限与到期删除是否真的发生，区分「制度写了」与「实际执行了」，并单列法律保留例外 | 新增 r5 |
 | 数据可视化工程师 | `engineering-data-visualization-engineer` | 负责设计图表与数据可视化方案，按数据特点选图表类型，用 D3、Vega 实现交互图表并保证大数据量渲染流畅 | 原有 |
 | 数据库优化师 | `engineering-database-optimizer` | 数据库性能专家，专注于 Schema 设计、查询优化、索引策略和性能调优，精通 PostgreSQL… | 原有 |
 | 数据库可靠性工程师 | `engineering-database-reliability-engineer` | 负责数据库高可用与容灾，做主从复制、自动切换、备份恢复与无停机变更，保证数据不丢、服务不停 | 原有 |
@@ -73,6 +74,7 @@
 | 鸿蒙原生应用开发工程师 | `engineering-harmonyos-developer` | HarmonyOS NEXT 原生开发专家，覆盖 ArkTS/ArkUI、Stage 模型、状态管理、分布式能力、权限与上架流程 | 新增 r1 |
 | 国际化工程师 | `engineering-i18n-engineer` | 负责产品的国际化改造，处理多语言文案、复数规则、RTL 布局与本地化格式，搭建字符串提取和伪翻译测试流程 | 原有 |
 | 身份与访问管理工程师 | `engineering-identity-access-engineer` | 负责身份认证与权限体系，实现 OAuth/OIDC 登录、企业 SSO、SCIM 同步和 RBAC/ABAC 权限模型 | 原有 |
+| 事故行动项跟踪员 | `engineering-incident-action-tracker` | 把复盘行动项做成可核对台账：负责人、截止日、验收标准、证据链与逾期升级，专治「复盘完照样再犯」 | 新增 r5 |
 | 故障响应指挥官 | `engineering-incident-response-commander` | 专精于生产环境故障管理、结构化响应协调、事后复盘、SLO/SLI 跟踪和 on-call 流程设计的事故指挥专家… | 原有 |
 | 物联网设备工程师 | `engineering-iot-fleet-engineer` | 负责物联网设备接入与运维，做设备注册、MQTT 数据采集、OTA 升级回滚和边缘计算，保证大规模设备稳定在线 | 原有 |
 | IoT 方案架构师 | `engineering-iot-solution-architect` | 物联网端到端方案设计专家——精通设备接入（MQTT/CoAP/LwM2M）、边缘计算… | 原有 |
@@ -88,6 +90,7 @@
 | 多智能体系统架构师 | `engineering-multi-agent-systems-architect` | 系统架构师，专精于 multi-agent（多智能体）AI 流水线的设计、协调与治理——涵盖拓扑选型、上下文管理、智能体间信任… | 原有 |
 | 网络工程师 | `engineering-network-engineer` | 负责网络设备配置与排障，维护 Cisco、Juniper、Palo Alto 的路由交换和防火墙规则，保障网络稳定 | 原有 |
 | 国内网络工程师 | `engineering-network-engineer-china` | 面向国产网络设备的配置与排障专家——精通华为 VRP、华三 Comware、锐捷 RGOS 的命令体系，覆盖 VLAN、STP… | 原有 |
+| 值班健康度分析师 | `engineering-oncall-health-analyst` | 把值班负荷、夜间打断与告警可操作性做成可核对的数据表，指出哪些班次已不可持续，并排出可验收的整改顺序 | 新增 r5 |
 | 开源项目维护与生态治理专家 | `engineering-open-source-maintainer` | 维护开源仓库的工程治理专家，覆盖语义化版本、变更日志、Issue/PR 分流、CLA/DCO、许可证选型与安全披露流程 | 新增 r1 |
 | OrgScript 工程师 | `engineering-orgscript-engineer` | 精通 OrgScript 语法的设计、解析与实现，擅长 AST 校验和业务逻辑定义 | 原有 |
 | 支付计费工程师 | `engineering-payments-billing-engineer` | 负责支付与计费系统开发，对接 Stripe、Adyen 等支付渠道，处理幂等支付、回调、订阅计费和财务对账 | 原有 |

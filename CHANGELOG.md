@@ -6,6 +6,37 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-09
+
+### Added
+
+- **Three operations experts (367 → 371 → 374).** `engineering-oncall-health-analyst` (who is being woken up, which alerts
+  never needed an action), `engineering-incident-action-tracker` (action items that outlive the postmortem), and
+  `engineering-data-retention-auditor` (records that outlive their retention period). Each ships in both tracks under the
+  same slug, six `##` sections each, and a ledger entry in `docs/audits/expert-specialization/additions-2026-12-08-r5.json`.
+  All three answer questions no existing role owns: the SRE owns the SLO, the incident commander owns the incident, and
+  nobody owned the load on the people or the data left behind.
+
+### Changed
+
+- **`r5` is wired into both generators.** `scripts/build-catalog.mjs` and `scripts/export-agy-review.mjs` read the additions
+  ledgers through one list, so a new round is one line, not a hand-edited count. The five-ledger total is 46 added
+  (12 + 26 + 1 + 4 + 3), 328 original, 374 experts, 88 in engineering.
+- **Every count that says 371 now says 374**: both READMEs, both catalogs, `plugin.json`, `sidecars/studio/sidecar.json`,
+  `skills/agency-agents/SKILL.md`, and the two English README SVGs. The 43 → 46 substitution was applied the same way, and
+  the review document's "later rounds" sentence no longer hardcodes a round count.
+- **`docs/PROMPT-WASH-PLAN.zh-CN.md` now records 7 shipped candidates**, not 4: the three engineering roles above came out of
+  that evaluation, and the document still said they were proposals. Its baseline line moved to 374 while keeping the
+  evaluation-time figure (367) visible.
+- **`docs/REWRITE-RATIONALE.md`** re-measured the English track: 375 Markdown files (374 prompts + `UPSTREAM.md`), 374/374
+  expert descriptions available in both languages.
+
+### Known limits
+
+- **The three new prompts have passed structure and static checks only.** The behaviour smoke test covers 371 of the 374
+  (367 in the full sweep, 4 in a targeted rerun); the three added here have not been run. Both READMEs say so at the top of
+  the testing section and in the added-experts table legend.
+
 ## [1.3.14] - 2026-12-08
 
 ### Changed
