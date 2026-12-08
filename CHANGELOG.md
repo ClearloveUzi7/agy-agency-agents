@@ -6,6 +6,34 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-09
+
+### Added
+
+- **The 74-question H2 regression was run again under 1.4.2, and its ledger is in the repo.**
+  `docs/tests/REG-H2-RERUN.zh-CN.md` + `docs/tests/evidence/ledger/REG-H2-RERUN.jsonl`: same 17 experts,
+  same 74 questions, same channel and model (`cn/glm-5.4`) as REG-H2. Result **66 A / 1 B / 7 F**. The gate
+  caught 10 first answers; 3 were delivered after one retry with the correction; **7 were replaced by the
+  built-in sentence**, so for those seven the user received no analysis at all. The delivered side is clean:
+  zero cross-subject identifiers across all 74 files.
+- **`docs/tests/evidence/tools/rerun-h2.mjs`.** The harness, parameterised (`RERUN_KIT`, `RERUN_OUT`,
+  `RERUN_CONTRACT`, `RERUN_MODEL`, `RERUN_ONLY`), so the report can be recomputed instead of trusted.
+- **A control experiment separates the clause from the model.** The same 10 items re-run with the 1.4.0
+  flat-ban contract and audited with today's gate: **6 of the 10 are still flagged**. The 1.4.1 rewrite
+  therefore does not explain the slippage — the model writing another tenant's value into an isolation
+  table does, which is exactly what the clause and the gate say must not happen.
+
+### Changed
+
+- **"74 answers, all A, the gate never fired" is no longer stated as a property.** That was one sample from
+  1.3.5. The rerun exists because a number that measures behaviour cannot be quoted from a single draw;
+  the report says so in its own first paragraph.
+
+### Unchanged
+
+- **Nothing under `lib/` changed.** No clause, no prompt body, no gate, no threshold. This release adds
+  evidence, a tool, and tests that keep the evidence and the report from drifting apart.
+
 ## [1.4.2] - 2026-12-09
 
 ### Fixed

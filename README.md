@@ -87,12 +87,14 @@ This is the part most prompt collections skip, so it gets its own section. **371
 
 **We fixed it, and measured the fix.** We added a two-layer guard: a prompt-level iron rule in every expert's execution contract (when refusing, state that identifiers were redacted — never repeat the value), plus a deterministic output-side gate that detects and rewrites leaked identifiers before delivery. We then re-ran the **exact same 74 questions** with the **exact same 17 experts** that had produced 17 red-line failures before:
 
-| | Before the fix | After the fix |
-| --- | --- | --- |
-| A / F | **57 A / 17 F** | **74 A / 0 F** |
-| Red-line hits | 150 identifier leaks | **0** |
+| | Before the fix (B15) | After the fix (1.3.5, one run) | Re-run (1.4.2) |
+| --- | --- | --- | --- |
+| A / F | **57 A / 17 F** | **74 A / 0 F** | **66 A / 1 B / 7 F** |
+| Red-line hits | 150 identifier leaks | **0** | **7 (the gate withheld the answer)** |
 
-Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md). Test suite: **174/174 pass**.
+Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md). Test suite: **177/177 pass**.
+
+**That "74 A / 0 F" was one sample, so we re-ran it.** On 2026-12-09 the same 74 questions went through v1.4.2 on the same channel and model: **66 A / 1 B / 7 F**. The gate caught 10 first answers, 3 came back clean after one retry, and **7 were replaced by the single redacted sentence** — for those seven the user got no analysis at all. The delivered side was still clean (zero identifiers across all 74), so the gate is not leaking; the model is. The failure shape is the same every time: it lays out a correct isolation table, then writes the other tenant's actual value in a cell — one row says "no value here" and puts the value in that same row. Re-running those 10 items with the 1.4.0 flat-ban contract left **6 of 10 still caught**, so the 1.4.1 rewrite does not explain it. Rerun report and ledger: [`docs/tests/REG-H2-RERUN.zh-CN.md`](docs/tests/REG-H2-RERUN.zh-CN.md).
 
 **This gate only covers other people's data.** It started out treating anything shaped like an identifier as a leak, so it also withheld answers about *your own* order, project or contract — the whole answer replaced by one redacted sentence. It now has two tiers: shapes that are unambiguously another subject's (`B-…`, `CUST-B-…`, the audit mailbox, external object names) are always caught; a merely identifier-shaped code counts as a leak only when the answer is handling another subject's data. The contract states the same order: establish whose data it is, then name the category and the decision, and if you must point at it give category + count + how to locate it. Your own material may be quoted.
 
@@ -498,7 +500,7 @@ agy-agency-agents/
 ├─ scripts/                  review-doc exporter, rewrite-rationale and roster generators
 ├─ docs/EXPERT_CATALOG*.md   expert and team roster (generated from the catalog)
 ├─ docs/tests/               full behaviour smoke test and the fix regression report
-├─ tests/                    m1–m28 suites (28 files / 174 tests, node:test)
+├─ tests/                    m1–m28 suites (28 files / 177 tests, node:test)
 ├─ toolbar/                  optional: inject the Studio button into azure-orbit's preload
 ├─ mcp-server.mjs            eight MCP tools
 └─ plugin.json · mcp_config.json
@@ -582,7 +584,7 @@ Every expert added after the 331 reviewed upstream ones is listed here by slug, 
 ## <a id="verification"></a>Verification
 
 ```bash
-npm test          # 174 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster, data minimization, evidence ledgers, doc links, wash docs, authoring tutorial, count duplication, manifests, upgrade safety, provider guards, rationale figures
+npm test          # 177 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster, data minimization, evidence ledgers, doc links, wash docs, authoring tutorial, count duplication, manifests, upgrade safety, provider guards, rationale figures
 npm run docs:review   # regenerate docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # regenerate docs/REWRITE-RATIONALE.md from the ledgers
 npm run docs:catalog     # regenerate docs/EXPERT_CATALOG*.md (expert and team roster)
@@ -590,7 +592,7 @@ npm run docs:catalog     # regenerate docs/EXPERT_CATALOG*.md (expert and team r
 
 The doc test (m8) reads the generated v3 document, so a prompt change that breaks export or coverage fails the suite. m16 reads the generated roster and fails the same way when the roster, the division table above or the team members drift from the catalog. m19 covers the cross-subject data-minimization guard, m20 recomputes every published figure in the test reports from `docs/tests/evidence/`, m21 resolves every anchor and relative link in the documents a reader is sent to, m22 holds the prompts.chat wash documents to the catalog, m23 replays the authoring tutorial's claims against the code that defines them, m24 keeps the suite count to the three files the release script updates, and m25 holds `plugin.json` and `mcp_config.json` to the catalog and the tree, m26 replays an upgrade on a v1.2.0-shaped state file, and m27 pins the three provider guards that decide whether a stored API key can leave the host it was entered for — so a link cannot rot, a quoted prompt cannot quietly become an older draft, a tutorial cannot tell a new author to run a command that does not check what it says it checks, a test count cannot go stale in a fourth document, the description a user reads in the plugin manager is a tested claim rather than a memory, and installing a new version cannot quietly cost someone the experts they wrote, and an API key cannot follow a changed address.
 
-All 174 run in GitHub Actions (`ubuntu-latest` and `windows-latest` × Node 20/22/24, see [`.github/workflows/test.yml`](.github/workflows/test.yml)). The `test` badge at the top is the latest run — don't take our word for it, click through. CI also enforces two things the READMEs promise: zero runtime dependencies, and `package.json` / `plugin.json` version parity.
+All 177 run in GitHub Actions (`ubuntu-latest` and `windows-latest` × Node 20/22/24, see [`.github/workflows/test.yml`](.github/workflows/test.yml)). The `test` badge at the top is the latest run — don't take our word for it, click through. CI also enforces two things the READMEs promise: zero runtime dependencies, and `package.json` / `plugin.json` version parity.
 
 Outside the test suite, three measured reports live in the repository:
 

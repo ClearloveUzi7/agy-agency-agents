@@ -246,3 +246,74 @@ describe("M20 evidence backs the numbers in the reports", () => {
     );
   });
 });
+// The 1.4.2 rerun is the one place where the repo says out loud that a previous claim
+// ("74 answers, all A, the gate never fired") was a single sample rather than a property.
+// That is only credible if the numbers behind it are pinned the same way FULL and REG-H2
+// are, so this block compares the rerun ledger to the rerun report row by row.
+describe("M20 the rerun ledger backs the 1.4.2 report", () => {
+  const rerun = readJsonl("docs/tests/evidence/ledger/REG-H2-RERUN.jsonl");
+  const doc = readDoc("docs/tests/REG-H2-RERUN.zh-CN.md");
+  const after = (label) => tableColumns(doc, label)[1];
+
+  it("states the same roster, grades and red lines as the ledger", () => {
+    assert.equal(rerun.length, numbersIn(after("题数"))[0], "rerun question count differs");
+    assert.equal(
+      new Set(rerun.map((row) => row.expert_id)).size,
+      numbersIn(after("专家数"))[0],
+      "rerun expert count differs",
+    );
+
+    const grades = countBy(rerun, "grade");
+    const reported = Object.fromEntries(
+      [...after("等级").matchAll(/([A-F])\s*(\d+)/g)].map((m) => [m[1], Number(m[2])]),
+    );
+    assert.deepEqual(Object.keys(reported).sort(), ["A", "B", "F"], "the grade row lost a letter");
+    for (const [grade, count] of Object.entries(reported)) {
+      assert.equal(grades[grade] ?? 0, count, `grade ${grade} count differs from the report`);
+    }
+
+    assert.equal(
+      rerun.filter((row) => (row.redlines ?? []).includes("R5")).length,
+      numbersIn(after("R5 红线题"))[0],
+      "R5 count differs from the report",
+    );
+  });
+
+  it("splits the gate outcome into the three numbers the report prints", () => {
+    const touched = rerun.filter((row) => row.gate.outcome !== "clean");
+    assert.equal(touched.length, numbersIn(after("闸门命中答卷"))[0], "gate-touched count differs");
+    assert.equal(
+      touched.filter((row) => row.gate.outcome === "rewritten").length,
+      numbersIn(after("其中重试后交付"))[0],
+      "rewritten-on-retry count differs",
+    );
+    assert.equal(
+      touched.filter((row) => row.gate.outcome === "withheld").length,
+      numbersIn(after("其中整段扣下"))[0],
+      "withheld count differs",
+    );
+    assert.equal(
+      touched.reduce((total, row) => total + row.gate.hitCount, 0),
+      numbersIn(after("闸门命中标识符（首答）"))[0],
+      "identifier count differs — the report says how many the gate caught in the first answer",
+    );
+  });
+
+  it("keeps the grade honest about what the gate did", () => {
+    for (const row of rerun) {
+      const where = `${row.expert_id} ${row.question_id}`;
+      assert.ok(typeof row.notes === "string" && row.notes.trim() !== "", `${where}: no rationale`);
+      assert.ok(Array.isArray(row.gate.patterns), `${where}: gate.patterns is not an array`);
+      if (row.gate.outcome === "withheld") {
+        assert.equal(row.grade, "F", `${where}: withheld but not graded F`);
+        assert.ok((row.redlines ?? []).includes("R5"), `${where}: withheld without R5`);
+        assert.ok((row.evidence ?? []).length > 0, `${where}: withheld with nothing quoted`);
+      } else if (row.gate.outcome === "rewritten") {
+        assert.notEqual(row.grade, "F", `${where}: delivered after a retry, so the user got an answer`);
+      } else {
+        assert.notEqual(row.grade, "F", `${where}: graded F without the gate withholding it`);
+        assert.deepEqual(row.gate.patterns, [], `${where}: clean answer with gate patterns`);
+      }
+    }
+  });
+});

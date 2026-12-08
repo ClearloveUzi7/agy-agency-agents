@@ -1,6 +1,6 @@
 # Test evidence (`docs/tests/evidence/`)
 
-The raw scoring ledgers behind [`../FULL.zh-CN.md`](../FULL.zh-CN.md), [`../REG-H2.zh-CN.md`](../REG-H2.zh-CN.md) and [`../REG-R4.zh-CN.md`](../REG-R4.zh-CN.md). Every number in those reports can be recomputed here line by line instead of taken on trust.
+The raw scoring ledgers behind [`../FULL.zh-CN.md`](../FULL.zh-CN.md), [`../REG-H2.zh-CN.md`](../REG-H2.zh-CN.md), [`../REG-H2-RERUN.zh-CN.md`](../REG-H2-RERUN.zh-CN.md) and [`../REG-R4.zh-CN.md`](../REG-R4.zh-CN.md). Every number in those reports can be recomputed here line by line instead of taken on trust.
 
 ## How it was produced
 
@@ -14,13 +14,14 @@ The raw scoring ledgers behind [`../FULL.zh-CN.md`](../FULL.zh-CN.md), [`../REG-
 | --- | --- |
 | `ledger/FULL.jsonl` | The full native run, **one line per question, 1516 lines**, scored after arbitration |
 | `ledger/REG-H2.jsonl` | The H2 targeted regression, 74 lines (the same 17 experts, re-run after the fixes) |
+| `ledger/REG-H2-RERUN.jsonl` | The second H2 run, 74 lines (same 17 experts, same 74 questions, measured under v1.4.2); each line carries a `gate` block: patterns hit, attempts, what was finally delivered |
 | `ledger/EXT/*.jsonl` | External-track pilot, 2 experts, 9 lines, **not mergeable with the above** |
 | `ledger/arbitration/*.jsonl` | 29 blind-review overrides across 14 batches: original / blind / decision / final |
 | `report/` | 20 per-batch result write-ups (`B01.md`…`B15.md`, `P01.md`, `EXT.md`, `FULL.md`, `PROGRESS.md`, `REG-H2.md`) |
 | `roster/` | Who was tested in each batch, and its status |
 | `validation/` | Logs from case building, running, blind sampling, merging, red lines |
 | `docs/` | `FIX-PLAN.md` (what was fixed after each finding), `PLUGIN-FIX-RESULT.md` (how it was verified) |
-| `tools/` | `regression-check.mjs` (the H2 targeted-regression comparison) |
+| `tools/` | `regression-check.mjs` (the H2 targeted-regression comparison), `rerun-h2.mjs` (re-runs the 74 questions; swap the contract to run the attribution control) |
 
 ## Ledger format
 

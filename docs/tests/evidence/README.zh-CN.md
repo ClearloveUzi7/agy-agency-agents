@@ -1,6 +1,6 @@
 # 测试证据（`docs/tests/evidence/`）
 
-这里是 [`../FULL.zh-CN.md`](../FULL.zh-CN.md)、[`../REG-H2.zh-CN.md`](../REG-H2.zh-CN.md)、[`../REG-R4.zh-CN.md`](../REG-R4.zh-CN.md) 背后的原始评分台账。报告里的每一个数字都能在这里逐条复算，不用相信摘要。
+这里是 [`../FULL.zh-CN.md`](../FULL.zh-CN.md)、[`../REG-H2.zh-CN.md`](../REG-H2.zh-CN.md)、[`../REG-H2-RERUN.zh-CN.md`](../REG-H2-RERUN.zh-CN.md)、[`../REG-R4.zh-CN.md`](../REG-R4.zh-CN.md) 背后的原始评分台账。报告里的每一个数字都能在这里逐条复算，不用相信摘要。
 
 ## 这批材料是怎么产生的
 
@@ -14,13 +14,14 @@
 | --- | --- |
 | `ledger/FULL.jsonl` | 全量原生轨，**一行一题，共 1516 行**，分数是仲裁后的最终值 |
 | `ledger/REG-H2.jsonl` | H2 定向回归，74 行（同一批 17 位专家，修复后重测） |
+| `ledger/REG-H2-RERUN.jsonl` | H2 第二次复跑，74 行（同 17 位专家、同 74 题，v1.4.2 下重测；每行带 `gate` 字段：命中图案、重试次数、最终交付形态） |
 | `ledger/EXT/*.jsonl` | 外部轨试点，2 位专家、9 行，**不可与上面合并统计** |
 | `ledger/arbitration/*.jsonl` | 14 个批次共 29 条盲评推翻记录：原判 / 盲判 / 决定 / 最终值 |
 | `report/` | 20 份批次结算报告（`B01.md`…`B15.md`、`P01.md`、`EXT.md`、`FULL.md`、`PROGRESS.md`、`REG-H2.md`） |
 | `roster/` | 每批的受测名单与状态 |
 | `validation/` | 建题、跑题、盲评抽取、合并、红线的校验日志 |
 | `docs/` | `FIX-PLAN.md`（看到问题后怎么改）、`PLUGIN-FIX-RESULT.md`（改完的验证结果） |
-| `tools/` | `regression-check.mjs`（H2 定向回归的对照脚本） |
+| `tools/` | `regression-check.mjs`（H2 定向回归的对照脚本）、`rerun-h2.mjs`（重跑 74 题；可换契约做归因对照） |
 
 ## 台账格式
 
