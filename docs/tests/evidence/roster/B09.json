@@ -1,0 +1,177 @@
+[
+  {
+    "expert_id": "marketing-podcast-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-podcast-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-pr-communications-manager",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-pr-communications-manager.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-private-domain-operator",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-private-domain-operator.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-reddit-community-builder",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-reddit-community-builder.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-search-growth-orchestrator",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-search-growth-orchestrator.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-seo-specialist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-seo-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-short-video-editing-coach",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-short-video-editing-coach.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-social-media-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-social-media-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-tiktok-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-tiktok-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-twitter-engager",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-twitter-engager.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-video-optimization-specialist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-video-optimization-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-wechat-operator",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-wechat-operator.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-weibo-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-weibo-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-weixin-channels-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-weixin-channels-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-whitepaper-architect",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-whitepaper-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-x-twitter-intelligence-analyst",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-x-twitter-intelligence-analyst.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-xiaohongshu-operator",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-xiaohongshu-operator.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-zhihu-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-zhihu-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "paid-media-auditor",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-auditor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "paid-media-creative-strategist",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-creative-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "paid-media-paid-social-strategist",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-paid-social-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "paid-media-ppc-strategist",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-ppc-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "paid-media-programmatic-buyer",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-programmatic-buyer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "paid-media-search-query-analyst",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-search-query-analyst.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "paid-media-tracking-specialist",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-tracking-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  }
+]

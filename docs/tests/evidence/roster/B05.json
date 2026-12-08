@@ -1,0 +1,177 @@
+[
+  {
+    "expert_id": "engineering-software-architect",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-software-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-solidity-smart-contract-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-solidity-smart-contract-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-sre",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-sre.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-threat-detection-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-threat-detection-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-universal-document-compiler",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-universal-document-compiler.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-uswds-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-uswds-developer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-video-streaming-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-video-streaming-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-voice-ai-integration-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-voice-ai-integration-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-web-scraping-automation-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-web-scraping-automation-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-webassembly-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-webassembly-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-wechat-mini-program-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-wechat-mini-program-developer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-wecom-integration-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-wecom-integration-developer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-wordpress-performance",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-wordpress-performance.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-wordpress-shopping-cart",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-wordpress-shopping-cart.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-xinchuang-migration-specialist",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-xinchuang-migration-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "finance-bookkeeper-controller",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-bookkeeper-controller.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "finance-financial-analyst",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-financial-analyst.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "finance-financial-forecaster",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-financial-forecaster.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "finance-fpa-analyst",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-fpa-analyst.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "finance-fraud-detector",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-fraud-detector.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "finance-hk-stock-compliance-reviewer",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-hk-stock-compliance-reviewer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "finance-investment-researcher",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-investment-researcher.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "finance-invoice-manager",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-invoice-manager.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "finance-tax-strategist",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-tax-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "blender-addon-engineer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/blender-addon-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  }
+]

@@ -6,6 +6,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.5] - 2026-12-08
+
+### Added
+
+- **The raw scoring ledgers are now in the repository** (`docs/tests/evidence/`). Until now the three test reports were
+  summaries whose evidence lived in a local run directory: readers could check that the prose was self-consistent, but not
+  that A 1256 / B 3 / F 257, a mean of 80.9, `R5×256 + R2×2 + R6×1` and 29 arbitration records came from anywhere. They now do:
+  `ledger/FULL.jsonl` is one line per question (1516 of them, 367 experts, post-arbitration scores plus the quoted evidence each
+  score rests on), with the H2 regression, the external pilot and the 29 blind-review overrides beside it. The evidence README
+  carries a self-check table mapping every number in the report to the exact recomputation, and all eight reproduce.
+
+### Fixed
+
+- **Three test reports pointed at files that were not in the repository.** `REG-H2.zh-CN.md` listed `ledger/REG-H2.jsonl`,
+  `tools/regression-check.mjs`, `docs/FIX-PLAN.md` and a `backup/…/ROLLBACK.md`; `FULL.zh-CN.md` referenced `report/EXT.md`.
+  All of those were relative to the local run directory, so a reader grepping the repo found nothing and had no way to tell
+  "not published" from "never existed". The ones that are now committed point into `docs/tests/evidence/`; the two that are
+  not (the 386 verbatim answers, the rollback note) say so and say where they live.
+- **Both READMEs stated the `gpt-6.1-sol` result more strongly than the tooling could support.** They said the two F cases
+  held 6/6 on a stronger channel. They did — but until 1.3.4 the `model` field echoed the model *requested*, so "the stronger
+  channel answered" was the relay's word, not the plugin's evidence. The claim now ships with that caveat and points at
+  `answeredModel`.
+
 ## [1.3.4] - 2026-12-08
 
 ### Added

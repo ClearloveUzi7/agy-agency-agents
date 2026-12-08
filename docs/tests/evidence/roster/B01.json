@@ -1,0 +1,102 @@
+﻿[
+    {
+        "expert_id":  "engineering-ai-engineer",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-ai-engineer.md"
+    },
+    {
+        "expert_id":  "engineering-api-platform-engineer",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-api-platform-engineer.md"
+    },
+    {
+        "expert_id":  "engineering-ats-validator-architect",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-ats-validator-architect.md"
+    },
+    {
+        "expert_id":  "engineering-autonomous-optimization-architect",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-autonomous-optimization-architect.md"
+    },
+    {
+        "expert_id":  "engineering-backend-architect",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-backend-architect.md"
+    },
+    {
+        "expert_id":  "engineering-browser-extension-engineer",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-browser-extension-engineer.md"
+    },
+    {
+        "expert_id":  "engineering-china-network-engineer",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-china-network-engineer.md"
+    },
+    {
+        "expert_id":  "engineering-cms-developer",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-cms-developer.md"
+    },
+    {
+        "expert_id":  "engineering-codebase-onboarding-engineer",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-codebase-onboarding-engineer.md"
+    },
+    {
+        "expert_id":  "engineering-context-memory-architect",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-context-memory-architect.md"
+    },
+    {
+        "expert_id":  "engineering-database-reliability-engineer",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-database-reliability-engineer.md"
+    },
+    {
+        "expert_id":  "engineering-data-engineer",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-data-engineer.md"
+    },
+    {
+        "expert_id":  "engineering-data-visualization-engineer",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-data-visualization-engineer.md"
+    },
+    {
+        "expert_id":  "engineering-desktop-app-engineer",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-desktop-app-engineer.md"
+    },
+    {
+        "expert_id":  "engineering-developer-tooling-engineer",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-developer-tooling-engineer.md"
+    },
+    {
+        "expert_id":  "engineering-devops-automator",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-devops-automator.md"
+    },
+    {
+        "expert_id":  "engineering-dingtalk-integration-developer",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-dingtalk-integration-developer.md"
+    },
+    {
+        "expert_id":  "engineering-docs-drift-editor",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-docs-drift-editor.md"
+    },
+    {
+        "expert_id":  "engineering-drupal-performance",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-drupal-performance.md"
+    },
+    {
+        "expert_id":  "engineering-drupal-shopping-cart",
+        "department":  "engineering",
+        "source_path":  "assets/agency-agents-zh/engineering/engineering-drupal-shopping-cart.md"
+    }
+]

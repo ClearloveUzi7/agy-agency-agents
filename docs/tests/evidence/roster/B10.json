@@ -1,0 +1,177 @@
+[
+  {
+    "expert_id": "product-behavioral-nudge-engine",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-behavioral-nudge-engine.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "product-dx-engineer",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-dx-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "product-feedback-synthesizer",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-feedback-synthesizer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "product-idea-validator",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-idea-validator.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "product-manager",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-manager.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "product-sprint-prioritizer",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-sprint-prioritizer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "product-trend-researcher",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-trend-researcher.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "project-management-experiment-tracker",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-management-experiment-tracker.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "project-management-jira-workflow-steward",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-management-jira-workflow-steward.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "project-management-meeting-notes-specialist",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-management-meeting-notes-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "project-management-project-shepherd",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-management-project-shepherd.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "project-management-studio-operations",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-management-studio-operations.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "project-management-studio-producer",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-management-studio-producer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "project-manager-senior",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-manager-senior.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "research-academic-writing-coach",
+    "department": "research",
+    "source_path": "assets/agency-agents-zh/research/research-academic-writing-coach.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "research-causal-inference-analyst",
+    "department": "research",
+    "source_path": "assets/agency-agents-zh/research/research-causal-inference-analyst.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "research-peer-review-simulator",
+    "department": "research",
+    "source_path": "assets/agency-agents-zh/research/research-peer-review-simulator.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "research-synthesist",
+    "department": "research",
+    "source_path": "assets/agency-agents-zh/research/research-synthesist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "sales-account-strategist",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-account-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "sales-coach",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-coach.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "sales-deal-strategist",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-deal-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "sales-discovery-coach",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-discovery-coach.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "sales-engineer",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "sales-offer-lead-gen-strategist",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-offer-lead-gen-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "sales-outbound-strategist",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-outbound-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  }
+]

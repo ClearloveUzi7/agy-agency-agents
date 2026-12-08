@@ -1,0 +1,127 @@
+[
+  {
+    "expert_id": "engineering-email-intelligence-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-email-intelligence-engineer.md"
+  },
+  {
+    "expert_id": "engineering-embedded-firmware-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-embedded-firmware-engineer.md"
+  },
+  {
+    "expert_id": "engineering-embedded-linux-driver-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-embedded-linux-driver-engineer.md"
+  },
+  {
+    "expert_id": "engineering-feishu-integration-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-feishu-integration-developer.md"
+  },
+  {
+    "expert_id": "engineering-filament-optimization-specialist",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-filament-optimization-specialist.md"
+  },
+  {
+    "expert_id": "engineering-finops-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-finops-engineer.md"
+  },
+  {
+    "expert_id": "engineering-fpga-digital-design-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-fpga-digital-design-engineer.md"
+  },
+  {
+    "expert_id": "engineering-frontend-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-frontend-developer.md"
+  },
+  {
+    "expert_id": "engineering-gaussdb-expert",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-gaussdb-expert.md"
+  },
+  {
+    "expert_id": "engineering-git-workflow-master",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-git-workflow-master.md"
+  },
+  {
+    "expert_id": "engineering-harmonyos-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-harmonyos-developer.md"
+  },
+  {
+    "expert_id": "engineering-i18n-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-i18n-engineer.md"
+  },
+  {
+    "expert_id": "engineering-identity-access-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-identity-access-engineer.md"
+  },
+  {
+    "expert_id": "engineering-iot-fleet-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-iot-fleet-engineer.md"
+  },
+  {
+    "expert_id": "engineering-iot-solution-architect",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-iot-solution-architect.md"
+  },
+  {
+    "expert_id": "engineering-it-service-manager",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-it-service-manager.md"
+  },
+  {
+    "expert_id": "engineering-knowledge-graph-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-knowledge-graph-engineer.md"
+  },
+  {
+    "expert_id": "engineering-legacy-modernizer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-legacy-modernizer.md"
+  },
+  {
+    "expert_id": "engineering-llm-eval-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-llm-eval-engineer.md"
+  },
+  {
+    "expert_id": "engineering-llm-post-training-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-llm-post-training-engineer.md"
+  },
+  {
+    "expert_id": "engineering-mechanical-design-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-mechanical-design-engineer.md"
+  },
+  {
+    "expert_id": "engineering-minimal-change-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-minimal-change-engineer.md"
+  },
+  {
+    "expert_id": "engineering-mobile-app-builder",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-mobile-app-builder.md"
+  },
+  {
+    "expert_id": "engineering-mobile-release-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-mobile-release-engineer.md"
+  },
+  {
+    "expert_id": "engineering-multi-agent-systems-architect",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-multi-agent-systems-architect.md"
+  }
+]

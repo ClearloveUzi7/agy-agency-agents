@@ -1,0 +1,177 @@
+[
+  {
+    "expert_id": "gis-geoai-ml-engineer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-geoai-ml-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "gis-geoprocessing-specialist",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-geoprocessing-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "gis-qa-engineer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-qa-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "gis-solution-engineer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-solution-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "gis-spatial-data-engineer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-spatial-data-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "gis-spatial-data-scientist",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-spatial-data-scientist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "gis-technical-consultant",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-technical-consultant.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "gis-web-gis-developer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-web-gis-developer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "healthcare-clinical-evidence-agent",
+    "department": "healthcare",
+    "source_path": "assets/agency-agents-zh/healthcare/healthcare-clinical-evidence-agent.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "healthcare-innovation-strategist",
+    "department": "healthcare",
+    "source_path": "assets/agency-agents-zh/healthcare/healthcare-innovation-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "healthcare-sovereign-health-systems-agent",
+    "department": "healthcare",
+    "source_path": "assets/agency-agents-zh/healthcare/healthcare-sovereign-health-systems-agent.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "hr-job-search-coach",
+    "department": "hr",
+    "source_path": "assets/agency-agents-zh/hr/hr-job-search-coach.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "hr-performance-reviewer",
+    "department": "hr",
+    "source_path": "assets/agency-agents-zh/hr/hr-performance-reviewer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "hr-recruiter",
+    "department": "hr",
+    "source_path": "assets/agency-agents-zh/hr/hr-recruiter.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "legal-china-legal-research-assistant",
+    "department": "legal",
+    "source_path": "assets/agency-agents-zh/legal/legal-china-legal-research-assistant.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "legal-contract-reviewer",
+    "department": "legal",
+    "source_path": "assets/agency-agents-zh/legal/legal-contract-reviewer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "legal-intellectual-property-strategist",
+    "department": "legal",
+    "source_path": "assets/agency-agents-zh/legal/legal-intellectual-property-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "legal-listed-company-disclosure-advisor",
+    "department": "legal",
+    "source_path": "assets/agency-agents-zh/legal/legal-listed-company-disclosure-advisor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "legal-policy-writer",
+    "department": "legal",
+    "source_path": "assets/agency-agents-zh/legal/legal-policy-writer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "legal-software-copyright-specialist",
+    "department": "legal",
+    "source_path": "assets/agency-agents-zh/legal/legal-software-copyright-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-ad-compliance-reviewer",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-ad-compliance-reviewer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-aeo-foundations",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-aeo-foundations.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-agentic-search-optimizer",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-agentic-search-optimizer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-ai-citation-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-ai-citation-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "marketing-ai-text-naturalizer",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-ai-text-naturalizer.md",
+    "status": "pending",
+    "done_batch": null
+  }
+]

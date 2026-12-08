@@ -1,0 +1,177 @@
+[
+  {
+    "expert_id": "design-ux-researcher",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-ux-researcher.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-video-prompt-engineer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-video-prompt-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-visual-storyteller",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-visual-storyteller.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-wcag-accessibility-auditor",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-wcag-accessibility-auditor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-whimsy-injector",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-whimsy-injector.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-network-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-network-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-network-engineer-china",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-network-engineer-china.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-open-source-maintainer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-open-source-maintainer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-orgscript-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-orgscript-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-payments-billing-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-payments-billing-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-pc-host-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-pc-host-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-pdf-engine-architect",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-pdf-engine-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-platform-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-platform-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-powershell-automation-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-powershell-automation-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-privacy-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-privacy-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-prompt-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-prompt-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-rag-pipeline-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-rag-pipeline-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-rapid-prototyper",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-rapid-prototyper.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-realtime-collaboration-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-realtime-collaboration-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-rust-refactoring-specialist",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-rust-refactoring-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-search-relevance-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-search-relevance-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-section-508-specialist",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-section-508-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-security-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-security-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-senior-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-senior-developer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "engineering-servicenow-developer-mentor",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-servicenow-developer-mentor.md",
+    "status": "pending",
+    "done_batch": null
+  }
+]

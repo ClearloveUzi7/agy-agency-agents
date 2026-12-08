@@ -1,0 +1,177 @@
+[
+  {
+    "expert_id": "specialized-focus-music-architect",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-focus-music-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-french-consulting-market",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-french-consulting-market.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-indonesia-market-entry-advisor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-indonesia-market-entry-advisor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-korean-business-navigator",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-korean-business-navigator.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-malaysia-market-entry-advisor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-malaysia-market-entry-advisor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-master-plan-architect",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-master-plan-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-mcp-builder",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-mcp-builder.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-meeting-assistant",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-meeting-assistant.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-model-qa",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-model-qa.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-personal-knowledge-architect",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-personal-knowledge-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-pricing-analyst",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-pricing-analyst.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-pricing-optimizer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-pricing-optimizer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-risk-assessor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-risk-assessor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-salesforce-architect",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-salesforce-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-strategy-duel-agent",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-strategy-duel-agent.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-workflow-architect",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-workflow-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "study-abroad-advisor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/study-abroad-advisor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "supply-chain-strategist",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/supply-chain-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "technical-translator-agent",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/technical-translator-agent.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "travel-planner",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/travel-planner.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "zk-steward",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/zk-steward.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "supply-chain-garment-factory-planning-engineer",
+    "department": "supply-chain",
+    "source_path": "assets/agency-agents-zh/supply-chain/supply-chain-garment-factory-planning-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "supply-chain-inventory-forecaster",
+    "department": "supply-chain",
+    "source_path": "assets/agency-agents-zh/supply-chain/supply-chain-inventory-forecaster.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "supply-chain-route-optimizer",
+    "department": "supply-chain",
+    "source_path": "assets/agency-agents-zh/supply-chain/supply-chain-route-optimizer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "supply-chain-vendor-evaluator",
+    "department": "supply-chain",
+    "source_path": "assets/agency-agents-zh/supply-chain/supply-chain-vendor-evaluator.md",
+    "status": "pending",
+    "done_batch": null
+  }
+]

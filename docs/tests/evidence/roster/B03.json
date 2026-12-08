@@ -1,0 +1,177 @@
+[
+  {
+    "expert_id": "academic-anthropologist",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-anthropologist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "academic-geographer",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-geographer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "academic-historian",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-historian.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "academic-narratologist",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-narratologist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "academic-psychologist",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-psychologist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "academic-statistician",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-statistician.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "academic-study-planner",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-study-planner.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "chief-executive-officer",
+    "department": "company",
+    "source_path": "assets/agency-agents-zh/company/chief-executive-officer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "chief-marketing-officer",
+    "department": "company",
+    "source_path": "assets/agency-agents-zh/company/chief-marketing-officer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "chief-of-staff",
+    "department": "company",
+    "source_path": "assets/agency-agents-zh/company/chief-of-staff.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "chief-operating-officer",
+    "department": "company",
+    "source_path": "assets/agency-agents-zh/company/chief-operating-officer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "chief-product-officer",
+    "department": "company",
+    "source_path": "assets/agency-agents-zh/company/chief-product-officer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "chief-technology-officer",
+    "department": "company",
+    "source_path": "assets/agency-agents-zh/company/chief-technology-officer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-apple-hig-reviewer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-apple-hig-reviewer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-brand-guardian",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-brand-guardian.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-creative-frontend-director",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-creative-frontend-director.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-html-deck-designer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-html-deck-designer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-image-prompt-engineer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-image-prompt-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-inclusive-visuals-specialist",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-inclusive-visuals-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-landing-page-art-director",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-landing-page-art-director.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-persona-walkthrough",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-persona-walkthrough.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-ui-designer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-ui-designer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-ui-finish-gate-reviewer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-ui-finish-gate-reviewer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-ux-architect",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-ux-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "design-ux-microcopy-reviewer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-ux-microcopy-reviewer.md",
+    "status": "pending",
+    "done_batch": null
+  }
+]

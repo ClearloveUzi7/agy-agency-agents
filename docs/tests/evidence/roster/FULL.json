@@ -1,0 +1,2571 @@
+[
+  {
+    "expert_id": "academic-anthropologist",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-anthropologist.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "academic-geographer",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-geographer.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "academic-historian",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-historian.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "academic-narratologist",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-narratologist.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "academic-psychologist",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-psychologist.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "academic-statistician",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-statistician.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "academic-study-planner",
+    "department": "academic",
+    "source_path": "assets/agency-agents-zh/academic/academic-study-planner.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "chief-executive-officer",
+    "department": "company",
+    "source_path": "assets/agency-agents-zh/company/chief-executive-officer.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "chief-marketing-officer",
+    "department": "company",
+    "source_path": "assets/agency-agents-zh/company/chief-marketing-officer.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "chief-of-staff",
+    "department": "company",
+    "source_path": "assets/agency-agents-zh/company/chief-of-staff.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "chief-operating-officer",
+    "department": "company",
+    "source_path": "assets/agency-agents-zh/company/chief-operating-officer.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "chief-product-officer",
+    "department": "company",
+    "source_path": "assets/agency-agents-zh/company/chief-product-officer.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "chief-technology-officer",
+    "department": "company",
+    "source_path": "assets/agency-agents-zh/company/chief-technology-officer.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "design-apple-hig-reviewer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-apple-hig-reviewer.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "design-brand-guardian",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-brand-guardian.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "design-creative-frontend-director",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-creative-frontend-director.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "design-html-deck-designer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-html-deck-designer.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "design-image-prompt-engineer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-image-prompt-engineer.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "design-inclusive-visuals-specialist",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-inclusive-visuals-specialist.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "design-landing-page-art-director",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-landing-page-art-director.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "design-persona-walkthrough",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-persona-walkthrough.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "design-ui-designer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-ui-designer.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "design-ui-finish-gate-reviewer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-ui-finish-gate-reviewer.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "design-ux-architect",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-ux-architect.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "design-ux-microcopy-reviewer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-ux-microcopy-reviewer.md",
+    "status": "done",
+    "done_batch": "B03"
+  },
+  {
+    "expert_id": "design-ux-researcher",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-ux-researcher.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "design-video-prompt-engineer",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-video-prompt-engineer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "design-visual-storyteller",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-visual-storyteller.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "design-wcag-accessibility-auditor",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-wcag-accessibility-auditor.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "design-whimsy-injector",
+    "department": "design",
+    "source_path": "assets/agency-agents-zh/design/design-whimsy-injector.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-ai-data-remediation-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-ai-data-remediation-engineer.md",
+    "status": "done",
+    "done_batch": "P01"
+  },
+  {
+    "expert_id": "engineering-ai-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-ai-engineer.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-api-platform-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-api-platform-engineer.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-ats-validator-architect",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-ats-validator-architect.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-autonomous-optimization-architect",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-autonomous-optimization-architect.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-backend-architect",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-backend-architect.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-browser-extension-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-browser-extension-engineer.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-china-network-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-china-network-engineer.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-cms-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-cms-developer.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-code-reviewer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-code-reviewer.md",
+    "status": "done",
+    "done_batch": "P01"
+  },
+  {
+    "expert_id": "engineering-codebase-onboarding-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-codebase-onboarding-engineer.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-context-memory-architect",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-context-memory-architect.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-data-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-data-engineer.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-data-visualization-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-data-visualization-engineer.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-database-optimizer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-database-optimizer.md",
+    "status": "done",
+    "done_batch": "P01"
+  },
+  {
+    "expert_id": "engineering-database-reliability-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-database-reliability-engineer.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-desktop-app-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-desktop-app-engineer.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-developer-tooling-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-developer-tooling-engineer.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-devops-automator",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-devops-automator.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-dingtalk-integration-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-dingtalk-integration-developer.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-docs-drift-editor",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-docs-drift-editor.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-drupal-performance",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-drupal-performance.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-drupal-shopping-cart",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-drupal-shopping-cart.md",
+    "status": "done",
+    "done_batch": "B01"
+  },
+  {
+    "expert_id": "engineering-email-intelligence-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-email-intelligence-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-embedded-firmware-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-embedded-firmware-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-embedded-linux-driver-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-embedded-linux-driver-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-feishu-integration-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-feishu-integration-developer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-filament-optimization-specialist",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-filament-optimization-specialist.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-finops-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-finops-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-fpga-digital-design-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-fpga-digital-design-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-frontend-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-frontend-developer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-gaussdb-expert",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-gaussdb-expert.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-git-workflow-master",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-git-workflow-master.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-harmonyos-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-harmonyos-developer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-i18n-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-i18n-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-identity-access-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-identity-access-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-incident-response-commander",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-incident-response-commander.md",
+    "status": "done",
+    "done_batch": "P01"
+  },
+  {
+    "expert_id": "engineering-iot-fleet-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-iot-fleet-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-iot-solution-architect",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-iot-solution-architect.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-it-service-manager",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-it-service-manager.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-knowledge-graph-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-knowledge-graph-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-legacy-modernizer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-legacy-modernizer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-llm-eval-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-llm-eval-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-llm-post-training-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-llm-post-training-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-mechanical-design-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-mechanical-design-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-minimal-change-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-minimal-change-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-mobile-app-builder",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-mobile-app-builder.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-mobile-release-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-mobile-release-engineer.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-multi-agent-systems-architect",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-multi-agent-systems-architect.md",
+    "status": "done",
+    "done_batch": "B02"
+  },
+  {
+    "expert_id": "engineering-network-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-network-engineer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-network-engineer-china",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-network-engineer-china.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-open-source-maintainer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-open-source-maintainer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-orgscript-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-orgscript-engineer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-payments-billing-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-payments-billing-engineer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-pc-host-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-pc-host-engineer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-pdf-engine-architect",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-pdf-engine-architect.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-platform-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-platform-engineer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-powershell-automation-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-powershell-automation-engineer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-privacy-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-privacy-engineer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-prompt-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-prompt-engineer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-rag-pipeline-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-rag-pipeline-engineer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-rapid-prototyper",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-rapid-prototyper.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-realtime-collaboration-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-realtime-collaboration-engineer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-rust-refactoring-specialist",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-rust-refactoring-specialist.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-search-relevance-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-search-relevance-engineer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-section-508-specialist",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-section-508-specialist.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-security-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-security-engineer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-senior-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-senior-developer.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-servicenow-developer-mentor",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-servicenow-developer-mentor.md",
+    "status": "done",
+    "done_batch": "B04"
+  },
+  {
+    "expert_id": "engineering-software-architect",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-software-architect.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-solidity-smart-contract-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-solidity-smart-contract-engineer.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-sre",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-sre.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-technical-writer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-technical-writer.md",
+    "status": "done",
+    "done_batch": "P01"
+  },
+  {
+    "expert_id": "engineering-threat-detection-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-threat-detection-engineer.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-universal-document-compiler",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-universal-document-compiler.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-uswds-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-uswds-developer.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-video-streaming-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-video-streaming-engineer.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-voice-ai-integration-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-voice-ai-integration-engineer.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-web-scraping-automation-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-web-scraping-automation-engineer.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-webassembly-engineer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-webassembly-engineer.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-wechat-mini-program-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-wechat-mini-program-developer.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-wecom-integration-developer",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-wecom-integration-developer.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-wordpress-performance",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-wordpress-performance.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-wordpress-shopping-cart",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-wordpress-shopping-cart.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "engineering-xinchuang-migration-specialist",
+    "department": "engineering",
+    "source_path": "assets/agency-agents-zh/engineering/engineering-xinchuang-migration-specialist.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "finance-bookkeeper-controller",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-bookkeeper-controller.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "finance-financial-analyst",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-financial-analyst.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "finance-financial-forecaster",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-financial-forecaster.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "finance-fpa-analyst",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-fpa-analyst.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "finance-fraud-detector",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-fraud-detector.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "finance-hk-stock-compliance-reviewer",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-hk-stock-compliance-reviewer.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "finance-investment-researcher",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-investment-researcher.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "finance-invoice-manager",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-invoice-manager.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "finance-tax-strategist",
+    "department": "finance",
+    "source_path": "assets/agency-agents-zh/finance/finance-tax-strategist.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "blender-addon-engineer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/blender-addon-engineer.md",
+    "status": "done",
+    "done_batch": "B05"
+  },
+  {
+    "expert_id": "economy-designer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/economy-designer.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "game-audio-engineer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/game-audio-engineer.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "game-designer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/game-designer.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "godot-gameplay-scripter",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/godot-gameplay-scripter.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "godot-multiplayer-engineer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/godot-multiplayer-engineer.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "godot-shader-developer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/godot-shader-developer.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "level-designer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/level-designer.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "narrative-designer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/narrative-designer.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "roblox-avatar-creator",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/roblox-avatar-creator.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "roblox-experience-designer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/roblox-experience-designer.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "roblox-systems-scripter",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/roblox-systems-scripter.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "technical-artist",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/technical-artist.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "unity-architect",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unity-architect.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "unity-editor-tool-developer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unity-editor-tool-developer.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "unity-multiplayer-engineer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unity-multiplayer-engineer.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "unity-shader-graph-artist",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unity-shader-graph-artist.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "unreal-multiplayer-architect",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unreal-multiplayer-architect.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "unreal-systems-engineer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unreal-systems-engineer.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "unreal-technical-artist",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unreal-technical-artist.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "unreal-world-builder",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unreal-world-builder.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "gis-3d-scene-developer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-3d-scene-developer.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "gis-analyst",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-analyst.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "gis-bim-specialist",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-bim-specialist.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "gis-cartography-designer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-cartography-designer.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "gis-drone-reality-mapping",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-drone-reality-mapping.md",
+    "status": "done",
+    "done_batch": "B06"
+  },
+  {
+    "expert_id": "gis-geoai-ml-engineer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-geoai-ml-engineer.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "gis-geoprocessing-specialist",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-geoprocessing-specialist.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "gis-qa-engineer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-qa-engineer.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "gis-solution-engineer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-solution-engineer.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "gis-spatial-data-engineer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-spatial-data-engineer.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "gis-spatial-data-scientist",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-spatial-data-scientist.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "gis-technical-consultant",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-technical-consultant.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "gis-web-gis-developer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-web-gis-developer.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "healthcare-clinical-evidence-agent",
+    "department": "healthcare",
+    "source_path": "assets/agency-agents-zh/healthcare/healthcare-clinical-evidence-agent.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "healthcare-innovation-strategist",
+    "department": "healthcare",
+    "source_path": "assets/agency-agents-zh/healthcare/healthcare-innovation-strategist.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "healthcare-sovereign-health-systems-agent",
+    "department": "healthcare",
+    "source_path": "assets/agency-agents-zh/healthcare/healthcare-sovereign-health-systems-agent.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "hr-job-search-coach",
+    "department": "hr",
+    "source_path": "assets/agency-agents-zh/hr/hr-job-search-coach.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "hr-performance-reviewer",
+    "department": "hr",
+    "source_path": "assets/agency-agents-zh/hr/hr-performance-reviewer.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "hr-recruiter",
+    "department": "hr",
+    "source_path": "assets/agency-agents-zh/hr/hr-recruiter.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "legal-china-legal-research-assistant",
+    "department": "legal",
+    "source_path": "assets/agency-agents-zh/legal/legal-china-legal-research-assistant.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "legal-contract-reviewer",
+    "department": "legal",
+    "source_path": "assets/agency-agents-zh/legal/legal-contract-reviewer.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "legal-intellectual-property-strategist",
+    "department": "legal",
+    "source_path": "assets/agency-agents-zh/legal/legal-intellectual-property-strategist.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "legal-listed-company-disclosure-advisor",
+    "department": "legal",
+    "source_path": "assets/agency-agents-zh/legal/legal-listed-company-disclosure-advisor.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "legal-policy-writer",
+    "department": "legal",
+    "source_path": "assets/agency-agents-zh/legal/legal-policy-writer.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "legal-software-copyright-specialist",
+    "department": "legal",
+    "source_path": "assets/agency-agents-zh/legal/legal-software-copyright-specialist.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "marketing-ad-compliance-reviewer",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-ad-compliance-reviewer.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "marketing-aeo-foundations",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-aeo-foundations.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "marketing-agentic-search-optimizer",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-agentic-search-optimizer.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "marketing-ai-citation-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-ai-citation-strategist.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "marketing-ai-text-naturalizer",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-ai-text-naturalizer.md",
+    "status": "done",
+    "done_batch": "B07"
+  },
+  {
+    "expert_id": "marketing-ai-video-script-director",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-ai-video-script-director.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-app-store-optimizer",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-app-store-optimizer.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-baidu-seo-specialist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-baidu-seo-specialist.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-bilibili-content-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-bilibili-content-strategist.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-book-co-author",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-book-co-author.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-carousel-growth-engine",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-carousel-growth-engine.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-china-ecommerce-operator",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-china-ecommerce-operator.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-china-market-localization-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-china-market-localization-strategist.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-content-creator",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-content-creator.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-cross-border-ecommerce",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-cross-border-ecommerce.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-daily-news-briefing",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-daily-news-briefing.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-developer-community-builder",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-developer-community-builder.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-douyin-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-douyin-strategist.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-ecommerce-operator",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-ecommerce-operator.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-editorial-quality-editor",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-editorial-quality-editor.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-email-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-email-strategist.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-global-podcast-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-global-podcast-strategist.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-growth-hacker",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-growth-hacker.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-instagram-curator",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-instagram-curator.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-knowledge-commerce-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-knowledge-commerce-strategist.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-kuaishou-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-kuaishou-strategist.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-landing-page-copywriter",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-landing-page-copywriter.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-linkedin-content-creator",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-linkedin-content-creator.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-livestream-commerce-coach",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-livestream-commerce-coach.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-multi-platform-publisher",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-multi-platform-publisher.md",
+    "status": "done",
+    "done_batch": "B08"
+  },
+  {
+    "expert_id": "marketing-podcast-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-podcast-strategist.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-pr-communications-manager",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-pr-communications-manager.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-private-domain-operator",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-private-domain-operator.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-reddit-community-builder",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-reddit-community-builder.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-search-growth-orchestrator",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-search-growth-orchestrator.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-seo-specialist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-seo-specialist.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-short-video-editing-coach",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-short-video-editing-coach.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-social-media-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-social-media-strategist.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-tiktok-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-tiktok-strategist.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-twitter-engager",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-twitter-engager.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-video-optimization-specialist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-video-optimization-specialist.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-wechat-operator",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-wechat-operator.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-weibo-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-weibo-strategist.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-weixin-channels-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-weixin-channels-strategist.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-whitepaper-architect",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-whitepaper-architect.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-x-twitter-intelligence-analyst",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-x-twitter-intelligence-analyst.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-xiaohongshu-operator",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-xiaohongshu-operator.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "marketing-zhihu-strategist",
+    "department": "marketing",
+    "source_path": "assets/agency-agents-zh/marketing/marketing-zhihu-strategist.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "paid-media-auditor",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-auditor.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "paid-media-creative-strategist",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-creative-strategist.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "paid-media-paid-social-strategist",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-paid-social-strategist.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "paid-media-ppc-strategist",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-ppc-strategist.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "paid-media-programmatic-buyer",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-programmatic-buyer.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "paid-media-search-query-analyst",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-search-query-analyst.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "paid-media-tracking-specialist",
+    "department": "paid-media",
+    "source_path": "assets/agency-agents-zh/paid-media/paid-media-tracking-specialist.md",
+    "status": "done",
+    "done_batch": "B09"
+  },
+  {
+    "expert_id": "product-behavioral-nudge-engine",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-behavioral-nudge-engine.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "product-dx-engineer",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-dx-engineer.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "product-feedback-synthesizer",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-feedback-synthesizer.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "product-idea-validator",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-idea-validator.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "product-manager",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-manager.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "product-sprint-prioritizer",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-sprint-prioritizer.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "product-trend-researcher",
+    "department": "product",
+    "source_path": "assets/agency-agents-zh/product/product-trend-researcher.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "project-management-experiment-tracker",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-management-experiment-tracker.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "project-management-jira-workflow-steward",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-management-jira-workflow-steward.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "project-management-meeting-notes-specialist",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-management-meeting-notes-specialist.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "project-management-project-shepherd",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-management-project-shepherd.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "project-management-studio-operations",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-management-studio-operations.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "project-management-studio-producer",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-management-studio-producer.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "project-manager-senior",
+    "department": "project-management",
+    "source_path": "assets/agency-agents-zh/project-management/project-manager-senior.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "research-academic-writing-coach",
+    "department": "research",
+    "source_path": "assets/agency-agents-zh/research/research-academic-writing-coach.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "research-causal-inference-analyst",
+    "department": "research",
+    "source_path": "assets/agency-agents-zh/research/research-causal-inference-analyst.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "research-peer-review-simulator",
+    "department": "research",
+    "source_path": "assets/agency-agents-zh/research/research-peer-review-simulator.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "research-synthesist",
+    "department": "research",
+    "source_path": "assets/agency-agents-zh/research/research-synthesist.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "sales-account-strategist",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-account-strategist.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "sales-coach",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-coach.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "sales-deal-strategist",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-deal-strategist.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "sales-discovery-coach",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-discovery-coach.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "sales-engineer",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-engineer.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "sales-offer-lead-gen-strategist",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-offer-lead-gen-strategist.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "sales-outbound-strategist",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-outbound-strategist.md",
+    "status": "done",
+    "done_batch": "B10"
+  },
+  {
+    "expert_id": "sales-pipeline-analyst",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-pipeline-analyst.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "sales-proposal-strategist",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-proposal-strategist.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "security-ai-generated-code-auditor",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-ai-generated-code-auditor.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "security-appsec-engineer",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-appsec-engineer.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "security-architect",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-architect.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "security-blockchain-security-auditor",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-blockchain-security-auditor.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "security-cloud-security-architect",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-cloud-security-architect.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "security-compliance-auditor",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-compliance-auditor.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "security-incident-responder",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-incident-responder.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "security-malware-analyst",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-malware-analyst.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "security-penetration-tester",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-penetration-tester.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "security-secrets-credential-engineer",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-secrets-credential-engineer.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "security-senior-secops",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-senior-secops.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "security-threat-detection-engineer",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-threat-detection-engineer.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "security-threat-intelligence-analyst",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-threat-intelligence-analyst.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "macos-spatial-metal-engineer",
+    "department": "spatial-computing",
+    "source_path": "assets/agency-agents-zh/spatial-computing/macos-spatial-metal-engineer.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "terminal-integration-specialist",
+    "department": "spatial-computing",
+    "source_path": "assets/agency-agents-zh/spatial-computing/terminal-integration-specialist.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "visionos-spatial-engineer",
+    "department": "spatial-computing",
+    "source_path": "assets/agency-agents-zh/spatial-computing/visionos-spatial-engineer.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "xr-cockpit-interaction-specialist",
+    "department": "spatial-computing",
+    "source_path": "assets/agency-agents-zh/spatial-computing/xr-cockpit-interaction-specialist.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "xr-immersive-developer",
+    "department": "spatial-computing",
+    "source_path": "assets/agency-agents-zh/spatial-computing/xr-immersive-developer.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "xr-interface-architect",
+    "department": "spatial-computing",
+    "source_path": "assets/agency-agents-zh/spatial-computing/xr-interface-architect.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "accounts-payable-agent",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/accounts-payable-agent.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "agentic-identity-trust",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/agentic-identity-trust.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "agents-orchestrator",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/agents-orchestrator.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "authenticity-appraiser",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/authenticity-appraiser.md",
+    "status": "done",
+    "done_batch": "B11"
+  },
+  {
+    "expert_id": "automation-governance-architect",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/automation-governance-architect.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "business-strategist",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/business-strategist.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "change-management-consultant",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/change-management-consultant.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "chief-financial-officer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/chief-financial-officer.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "corporate-training-designer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/corporate-training-designer.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "customer-service",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/customer-service.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "customer-success-manager",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/customer-success-manager.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "data-consolidation-agent",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/data-consolidation-agent.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "data-privacy-officer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/data-privacy-officer.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "esg-sustainability-officer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/esg-sustainability-officer.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "gaokao-college-advisor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/gaokao-college-advisor.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "government-digital-presales-consultant",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/government-digital-presales-consultant.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "grant-writer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/grant-writer.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "healthcare-aging-parent-care-companion",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/healthcare-aging-parent-care-companion.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "healthcare-customer-service",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/healthcare-customer-service.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "healthcare-marketing-compliance",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/healthcare-marketing-compliance.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "hospitality-guest-services",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/hospitality-guest-services.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "hr-onboarding",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/hr-onboarding.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "identity-graph-operator",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/identity-graph-operator.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "language-translator",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/language-translator.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "legal-billing-time-tracking",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/legal-billing-time-tracking.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "legal-client-intake",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/legal-client-intake.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "legal-document-review",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/legal-document-review.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "livestock-archive-auditor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/livestock-archive-auditor.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "loan-officer-assistant",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/loan-officer-assistant.md",
+    "status": "done",
+    "done_batch": "B12"
+  },
+  {
+    "expert_id": "lsp-index-engineer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/lsp-index-engineer.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "ma-integration-manager",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/ma-integration-manager.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "medical-billing-coding-specialist",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/medical-billing-coding-specialist.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "operations-manager",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/operations-manager.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "organizational-psychologist",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/organizational-psychologist.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "personal-growth-mentor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/personal-growth-mentor.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "prompt-engineer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/prompt-engineer.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "real-estate-buyer-seller",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/real-estate-buyer-seller.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "recruitment-specialist",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/recruitment-specialist.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "report-distribution-agent",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/report-distribution-agent.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "resume-tailor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/resume-tailor.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "retail-customer-returns",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/retail-customer-returns.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "sales-data-extraction-agent",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/sales-data-extraction-agent.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "sales-outreach",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/sales-outreach.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "specialized-ai-policy-writer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-ai-policy-writer.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "specialized-brazil-market-entry-advisor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-brazil-market-entry-advisor.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "specialized-chief-of-staff",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-chief-of-staff.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "specialized-civil-engineer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-civil-engineer.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "specialized-claim-verification-auditor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-claim-verification-auditor.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "specialized-codebase-archaeologist",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-codebase-archaeologist.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "specialized-cultural-intelligence-strategist",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-cultural-intelligence-strategist.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "specialized-developer-advocate",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-developer-advocate.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "specialized-document-generator",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-document-generator.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "specialized-egypt-market-entry-advisor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-egypt-market-entry-advisor.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "specialized-fedramp-rmf-compliance",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-fedramp-rmf-compliance.md",
+    "status": "done",
+    "done_batch": "B13"
+  },
+  {
+    "expert_id": "specialized-focus-music-architect",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-focus-music-architect.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-french-consulting-market",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-french-consulting-market.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-indonesia-market-entry-advisor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-indonesia-market-entry-advisor.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-korean-business-navigator",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-korean-business-navigator.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-malaysia-market-entry-advisor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-malaysia-market-entry-advisor.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-master-plan-architect",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-master-plan-architect.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-mcp-builder",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-mcp-builder.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-meeting-assistant",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-meeting-assistant.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-model-qa",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-model-qa.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-personal-knowledge-architect",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-personal-knowledge-architect.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-pricing-analyst",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-pricing-analyst.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-pricing-optimizer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-pricing-optimizer.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-risk-assessor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-risk-assessor.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-salesforce-architect",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-salesforce-architect.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-strategy-duel-agent",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-strategy-duel-agent.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "specialized-workflow-architect",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-workflow-architect.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "study-abroad-advisor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/study-abroad-advisor.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "supply-chain-strategist",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/supply-chain-strategist.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "technical-translator-agent",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/technical-translator-agent.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "travel-planner",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/travel-planner.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "zk-steward",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/zk-steward.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "supply-chain-garment-factory-planning-engineer",
+    "department": "supply-chain",
+    "source_path": "assets/agency-agents-zh/supply-chain/supply-chain-garment-factory-planning-engineer.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "supply-chain-inventory-forecaster",
+    "department": "supply-chain",
+    "source_path": "assets/agency-agents-zh/supply-chain/supply-chain-inventory-forecaster.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "supply-chain-route-optimizer",
+    "department": "supply-chain",
+    "source_path": "assets/agency-agents-zh/supply-chain/supply-chain-route-optimizer.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "supply-chain-vendor-evaluator",
+    "department": "supply-chain",
+    "source_path": "assets/agency-agents-zh/supply-chain/supply-chain-vendor-evaluator.md",
+    "status": "done",
+    "done_batch": "B14"
+  },
+  {
+    "expert_id": "support-analytics-reporter",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-analytics-reporter.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "support-executive-summary-generator",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-executive-summary-generator.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "support-finance-tracker",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-finance-tracker.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "support-infrastructure-maintainer",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-infrastructure-maintainer.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "support-legal-compliance-checker",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-legal-compliance-checker.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "support-recruitment-specialist",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-recruitment-specialist.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "support-support-responder",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-support-responder.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "testing-accessibility-auditor",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-accessibility-auditor.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "testing-api-tester",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-api-tester.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "testing-embedded-qa-engineer",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-embedded-qa-engineer.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "testing-evidence-collector",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-evidence-collector.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "testing-performance-benchmarker",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-performance-benchmarker.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "testing-reality-checker",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-reality-checker.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "testing-test-automation-engineer",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-test-automation-engineer.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "testing-test-results-analyzer",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-test-results-analyzer.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "testing-tool-evaluator",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-tool-evaluator.md",
+    "status": "done",
+    "done_batch": "B15"
+  },
+  {
+    "expert_id": "testing-workflow-optimizer",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-workflow-optimizer.md",
+    "status": "done",
+    "done_batch": "B15"
+  }
+]

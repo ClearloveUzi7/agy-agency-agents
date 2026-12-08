@@ -1,0 +1,177 @@
+[
+  {
+    "expert_id": "economy-designer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/economy-designer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "game-audio-engineer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/game-audio-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "game-designer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/game-designer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "godot-gameplay-scripter",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/godot-gameplay-scripter.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "godot-multiplayer-engineer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/godot-multiplayer-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "godot-shader-developer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/godot-shader-developer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "level-designer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/level-designer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "narrative-designer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/narrative-designer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "roblox-avatar-creator",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/roblox-avatar-creator.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "roblox-experience-designer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/roblox-experience-designer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "roblox-systems-scripter",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/roblox-systems-scripter.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "technical-artist",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/technical-artist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "unity-architect",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unity-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "unity-editor-tool-developer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unity-editor-tool-developer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "unity-multiplayer-engineer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unity-multiplayer-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "unity-shader-graph-artist",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unity-shader-graph-artist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "unreal-multiplayer-architect",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unreal-multiplayer-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "unreal-systems-engineer",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unreal-systems-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "unreal-technical-artist",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unreal-technical-artist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "unreal-world-builder",
+    "department": "game-development",
+    "source_path": "assets/agency-agents-zh/game-development/unreal-world-builder.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "gis-3d-scene-developer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-3d-scene-developer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "gis-analyst",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-analyst.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "gis-bim-specialist",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-bim-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "gis-cartography-designer",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-cartography-designer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "gis-drone-reality-mapping",
+    "department": "gis",
+    "source_path": "assets/agency-agents-zh/gis/gis-drone-reality-mapping.md",
+    "status": "pending",
+    "done_batch": null
+  }
+]

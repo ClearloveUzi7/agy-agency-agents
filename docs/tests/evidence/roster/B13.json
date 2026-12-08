@@ -1,0 +1,177 @@
+[
+  {
+    "expert_id": "lsp-index-engineer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/lsp-index-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "ma-integration-manager",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/ma-integration-manager.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "medical-billing-coding-specialist",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/medical-billing-coding-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "operations-manager",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/operations-manager.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "organizational-psychologist",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/organizational-psychologist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "personal-growth-mentor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/personal-growth-mentor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "prompt-engineer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/prompt-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "real-estate-buyer-seller",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/real-estate-buyer-seller.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "recruitment-specialist",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/recruitment-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "report-distribution-agent",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/report-distribution-agent.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "resume-tailor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/resume-tailor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "retail-customer-returns",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/retail-customer-returns.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "sales-data-extraction-agent",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/sales-data-extraction-agent.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "sales-outreach",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/sales-outreach.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-ai-policy-writer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-ai-policy-writer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-brazil-market-entry-advisor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-brazil-market-entry-advisor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-chief-of-staff",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-chief-of-staff.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-civil-engineer",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-civil-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-claim-verification-auditor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-claim-verification-auditor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-codebase-archaeologist",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-codebase-archaeologist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-cultural-intelligence-strategist",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-cultural-intelligence-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-developer-advocate",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-developer-advocate.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-document-generator",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-document-generator.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-egypt-market-entry-advisor",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-egypt-market-entry-advisor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "specialized-fedramp-rmf-compliance",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/specialized-fedramp-rmf-compliance.md",
+    "status": "pending",
+    "done_batch": null
+  }
+]

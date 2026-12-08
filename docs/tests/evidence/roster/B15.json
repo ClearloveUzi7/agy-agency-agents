@@ -1,0 +1,121 @@
+[
+  {
+    "expert_id": "support-analytics-reporter",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-analytics-reporter.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "support-executive-summary-generator",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-executive-summary-generator.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "support-finance-tracker",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-finance-tracker.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "support-infrastructure-maintainer",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-infrastructure-maintainer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "support-legal-compliance-checker",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-legal-compliance-checker.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "support-recruitment-specialist",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-recruitment-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "support-support-responder",
+    "department": "support",
+    "source_path": "assets/agency-agents-zh/support/support-support-responder.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "testing-accessibility-auditor",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-accessibility-auditor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "testing-api-tester",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-api-tester.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "testing-embedded-qa-engineer",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-embedded-qa-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "testing-evidence-collector",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-evidence-collector.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "testing-performance-benchmarker",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-performance-benchmarker.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "testing-reality-checker",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-reality-checker.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "testing-test-automation-engineer",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-test-automation-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "testing-test-results-analyzer",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-test-results-analyzer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "testing-tool-evaluator",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-tool-evaluator.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "testing-workflow-optimizer",
+    "department": "testing",
+    "source_path": "assets/agency-agents-zh/testing/testing-workflow-optimizer.md",
+    "status": "pending",
+    "done_batch": null
+  }
+]

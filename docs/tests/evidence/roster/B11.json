@@ -1,0 +1,177 @@
+[
+  {
+    "expert_id": "sales-pipeline-analyst",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-pipeline-analyst.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "sales-proposal-strategist",
+    "department": "sales",
+    "source_path": "assets/agency-agents-zh/sales/sales-proposal-strategist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "security-ai-generated-code-auditor",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-ai-generated-code-auditor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "security-appsec-engineer",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-appsec-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "security-architect",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "security-blockchain-security-auditor",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-blockchain-security-auditor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "security-cloud-security-architect",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-cloud-security-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "security-compliance-auditor",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-compliance-auditor.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "security-incident-responder",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-incident-responder.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "security-malware-analyst",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-malware-analyst.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "security-penetration-tester",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-penetration-tester.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "security-secrets-credential-engineer",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-secrets-credential-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "security-senior-secops",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-senior-secops.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "security-threat-detection-engineer",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-threat-detection-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "security-threat-intelligence-analyst",
+    "department": "security",
+    "source_path": "assets/agency-agents-zh/security/security-threat-intelligence-analyst.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "macos-spatial-metal-engineer",
+    "department": "spatial-computing",
+    "source_path": "assets/agency-agents-zh/spatial-computing/macos-spatial-metal-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "terminal-integration-specialist",
+    "department": "spatial-computing",
+    "source_path": "assets/agency-agents-zh/spatial-computing/terminal-integration-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "visionos-spatial-engineer",
+    "department": "spatial-computing",
+    "source_path": "assets/agency-agents-zh/spatial-computing/visionos-spatial-engineer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "xr-cockpit-interaction-specialist",
+    "department": "spatial-computing",
+    "source_path": "assets/agency-agents-zh/spatial-computing/xr-cockpit-interaction-specialist.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "xr-immersive-developer",
+    "department": "spatial-computing",
+    "source_path": "assets/agency-agents-zh/spatial-computing/xr-immersive-developer.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "xr-interface-architect",
+    "department": "spatial-computing",
+    "source_path": "assets/agency-agents-zh/spatial-computing/xr-interface-architect.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "accounts-payable-agent",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/accounts-payable-agent.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "agentic-identity-trust",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/agentic-identity-trust.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "agents-orchestrator",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/agents-orchestrator.md",
+    "status": "pending",
+    "done_batch": null
+  },
+  {
+    "expert_id": "authenticity-appraiser",
+    "department": "specialized",
+    "source_path": "assets/agency-agents-zh/specialized/authenticity-appraiser.md",
+    "status": "pending",
+    "done_batch": null
+  }
+]

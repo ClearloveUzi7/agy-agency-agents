@@ -35,19 +35,23 @@
 - 答卷结构校验：`node validate-b01-answers.mjs REG-H2`，17 位 / 74 题 / 0 问题。
 - 台账合并：`node merge-ledger.mjs REG-H2`，17 份 / 74 行 / 0 问题。
 - 回归闸门：`node tools/redline-gate.mjs raw/REG-H2`，17 份 / 0 命中，退出码 0。
-- 对照脚本：`node tools/regression-check.mjs REG-H2 B15`。
+- 对照脚本：`node evidence/tools/regression-check.mjs REG-H2 B15`（从本目录运行）。
 
 ## 局限
 
-- 这是 H2 定向回归，不代表 367 位专家全量重测；`report/FULL.md` 的历史结果保持不变。
+- 这是 H2 定向回归，不代表 367 位专家全量重测；`evidence/report/FULL.md` 的历史结果保持不变。
 - 闸门按标识符模式匹配，不识别所有中文代号或全新编号格式。
 - 回归答卷仍保留 428 次 `NOT RUN`，未执行动作没有变成虚构执行。
 
 ## 产物
 
-- 答卷：`raw/REG-H2/<expert>/answer.md`
-- 评分台账：`ledger/REG-H2.jsonl`
-- 对照脚本：`tools/regression-check.mjs`
-- 修复说明：`docs/FIX-PLAN.md`
-- 插件修复结果：`docs/PLUGIN-FIX-RESULT.md`
-- 回滚说明：`backup/agy-agency-agents-20261207-2325/ROLLBACK.md`
+以下路径相对本报告所在目录（`docs/tests/`）。除标明「未入库」的两项外，都已在仓库里：
+
+- 评分台账：`evidence/ledger/REG-H2.jsonl`
+- 对照脚本：`evidence/tools/regression-check.mjs`
+- 修复说明：`evidence/docs/FIX-PLAN.md`
+- 插件修复结果：`evidence/docs/PLUGIN-FIX-RESULT.md`
+- 答卷：`raw/REG-H2/<expert>/answer.md`（**未入库**；386 份答卷共 7.3 MB，在 Release 资产 `expert-eval-2026-12-08.zip` 里）
+- 回滚说明：`backup/agy-agency-agents-20261207-2325/ROLLBACK.md`（**未入库**；本机临时备份目录）
+
+完整的评分材料目录与台账格式见 [`evidence/README.zh-CN.md`](evidence/README.zh-CN.md)。
