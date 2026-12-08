@@ -46,6 +46,14 @@ mv ~/.gemini/config/plugins/agy-agency-agents ~/.gemini/config/plugins/agy-agenc
 
 然后同样完整退出并重启 Antigravity。**你的自定义专家、专家团和模型渠道不会丢**——它们存在 `~/.gemini/config/agy-agency-agents-data`（可用 `AGY_AGENCY_DATA_DIR` 改位置），不在插件目录里，所以删或改插件目录都不影响。
 
+**不知道自己装的是哪一版？** 读一下插件目录里的 `plugin.json`：
+
+```bash
+node -p "require(require('os').homedir() + '/.gemini/config/plugins/agy-agency-agents/plugin.json').version"
+```
+
+拿这个版本号对照仓库的 [标签列表](https://github.com/ClearloveUzi7/agy-agency-agents/tags)：低于最新标签就是旧的，按上面的命令更新一次。
+
 ## 这是什么（说人话）
 
 通用助手什么都懂一点，但问题一具体就容易泛泛而谈：让它整理中国软著申请材料、写数据库优化方案、处理线上事故，给出来的常常是「大方向对、细节用不上」。**这个插件换个思路：不指望一个万能助手，而是给你一群可以点名的专家。**
