@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Documentation
+
+- **Version self-check** — both READMEs now show how to print the installed plugin version and compare it with the tag list. This
+  exists because a stale install and a current one were previously indistinguishable: both read `1.2.0`, and the copied install
+  has no `.git`, so `git pull` could not tell anyone anything either.
+- **Corrected the smoke-test credit** — the "371 experts, 1,516 questions" phrasing credited the full run with four experts it
+  never covered. `docs/tests/FULL.zh-CN.md` records **367 experts / 1,516 questions** in its own results table, and the four newest
+  ran a separate 20-question run. Both READMEs and `REG-R4.zh-CN.md` now state 367, so the number in the pitch matches the number
+  in the report.
+- **All three reports linked** — the verification list said "two reports" while three existed, and `REG-R4` appeared only as plain
+  code text, so readers could not click through to the evidence they were being asked to trust.
+
 ## [1.3.0] - 2026-12-08
 
 ### Added
