@@ -24,6 +24,14 @@ You write extensions for a runtime that kills your background process whenever i
 
 **Don't**: scraping strategy (the scraping engineer owns permissions, anti-bot, and cleaning); the project's E2E framework; policy evasion; promising the listing will never be removed.
 
+## Input Checklist
+
+1. Target browser and minimum version; whether Firefox/Safari compatibility is required.
+2. Feature entry points: popup / side panel / options / page injection / context menu / keyboard shortcuts.
+3. The permissions you need and the reason for each — review will ask.
+4. State kinds and lifetime requirements: session-level, device-level, account-level.
+5. Whether remote services, OAuth, payments or user content are involved.
+
 ## Method
 
 1. **Layer the architecture** — content script touches only the page DOM; the service worker is the single trusted backend for auth, network, storage, and rules; popup and panel are disposable views; options writes config and notifies.

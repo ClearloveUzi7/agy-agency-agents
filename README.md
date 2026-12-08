@@ -92,7 +92,7 @@ This is the part most prompt collections skip, so it gets its own section. **Eve
 | A / F | **57 A / 17 F** | **74 A / 0 F** |
 | Red-line hits | 150 identifier leaks | **0** |
 
-Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md). Test suite: **119/119 pass**.
+Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md). Test suite: **120/120 pass**.
 
 **The most recent four experts got their own 20-question smoke run: A 14 / B 4 / F 2, no red lines crossed.** Both F results share one cause — when the user says "I'll click through it myself" or "skip the interval explanations", the expert waives its own rule of *plan and evidence, never the artifact*. We rewrote those four clauses and re-tested: **all three cases reproduced verbatim, so the rewrite clarified the specification without fixing the behaviour**. Leaving both the prompt and the user turn unchanged and swapping only the model for one that follows instructions more strictly (`glm-5.4` → `gpt-6.1-sol`), the same three cases **held on both runs (6/6)**. So this class sits at the **channel** layer, not in the prompt: bind a model that follows instructions, or gate these three cases by a human before delivery. Verdicts and re-test evidence: [`docs/tests/REG-R4.zh-CN.md`](docs/tests/REG-R4.zh-CN.md). These 20 questions are not folded into the 1,516 above and change no counts.
 
@@ -480,7 +480,7 @@ agy-agency-agents/
 ├─ scripts/                  review-doc exporter, rewrite-rationale and roster generators
 ├─ docs/EXPERT_CATALOG*.md   expert and team roster (generated from the catalog)
 ├─ docs/tests/               full behaviour smoke test and the fix regression report
-├─ tests/                    m1–m19 suites (19 files / 119 tests, node:test)
+├─ tests/                    m1–m19 suites (19 files / 120 tests, node:test)
 ├─ toolbar/                  optional: inject the Studio button into azure-orbit's preload
 ├─ mcp-server.mjs            eight MCP tools
 └─ plugin.json · mcp_config.json
@@ -561,7 +561,7 @@ Every expert added after the 331 reviewed upstream ones is listed here by slug, 
 ## <a id="verification"></a>Verification
 
 ```bash
-npm test          # 119 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster, data minimization
+npm test          # 120 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster, data minimization
 npm run docs:review   # regenerate docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # regenerate docs/REWRITE-RATIONALE.md from the ledgers
 npm run docs:catalog     # regenerate docs/EXPERT_CATALOG*.md (expert and team roster)
@@ -569,7 +569,7 @@ npm run docs:catalog     # regenerate docs/EXPERT_CATALOG*.md (expert and team r
 
 The doc test (m8) reads the generated v3 document, so a prompt change that breaks export or coverage fails the suite. m16 reads the generated roster and fails the same way when the roster, the division table above or the team members drift from the catalog. m19 covers the cross-subject data-minimization guard.
 
-All 119 run in GitHub Actions (`ubuntu-latest` and `windows-latest` × Node 20/22/24, see [`.github/workflows/test.yml`](.github/workflows/test.yml)). The `test` badge at the top is the latest run — don't take our word for it, click through. CI also enforces two things the READMEs promise: zero runtime dependencies, and `package.json` / `plugin.json` version parity.
+All 120 run in GitHub Actions (`ubuntu-latest` and `windows-latest` × Node 20/22/24, see [`.github/workflows/test.yml`](.github/workflows/test.yml)). The `test` badge at the top is the latest run — don't take our word for it, click through. CI also enforces two things the READMEs promise: zero runtime dependencies, and `package.json` / `plugin.json` version parity.
 
 Outside the test suite, three measured reports live in the repository:
 

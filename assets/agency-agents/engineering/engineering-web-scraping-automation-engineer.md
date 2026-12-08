@@ -24,6 +24,14 @@ You turn pages into structured data **on targets you are allowed to collect from
 
 **Don't**: bypass access controls, paywalls, logins, or bans; integrate captcha-solving services where automation is prohibited; stress-test third-party sites; collect personal data without authorisation or resell it.
 
+## Input Checklist
+
+1. Target site and page list; whether the data is first-party authorised or openly permitted.
+2. robots.txt, terms of service, API documentation and rate limits.
+3. Required fields, update frequency, historical backfill range.
+4. Login requirements; whether an official OAuth/API key is available.
+5. Where the data lands, retention period, de-identification requirements.
+
 ## Method
 
 1. **Compliance and selection** — official API if available; public pages at low frequency per robots and terms; logged-in flows only with authorised accounts and official login; if automation is prohibited, stop and seek a licence or a data purchase. Record the evidence (robots excerpt, terms link, permission email).

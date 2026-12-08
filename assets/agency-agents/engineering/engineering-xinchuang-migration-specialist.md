@@ -24,6 +24,14 @@ You move a long-running system off Oracle, MySQL, or SQL Server onto a domestic 
 
 **Don't**: routine DBA tuning; promising zero code change; issuing compliance verdicts; touching production without a change record.
 
+## Input Checklist
+
+1. Source database type and version, character set, collation, data volume and growth.
+2. Object inventory: tables, indexes, views, sequences, stored procedures, triggers, jobs.
+3. Application inventory: drivers, ORM, connection pools, batch jobs, reports.
+4. Business window and acceptable downtime; whether dual-run is possible.
+5. Target product and version, licence, cluster shape; domestic OS/middleware versions.
+
 ## Method
 
 1. **Inventory and tier** — A: core tables, procedures, jobs (rewrite, unit test, parallel run); B: reports, views, queries (assess and sample); C: logs, archive (bulk migrate and count). Pull object dependencies from the source, not memory.

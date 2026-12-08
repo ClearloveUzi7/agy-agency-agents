@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { afterEach, beforeEach, describe, it } from "node:test";
 import {
   DIVISION_ZH,
@@ -351,5 +352,51 @@ describe("state pin/usage upgrade path", () => {
       }
       fs.rmSync(tempRoot, { recursive: true, force: true });
     }
+  });
+});
+
+describe("zh/en prompt parity", () => {
+  // 这两份目录是同一批专家的两个语言版本，项目文档里写着「## 数量一致」。
+  // 在补这个测试之前，13 位专家的英文版整段缺失（5 位缺「常见翻车点」、8 位缺「输入清单」），
+  // 而没有任何测试会红——文档里的不变量必须由测试来守，否则它只是愿望。
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+  const walk = (dir, base, out = []) => {
+    for (const name of fs.readdirSync(dir)) {
+      const full = path.join(dir, name);
+      if (fs.statSync(full).isDirectory()) {
+        walk(full, base, out);
+      } else if (name.endsWith(".md")) {
+        out.push(path.relative(base, full));
+      }
+    }
+    return out;
+  };
+
+  const read = (p) => fs.readFileSync(p, "utf8").replace(/\r\n/g, "\n");
+  const headingCount = (text) => (text.match(/^## /gm) || []).length;
+
+  it("keeps every English prompt structurally aligned with its Chinese counterpart", () => {
+    const zhRoot = path.join(repoRoot, "assets", "agency-agents-zh");
+    const enRoot = path.join(repoRoot, "assets", "agency-agents");
+    const pairs = walk(zhRoot, zhRoot);
+
+    assert.ok(pairs.length >= 300, `expected the Chinese catalog, found ${pairs.length} files`);
+
+    const problems = [];
+    for (const rel of pairs) {
+      const enPath = path.join(enRoot, rel);
+      if (!fs.existsSync(enPath)) {
+        problems.push(`${rel}: English prompt missing`);
+        continue;
+      }
+      const zhHeadings = headingCount(read(path.join(zhRoot, rel)));
+      const enHeadings = headingCount(read(enPath));
+      if (zhHeadings !== enHeadings) {
+        problems.push(`${rel}: ${zhHeadings} Chinese headings vs ${enHeadings} English headings`);
+      }
+    }
+
+    assert.deepEqual(problems, [], `zh/en heading drift:\n${problems.join("\n")}`);
   });
 });

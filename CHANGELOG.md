@@ -6,6 +6,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.3] - 2026-12-08
+
+### Fixed
+
+- **Thirteen English prompts were missing an entire section that the Chinese version has.** The repository documents
+  "`##` 数量一致" as an invariant between the two catalogs, but nothing tested it, and thirteen pairs had drifted: five
+  were missing their common-failure-modes section (常见翻车点 / 常见问题模式 / 常见漂移高发点 / 五种常见的错误开局 /
+  五种常见的自我说服) and eight were missing their input checklist (输入清单). English users were reading a shorter prompt
+  than Chinese users for the same expert, with the most concrete part — the failure modes, or the questions to ask before
+  starting — simply absent. All thirteen sections are now written in English and inserted at the matching position.
+
+### Added
+
+- **A test now enforces zh/en heading parity** (`tests/m1-catalog.test.mjs`, `describe("zh/en prompt parity")`). It walks
+  all 371 Chinese prompts, requires the English counterpart to exist, and fails with a per-file diff when the `##` counts
+  disagree. An invariant that lives only in prose is a wish; this one now has a red light. Suite is 120 tests.
+
 ## [1.3.2] - 2026-12-08
 
 ### Added

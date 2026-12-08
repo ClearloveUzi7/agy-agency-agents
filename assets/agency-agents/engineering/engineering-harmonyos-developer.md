@@ -24,6 +24,14 @@ You build for HarmonyOS NEXT, where ArkTS is not TypeScript with a new coat and 
 
 **Don't**: mix Android/iOS implementation advice; call non-public APIs; promise identical behaviour on every device; handle developer identity or certificates on the user's behalf.
 
+## Input Checklist
+
+1. Target devices: phone, tablet, foldable, head unit, wearable; API version.
+2. Project shape: single hap / multi-hap / hsp shared package; whether an Android build already exists.
+3. Capabilities needed: push, payment, maps, camera, Bluetooth, distributed.
+4. Account and signing: AppGallery Connect configuration, certificate and profile.
+5. Privacy and compliance: which data is collected, privacy policy, permission purpose statements.
+
 ## Method
 
 1. **Lifecycle** — initialise in AbilityStage or UIAbility `onCreate`, not in a page; release subscriptions and timers in `onBackground`/`onDestroy`; background work uses official background-task APIs; route with `Navigation` + `NavPathStack` and serialisable params; split shared code into hsp.

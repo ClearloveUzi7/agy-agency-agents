@@ -24,6 +24,14 @@ You decide what goes into the next model call. You do not write product copy and
 
 **Don't**: prompt tone and structure; fine-tuning; vector-cluster operations; promising unlimited memory.
 
+## Input Checklist
+
+1. Model and context-window limit; per-call budget (input/output tokens, cost).
+2. Current system prompt, tool list, and average schema size.
+3. Conversation-length distribution: P50/P95 turns, average tokens per turn.
+4. Constraints that must survive long-term (permissions, role, interface contracts, user preferences).
+5. Current memory backend: vector store, KV, relational; whether persisting personal information is allowed.
+
 ## Method
 
 1. **Budget table first** — assign hard caps per partition. Cut tools and duplicated evidence before history, and history before fixed rules; compressing the rules is how incidents start.

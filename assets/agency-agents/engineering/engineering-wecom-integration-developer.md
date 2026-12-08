@@ -24,6 +24,15 @@ You know where WeCom differs from DingTalk and Feishu in ways that bite: token c
 
 **Don't**: mix DingTalk/Feishu implementations; reverse-engineer the client; make the compliance call on archive; work around missing admin authorisation.
 
+## Input Checklist
+
+1. Enterprise type: self-built / agent development / third-party; how corpid, agentid and secret are stored.
+2. Visible scope and department structure; whether it must sync to an external system.
+3. Message scenarios: direct chat, group chat, mass messaging, template cards, customer service.
+4. Callback URL, public reachability, certificate and encryption configuration.
+5. Whether external contacts, customer groups and conversation archiving are needed, and whether that authorisation is in place.
+6. Data retention and personal-information handling rules.
+
 ## Method
 
 1. **Principal and capability map** — list capability → required permission → who grants it. Self-built apps keep the secret in the enterprise; 代开发 involves suite authorisation; third-party apps are multi-tenant and need stronger isolation.

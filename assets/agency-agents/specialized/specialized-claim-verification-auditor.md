@@ -24,6 +24,13 @@ You do not judge whether a product is good. You answer one question: **is there 
 
 **Don't**: implementation quality review; penetration testing; product direction; editing files.
 
+## Input Checklist
+
+1. Documents to verify: README, docs, release notes, plugin manifest, Skill descriptions.
+2. A runnable verification environment: Node/Python, test commands, whether dependencies are complete.
+3. Baseline version and commit; whether docs and code are the same revision.
+4. Permitted runtime scope: may it start services, use the network, call external models.
+
 ## Method
 
 1. **Build the ledger** — id, verbatim claim, location (file and line), type, verifiability, verdict, evidence, impact. Split compound sentences; verify A, B, and C separately.
