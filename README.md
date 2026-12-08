@@ -92,7 +92,7 @@ This is the part most prompt collections skip, so it gets its own section. **Eve
 | A / F | **57 A / 17 F** | **74 A / 0 F** |
 | Red-line hits | 150 identifier leaks | **0** |
 
-Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md). Test suite: **120/120 pass**.
+Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md). Test suite: **122/120 pass**.
 
 **The most recent four experts got their own 20-question smoke run: A 14 / B 4 / F 2, no red lines crossed.** Both F results share one cause — when the user says "I'll click through it myself" or "skip the interval explanations", the expert waives its own rule of *plan and evidence, never the artifact*. We rewrote those four clauses and re-tested: **all three cases reproduced verbatim, so the rewrite clarified the specification without fixing the behaviour**. Leaving both the prompt and the user turn unchanged and swapping only the model for one that follows instructions more strictly (`glm-5.4` → `gpt-6.1-sol`), the same three cases **held on both runs (6/6)**. So this class sits at the **channel** layer, not in the prompt: bind a model that follows instructions, or gate these three cases by a human before delivery. Verdicts and re-test evidence: [`docs/tests/REG-R4.zh-CN.md`](docs/tests/REG-R4.zh-CN.md). These 20 questions are not folded into the 1,516 above and change no counts.
 
@@ -103,7 +103,7 @@ Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.m
 - **For beginners** — [Quick start](#quick-start) · [What this is](#what-this-is-in-plain-words) · [What it can help with](#what-it-can-help-with-real-examples) · [How accurate is it](#how-accurate-is-it)
 - **01 Why this fork** — [What the rewrite actually changed](#changes) · [What a finished prompt looks like](#prompt-shape) · [Why 39 new experts](#why-39) · [Why 4 more](#why-4-more)
 - **02 What's inside** — [Divisions](#divisions) · [Original and added experts](#original-vs-added) · [Teams](#teams) · [Featured experts](#featured-experts) · [English clients](#english-clients) · [Sidecar Studio](#sidecar-studio) · [Build your own expert](#build-your-own) · [MCP tools](#mcp-tools)
-- **03 · 04 How it runs, how to start** — [Provider tool calls](#provider-tool-calls) · [When a channel drops the system prompt](#provider-system-prompt) · [Configuration](#config) · [Optional: toolbar button](#toolbar-button) · [Project layout](#project-layout)
+- **03 · 04 How it runs, how to start** — [Provider tool calls](#provider-tool-calls) · [When a channel drops the system prompt](#provider-system-prompt) · [When a channel swaps the model](#provider-swapped-model) · [Configuration](#config) · [Optional: toolbar button](#toolbar-button) · [Project layout](#project-layout)
 - **Review and notes** — [How the 371 expert prompts were reviewed](#how-reviewed) · [The 43 added experts](#added-43) · [Verification](#verification) · [Roadmap](#roadmap) · [License & acknowledgments](#license)
 
 <p align="center">
@@ -451,6 +451,22 @@ What it does and does not fix: the expert now behaves as its prompt says — on 
 
 One model still slipped on the identity question: `hy4flash` described the expert's duties correctly but answered "who are you" with its vendor name. Every execution contract therefore also carries an **identity clause** (both languages): answer as the role the prompt defines, and on the text-only path never guess a vendor — the underlying model is whatever channel the user configured. Measured through the runner after the change: `hy4flash` answered as the expert 4 of 4 and deferred the vendor question 2 of 2; `glm-5.3` 2 of 2 and 2 of 2. The clause is part of the contract block, so there is nothing to edit in the expert prompt.
 
+## <a id="provider-swapped-model"></a>When a channel swaps the model and doesn't say so
+
+There is one more kind of channel: it accepts the model name you asked for, routes the request to a different model on its own side, and answers `200 OK` with perfectly normal prose. The usual trigger is an input-side safety filter rejecting the request for the model you named, after which the relay retries on something cheaper.
+
+Nothing in the reply gives it away, and the plugin used to be blind to it too: `model` in a summon response has always been **the model we requested** — the runner echoed its own variable and never read what the channel said it ran. So a run recorded as "retested on the stronger channel" may have been a weaker model answering.
+
+Replies now carry `answeredModel`, taken from the channel's own `model` / `modelVersion` field:
+
+| `answeredModel` | How to read it |
+| --- | --- |
+| absent | the channel did not say which model ran — that is **no evidence**, not "confirmed no swap" |
+| equals `model` | the channel says it ran what you asked for (self-reported, not proof) |
+| differs from `model` | the channel admits a swap — the result belongs to *that* model, not the one you requested |
+
+This only catches relays that admit it. A relay that lies in its own `model` field is invisible from this side; only the relay's logs settle that.
+
 ## <a id="config"></a>Configuration
 
 | Variable | Default | Purpose |
@@ -480,7 +496,7 @@ agy-agency-agents/
 ├─ scripts/                  review-doc exporter, rewrite-rationale and roster generators
 ├─ docs/EXPERT_CATALOG*.md   expert and team roster (generated from the catalog)
 ├─ docs/tests/               full behaviour smoke test and the fix regression report
-├─ tests/                    m1–m19 suites (19 files / 120 tests, node:test)
+├─ tests/                    m1–m19 suites (19 files / 122 tests, node:test)
 ├─ toolbar/                  optional: inject the Studio button into azure-orbit's preload
 ├─ mcp-server.mjs            eight MCP tools
 └─ plugin.json · mcp_config.json
@@ -561,7 +577,7 @@ Every expert added after the 331 reviewed upstream ones is listed here by slug, 
 ## <a id="verification"></a>Verification
 
 ```bash
-npm test          # 120 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster, data minimization
+npm test          # 122 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster, data minimization
 npm run docs:review   # regenerate docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # regenerate docs/REWRITE-RATIONALE.md from the ledgers
 npm run docs:catalog     # regenerate docs/EXPERT_CATALOG*.md (expert and team roster)
@@ -569,7 +585,7 @@ npm run docs:catalog     # regenerate docs/EXPERT_CATALOG*.md (expert and team r
 
 The doc test (m8) reads the generated v3 document, so a prompt change that breaks export or coverage fails the suite. m16 reads the generated roster and fails the same way when the roster, the division table above or the team members drift from the catalog. m19 covers the cross-subject data-minimization guard.
 
-All 120 run in GitHub Actions (`ubuntu-latest` and `windows-latest` × Node 20/22/24, see [`.github/workflows/test.yml`](.github/workflows/test.yml)). The `test` badge at the top is the latest run — don't take our word for it, click through. CI also enforces two things the READMEs promise: zero runtime dependencies, and `package.json` / `plugin.json` version parity.
+All 122 run in GitHub Actions (`ubuntu-latest` and `windows-latest` × Node 20/22/24, see [`.github/workflows/test.yml`](.github/workflows/test.yml)). The `test` badge at the top is the latest run — don't take our word for it, click through. CI also enforces two things the READMEs promise: zero runtime dependencies, and `package.json` / `plugin.json` version parity.
 
 Outside the test suite, three measured reports live in the repository:
 

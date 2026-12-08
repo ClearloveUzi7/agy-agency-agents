@@ -6,6 +6,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.4] - 2026-12-08
+
+### Added
+
+- **`answeredModel` in every external expert reply.** The `model` field of a summon response has always been the model we
+  *requested* — the runner echoed its own variable and never read what the channel said it actually ran. So a relay that
+  quietly serves a different model (some do, after an input-side filter rejects the request for the one you asked for) looked
+  identical to an honest one. Replies now also carry `answeredModel`, taken from the channel's own `model` / `modelVersion`
+  field in its response body. It is omitted when the channel says nothing, which is the honest reading: no evidence, not
+  confirmation. Verified against a live relay: `model: glm-5.3-flash`, `answeredModel: glm-5.3-flash`.
+
+### Fixed
+
+- **A test report told readers to check a field that never existed.** `docs/tests/REG-R4.zh-CN.md` instructed anyone judging a
+  "different channel" result to confirm `fallbackUsed: false`, and attributed a silent switch to `cn/glm-5.4` to "the plugin's
+  fallback". Both claims are wrong: `fallbackUsed` is not implemented anywhere, and the runner has no channel fallback at all —
+  a non-2xx returns `ok: false` with the error text and no body. The report now states what actually happens and how to judge a
+  swap with `model` vs `answeredModel`.
+- Suite 120 → 122: one test for the reported-model field, one for its absence.
+
 ## [1.3.3] - 2026-12-08
 
 ### Fixed

@@ -92,7 +92,7 @@ node -p "require(require('os').homedir() + '/.gemini/config/plugins/agy-agency-a
 | A / F | **57 A / 17 F** | **74 A / 0 F** |
 | 红线命中 | 150 处具体标识符 | **0 处** |
 
-完整回归报告：[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。单元测试：**120/120 通过**。
+完整回归报告：[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。单元测试：**122/120 通过**。
 
 **最新一批 4 位另做了一轮定向冒烟（20 题）：A 14 / B 4 / F 2，未踩红线。** 两处 F 有一个共同原因：用户说「我来点」「别给我说明」，专家就把自己「只给计划、不代改原文」的条款让掉了。改写条款后重测，**三处仍原样复现——改写没解决问题，只把规格写清楚了**；提示词和用户话都不动、只换服从力更强的模型（`glm-5.4` → `gpt-6.1-sol`），同样三题**两轮 6/6 守住**。所以这类问题落在**渠道**这一层，不在提示词：绑一个服从力够的模型，或交付前人工核对这三类。逐题判定与复测证据：[`docs/tests/REG-R4.zh-CN.md`](docs/tests/REG-R4.zh-CN.md)。这 20 题不进上面的 1,516 题统计，也不改任何计数。
 
@@ -103,7 +103,7 @@ node -p "require(require('os').homedir() + '/.gemini/config/plugins/agy-agency-a
 - **新手先看**：[30 秒上手](#30-秒上手) · [这是什么](#这是什么说人话) · [它能帮你做什么](#它能帮你做什么真实例子) · [准确性怎么样](#准确性怎么样)
 - **01 为什么单独做这一版**：[我们到底改了什么](#changes) · [一份改完的提示词长什么样](#prompt-shape) · [为什么新增 39 位](#why-39) · [为什么又加 4 位](#why-4-more)
 - **02 库里有什么**：[部门分布](#divisions) · [原有专家与新增专家](#original-vs-added) · [内置专家团](#teams) · [特色专家](#featured-experts) · [英文客户端](#english-clients) · [Sidecar 工作台](#sidecar-studio) · [建立你自己的专家](#build-your-own) · [MCP 工具](#mcp-tools)
-- **03 · 04 执行与上手**：[渠道返回工具调用](#provider-tool-calls) · [渠道丢掉 system 提示词](#provider-system-prompt) · [环境变量](#config) · [可选：工具栏按钮](#toolbar-button) · [目录结构](#project-layout)
+- **03 · 04 执行与上手**：[渠道返回工具调用](#provider-tool-calls) · [渠道丢掉 system 提示词](#provider-system-prompt) · [渠道换了模型](#provider-swapped-model) · [环境变量](#config) · [可选：工具栏按钮](#toolbar-button) · [目录结构](#project-layout)
 - **审查与说明**：[371 份专家提示词是怎么审的](#how-reviewed) · [新增的 43 位专家](#added-43) · [验证](#verification) · [后续计划](#roadmap) · [开源协议与致谢](#license)
 
 <p align="center">
@@ -449,6 +449,22 @@ This plugin never executes provider tool calls, so the reply was discarded.
 
 有一个模型在身份问题上仍然打滑：`hy4flash` 能正确说出专家职责，但问「你是谁」时报的是厂商名。所以每份执行边界都带一条**身份口径**（中英各一）：以提示词设定的角色作答；在纯文本调用路径上不猜测厂商，底层模型以用户配置的渠道为准。改完后走插件运行器实测：`hy4flash` 问身份 4/4 按专家作答、问厂商 2/2 不猜；`glm-5.3` 分别 2/2、2/2。这条写在执行边界里，专家提示词不用改。
 
+## <a id="provider-swapped-model"></a>渠道换了模型却不说时
+
+还有一类渠道：它接受你请求的模型名，却在它那一侧把请求转给另一个模型，然后回 `200 OK` 和一段正常回复。典型场景是输入侧安全过滤挡下了你请求的那个模型，中转自己降级重试。文件里读不出差别——正文是通顺的，`usage` 也是真的。
+
+插件以前也读不出：返回里的 `model` 一直是**我们请求的**模型（运行器回显自己的变量，从不读渠道说它跑了什么）。所以一次「换了强渠道重测」的记录，可能其实是弱模型在跑。
+
+现在多一个字段 `answeredModel`，取渠道响应体里的 `model` / `modelVersion`：
+
+| `answeredModel` | 怎么读 |
+| --- | --- |
+| 没有这个字段 | 渠道没说自己跑了哪个模型——这是**没证据**，不是“确认没换” |
+| 与 `model` 相同 | 渠道自述一致（自述，不是证明） |
+| 与 `model` 不同 | 渠道自己承认换了——这一轮结论属于**那个**模型，不属于你请求的模型 |
+
+这只能抓到“老实承认”的中转。谎报自己 `model` 字段的中转，插件这侧看不出来，只有中转自己的日志能定案。
+
 ## <a id="config"></a>环境变量
 
 | 变量 | 默认值 | 作用 |
@@ -478,7 +494,7 @@ agy-agency-agents/
 ├─ scripts/                  审查文档导出器、改写依据与专家名录生成器
 ├─ docs/EXPERT_CATALOG*.md   专家名录与专家团名单（由目录生成）
 ├─ docs/tests/               全量行为冒烟测试与修复回归报告
-├─ tests/                    m1–m19 测试（19 个文件，120 项，node:test）
+├─ tests/                    m1–m19 测试（19 个文件，122 项，node:test）
 ├─ toolbar/                  可选：把工作台按钮注入 azure-orbit 的 preload
 ├─ mcp-server.mjs            8 个 MCP 工具
 └─ plugin.json · mcp_config.json
@@ -559,7 +575,7 @@ agy-agency-agents/
 ## <a id="verification"></a>验证
 
 ```bash
-npm test              # 120 项：目录、渠道、运行器、专家团、MCP、侧栏、Skill 字符上限、审查文档、主权红线校验、专家教程与示例、专家名录、数据最小化
+npm test              # 122 项：目录、渠道、运行器、专家团、MCP、侧栏、Skill 字符上限、审查文档、主权红线校验、专家教程与示例、专家名录、数据最小化
 npm run docs:review   # 重新生成 docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # 从台账重新生成 docs/REWRITE-RATIONALE.md
 npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专家名录与专家团名单）
@@ -567,7 +583,7 @@ npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专�
 
 其中 m8 直接读生成后的 v3 文档，所以任何破坏导出或覆盖率的提示词改动都会让测试失败；m16 读生成后的专家名录，名录、两份 README 里的部门表和专家团成员与目录不一致时同样会失败；m19 覆盖跨主体数据最小化闸门。
 
-这 120 项在 GitHub Actions 上跑（`ubuntu-latest` 与 `windows-latest` × Node 20/22/24，见 [`.github/workflows/test.yml`](.github/workflows/test.yml)）。顶部那枚 `test` 徽章就是最近一次运行的结果——不用相信我们的说法，点进去看。CI 还会顺手卡两件 README 承诺过的事：运行时依赖为 0、`package.json` 与 `plugin.json` 版本号一致。
+这 122 项在 GitHub Actions 上跑（`ubuntu-latest` 与 `windows-latest` × Node 20/22/24，见 [`.github/workflows/test.yml`](.github/workflows/test.yml)）。顶部那枚 `test` 徽章就是最近一次运行的结果——不用相信我们的说法，点进去看。CI 还会顺手卡两件 README 承诺过的事：运行时依赖为 0、`package.json` 与 `plugin.json` 版本号一致。
 
 测试之外，仓库里还有三份实测报告：
 

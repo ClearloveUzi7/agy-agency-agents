@@ -494,6 +494,7 @@ async function handleSummonExpert(args = {}) {
     expert: summarizeExpert(expertData),
     providerId: result.providerId,
     model: result.model,
+    ...(result.answeredModel !== undefined ? { answeredModel: result.answeredModel } : {}),
     text: result.text,
     defaultTask: usesDefaultTask,
     latencyMs: result.latencyMs,
@@ -631,6 +632,7 @@ async function handleSummonTeam(args = {}) {
         role: member.role,
         providerId: res.providerId,
         model: res.model,
+        ...(res.answeredModel !== undefined ? { answeredModel: res.answeredModel } : {}),
         text: res.text,
         latencyMs: res.latencyMs,
         ...(res.attempts !== undefined ? { attempts: res.attempts } : {}),
@@ -674,6 +676,7 @@ async function handleSummonTeam(args = {}) {
         role: member.role,
         providerId: res.providerId,
         model: res.model,
+        ...(res.answeredModel !== undefined ? { answeredModel: res.answeredModel } : {}),
         text: res.text,
         latencyMs: res.latencyMs,
         ...(res.attempts !== undefined ? { attempts: res.attempts } : {}),
@@ -953,7 +956,7 @@ export async function handleJsonRpcMessage(message) {
         },
         serverInfo: {
           name: "agy-agency-agents",
-          version: "1.3.3"
+          version: "1.3.4"
         },
         instructions: SERVER_INSTRUCTIONS
       });

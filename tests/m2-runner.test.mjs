@@ -284,6 +284,20 @@ describe("M2 runner.mjs", () => {
         return;
       }
 
+      if (parsedUrl.pathname === "/swapped/v1/chat/completions") {
+        // A relay that answers 200 OK for a request it did not serve: the requested model
+        // appears only in the request body, and a different one in the reply.
+        res.writeHead(200, { "Content-Type": "application/json" });
+        res.end(
+          JSON.stringify({
+            model: "cn/glm-5.4",
+            choices: [{ message: { content: "swapped-reply" }, finish_reason: "stop" }],
+            usage: { prompt_tokens: 9, completion_tokens: 4, total_tokens: 13 },
+          }),
+        );
+        return;
+      }
+
       if (parsedUrl.pathname === "/mixed/v1/chat/completions") {
         const userMsg = jsonBody?.messages?.[1]?.content ?? "";
         if (userMsg === "Reply with OK") {
@@ -979,5 +993,38 @@ describe("M2 runner.mjs", () => {
     assert.equal(maxActive, 2);
     assert.deepEqual(results, [20, 40, 60, 80, 100, 120]);
     assert.deepEqual(await mapPool([], 4, async (x) => x), []);
+  });
+
+  it("surfaces the model the channel claims it ran, separately from the one requested", async () => {
+    upsertProvider({
+      id: "oa-swapped",
+      name: "Swapped Mock",
+      protocol: "openai",
+      baseUrl: `${baseUrl}/swapped/v1`,
+      apiKey: "sk-swapped-test",
+      model: "gpt-6.1-sol",
+      temperature: 0.2,
+    });
+
+    const res = await runWithProvider({ providerId: "oa-swapped", systemPrompt: "S", task: "T" });
+    assert.equal(res.ok, true);
+    assert.equal(contentRequests()[0].body.model, "gpt-6.1-sol");
+    assert.equal(res.model, "gpt-6.1-sol", "`model` stays the requested model");
+    assert.equal(res.answeredModel, "cn/glm-5.4", "the channel's own field is surfaced");
+  });
+
+  it("omits answeredModel when the channel does not say which model ran", async () => {
+    upsertProvider({
+      id: "oa-silent",
+      name: "Silent Mock",
+      protocol: "openai",
+      baseUrl: `${baseUrl}/v1`,
+      apiKey: "sk-silent-test",
+      model: "gpt-4o-mini",
+    });
+
+    const res = await runWithProvider({ providerId: "oa-silent", systemPrompt: "S", task: "T" });
+    assert.equal(res.ok, true);
+    assert.equal("answeredModel" in res, false);
   });
 });
