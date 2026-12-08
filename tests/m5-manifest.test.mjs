@@ -24,6 +24,13 @@ describe("M5 Plugin Manifests, Lightweight Skill, and Docs", () => {
     assert.equal(plugin.logo, "assets/icon.svg");
     assert.ok(fs.existsSync(path.join(ROOT, plugin.logo)), "plugin.json logo target must exist");
     assert.ok(Array.isArray(plugin.suggestedPrompts) && plugin.suggestedPrompts.length >= 3);
+    // Antigravity 2.39 truncates suggested_prompts to 3 and logs a warning on every plugin
+    // reload (`plugins.go:439 Truncating suggested_prompts from 5 to 3`). Staying at 3 keeps
+    // the manifest and the host in agreement instead of quietly losing two entries.
+    assert.ok(
+      plugin.suggestedPrompts.length <= 3,
+      `plugin.json lists ${plugin.suggestedPrompts.length} suggestedPrompts; Antigravity keeps only the first 3`,
+    );
     assert.equal(plugin.license, "Apache-2.0");
   });
 
@@ -51,6 +58,28 @@ describe("M5 Plugin Manifests, Lightweight Skill, and Docs", () => {
     assert.equal(server.command, "node");
     assert.deepEqual(server.args, ["./mcp-server.mjs"]);
     assert.ok(fs.existsSync(path.join(ROOT, "mcp-server.mjs")));
+  });
+
+  it("keeps every MCP tool name inside the host's 64-character envelope", () => {
+    // Antigravity 2.39 names tools `mcp_<plugin-dir>_<server>_<tool>` and rejects anything
+    // longer than 64 characters or outside [A-Za-z0-9_-] (`mcp_client_session_instance.go:257
+    // ... violates ^[a-zA-Z0-9_-]{1,64}$`). The rejection is per tool and silent in the UI: the
+    // expert tools simply never appear. A stale copy of this plugin under a longer directory
+    // name broke all eight at once, so the limit is pinned here rather than discovered again.
+    const plugin = readJson("plugin.json");
+    const mcp = readJson("mcp_config.json");
+    const servers = Object.keys(mcp.mcpServers);
+    assert.equal(servers.length, 1, "this test derives the prefix from a single MCP server");
+    const server = servers[0];
+    const source = fs.readFileSync(path.join(ROOT, "mcp-server.mjs"), "utf8");
+    const tools = [...new Set([...source.matchAll(/name:\s*"(agency_[a-z_]+)"/g)].map((m) => m[1]))];
+    assert.ok(tools.length >= 8, `found ${tools.length} MCP tools — the parser or the server changed shape`);
+
+    for (const tool of tools) {
+      // The host turns dots in the directory name into underscores.
+      const full = `mcp_${plugin.name.replace(/\./g, "_")}_${server.replace(/\./g, "_")}_${tool}`;
+      assert.match(full, /^[a-zA-Z0-9_-]{1,64}$/, `${tool}: "${full}" (${full.length} chars) is rejected by Antigravity 2.39 — shorten the tool name`);
+    }
   });
 
   it("validates sidecars/studio/sidecar.json required fields", () => {

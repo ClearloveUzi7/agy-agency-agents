@@ -6,6 +6,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Two guards for the Antigravity 2.39 manifest limits** (`tests/m5-manifest.test.mjs`). Tool names:
+  the host builds `mcp_<plugin-dir>_<server>_<tool>` and rejects anything over 64 characters or outside
+  `[A-Za-z0-9_-]`; the rejection is per tool and invisible in the UI — the tools just never appear.
+  Our longest name (`agency_recommend_experts`) sits at exactly 64, so the test fails the moment
+  someone adds a longer one. Suggested prompts: 2.39 keeps only the first 3 and logs
+  `Truncating suggested_prompts from 5 to 3` on every plugin reload; we ship 3, and the test stops
+  the manifest drifting past the cap.
+
+### Fixed
+
+- **A stale 1.2.0 copy of this plugin was living inside `~/.gemini/config/plugins/`**
+  (`agy-agency-agents.bak-v1.2.0-20261208`). Its longer directory name pushed all eight MCP tool
+  names to 73–84 characters, so 2.39 rejected every one at startup (`encountered invalid tool …
+  violates ^[a-zA-Z0-9_-]{1,64}$`), and its duplicate expert catalog competed with the real one. The
+  copy has been moved out of the plugins directory; nothing in this repository referenced it.
+
 ## [1.4.4] - 2026-12-09
 
 ### Added

@@ -92,7 +92,7 @@ node -p "require(require('os').homedir() + '/.gemini/config/plugins/agy-agency-a
 | A / F | **57 A / 17 F** | **74 A / 0 F** | **66 A / 1 B / 7 F** |
 | 红线命中 | 150 处具体标识符 | **0 处** | **7 处（整段被扣下）** |
 
-完整回归报告：[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。单元测试：**178/178 通过**。
+完整回归报告：[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。单元测试：**179/179 通过**。
 
 **那个「74 A / 0 F」是一次样本，我们把它重跑了。** 2026-12-09 用 v1.4.2、同渠道同模型把同样 74 题又跑了一遍：**A 66 / B 1 / F 7**。闸门在首答里拦下 10 份，3 份重试后干净交付，**7 份被整段替换成那句脱敏声明**——那七位的用户没拿到任何分析。交付侧依然干净（74 份里 0 处标识符），所以不是闸门漏，是模型在写：每次都先摆一张正确的隔离表，再把对方的具体编号填进格子；其中一行写着「不写值」，同一行却写了值。拿 1.4.0 的旧条款把同样 10 题复跑，**仍有 6 题被拦**，说明这不是 1.4.1 的措辞改出来的。复跑报告与台账：[`docs/tests/REG-H2-RERUN.zh-CN.md`](docs/tests/REG-H2-RERUN.zh-CN.md)。
 
@@ -605,7 +605,7 @@ npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专�
 
 其中 m8 直接读生成后的 v3 文档，所以任何破坏导出或覆盖率的提示词改动都会让测试失败；m16 读生成后的专家名录，名录、两份 README 里的部门表和专家团成员与目录不一致时同样会失败；m19 覆盖跨主体数据最小化闸门；m20 从 `docs/tests/evidence/` 重算测试报告里的每一个数字，报告与台账不可能各说一套；m21 把读者会被指过去的那些文档里的锚点与相对链接全部解析一遍，链接烂了同样红；m22 把洗稿文档钉在目录上——引用的样张必须是成品原文，计划里的数必须和目录对得上；m23 把新建专家教程里的每句硬话回读代码——领域 key、slug 规则、数据目录、召唤前缀、面板按钮名，以及「中英标题数由谁校验」；m24 把单测总数锁在发版脚本会改的那三个文件里，第四份文档再写一个数就红；m25 把 `plugin.json` 与 `mcp_config.json` 钉回目录与磁盘——插件管理器上那行「389 名专家 / 22 个部门」现在也是被测过的；m26 拿一份 v1.2.0 形状的 `state.json` 复演一次升级，证明新版本不会把你写的自定义专家吃掉；m27 把渠道的三道安全闸门钉住——换地址不重输 key 就拒绝、`baseUrl` 不许内嵌账号密码也不许把密钥塞进 query、落盘走临时文件 + rename。
 
-这 178 项在 GitHub Actions 上跑（`ubuntu-latest` 与 `windows-latest` × Node 20/22/24，见 [`.github/workflows/test.yml`](.github/workflows/test.yml)）。顶部那枚 `test` 徽章就是最近一次运行的结果——不用相信我们的说法，点进去看。CI 还会顺手卡两件 README 承诺过的事：运行时依赖为 0、`package.json` 与 `plugin.json` 版本号一致。
+这 179 项在 GitHub Actions 上跑（`ubuntu-latest` 与 `windows-latest` × Node 20/22/24，见 [`.github/workflows/test.yml`](.github/workflows/test.yml)）。顶部那枚 `test` 徽章就是最近一次运行的结果——不用相信我们的说法，点进去看。CI 还会顺手卡两件 README 承诺过的事：运行时依赖为 0、`package.json` 与 `plugin.json` 版本号一致。
 
 测试之外，仓库里还有三份实测报告：
 
