@@ -1,0 +1,78 @@
+# 发布流程（维护者）
+
+> 这份是给改仓库的人看的。普通用户只需要 `git pull` + 重启 Antigravity，见 README 的「30 秒上手」。
+> 里面的命令都在 1.3.0 发版时实际跑过；没跑过的会标 `NOT RUN`。
+
+## 一次发版要改的五处版本号
+
+| 文件 | 位置 | 被谁检查 |
+| --- | --- | --- |
+| `package.json` | `version` | 基准 |
+| `plugin.json` | `version` | m5 |
+| `mcp-server.mjs` | `serverInfo.version` | m5 |
+| `sidecars/studio/server.mjs` | `/api/health` 返回的 `version` | m5 |
+| `CHANGELOG.md` | 首个 `## [x.y.z]` 标题 | m5 |
+
+**五处必须同时改。** m5 要求它们全部等于 `package.json` 的 `version`；`## [Unreleased]` 会被跳过，所以 Unreleased 段可以留空、也可以留条目，不影响判定。漏改任意一处，`npm test` 直接红——这正是它的用途。
+
+## 步骤
+
+```bash
+# 1. 改五处版本号（手工或脚本），并在 CHANGELOG 顶部加新段
+#    ## [1.4.0] - YYYY-MM-DD
+
+# 2. 如果改过生成物，先重新生成，否则 m8 / m16 会挂
+npm run docs:review      # 改了任何专家提示词 → 必须重跑（约 55 秒）
+npm run docs:catalog     # 改了目录 / 新增专家 → 必须重跑
+npm run docs:rationale   # 改了台账 → 必须重跑
+
+# 3. 全量测试
+npm test                 # 期望 118/118
+
+# 4. 提交并推送
+git add -A && git commit -m "chore: release X.Y.Z ..." && git push origin main
+
+# 5. 打标签并推送（与历史一致：轻量标签）
+git tag vX.Y.Z && git push origin vX.Y.Z
+
+# 6. 建 GitHub Release，并设为 Latest
+gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <说明文件> --latest
+```
+
+第 6 步不做的话，仓库首页的「Latest」还挂着上一版——1.3.0 就踩过这个：tag 有了、Release 没有，访客看到的最新版是 v1.2.0。
+
+## 发布说明写什么
+
+按 `v1.2.0` 起的体例，六段固定：
+
+1. `# X.Y.Z (日期)`
+2. 全量历史链接 + 与上一版的 compare 链接
+3. **安装 / 更新**：拉到插件目录、重启 Antigravity；说明复制安装没有 `.git`、要先备份再克隆；说明自定义专家与渠道在 `~/.gemini/config/agy-agency-agents-data`，换插件目录不会丢
+4. `### Added`
+5. `### Changed`
+6. `### Known limits` —— **必写**
+
+`Known limits` 至少要覆盖三条：这轮测试**覆盖了谁、没覆盖谁**；哪些失败是**没修好**（而不是「已记录」）；评分**是不是单人、有没有盲评仲裁**。
+
+> 规矩：除非有前后对照的实测数字，不要写「已修复」。1.3.0 里那四条条款改写就没守住，发布记录写的是「改写了、三处仍原样复现」，不是「修好了」。
+
+## 发版时容易踩的坑
+
+| 坑 | 现象 | 处置 |
+| --- | --- | --- |
+| 版本号只改了四处 | m5 红 | `git grep -n '<旧版本号>'` 定位漏掉的那处 |
+| `CHANGELOG` 用 `### Added` 当锚点做插入 | 命中四个历史段，一次加出几十行 | 用 `## [Unreleased]` 段做锚点，并先确认只有一处 |
+| `CHANGELOG.md` 是 CRLF | 正则 `## [Unreleased]\n` 匹配 0 次 | 用 `/^## \[Unreleased\]\r?\n/m` |
+| 改了总数但漏了 SVG 或名册 | m12 / m16 红 | 四处 SVG + 两份 README + `EXPERT_CATALOG*` 一起改；总数与轮次拆分由台账推导，不手写散文 |
+| 改了专家提示词没重跑导出 | m8 红（要读生成后的 v3 文档） | `npm run docs:review` |
+| PowerShell 里 `git push` 退出码看着是 1 | 实际已成功（stderr 被当成错误） | 看 `xxxx..yyyy  main -> main` 这行，或比对 `git rev-parse HEAD` 与 `origin/main` |
+| 在 PowerShell 里用 `node -e` 跑含正则 / 反引号的代码 | 引号被吞、报 `Missing type name after '['` | 写成 `.mjs` 文件再 `node <file>` |
+
+## 发布前自检清单
+
+- [ ] `npm test` 118/118
+- [ ] 五处版本号一致
+- [ ] 中英 README 的内部锚点与文件链接零失效
+- [ ] `docs/tests/` 里的报告都被 README 链到
+- [ ] 计数（专家数 / 新增数 / 台账总数 / 部门数 / 专家团数）全部一致
+- [ ] `Known limits` 写全：覆盖边界、未修好的项、评分方式

@@ -483,6 +483,8 @@ agy-agency-agents/
 └─ plugin.json · mcp_config.json
 ```
 
+改仓库的人在发版前看 [`docs/RELEASING.zh-CN.md`](docs/RELEASING.zh-CN.md)：五处版本号、生成物重跑顺序、发布说明要写哪几段（含必写的 `Known limits`），以及发版时踩过的坑。普通用户不用看。
+
 ## <a id="how-reviewed"></a>371 份专家提示词是怎么审的
 
 适配过程有台账，不是一句「已全面优化」。371 = 原有 331 份逐人修订 + 第一轮新增 12 位 + 本轮新增 26 位 + 苹果平台设计审校官 1 位 − 三组合并去重（小红书/B 站/公众号各并 2 为 1，删除 3 份）+ 第四批新增 4 位（人力 3、安全 1）。

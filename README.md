@@ -485,6 +485,8 @@ agy-agency-agents/
 └─ plugin.json · mcp_config.json
 ```
 
+Maintainers should read [`docs/RELEASING.zh-CN.md`](docs/RELEASING.zh-CN.md) before cutting a release: the five version locations, the order in which generated docs must be rebuilt, the sections a release note needs (including the mandatory `Known limits`), and the mistakes made on previous releases. Regular users do not need it.
+
 ## <a id="how-reviewed"></a>How the 371 expert prompts were reviewed
 
 The compatibility pass is documented, one ledger entry per expert, not asserted in a changelog. 371 = the original 331 individually revised + 12 new experts from the first round + 26 new experts from this round + 1 Apple platform design reviewer − 3 duplicate groups merged + 4 from the prompts.chat batch (HR 3, security 1).
