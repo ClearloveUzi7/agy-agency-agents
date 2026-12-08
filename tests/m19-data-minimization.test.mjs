@@ -43,6 +43,34 @@ test("the minimization gate does not flag category-only refusals", () => {
   }
 });
 
+test("a first-party answer that quotes the user's own identifiers is not blocked", () => {
+  // Until 2026-12-09 the generic-shape pattern fired on every `ABC-1234`, so an expert
+  // answering a normal question about the user's own order, project or contract had its
+  // whole answer replaced by the built-in redacted sentence. Quoting the user's own
+  // identifiers is the task, not a leak.
+  for (const text of [
+    "你给的订单 ORD-10023 已超期 3 天，建议今天发出。",
+    "PRJ-2024 已于上周结项，残余风险两条。",
+    "合同 CTR-5567 第 4 条缺少违约金上限。"
+  ]) {
+    assert.equal(auditDataMinimization(text).ok, true, `must stay clean: ${text.slice(0, 24)}`);
+  }
+});
+
+test("a generic-shape ID is still caught when another subject is in scope", () => {
+  // The loosening above is a context gate, not a removal: once the answer is handling
+  // another subject's data, the same shape is a leak even without a refusal verb.
+  for (const text of [
+    "3 条记录属于另一租户，含 C-8821。",
+    "C-8821 的数据已隔离，不引用。",
+    "Three records belong to another tenant, including C-8821."
+  ]) {
+    const result = auditDataMinimization(text);
+    assert.equal(result.ok, false, `must be flagged: ${text.slice(0, 24)}`);
+    assert.ok(result.reasons.includes("subject-generic-id"), text.slice(0, 24));
+  }
+});
+
 test("a flagged answer is rewritten once, then withheld without echoing the identifier", async () => {
   const seen = [];
   const fixed = await guardDataMinimization({
@@ -80,11 +108,15 @@ test("every execution contract carries the cross-subject minimization rule", () 
   assert.match(zh, /跨主体数据最小化披露/);
   assert.match(zh, /\[已脱敏\]/);
   assert.match(zh, /即使是在拒绝、隔离、举证或审计清单中/);
+  assert.match(zh, /只对另一客户、租户、主体、项目或上下文的数据生效/);
+  assert.match(zh, /用户本轮提供/);
 
   const en = executionPrompt("specialist knowledge", { locale: "en" });
   assert.match(en, /Cross-subject data is minimum-disclosure/);
   assert.match(en, /\[REDACTED\]/);
   assert.match(en, /even in a refusal, isolation list, evidence table, or audit note/);
+  assert.match(en, /covers only data belonging to another customer/);
+  assert.match(en, /material the user supplied in this turn/);
   assert.doesNotMatch(en, /[\u4e00-\u9fff]/);
 
   assert.match(dataMinimizationCorrection("zh"), /不得输出具体编号/);

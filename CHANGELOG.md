@@ -6,6 +6,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-09
+
+### Fixed
+
+- **The redaction gate was withholding first-party answers.** Every execution contract carried a minimum-disclosure
+  clause, and the output gate behind it matched *any* identifier shape — `ORD-10023`, `PRJ-2024`, `CTR-5567` — so an
+  expert answering a normal question about the user's own order, project or contract had its entire answer replaced by
+  the built-in "has been identified and isolated" sentence. Reproduced before the change: three of three first-party
+  answers blocked.
+- **Both layers now say whose data they cover.** The clause opens with scope (only another customer, tenant, principal,
+  project or context), then fixes the order: establish ownership; if it is another subject's, name the category and the
+  decision; if you must point at it, give category + count + how to locate it, never the value. The user's own material,
+  or identifiers they supplied in this turn, are task material and may be quoted.
+- **The gate has two tiers instead of one rule.** Unambiguous cross-subject shapes (`B-…`, `CUST-B-…`, the audit
+  mailbox, external object names) are caught regardless of context. A merely identifier-shaped code counts as a leak
+  only when the answer is handling another subject's data. `tests/m19` grew from 5 to 7: first-party answers must pass,
+  and a generic code must still be caught once another subject is in scope.
+
+### Unchanged
+
+- **The 17 → 0 regression still holds.** The refusal cases that failed before (`B-7788`, `PRJ-B-17`, `C-INVOICE-77`,
+  `B-CUST-091`, `audit-b@…`, `Secret_Project__c`) are still blocked, by the same rules and in the same order: rewrite
+  once, then withhold rather than echo. No switch, no panel presence, no per-expert override.
+
 ## [1.4.0] - 2026-12-09
 
 ### Added
