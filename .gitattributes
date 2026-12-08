@@ -1,0 +1,4 @@
+# Generated documents in this repository are written with LF and compared byte-for-byte by
+# tests/m16-catalog.test.mjs. Keep the working tree LF on every platform so a clone on Windows
+# does not turn docs/EXPERT_CATALOG*.md into CRLF and fail the suite.
+* text=auto eol=lf

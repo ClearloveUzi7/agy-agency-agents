@@ -15,7 +15,10 @@ import {
 } from "../scripts/build-catalog.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
+// Generated documents are built with LF. Git on Windows checks files out with CRLF under
+// `core.autocrlf=true`, so compare on normalized text; otherwise a clean clone fails here
+// while the machine that generated the files passes.
+const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8").replace(/\r\n/g, "\n");
 
 /** Rows of the README division table: left division/total/added, right division/total/added. */
 function readDivisionTable(text) {
