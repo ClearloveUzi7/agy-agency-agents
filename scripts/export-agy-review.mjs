@@ -44,9 +44,11 @@ function tableText(value) {
 const ADDITION_LEDGERS = [
   ["additions-2026-12-05.json", "r1"],
   ["additions-2026-12-05-r2.json", "r2"],
-  ["additions-2026-12-05-r3.json", "r3"]
+  ["additions-2026-12-05-r3.json", "r3"],
+  ["additions-2026-12-08-r4.json", "r4"]
 ];
 const additions = new Map();
+const roundCounts = new Map();
 for (const [file, round] of ADDITION_LEDGERS) {
   const ledgerPath = path.join(ROOT, "docs", "audits", "expert-specialization", file);
   if (!fs.existsSync(ledgerPath)) continue;
@@ -57,8 +59,15 @@ for (const [file, round] of ADDITION_LEDGERS) {
     if (!slug) continue;
     const rationale = String((item.issues || [])[0] || item.name || "").replace(/\s+/g, " ").trim();
     additions.set(slug, { round, file, rationale });
+    roundCounts.set(round, (roundCounts.get(round) || 0) + 1);
   }
 }
+// 计数从台账推导，不再手写：下一轮加人只改 ADDITION_LEDGERS，不动散文。
+const addedTotal = additions.size;
+const addedRoundText = [...roundCounts]
+  .sort((a, b) => Number(String(a[0]).slice(1)) - Number(String(b[0]).slice(1)))
+  .map(([round, count]) => `${round} ${count} 位`)
+  .join("、");
 
 function clip(text, limit = 64) {
   const s = String(text || "");
@@ -87,7 +96,9 @@ lines.push(
   `> 版本：v3（全量逐人专项修订后）  `,
   `> 生成时间：${new Date().toISOString()}  `,
   `> 范围：${experts.length} 个内置中文专家、${teams.length} 个内置专家团、${skillFiles.length} 个 Skill。  `,
-  "> 本版正文为当前源提示词原样导出；331 位原有专家均经逐人审读并留下修订台账，后续两轮新增 39 位按同一结构原创、3 组重复角色已合并（`docs/audits/expert-specialization/`）。结构、覆盖与静态检查已通过，真实岗位任务表现未逐人实测。不会收录 API Key、用户模型配置或自定义专家数据。",
+  "> 本版正文为当前源提示词原样导出；" +
+    `${experts.length - addedTotal} 位原有专家均经逐人审读并留下修订台账，后续四轮新增 ${addedTotal} 位按同一结构原创、3 组重复角色已合并（\`docs/audits/expert-specialization/\`）。` +
+    "结构、覆盖与静态检查已通过，真实岗位任务表现未逐人实测。不会收录 API Key、用户模型配置或自定义专家数据。",
   "",
   "## 使用说明",
   "",
@@ -185,9 +196,9 @@ for (const [division, divisionExperts] of byDivision) {
     .join("、");
   lines.push(`| ${DIVISION_ZH[division] || division} (\`${division}\`) | ${divisionExperts.length} | ${expertLinks} |`);
 }
-lines.push("", "---", "", "<a id=\"new-experts\"></a>", "## 新增专家索引（39 位）", "");
+lines.push("", "---", "", "<a id=\"new-experts\"></a>", `## 新增专家索引（${addedTotal} 位）`, "");
 lines.push(
-  `331 份原有专家之外，共新增 39 位（r1 12 位、r2 26 位、r3 1 位）。下表只列新增者，` +
+  `${experts.length - addedTotal} 份原有专家之外，共新增 ${addedTotal} 位（${addedRoundText}）。下表只列新增者，` +
     "\"新增依据\"取自台账 `issues` 首条，说明当时缺的是什么角色，不是事后包装。逐人正文见后文专家完整提示词。",
   "",
   "| 轮次 | 部门 | 专家 | Slug | 新增依据（台账原文摘要） |",

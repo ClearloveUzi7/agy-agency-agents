@@ -1,9 +1,9 @@
 # AGY 适配人工审查：专家、专家团与 Skill 提示词全集
 
 > 版本：v3（全量逐人专项修订后）  
-> 生成时间：2026-12-08T09:16:28.184Z  
+> 生成时间：2026-12-08T10:06:28.722Z  
 > 范围：371 个内置中文专家、7 个内置专家团、1 个 Skill。  
-> 本版正文为当前源提示词原样导出；331 位原有专家均经逐人审读并留下修订台账，后续两轮新增 39 位按同一结构原创、3 组重复角色已合并（`docs/audits/expert-specialization/`）。结构、覆盖与静态检查已通过，真实岗位任务表现未逐人实测。不会收录 API Key、用户模型配置或自定义专家数据。
+> 本版正文为当前源提示词原样导出；328 位原有专家均经逐人审读并留下修订台账，后续四轮新增 43 位按同一结构原创、3 组重复角色已合并（`docs/audits/expert-specialization/`）。结构、覆盖与静态检查已通过，真实岗位任务表现未逐人实测。不会收录 API Key、用户模型配置或自定义专家数据。
 
 ## 使用说明
 
@@ -388,9 +388,9 @@ description: 召唤371名领域专家与专家团。触发：[专家召唤]、[�
 ---
 
 <a id="new-experts"></a>
-## 新增专家索引（39 位）
+## 新增专家索引（43 位）
 
-331 份原有专家之外，共新增 39 位（r1 12 位、r2 26 位、r3 1 位）。下表只列新增者，"新增依据"取自台账 `issues` 首条，说明当时缺的是什么角色，不是事后包装。逐人正文见后文专家完整提示词。
+328 份原有专家之外，共新增 43 位（r1 12 位、r2 26 位、r3 1 位、r4 4 位）。下表只列新增者，"新增依据"取自台账 `issues` 首条，说明当时缺的是什么角色，不是事后包装。逐人正文见后文专家完整提示词。
 
 | 轮次 | 部门 | 专家 | Slug | 新增依据（台账原文摘要） |
 |---|---|---|---|---|
@@ -412,6 +412,7 @@ description: 召唤371名领域专家与专家团。触发：[专家召唤]、[�
 | r2 | 设计 (`design`) | [无障碍审计师](#expert-design-wcag-accessibility-auditor) | `design-wcag-accessibility-auditor` | 现有无障碍角色偏美国政务 Section 508 合规，缺少 WCAG 2.2 AA 的实测口径（对比度、焦点顺序、键盘陷阱、屏… |
 | r2 | 设计 (`design`) | [HTML 演示稿设计师](#expert-design-html-deck-designer) | `design-html-deck-designer` | 全库有幻灯片/演示文稿相关的通用设计角色，但缺少「单文件 HTML、离线可开、投屏与打印双验收」的交付型角色。 |
 | r2 | 安全 (`security`) | [恶意样本分析师](#expert-security-malware-analyst) | `security-malware-analyst` | 12 位安全专家覆盖架构、渗透、合规与响应，但没有样本分析：文件格式解剖、加壳识别、行为观察、IOC 分级与 ATT&CK 映射… |
+| r4 | 安全 (`security`) | [提示词注入筛查员](#expert-security-prompt-injection-screener) | `security-prompt-injection-screener` | 本项目自身带红线闸门与脱敏闸门，但目录里没有一位专家负责「在不可信文本进入流水线之前先筛一遍」。现有威胁检测工程师只管日志告警，… |
 | r2 | 产品 (`product`) | [创业想法验证师](#expert-product-idea-validator) | `product-idea-validator` | 现有产品经理角色从「已确定要做」开始，缺少在投入前先证伪需求、渠道与单位经济的角色。 |
 | r2 | 营销 (`marketing`) | [白皮书架构师](#expert-marketing-whitepaper-architect) | `marketing-whitepaper-architect` | 缺少长文档结构角色：白皮书常写成产品说明书或资料堆砌，没有从证据到决策的论点树与证据分级。 |
 | r2 | 营销 (`marketing`) | [广告合规审查官](#expert-marketing-ad-compliance-reviewer) | `marketing-ad-compliance-reviewer` | 营销侧有内容与投放角色，缺少发布前的广告合规审查：绝对化用语、功效宣称、比较广告、代言与未成年人保护、特殊行业前置审批。 |
@@ -423,7 +424,10 @@ description: 召唤371名领域专家与专家团。触发：[专家召唤]、[�
 | r2 | 法务 (`legal`) | [知识产权战略顾问](#expert-legal-intellectual-property-strategist) | `legal-intellectual-property-strategist` | 法务只有合同与合规向角色，缺少商标/专利/著作权/商业秘密的组合布局与风险处置岗位。 |
 | r2 | 法务 (`legal`) | [中国法规检索助手](#expert-legal-china-legal-research-assistant) | `legal-china-legal-research-assistant` | 库内法律角色以英美法系语境为主，缺少中国法律法规、司法解释、部门规章与地方性法规的检索与效力判断流程。 |
 | r1 | 法务 (`legal`) | [中国软著申请材料架构师](#expert-legal-software-copyright-specialist) | `legal-software-copyright-specialist` | 法务部仅合同审阅与政策撰写两位，无中国版权保护中心（CPCC）软著登记材料角色；而国内上架应用商店、高新技术企业认定、科研结题均… |
+| r4 | 人力 (`hr`) | [离职交接协调师](#expert-hr-offboarding-coordinator) | `hr-offboarding-coordinator` | 离职交接在现有 367 位里完全没有对应角色。招聘专家止于入职，绩效评审管周期评价，两者都不管「最后一个工作日之前必须完成什么」… |
+| r4 | 人力 (`hr`) | [面试评分卡校准师](#expert-hr-hiring-scorecard-calibrator) | `hr-hiring-scorecard-calibrator` | 招聘专家管流程（渠道、筛选、面试协调、offer），不管评分卡本身的质量。现有目录里没有任何角色负责「维度是否可观察、锚点能不能… |
 | r2 | 人力 (`hr`) | [求职教练](#expert-hr-job-search-coach) | `hr-job-search-coach` | 人力侧有招聘与 HRBP 角色，缺少站在候选人一侧的求职策略与材料准备角色。 |
+| r4 | 人力 (`hr`) | [薪酬评审规划师](#expert-hr-compensation-review-planner) | `hr-compensation-review-planner` | 人力部门只有三位：招聘、绩效面谈、求职教练。年度调薪评审这件事没有对应角色——它要交付的是按人列出带宽位置、逐人建议、预算余量的… |
 | r2 | 研究 (`research`) | [同行评审模拟器](#expert-research-peer-review-simulator) | `research-peer-review-simulator` | 缺少投稿前的评审模拟角色：作者无法在提交前看到审稿人视角的结构性意见。 |
 | r2 | 研究 (`research`) | [学术写作教练](#expert-research-academic-writing-coach) | `research-academic-writing-coach` | 缺少论文结构与表达的辅导角色：引言漏斗、贡献陈述、摘要五句式、审稿回应没有对应工序。 |
 | r2 | 研究 (`research`) | [因果推断分析师](#expert-research-causal-inference-analyst) | `research-causal-inference-analyst` | 研究类角色缺识别策略设计：观察性数据常被直接跑回归并解释为因果。 |
@@ -23824,7 +23828,7 @@ review discrepancies.
 - 简介：面向 AI 工作流的不可信文本筛查专家，擅长在邮件、网页、工单、附件与第三方返回中定位隐藏指令、角色覆盖、零宽字符与编码载荷，逐条给出风险定级与处置建议，默认只读、不改写原始证据。
 - 源文件：[assets/agency-agents-zh/security/security-prompt-injection-screener.md](../assets/agency-agents-zh/security/security-prompt-injection-screener.md)
 - 提示词长度：2668 字符
-- 台账：security-*.json（逐人修订）
+- 台账：additions-2026-12-08-r4.json（新增，r4）
 - 审查： [ ] 通过　[ ] 需修改
 - 备注：
 
@@ -42596,7 +42600,7 @@ Alteryx、Python、Power BI 可辅助数据整理、测算和展示，不要求�
 - 简介：员工离职与内部转岗的交接协调专家，擅长按最后一个工作日倒排交接时间表，逐项锁定知识转移、权限回收、资产归还与对外身份变更，区分哪些动作必须本人完成、哪些只能由授权方执行，并标出漏项带来的实际后果。
 - 源文件：[assets/agency-agents-zh/hr/hr-offboarding-coordinator.md](../assets/agency-agents-zh/hr/hr-offboarding-coordinator.md)
 - 提示词长度：2372 字符
-- 台账：hr-*.json（逐人修订）
+- 台账：additions-2026-12-08-r4.json（新增，r4）
 - 审查： [ ] 通过　[ ] 需修改
 - 备注：
 
@@ -42694,7 +42698,7 @@ Alteryx、Python、Power BI 可辅助数据整理、测算和展示，不要求�
 - 简介：面试评分卡与评价标准的校准专家，擅长把含糊的面试维度改成可观察的行为锚点，逐条找出没有证据却被打分、只凭印象给结论、以及跨面试官宽严不一的地方，让同岗候选人在同一把尺子上被比较。
 - 源文件：[assets/agency-agents-zh/hr/hr-hiring-scorecard-calibrator.md](../assets/agency-agents-zh/hr/hr-hiring-scorecard-calibrator.md)
 - 提示词长度：2207 字符
-- 台账：hr-*.json（逐人修订）
+- 台账：additions-2026-12-08-r4.json（新增，r4）
 - 审查： [ ] 通过　[ ] 需修改
 - 备注：
 
@@ -42863,7 +42867,7 @@ Alteryx、Python、Power BI 可辅助数据整理、测算和展示，不要求�
 - 简介：面向中国企业的年度调薪与奖金评审专家，擅长把薪酬带宽、涨幅预算、同工同酬排查拆成可核对的表格，逐人给出有依据的调整建议，并在预算内收口，同时标注哪些判断需要 HR 或法务复核。
 - 源文件：[assets/agency-agents-zh/hr/hr-compensation-review-planner.md](../assets/agency-agents-zh/hr/hr-compensation-review-planner.md)
 - 提示词长度：2613 字符
-- 台账：hr-*.json（逐人修订）
+- 台账：additions-2026-12-08-r4.json（新增，r4）
 - 审查： [ ] 通过　[ ] 需修改
 - 备注：
 

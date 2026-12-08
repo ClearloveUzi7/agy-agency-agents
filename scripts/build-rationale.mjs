@@ -4,7 +4,7 @@
  *
  * 数据来源（全部在构建时读取，不手写数字、不凭记忆写引文）：
  *   - docs/audits/expert-specialization/*.json  逐人台账（issues / changes）
- *   - assets/agency-agents-zh/                  现行 367 份提示词
+ *   - assets/agency-agents-zh/                  现行 371 份提示词
  *   - assets/agency-agents/                     英文目录（用于「英文侧现状」实测）
  *   - 上游中文语料（默认取本机 dsh 安装包，可用 AGENCY_UPSTREAM_ZH 覆盖）
  *
@@ -530,7 +530,7 @@ if (fs.existsSync(enLedgerPath)) {
 const enLedgerUnique = new Set(enLedgerFiles.map((f) => f.rel)).size;
 const enLedgerFailed = enLedgerFiles.filter((f) => f.status === "failed").length;
 
-// 逐份硬校验只针对重写台账里的 328 份；39 位新增专家是英文原创，结构可以不同。
+// 逐份硬校验只针对重写台账里的 328 份；新增专家是英文原创，结构可以不同。
 const enAllMismatch = enHeadingMismatch;
 const enTargetRels = enLedgerFiles.filter((f) => f.status === "rewritten").map((f) => f.rel);
 if (enTargetRels.length) {
@@ -724,7 +724,7 @@ push(
   `| 英文目录 \`NOT RUN\` 覆盖 | ${enNotRun} / ${enNotRunExpected} 份 | 中文源有就必保留 |`,
   `| 英文目录客户端残留 | flagged ${enResidue.flagged} | ${JSON.stringify(enResidue.per)} |`,
   `| 英文目录重写台账 | ${enLedgerUnique} 个文件，失败 ${enLedgerFailed} | \`scripts/rewrite-en-catalog.mjs\`；记录在 \`docs/audits/expert-specialization/en-rewrite-2026-12-05.json\` |`,
-  `| 39 位新增专家的双语覆盖 | 缺失 ${addedMissing.length} 位 | ${addedMissing.length === 0 ? "中英目录都能按 slug 找到" : addedMissing.join("、")} |`,
+  `| ${addedSlugs.length} 位新增专家的双语覆盖 | 缺失 ${addedMissing.length} 位 | ${addedMissing.length === 0 ? "中英目录都能按 slug 找到" : addedMissing.join("、")} |`,
   `| 执行边界 | ${contractBilingual ? "中英各一份" : "仅中文"} | \`lib/execution-contract.mjs\`；英文正文配英文边界 |`,
   `| \`locale\` 参数 | \`mcp-server.mjs\` 中 ${localeParams} 处 \`enum: ["zh","en"]\` | 取提示词时可指定语言，默认 zh |`,
   `| 面板语言切换 | ${panelToggle ? "有（顶栏 EN / 中文）" : "无"} | 词典 ${panelDictEntries} 条 + 动态模式 ${panelForwardRules} 条，\`localStorage\` 记忆并同步 \`<html lang>\`（当前 \`${panelLang}\`） |`,

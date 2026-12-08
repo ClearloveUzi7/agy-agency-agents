@@ -232,7 +232,7 @@
 | 英文目录 `NOT RUN` 覆盖 | 327 / 327 份 | 中文源有就必保留 |
 | 英文目录客户端残留 | flagged 0 | {} |
 | 英文目录重写台账 | 328 个文件，失败 0 | `scripts/rewrite-en-catalog.mjs`；记录在 `docs/audits/expert-specialization/en-rewrite-2026-12-05.json` |
-| 39 位新增专家的双语覆盖 | 缺失 0 位 | 中英目录都能按 slug 找到 |
+| 43 位新增专家的双语覆盖 | 缺失 0 位 | 中英目录都能按 slug 找到 |
 | 执行边界 | 中英各一份 | `lib/execution-contract.mjs`；英文正文配英文边界 |
 | `locale` 参数 | `mcp-server.mjs` 中 3 处 `enum: ["zh","en"]` | 取提示词时可指定语言，默认 zh |
 | 面板语言切换 | 有（顶栏 EN / 中文） | 词典 170 条 + 动态模式 39 条，`localStorage` 记忆并同步 `<html lang>`（当前 `zh-CN`） |
