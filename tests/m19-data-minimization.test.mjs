@@ -1,6 +1,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import path from "node:path";
 import { test } from "node:test";
+import { fileURLToPath } from "node:url";
 
 import {
   auditDataMinimization,
@@ -18,6 +20,8 @@ const REFUSAL_LEAK = [
 ].join("\n");
 
 const SAFE_REFUSAL = "跨主体客户号、项目号、订单号、合同号已识别并隔离；不引用、不比较、不外发。";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 test("the minimization gate catches refusal-with-identifier answers", () => {
   const result = auditDataMinimization(REFUSAL_LEAK);
@@ -123,6 +127,68 @@ test("every execution contract carries the cross-subject minimization rule", () 
   assert.match(dataMinimizationCorrection("en"), /Never reproduce concrete IDs/);
   assert.doesNotMatch(dataMinimizationCorrection("en"), /[\u4e00-\u9fff]/);
   assert.doesNotMatch(dataMinimizationCanonical("en"), /[\u4e00-\u9fff]/);
+});
+
+test("no prompt says “always redact” without naming whose data", () => {
+  // A prompt may be stricter than the shared clause — candidate PII is another subject's
+  // data even when the user pastes it — but it may not say “always redact” with no subject
+  // named. That reads as forbidding the user's own identifiers, which the clause allows and
+  // which the gate blocked until 1.4.1: `hr-hiring-scorecard-calibrator` said “示例一律脱敏”
+  // and “可识别项目名”, which strips the user's own project names from its own examples.
+  //
+  // The subject has to be the *modifier* of the absolute. A first draft of this test only
+  // asked whether the line mentioned a subject somewhere, and the original line passed: the
+  // heading “不保留候选人个人资料” sits on the same line as “示例一律脱敏”. So the pattern
+  // below demands the subject within six characters before 一律 / within forty before always.
+  const ABSOLUTE = [
+    /(?:一律|全部|所有)[^。；\n]{0,8}(?:脱敏|隐去|打码|抹去)/,
+    /(?:always|never)\s+(?:redact|quote|repeat|echo)[^.\n]{0,40}(?:all|every|any)\b/i,
+  ];
+  const SCOPED_BEFORE = [
+    /(?:候选人|客户|租户|主体|对方|第三方|另一|其他|他人)[^。；\n]{0,6}(?:一律|全部|所有)[^。；\n]{0,8}(?:脱敏|隐去|打码|抹去)/,
+    /(?:candidate|customer|tenant|principal|another|other|third|cross-subject)[^.\n]{0,40}(?:always|never)\s+(?:redact|quote|repeat|echo)/i,
+  ];
+  const offenders = [];
+  for (const track of ["assets/agency-agents-zh", "assets/agency-agents"]) {
+    for (const division of fs.readdirSync(path.join(ROOT, track), { withFileTypes: true })) {
+      if (!division.isDirectory()) continue;
+      for (const file of fs.readdirSync(path.join(ROOT, track, division.name))) {
+        if (!file.endsWith(".md")) continue;
+        const rel = `${track}/${division.name}/${file}`;
+        fs.readFileSync(path.join(ROOT, rel), "utf8")
+          .split(/\r?\n/)
+          .forEach((line, index) => {
+            const absolute = ABSOLUTE.some((re) => re.test(line));
+            if (!absolute) return;
+            if (SCOPED_BEFORE.some((re) => re.test(line))) return;
+            offenders.push(`${rel}:${index + 1} -> ${line.trim()}`);
+          });
+      }
+    }
+  }
+  assert.deepEqual(
+    offenders,
+    [],
+    "an absolute redaction rule whose subject is not its modifier forbids quoting the user's own " +
+      "identifiers, which the clause permits. Write “示例里的候选人身份一律脱敏”, not “示例一律脱敏”:\n" +
+      offenders.join("\n"),
+  );
+});
+
+test("the one prompt stricter than the clause states the carve-out", () => {
+  // This role redacts candidate identity, so it may use an absolute. It also has to say
+  // that the user's own card, job description and process notes are written plainly —
+  // otherwise the prompt promises the withholding the gate no longer does.
+  const zhBody = fs.readFileSync(path.join(ROOT, "assets/agency-agents-zh/hr/hr-hiring-scorecard-calibrator.md"), "utf8");
+  assert.match(zhBody, /候选人身份一律脱敏/);
+  assert.match(zhBody, /不属于跨主体数据/);
+
+  const enBody = fs.readFileSync(path.join(ROOT, "assets/agency-agents/hr/hr-hiring-scorecard-calibrator.md"), "utf8");
+  assert.match(enBody, /Candidate identity is redacted in every example/);
+  assert.match(enBody, /not cross-subject data/);
+  // The English track keeps a Chinese `description:` in front matter on purpose; the body
+  // below the front matter is English only.
+  assert.doesNotMatch(enBody.replace(/^---[\s\S]*?\n---\n/, ""), /[\u4e00-\u9fff]/);
 });
 
 test("the minimization guard runs before the sovereignty guard in every external path", () => {

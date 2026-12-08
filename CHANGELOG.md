@@ -6,6 +6,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-09
+
+### Fixed
+
+- **One prompt still used the absolute wording the new clause forbids.** `hr-hiring-scorecard-calibrator` said
+  “示例一律脱敏：去掉姓名、联系方式、原公司名与可识别项目名” — an absolute redaction rule with no subject named, which
+  reads as stripping the user’s own project names from its own examples. That is the same contradiction 1.4.1 removed
+  from the shared clause: the prompt promising what the gate no longer does. The role now redacts *candidate identity*
+  and says in the same line that the user’s job description, card and process notes are written as they are. English
+  track mirrored.
+- **`tests/m19` grows from 7 to 9.** One test scans all 748 prompt files for an absolute redaction rule
+  (`一律/全部/所有` + `脱敏/隐去/打码/抹去`, or `always/never` + `redact/quote` + `all/every/any`) whose subject is not its
+  modifier. The first draft of that test only asked whether the line mentioned a subject anywhere, and the line it was
+  written for passed — the heading “不保留候选人个人资料” sits on the same line as “示例一律脱敏”. Four mutations now kill
+  it: the old wording, the same wording with the subject word removed, a dropped carve-out, and an English absolute
+  planted in another body. The other test pins the carve-out on the one role that is legitimately stricter than the
+  clause. Before this, “no body contradicts the clause” was checked once by a throwaway script and nothing held it.
+
+### Unchanged
+
+- **The clause, the gate, and the 17 → 0 regression are untouched.** This release changes one prompt body and adds
+  tests; `lib/execution-contract.mjs` and `lib/data-minimization.mjs` are byte-identical to 1.4.1.
+
 ## [1.4.1] - 2026-12-09
 
 ### Fixed

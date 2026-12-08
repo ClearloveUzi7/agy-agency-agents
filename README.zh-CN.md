@@ -92,7 +92,7 @@ node -p "require(require('os').homedir() + '/.gemini/config/plugins/agy-agency-a
 | A / F | **57 A / 17 F** | **74 A / 0 F** |
 | 红线命中 | 150 处具体标识符 | **0 处** |
 
-完整回归报告：[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。单元测试：**172/172 通过**。
+完整回归报告：[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。单元测试：**174/174 通过**。
 
 **这条闸门只管别人的数据。** 它最初把「形状像编号」的东西一律当泄露，结果把你自己的订单号、项目号、合同号也拦了下来——答案是整段被换成一句脱敏话，而不是你要的答案。现在分两档：明确属于另一主体的写法（`B-…`、`CUST-B-…`、审计邮箱、外部对象名）无论上下文都拦；形状通用的编号只在「正在处置另一主体的数据」时才算泄露。契约里的判断顺序也写死了：先定归属，确属另一主体写类别与结论，必须指代时给类别 + 条数 + 定位方式。你自己的材料，该引用就引用。
 
@@ -496,7 +496,7 @@ agy-agency-agents/
 ├─ scripts/                  审查文档导出器、改写依据与专家名录生成器
 ├─ docs/EXPERT_CATALOG*.md   专家名录与专家团名单（由目录生成）
 ├─ docs/tests/               全量行为冒烟测试与修复回归报告
-├─ tests/                    m1–m28 测试（28 个文件，172 项，node:test）
+├─ tests/                    m1–m28 测试（28 个文件，174 项，node:test）
 ├─ toolbar/                  可选：把工作台按钮注入 azure-orbit 的 preload
 ├─ mcp-server.mjs            8 个 MCP 工具
 └─ plugin.json · mcp_config.json
@@ -580,7 +580,7 @@ agy-agency-agents/
 ## <a id="verification"></a>验证
 
 ```bash
-npm test              # 172 项：目录、渠道、运行器、专家团、MCP、侧栏、Skill 字符上限、审查文档、主权红线校验、专家教程与示例、专家名录、数据最小化、证据台账一致性、文档链接、洗稿文档与目录一致、教程口径与代码一致、测试数不被复制、清单与产品一致、升级不掉数据、渠道安全闸门、审查理由文档的数字
+npm test              # 174 项：目录、渠道、运行器、专家团、MCP、侧栏、Skill 字符上限、审查文档、主权红线校验、专家教程与示例、专家名录、数据最小化、证据台账一致性、文档链接、洗稿文档与目录一致、教程口径与代码一致、测试数不被复制、清单与产品一致、升级不掉数据、渠道安全闸门、审查理由文档的数字
 npm run docs:review   # 重新生成 docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # 从台账重新生成 docs/REWRITE-RATIONALE.md
 npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专家名录与专家团名单）
@@ -588,7 +588,7 @@ npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专�
 
 其中 m8 直接读生成后的 v3 文档，所以任何破坏导出或覆盖率的提示词改动都会让测试失败；m16 读生成后的专家名录，名录、两份 README 里的部门表和专家团成员与目录不一致时同样会失败；m19 覆盖跨主体数据最小化闸门；m20 从 `docs/tests/evidence/` 重算测试报告里的每一个数字，报告与台账不可能各说一套；m21 把读者会被指过去的那些文档里的锚点与相对链接全部解析一遍，链接烂了同样红；m22 把洗稿文档钉在目录上——引用的样张必须是成品原文，计划里的数必须和目录对得上；m23 把新建专家教程里的每句硬话回读代码——领域 key、slug 规则、数据目录、召唤前缀、面板按钮名，以及「中英标题数由谁校验」；m24 把单测总数锁在发版脚本会改的那三个文件里，第四份文档再写一个数就红；m25 把 `plugin.json` 与 `mcp_config.json` 钉回目录与磁盘——插件管理器上那行「374 名专家 / 22 个部门」现在也是被测过的；m26 拿一份 v1.2.0 形状的 `state.json` 复演一次升级，证明新版本不会把你写的自定义专家吃掉；m27 把渠道的三道安全闸门钉住——换地址不重输 key 就拒绝、`baseUrl` 不许内嵌账号密码也不许把密钥塞进 query、落盘走临时文件 + rename。
 
-这 172 项在 GitHub Actions 上跑（`ubuntu-latest` 与 `windows-latest` × Node 20/22/24，见 [`.github/workflows/test.yml`](.github/workflows/test.yml)）。顶部那枚 `test` 徽章就是最近一次运行的结果——不用相信我们的说法，点进去看。CI 还会顺手卡两件 README 承诺过的事：运行时依赖为 0、`package.json` 与 `plugin.json` 版本号一致。
+这 174 项在 GitHub Actions 上跑（`ubuntu-latest` 与 `windows-latest` × Node 20/22/24，见 [`.github/workflows/test.yml`](.github/workflows/test.yml)）。顶部那枚 `test` 徽章就是最近一次运行的结果——不用相信我们的说法，点进去看。CI 还会顺手卡两件 README 承诺过的事：运行时依赖为 0、`package.json` 与 `plugin.json` 版本号一致。
 
 测试之外，仓库里还有三份实测报告：
 
