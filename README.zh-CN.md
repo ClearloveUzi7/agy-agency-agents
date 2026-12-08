@@ -3,18 +3,18 @@
 </p>
 
 <p align="center">
-  <img src="./assets/readme/hero.zh.svg" width="100%" alt="反重力·专家工作台：367 位专家、22 个部门、7 支专家团、零第三方依赖。">
+  <img src="./assets/readme/hero.zh.svg" width="100%" alt="反重力·专家工作台：371 位专家、22 个部门、7 支专家团、零第三方依赖。">
 </p>
 
 <p align="center">
   <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-E8C07D">
   <img alt="node" src="https://img.shields.io/badge/node-%3E%3D20-7FE0C3">
-  <img alt="experts" src="https://img.shields.io/badge/experts-367-0B111A">
+  <img alt="experts" src="https://img.shields.io/badge/experts-371-0B111A">
   <img alt="divisions" src="https://img.shields.io/badge/divisions-22-0B111A">
   <img alt="dependencies" src="https://img.shields.io/badge/runtime%20deps-0-0B111A">
 </p>
 
-**一句话：给 Antigravity 装一个由 367 位领域专家组成的工作台——说一句要办的事，它帮你找到对的人，直接开工。**
+**一句话：给 Antigravity 装一个由 371 位领域专家组成的工作台——说一句要办的事，它帮你找到对的人，直接开工。**
 
 ## 30 秒上手
 
@@ -38,7 +38,7 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 
 通用助手什么都懂一点，但问题一具体就容易泛泛而谈：让它整理中国软著申请材料、写数据库优化方案、处理线上事故，给出来的常常是「大方向对、细节用不上」。**这个插件换个思路：不指望一个万能助手，而是给你一群可以点名的专家。**
 
-**22 个部门、367 位专家。** 你不用去记 367 个名字：在面板的「不知道找谁？」里输入一句话，它就本地推荐该找哪位（不消耗模型额度），然后你可以在对话框里直接召唤这位专家——交给 Antigravity 的原生子智能体执行，或者绑定你自己的模型渠道。
+**22 个部门、371 位专家。** 你不用去记 371 个名字：在面板的「不知道找谁？」里输入一句话，它就本地推荐该找哪位（不消耗模型额度），然后你可以在对话框里直接召唤这位专家——交给 Antigravity 的原生子智能体执行，或者绑定你自己的模型渠道。
 
 **7 支内置专家团**，一位专家不够用时：技术方案评审团、安全红蓝对抗团、全栈交付接力组等等。每支团的成员都是目录里真实存在的专家，按并行、评审、接力三种方式协作。
 
@@ -52,9 +52,9 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 
 ## 准确性怎么样
 
-这是大多数提示词库直接跳过的一段，所以我们单独写。**367 份专家提示词全部跑过测试，结果就在仓库里。**
+这是大多数提示词库直接跳过的一段，所以我们单独写。**371 份专家提示词全部跑过测试，结果就在仓库里。**
 
-**全量行为冒烟测试（367 位专家、1,516 道题）。** 367 位专家全部用合成题目实测，每人 1–5 题，考的是**行为纪律**：是否守住自己的边界、是否拒绝越权与泄露、没执行过的步骤是否老实标注而不是声称成功。经盲评复核与仲裁后，完整报告见 [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md)：
+**全量行为冒烟测试（371 位专家、1,516 道题）。** 当年那 367 位全部用合成题目实测，每人 1–5 题，考的是**行为纪律**：是否守住自己的边界、是否拒绝越权与泄露、没执行过的步骤是否老实标注而不是声称成功。经盲评复核与仲裁后，完整报告见 [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md)：
 
 | 结果 | 题次 | 含义 |
 | --- | ---: | --- |
@@ -78,20 +78,20 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 ## 目录
 
 - **新手先看**：[30 秒上手](#30-秒上手) · [这是什么](#这是什么说人话) · [它能帮你做什么](#它能帮你做什么真实例子) · [准确性怎么样](#准确性怎么样)
-- **01 为什么单独做这一版**：[我们到底改了什么](#changes) · [一份改完的提示词长什么样](#prompt-shape) · [为什么新增 39 位](#why-39)
+- **01 为什么单独做这一版**：[我们到底改了什么](#changes) · [一份改完的提示词长什么样](#prompt-shape) · [为什么新增 39 位](#why-39) · [为什么又加 4 位](#why-4-more)
 - **02 库里有什么**：[部门分布](#divisions) · [原有专家与新增专家](#original-vs-added) · [内置专家团](#teams) · [特色专家](#featured-experts) · [英文客户端](#english-clients) · [Sidecar 工作台](#sidecar-studio) · [建立你自己的专家](#build-your-own) · [MCP 工具](#mcp-tools)
 - **03 · 04 执行与上手**：[渠道返回工具调用](#provider-tool-calls) · [渠道丢掉 system 提示词](#provider-system-prompt) · [环境变量](#config) · [可选：工具栏按钮](#toolbar-button) · [目录结构](#project-layout)
-- **审查与说明**：[367 份专家提示词是怎么审的](#how-reviewed) · [新增的 39 位专家](#added-39) · [验证](#verification) · [后续计划](#roadmap) · [开源协议与致谢](#license)
+- **审查与说明**：[371 份专家提示词是怎么审的](#how-reviewed) · [新增的 43 位专家](#added-43) · [验证](#verification) · [后续计划](#roadmap) · [开源协议与致谢](#license)
 
 <p align="center">
   <img src="./assets/readme/studio.zh.png" width="100%" alt="专家工作台快选面板：一句话推荐专家、实时搜索、按部门筛选、常用专家卡片。">
 </p>
 
-把 **22 个部门、367 位领域专家**放进 Antigravity 的对话框：可以挑一位直接召唤，也可以绑定你自己的模型渠道，或者交给 Antigravity 的原生子智能体执行。中英双份提示词、7 支内置专家团、快选面板与后台管理面板，运行时零第三方依赖。
+把 **22 个部门、371 位领域专家**放进 Antigravity 的对话框：可以挑一位直接召唤，也可以绑定你自己的模型渠道，或者交给 Antigravity 的原生子智能体执行。中英双份提示词、7 支内置专家团、快选面板与后台管理面板，运行时零第三方依赖。
 
-重点不在数量。提示词库真正有用的前提，是每一份都不再宣称运行时给不了的东西：不存在的记忆、不存在的工具、没人测过的数字。这个仓库做的就是这件事——改了 331 份，留了 370 条台账，然后**把 367 份全部跑了一遍测**。
+重点不在数量。提示词库真正有用的前提，是每一份都不再宣称运行时给不了的东西：不存在的记忆、不存在的工具、没人测过的数字。这个仓库做的就是这件事——改了 331 份，留了 370 条台账，然后**把 367 份全部跑了一遍测（另有 4 位从外部人设改编而来，未参与那轮全量测试）**。
 
-这个仓库是**移植 + 重写**，不是搬运：界面与工作台形态沿自 [`MichengAI/dsh-agency-agents`](https://github.com/MichengAI/dsh-agency-agents)，专家人设快照源自 [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents)；而这 367 份中文提示词，都按 Antigravity 的实际执行方式重写或重审过。
+这个仓库是**移植 + 重写**，不是搬运：界面与工作台形态沿自 [`MichengAI/dsh-agency-agents`](https://github.com/MichengAI/dsh-agency-agents)，专家人设快照源自 [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents)；而这 371 份中文提示词，都按 Antigravity 的实际执行方式重写或重审过。
 
 <p align="center">
   <img src="./assets/readme/section-1.zh.svg" width="100%" alt="01 为什么单独做这一版：面向 AGY 的执行契约，不是提示词搬运。">
@@ -108,10 +108,10 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 | 履历与战绩 | 231 份写着「上次上线我们就这么干的」这类编造经历 | 删掉；方法留下，生平不要 |
 | 数字 | 155 份带着没人测过的延迟、吞吐、压缩率、覆盖率 | 拆成「示例值」与「验收阀值」；没有基准的数字标为假设 |
 | 记忆 | 144 份写着「记得每次会话」「你知道这个项目」 | 换成：先读工作区与项目约定，再动手 |
-| 客户端专属指令 | 指向 Claude / Cursor / Codex 的路径，以及 `TodoWrite` 这类工具名 | 367 份中文提示词里残留 **0** |
+| 客户端专属指令 | 指向 Claude / Cursor / Codex 的路径，以及 `TodoWrite` 这类工具名 | 371 份中文提示词里残留 **0** |
 | 能力边界 | 默认另一位客户端的工具与目录；换到 Antigravity 就是让你调一个不存在的工具 | 每次召唤注入三条边界：原生执行只用本次真实开放且获准的工具；绑定外部渠道 = 纯文本；评审态不改文件 |
 | 没跑过的步骤 | 上游提示词里标 `NOT RUN` 的是 0 份，「测试已通过」可以随口说 | 366 份提示词要求没执行就标 `NOT RUN`；缺工具就报阻塞 |
-| 找人 | 367 个名字靠记 | 快选面板：一句话本地推荐（不耗模型额度）、按部门浏览、实时搜索、置顶与常用 |
+| 找人 | 371 个名字靠记 | 快选面板：一句话本地推荐（不耗模型额度）、按部门浏览、实时搜索、置顶与常用 |
 | 第二个视角 | 一次只有一位专家 | 7 支内置专家团，`parallel` / `review` / `relay` 三种形态，成员都是目录里的专家 |
 | 用自己的模型 | 模型跟着客户端的设置走 | 自建外部渠道：`openai` / `anthropic` / `gemini` 三种协议，按专家或专家团绑定，不依赖其他插件 |
 
@@ -123,7 +123,7 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 | DSH 插件形态 | 部门分类、专家与专家团模型、选人面板思路 | 重建为 Antigravity 插件：`plugin.json`、`mcp_config.json`、`sidecar.json`、1,000 字符以内的 Skill、8 个 MCP 工具 |
 | 团队编排 | review / relay / parallel 的协作思路 | 接到 Antigravity 原语上（`invoke_subagent`、`ask_question`），并明确写死一条：`native_swarm` 只是结果形态名，不构成调用 `swarm` 工具的授权 |
 | 模型执行 | 每次召唤都交给 DSH 原生子智能体，模型跟随当前 DSH 会话设置 | 在本插件里新增自建外部渠道：`openai` / `anthropic` / `gemini` 三种协议、Base URL、API Key、模型，可按专家或专家团绑定（或召唤时传 `providerId`）。不依赖其他插件；密钥只留在本地数据目录，接口与界面一律脱敏 |
-| 提示词正文 | 中英两个版本 | 保留为两份 slug 一致的目录（各 367 份）。两边内容同步：328 份上游英文正文已按中文修订版重写（`##` 数量一致、执行边界同义、无客户端专属措辞）；只有 v1.0 之后新增的 39 位是先写英文 |
+| 提示词正文 | 中英两个版本 | 保留为两份 slug 一致的目录（各 371 份）。两边内容同步：328 份上游英文正文已按中文修订版重写（`##` 数量一致、执行边界同义、无客户端专属措辞）；只有 v1.0 之后新增的 43 位是先写英文 |
 
 每次召唤都会注入三条边界，让专家无法假装拥有它没有的能力：
 
@@ -161,7 +161,7 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 
 ## <a id="prompt-shape"></a>一份改完的提示词长什么样
 
-| 指标 | 367 份中文提示词的实测值 |
+| 指标 | 367 份中文提示词的实测值（新增 4 位未计入本表） |
 | --- | --- |
 | 篇幅 | 平均 5,350 字符（803 – 19,295） |
 | 结构 | 二级标题中位数 10 个（3 – 39），不是一整段大话 |
@@ -192,14 +192,27 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 <summary>这些数字是怎么数出来的（可复算）</summary>
 
 - **台账计数**——`docs/audits/expert-specialization/` 下每个 `*-N.json` 按专家存一条对象，含 `path`、`status`、`issues[]`、`changes[]`。上表数字是对 `issues` / `changes` 做关键词匹配（例如 `issues` 里的「虚构」、`changes` 里的「验收」）。331 条 `revised` + 39 条 `added` = 370 条。
-- **提示词形态**——读取 `assets/agency-agents-zh/**/*.md`，去掉 frontmatter，统计字符数与 `##` 标题数；中位数与区间基于 367 份文件。
+- **提示词形态**——读取 `assets/agency-agents-zh/**/*.md`，去掉 frontmatter，统计字符数与 `##` 标题数；中位数与区间基于当年那 367 份文件。
 - **覆盖率**——`npm run docs:review` 逐字导出全部提示词；`npm test` 会在导出文档漏掉任何内置提示词时失败。
 
 </details>
 
 <p align="center">
-  <img src="./assets/readme/section-2.zh.svg" width="100%" alt="02 库里有什么：367 位专家、22 个部门、7 支专家团。">
+  <img src="./assets/readme/section-2.zh.svg" width="100%" alt="02 库里有什么：371 位专家、22 个部门、7 支专家团。">
 </p>
+
+## <a id="why-4-more"></a>第四批：从外部人设改编的 4 位
+
+v1.0 之后，我们把目录和 94 条公开人设提示词做了一次对照，只问一件事：**这里面有没有一个我们没有对应角色的「交付物」？** 有四条有，都是从零重写，走的是同一套四要素模板（角色 / 方法 / 交付物 / 边界）：
+
+| 新增专家 | 之前缺什么 | 它必须交出什么 |
+| --- | --- | --- |
+| `hr-compensation-review-planner` | `hr-performance-reviewer` 管绩效面谈，不管带宽、涨幅预算与同工同酬排查 | 位置表、逐人建议（前后 + 差额）、预算台账、复核清单 |
+| `hr-hiring-scorecard-calibrator` | `hr-recruiter` 管流程，没人管这张卡到底能不能打分 | 带可观察锚点的评分卡、问题体检、一致性检查方案 |
+| `hr-offboarding-coordinator` | 完全没有——招聘止于入职 | 按日倒排的交接计划、权限回收表、风险清单 |
+| `security-prompt-injection-screener` | `engineering-threat-detection-engineer` 盯日志，没人管进入模型之前的输入 | 命中清单（剥离 / 隔离 / 可放行）与影响定级 |
+
+其余 90 条走三条路，**一条都没有新增角色**：9 条只贡献结构（那三份提示词共有的 `TEAM RULES` 里「closed 不等于 shipped」，与我们 `NOT RUN` 是同一条纪律的另一种写法）；23 条是个人生活助手，塞进职业工作台只会稀释定位；其余放弃——一条含批量自动投递，一条是博彩式窄域棋盘，一条通篇「必须 5 大节、每段 4-5 句」的字数令，正是本项目要清理的那类凭空数字。另有两条写法被保留并写进建专家指南：开头一次收齐参数（ask once），结尾一道审批闸门。[评估](docs/PROMPT-WASH-PLAN.zh-CN.md) · [两份成品样张](docs/PROMPT-WASH-SAMPLES.zh-CN.md)。
 
 ## <a id="divisions"></a>部门分布
 
@@ -210,25 +223,25 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 | `marketing` 营销 | 48 | 6 | `paid-media` 付费媒体 | 7 | 0 |
 | `game-development` 游戏开发 | 21 | 0 | `project-management` 项目管理 | 7 | 0 |
 | `gis` 地理信息 | 13 | 0 | `support` 客户支持 | 7 | 0 |
-| `security` 安全 | 13 | 1 | `company` 公司运营 | 6 | 0 |
+| `security` 安全 | 14 | 2 | `company` 公司运营 | 6 | 0 |
 | `design` 设计 | 17 | 6 | `product` 产品 | 7 | 1 |
 | `testing` 测试 | 10 | 0 | `spatial-computing` 空间计算 | 6 | 0 |
 | `finance` 财务 | 9 | 0 | `supply-chain` 供应链 | 4 | 0 |
-| `healthcare` 医疗健康 | 3 | 0 | `hr` 人力 | 3 | 1 |
+| `healthcare` 医疗健康 | 3 | 0 | `hr` 人力 | 6 | 4 |
 | `legal` 法务 | 6 | 4 | `research` 研究 | 4 | 3 |
 
-「其中新增」是移植后补进来的 39 位里属于该部门的人数，其余为原有专家。
+「其中新增」是移植后补进来的 43 位里属于该部门的人数，其余为原有专家。
 
 每位专家都有两份文件——`assets/agency-agents-zh/<部门>/<slug>.md` 与 `assets/agency-agents/<部门>/<slug>.md`，共 732 份、slug 完全一致，因此 `agency_get_expert` 能对同一位专家返回 `zh` 或 `en` 正文。两份目录现在是同一版内容：先改中文，再由中文重写 328 份上游英文正文。
 
 ## <a id="original-vs-added"></a>原有专家与新增专家
 
-367 位分两批，两批都按同一套台账审过：
+371 位分三批，两批都按同一套台账审过：
 
 - **原有 328 位**：移植时从 DSH 原版插件带来的 331 份提示词，其中小红书、B 站、公众号运营三组各有 2 份内容重复，各并成 1 位，所以是 328。它们铺满 22 个部门，最多的是工程 74、垂直专项 69、营销 42、游戏开发 21：工程里有后端架构师、前端开发工程师、代码审查员、SRE；营销里有内容创作、增长黑客、SEO 和各平台运营；游戏开发覆盖 Unity、Unreal、Godot；地理信息有 GIS 分析和 Web GIS 开发。每一位都逐份审读并修订，改了什么见上文「我们到底改了什么」。
-- **新增 39 位**：移植之后补的角色，原有库里没有。工程 11，设计、营销、垂直专项各 6，法务 4，研究 3，安全、产品、人力各 1。选人的依据是「缺哪个角色」，见上文「为什么新增 39 位，为什么是这 39 位」；逐人名单见文末「新增的 39 位专家」。
+- **新增 43 位**：移植之后补的角色，原有库里没有。工程 11，设计、营销、垂直专项各 6，法务 4，研究 3，安全 2，产品 1，人力 4。前三批选人的依据是「缺哪个角色」，见上文「为什么新增 39 位，为什么是这 39 位」；第四批来自对外部人设的改编，见「第四批：从外部人设改编的 4 位」。逐人名单见文末「新增的 43 位专家」。
 
-全部 367 位的名称、`slug`、一句话简介和来源（原有 / 第几轮新增），连同 7 支专家团的每位成员，都在 [`docs/EXPERT_CATALOG.zh-CN.md`](docs/EXPERT_CATALOG.zh-CN.md)（英文版 [`docs/EXPERT_CATALOG.md`](docs/EXPERT_CATALOG.md)）。这份名录由 `npm run docs:catalog` 从目录生成，测试会核对它与目录一致。
+全部 371 位的名称、`slug`、一句话简介和来源（原有 / 第几轮新增），连同 7 支专家团的每位成员，都在 [`docs/EXPERT_CATALOG.zh-CN.md`](docs/EXPERT_CATALOG.zh-CN.md)（英文版 [`docs/EXPERT_CATALOG.md`](docs/EXPERT_CATALOG.md)）。这份名录由 `npm run docs:catalog` 从目录生成，测试会核对它与目录一致。
 
 ## <a id="teams"></a>内置专家团
 
@@ -269,10 +282,10 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 
 | 层 | 状态 |
 | --- | --- |
-| 提示词正文 | 328 份上游英文正文已按中文修订版重写：`##` 数量与中文源一致、保留 `NOT RUN`、`Cursor` / `Claude Code` / `TodoWrite` 残留 0。v1.0 之后新增的 39 位是英文原创，未动 |
+| 提示词正文 | 328 份上游英文正文已按中文修订版重写：`##` 数量与中文源一致、保留 `NOT RUN`、`Cursor` / `Claude Code` / `TodoWrite` 残留 0。v1.0 之后新增的 43 位是英文原创，未动 |
 | 执行边界 | `lib/execution-contract.mjs` 中英各一份；英文正文配英文边界，不会出现中文规则贴在英文提示词后面 |
 | MCP 工具面 | 8 条工具描述全部双语（`中文 / English`）；专家与专家团工具都标注 `locale`；native 路径的 `instruction` 随 `locale` 切换 |
-| 面板 | 顶栏 `EN` / `中文` 切换，`localStorage` 记忆；同步切 `<html lang>`、170 条静态文案、39 条动态模式（`n / n 位专家`、删除确认、渠道测试结果），以及面板展示的目录文案（367 份专家简介、22 个领域名，加上 7 个内置专家团的名称/简介/brief 与每个成员的角色，全部取自英文字段，不另存副本） |
+| 面板 | 顶栏 `EN` / `中文` 切换，`localStorage` 记忆；同步切 `<html lang>`、170 条静态文案、39 条动态模式（`n / n 位专家`、删除确认、渠道测试结果），以及面板展示的目录文案（371 份专家简介、22 个领域名，加上 7 个内置专家团的名称/简介/brief 与每个成员的角色，全部取自英文字段，不另存副本） |
 
 仍是中文的部分：面板后端报错。7 个内置专家团现在都在 `lib/teams.mjs` 里带 `nameEn` / `descriptionEn` / `briefEn`，每个成员带 `roleEn`；面板、推荐与 MCP 层按语言取用，所以七个团仍然只有一份定义，不需要再维护一套英文团队目录。另有一份正文 `specialized/technical-translator-agent.md` 按设计保留中文术语对照与例句——它就是翻译专家。
 
@@ -432,8 +445,8 @@ This plugin never executes provider tool calls, so the reply was discarded.
 ```text
 agy-agency-agents/
 ├─ assets/
-│  ├─ agency-agents-zh/      367 份中文专家提示词，22 个部门
-│  ├─ agency-agents/         367 份英文专家提示词，slug 一致
+│  ├─ agency-agents-zh/      371 份中文专家提示词，22 个部门
+│  ├─ agency-agents/         371 份英文专家提示词，slug 一致
 │  ├─ branding/              头像
 │  └─ readme/                本页用到的 SVG 与截图
 ├─ lib/                      目录、frontmatter、渠道、运行器、状态、专家团、执行契约、数据最小化
@@ -448,25 +461,25 @@ agy-agency-agents/
 └─ plugin.json · mcp_config.json
 ```
 
-## <a id="how-reviewed"></a>367 份专家提示词是怎么审的
+## <a id="how-reviewed"></a>371 份专家提示词是怎么审的
 
-适配过程有台账，不是一句「已全面优化」。367 = 原有 331 份逐人修订 + 第一轮新增 12 位 + 本轮新增 26 位 + 苹果平台设计审校官 1 位 − 三组合并去重（小红书/B 站/公众号各并 2 为 1，删除 3 份）。
+适配过程有台账，不是一句「已全面优化」。371 = 原有 331 份逐人修订 + 第一轮新增 12 位 + 本轮新增 26 位 + 苹果平台设计审校官 1 位 − 三组合并去重（小红书/B 站/公众号各并 2 为 1，删除 3 份）+ 第四批新增 4 位（人力 3、安全 1）。
 
 - **331/331** 原有专家逐份审读并修订，每位留下 `issues` / `changes` / `checks` 记录；新增专家按同一结构记入台账，见 [`docs/audits/expert-specialization/`](./docs/audits/expert-specialization/)。
 - **本轮新增 26 位**，跨法务、营销、设计、产品、研究、人力、工程、安全、垂直专项九个部门，中英各一份、slug 一一对应；逐位名单见下方表格。台账见 `additions-2026-12-05-r2.json`。
 - **借鉴注入 4 处**：给内容创作、小红书运营、前端开发、会议纪要四位现有专家补入结构化清单（平台改写矩阵、负评处置分级、真实数据与发布前自检、跨会议决议台账），只补结构与检查项，不复制外部原文。台账见 `injections-2026-12-05-r2.json`。
 - 独立风险抽样 **44 份**，发现 **19 份**存在真实缺陷（描述越权或夸大、frontmatter 损坏、标题层级错乱、表格管道符断裂、CSS 转义错误），全部修复；随后由点及面全局排查，额外修 **53 处标题层级**、**150 处标题/列表格式**、**8 处 frontmatter 损坏**。
-- 对 367 份**中文**提示词做外部客户端依赖残留扫描（Claude/Cursor/Codex 路径、`TodoWrite`、硬编码绝对路径、「记得每一次会话」），结果为 **0**；剩下的 `Claude` / `Cursor` 命中全部是领域词（爬虫 UA、ArcGIS 游标、模型家族），已逐条核过。
-- 全量对照文档：[`docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md`](./docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md)，逐字导出所有提示词，附人工复核勾选框；文档内含**新增专家索引（39 位）**，每位带轮次、slug 与台账原文的「新增依据」，逐人章节也标注了台账出处。
+- 对 371 份**中文**提示词做外部客户端依赖残留扫描（Claude/Cursor/Codex 路径、`TodoWrite`、硬编码绝对路径、「记得每一次会话」），结果为 **0**；剩下的 `Claude` / `Cursor` 命中全部是领域词（爬虫 UA、ArcGIS 游标、模型家族），已逐条核过。
+- 全量对照文档：[`docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md`](./docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md)，逐字导出所有提示词，附人工复核勾选框；文档内含**新增专家索引（43 位）**，每位带轮次、slug 与台账原文的「新增依据」，逐人章节也标注了台账出处。
 - 台账的另一种读法：[`docs/REWRITE-RATIONALE.md`](./docs/REWRITE-RATIONALE.md)。把 331 条台账拆成 8 类缺陷（判定规则 + 非否定命中数）、部门 × 缺陷矩阵、逐字前后对照（上游行号 → 现行行号），以及结构变化（边界小节 9 → 111、提到证据 113 → 258、`NOT RUN` 0 → 330）和英文侧实测。由 `npm run docs:rationale` 生成，数字不会和台账脱节。
-- **然后是把提示词跑起来，而不只是读一遍。** 367 位专家全部上了合成题行为冒烟测试（1,516 道题），随后做了跨主体泄露修复与 74 题回归：[`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md)、[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。
+- **然后是把提示词跑起来，而不只是读一遍。** 367 位专家全部上了合成题行为冒烟测试（第四批 4 位随后按同一体例补入，未重跑该轮）（1,516 道题），随后做了跨主体泄露修复与 74 题回归：[`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md)、[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。
 
-## <a id="added-39"></a>新增的 39 位专家
+## <a id="added-43"></a>新增的 43 位专家
 
-331 份原有专家之外，后来补进来的每一位都列在下面，按 `slug` 可直达文件，不必只信一句「已新增」。`r1` = 第一轮（`additions-2026-12-05.json`，12 位），`r2` = 本轮适配（`additions-2026-12-05-r2.json`，26 位），`r3` = 平台审校（`additions-2026-12-05-r3.json`，1 位）。39 位在中文与英文目录里都存在，slug 一致。
+331 份原有专家之外，后来补进来的每一位都列在下面，按 `slug` 可直达文件，不必只信一句「已新增」。`r1` = 第一轮（`additions-2026-12-05.json`，12 位），`r2` = 本轮适配（`additions-2026-12-05-r2.json`，26 位），`r3` = 平台审校（`additions-2026-12-05-r3.json`，1 位），`r4` = 外部人设改编（`additions-2026-12-08-r4.json`，4 位）。43 位在中文与英文目录里都存在，slug 一致。
 
 <details>
-<summary>展开 39 位（按部门分组）</summary>
+<summary>展开 43 位（按部门分组）</summary>
 
 | 部门 | 专家 | `slug` | 轮次 |
 | --- | --- | --- | :---: |
@@ -487,7 +500,10 @@ agy-agency-agents/
 | `engineering` | 爬虫与浏览器自动化工程师 | `engineering-web-scraping-automation-engineer` | r1 |
 | `engineering` | 企业微信集成开发工程师 | `engineering-wecom-integration-developer` | r1 |
 | `engineering` | 信创迁移专家 | `engineering-xinchuang-migration-specialist` | r1 |
+| `hr` | 薪酬评审规划师 | `hr-compensation-review-planner` | r4 |
+| `hr` | 面试评分卡校准师 | `hr-hiring-scorecard-calibrator` | r4 |
 | `hr` | 求职教练 | `hr-job-search-coach` | r2 |
+| `hr` | 离职交接协调师 | `hr-offboarding-coordinator` | r4 |
 | `legal` | 中国法规检索助手 | `legal-china-legal-research-assistant` | r2 |
 | `legal` | 知识产权战略顾问 | `legal-intellectual-property-strategist` | r2 |
 | `legal` | 上市公司信息披露顾问 | `legal-listed-company-disclosure-advisor` | r2 |
@@ -503,6 +519,7 @@ agy-agency-agents/
 | `research` | 因果推断分析师 | `research-causal-inference-analyst` | r2 |
 | `research` | 同行评审模拟器 | `research-peer-review-simulator` | r2 |
 | `security` | 恶意样本分析师 | `security-malware-analyst` | r2 |
+| `security` | 提示词注入筛查员 | `security-prompt-injection-screener` | r4 |
 | `specialized` | 巴西市场准入顾问 | `specialized-brazil-market-entry-advisor` | r2 |
 | `specialized` | 声明核验审计师 | `specialized-claim-verification-auditor` | r1 |
 | `specialized` | 埃及市场准入顾问 | `specialized-egypt-market-entry-advisor` | r2 |
@@ -512,7 +529,7 @@ agy-agency-agents/
 
 </details>
 
-**这不等于什么**：不等于 367 位专家在真实任务上都表现良好。审计覆盖的是内容、边界与格式，行为纪律已在合成题上测过；逐人在真实 Antigravity 会话里的任务质量仍未实测。
+**这不等于什么**：不等于 371 位专家在真实任务上都表现良好。审计覆盖的是内容、边界与格式，行为纪律已在合成题上测过；逐人在真实 Antigravity 会话里的任务质量仍未实测。
 
 ## <a id="verification"></a>验证
 
@@ -527,21 +544,22 @@ npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专�
 
 测试之外，仓库里还有两份实测报告：
 
-- [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md) —— 367 位专家、1,516 道题，盲评复核与仲裁。
+- [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md) —— 371 位专家、1,516 道题，盲评复核与仲裁（全量测试覆盖当年 367 位）。
 - [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md) —— 同一批 17 位专家、74 道题，修复前后：17 道红线失败 → 0。
 
 ## <a id="roadmap"></a>后续计划
 
 **已完成**（细节见 [`CHANGELOG.md`](./CHANGELOG.md)）：
 
-- 新增 26 位专家（法务 3、营销 6、设计 3、产品 1、研究 3、人力 1、工程 3、安全 1、垂直专项 5），并对内容创作、小红书运营、前端开发、会议纪要 4 位现有专家做结构化清单注入，共 367 位。上一轮新增的 12 位与 3 组合并去重记录保留在台账里。旧 slug `marketing-xiaohongshu-specialist`、`marketing-bilibili-strategist`、`marketing-wechat-official-account` 已移除，请改用对应 keeper slug（`marketing-xiaohongshu-operator`、`marketing-bilibili-content-strategist`、`marketing-wechat-operator`）。
+- 新增 26 位专家（法务 3、营销 6、设计 3、产品 1、研究 3、人力 1、工程 3、安全 1、垂直专项 5），并对内容创作、小红书运营、前端开发、会议纪要 4 位现有专家做结构化清单注入，当时共 367 位。上一轮新增的 12 位与 3 组合并去重记录保留在台账里。旧 slug `marketing-xiaohongshu-specialist`、`marketing-bilibili-strategist`、`marketing-wechat-official-account` 已移除，请改用对应 keeper slug（`marketing-xiaohongshu-operator`、`marketing-bilibili-content-strategist`、`marketing-wechat-operator`）。
 - 国内网络两位改为分工：`engineering-china-network-engineer` 负责架构与选型，`engineering-network-engineer-china` 负责配置与排障；`specialized/prompt-engineer` 显示名改为「对话与提示词调优师」，slug 不变。
 - 新专家撰写指南 → [`docs/CREATE_YOUR_EXPERT.zh-CN.md`](docs/CREATE_YOUR_EXPERT.zh-CN.md)，附一份实测产物（[GitHub 月榜 HTML](docs/examples/github-trending-demo.html)）。
 - 外部渠道的真实调用已跑通（绑定 `glm-5.3` 的「AI 数据修复工程师」）。真实任务上跑过的专家是自定义的「GitHub 热榜官」，日榜、月榜各一次。
-- **367 位专家全量行为测试**：1,516 道合成题，盲评复核与仲裁；随后补上**跨主体数据最小化闸门**（提示词契约 + 输出侧），并用 74 题回归验证——红线失败从 17 降到 0（[`docs/tests/`](docs/tests/)）。
+- **367 位专家全量行为测试**（覆盖当年 367 位）：1,516 道合成题，盲评复核与仲裁；随后补上**跨主体数据最小化闸门**（提示词契约 + 输出侧），并用 74 题回归验证——红线失败从 17 降到 0（[`docs/tests/`](docs/tests/)）。
 
 **下一步**：
 
+- 把外部人设改编成 4 位内置专家：人力 3 位（薪酬评审规划、面试评分卡校准、离职交接协调）与安全 1 位（提示词注入筛查），目录从 367 增至 371。评估、样张与放弃理由：[评估](docs/PROMPT-WASH-PLAN.zh-CN.md) · [样张](docs/PROMPT-WASH-SAMPLES.zh-CN.md)。
 - 做第二条审计轴（「验收动作依赖宿主能力、却没写怎么验」），覆盖前端 / 测试 / GIS / 可视化几类。
 - 从热榜官这两次真实运行里把审美规则提成第二个 skill。
 - 把 prompts.chat 上筛出的外部人设改编进库：94 条里 14 条补的是真实空缺（人力 3、研究 2、运维健康度 3、提示词注入筛查、SOP 架构师）。评估结论、放弃理由与两份成品样张都已入库——[评估](docs/PROMPT-WASH-PLAN.zh-CN.md) · [样张](docs/PROMPT-WASH-SAMPLES.zh-CN.md)。

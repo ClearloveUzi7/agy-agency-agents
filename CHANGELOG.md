@@ -8,6 +8,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **4 experts adapted from public persona prompts (367 → 371)** — after surveying 94 prompts, four filled a real gap
+  and were rewritten from scratch against the four-part template: `hr-compensation-review-planner`,
+  `hr-hiring-scorecard-calibrator`, `hr-offboarding-coordinator` and `security-prompt-injection-screener` (zh + en,
+  identical slugs, same `##` structure). Ledger: `docs/audits/expert-specialization/additions-2026-12-08-r4.json`.
+- **Survey and samples in the repository** — `docs/PROMPT-WASH-PLAN.zh-CN.md` records the four-tier verdict over those
+  94 prompts, the discard reasons and the batch order; `docs/PROMPT-WASH-SAMPLES.zh-CN.md` carries two finished samples.
+- **Authoring guide: how to adapt an external prompt** — section 4.1 in both guides: the two borrowable habits (ask
+  once for all parameters, close with an approval gate) and a five-step adaptation table.
+
+### Changed
+
+- **All counts moved 367 → 371** (328 original / 43 added) across both READMEs, the four README SVGs, `plugin.json`,
+  `sidecar.json`, `SKILL.md`, the MCP tool description, the generated roster, the compatibility review document and the
+  rewrite rationale. `tests/m12` and `tests/m16` now assert 371 and four ledgers (12 + 26 + 1 + 4); the totals and the
+  per-round breakdown in the generated roster are derived from the ledgers instead of hand-written prose.
+
 - **README: a 30-second quick start near the top** — both READMEs now carry a compact clone-and-summon block right
   after the opening description, ahead of the review tables and audit numbers. The full quick start section, with the
   Windows command, own-model setup and source verification, stays where it was. Also fixed a bold phrase in the Chinese

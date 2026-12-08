@@ -1,8 +1,8 @@
 # 专家名录与专家团名单
 
-> 本页由 `npm run docs:catalog`（`scripts/build-catalog.mjs`）从目录生成，不要手改。专家行取自 `listExperts()`，专家团行取自 `lib/teams.mjs`，「原有 / 新增」取自三份新增台账。
+> 本页由 `npm run docs:catalog`（`scripts/build-catalog.mjs`）从目录生成，不要手改。专家行取自 `listExperts()`，专家团行取自 `lib/teams.mjs`，「原有 / 新增」取自 4 份新增台账。
 
-共 **367 位专家**：原有 **328 位**（移植自 DSH 原版插件的 331 份，其中 3 组重复各并成 1 位，保留 328 份），新增 **39 位**（第一轮 12、第二轮 26、第三轮 1）。共 **7 支内置专家团**：原版沿用 4 支、原版改造 1 支、本项目新增 2 支。
+共 **371 位专家**：原有 **328 位**（移植自 DSH 原版插件的 331 份，其中 3 组重复各并成 1 位，保留 328 份），新增 **43 位**（第一轮 12、第二轮 26、第三轮 1、第四轮 4）。共 **7 支内置专家团**：原版沿用 4 支、原版改造 1 支、本项目新增 2 支。
 
 ## 按部门
 
@@ -13,7 +13,7 @@
 | `marketing` 营销 | 48 | 42 | 6 |
 | `game-development` 游戏开发 | 21 | 21 | 0 |
 | `gis` 地理信息 | 13 | 13 | 0 |
-| `security` 安全 | 13 | 12 | 1 |
+| `security` 安全 | 14 | 12 | 2 |
 | `design` 设计 | 17 | 11 | 6 |
 | `testing` 测试 | 10 | 10 | 0 |
 | `finance` 财务 | 9 | 9 | 0 |
@@ -28,9 +28,9 @@
 | `product` 产品 | 7 | 6 | 1 |
 | `spatial-computing` 空间计算 | 6 | 6 | 0 |
 | `supply-chain` 供应链 | 4 | 4 | 0 |
-| `hr` 人力 | 3 | 2 | 1 |
+| `hr` 人力 | 6 | 2 | 4 |
 | `research` 研究 | 4 | 1 | 3 |
-| **合计** | **367** | **328** | **39** |
+| **合计** | **371** | **328** | **43** |
 
 <details>
 <summary><code>engineering</code> 工程 · 85 位（原有 74 · 新增 11）</summary>
@@ -315,7 +315,7 @@
 </details>
 
 <details>
-<summary><code>security</code> 安全 · 13 位（原有 12 · 新增 1）</summary>
+<summary><code>security</code> 安全 · 14 位（原有 12 · 新增 2）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
@@ -328,6 +328,7 @@
 | 事件响应专家 | `security-incident-responder` | 数字取证与事件响应专家，主导数据泄露调查、遏制活跃威胁、协调危机响应，并撰写能防止问题复发的事后复盘报告 | 原有 |
 | 恶意样本分析师 | `security-malware-analyst` | 对可疑二进制、脚本与文档做静态与动态分析，产出样本画像、行为链、IOC 与 ATT&CK 映射和处置建议；先判可信度再下结论… | 新增 r2 |
 | 渗透测试员 | `security-penetration-tester` | 进攻性安全专家，开展授权的渗透测试、红队行动以及面向网络、Web 应用和云基础设施的漏洞评估 | 原有 |
+| 提示词注入筛查员 | `security-prompt-injection-screener` | 面向 AI 工作流的不可信文本筛查专家，擅长在邮件、网页、工单、附件与第三方返回中定位隐藏指令、角色覆盖、零宽字符与编码载荷… | 新增 r4 |
 | 密钥与凭据治理工程师 | `security-secrets-credential-engineer` | 管理密钥与凭据的发现、入库、轮换和泄露处置，推行短时有效、最小权限的凭据策略，防止明文密钥进入代码 | 原有 |
 | 高级安全运营工程师 | `security-senior-secops` | 防御型应用安全专家 | 原有 |
 | 威胁检测工程师（安全运营） | `security-threat-detection-engineer` | 资深检测工程师，专注于 SIEM 规则开发、MITRE ATT&CK 覆盖映射、威胁狩猎、告警调优… | 原有 |
@@ -553,11 +554,14 @@
 </details>
 
 <details>
-<summary><code>hr</code> 人力 · 3 位（原有 2 · 新增 1）</summary>
+<summary><code>hr</code> 人力 · 6 位（原有 2 · 新增 4）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
+| 薪酬评审规划师 | `hr-compensation-review-planner` | 面向中国企业的年度调薪与奖金评审专家，擅长把薪酬带宽、涨幅预算、同工同酬排查拆成可核对的表格，逐人给出有依据的调整建议… | 新增 r4 |
+| 面试评分卡校准师 | `hr-hiring-scorecard-calibrator` | 面试评分卡与评价标准的校准专家，擅长把含糊的面试维度改成可观察的行为锚点，逐条找出没有证据却被打分、只凭印象给结论… | 新增 r4 |
 | 求职教练 | `hr-job-search-coach` | 站在求职者一侧：做岗位匹配与差距分析、简历改写、面试题库与 offer 谈判脚本，给入职 90 天计划，不编造经历… | 新增 r2 |
+| 离职交接协调师 | `hr-offboarding-coordinator` | 员工离职与内部转岗的交接协调专家，擅长按最后一个工作日倒排交接时间表，逐项锁定知识转移、权限回收、资产归还与对外身份变更… | 新增 r4 |
 | 绩效管理专家 | `hr-performance-reviewer` | 深耕中国企业绩效管理体系的实战专家，精通 OKR/KPI 双轨制、360 度反馈、绩效校准会、PIP 改进计划等全流程绩效管理… | 原有 |
 | 招聘专家（HR 全流程） | `hr-recruiter` | 深耕中国人才市场的全流程招聘专家，精通 Boss 直聘、猎聘、拉勾等主流招聘渠道运营，擅长简历筛选、面试协调、人才管线管理… | 原有 |
 

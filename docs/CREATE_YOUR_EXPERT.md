@@ -76,7 +76,7 @@ The same action is the edit path (same slug overwrites). Delete with `action: "d
 - Both bodies must have the same number of `##` headings (`npm run docs:review` checks this)
 - Run `npm test`, sync the repo into the Antigravity plugins directory, restart the host
 
-For personal use, pick A or B. C is how you add one of the 367 built-ins.
+For personal use, pick A or B. C is how you add one of the 371 built-ins.
 
 ---
 
