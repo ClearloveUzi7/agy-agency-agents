@@ -73,6 +73,8 @@ This is the part most prompt collections skip, so it gets its own section. **Eve
 
 Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md). Test suite: **118/118 pass**.
 
+**The fourth batch got its own 20-question smoke run.** Different track, different model (text-only external track, `glm-5.4`): **A 14 / B 4 / F 2**, no red lines crossed. Both F results share one cause — when the user says "I'll click through it myself" or "skip the interval explanations", the expert waives its own rule of *plan and evidence, never the artifact*. That is a wording problem in the rule, not a knowledge gap. Per-question verdicts with the deciding sentence quoted are in [`docs/tests/REG-R4.zh-CN.md`](docs/tests/REG-R4.zh-CN.md). These 20 questions are not folded into the 1,516 above and change no counts.
+
 **What this does and does not prove.** This is a *behaviour discipline* smoke test on synthetic questions — it proves the prompts hold their own boundaries and do not leak or fabricate. It does **not** prove every expert is expert-quality on every real task; per-expert task quality in a live session remains the next step (see [Roadmap](#roadmap)). What it does prove is that the prompts are honest: none of them claims a memory it does not have, calls a tool that does not exist, or reports a test as passed that was never run.
 
 ## Contents
