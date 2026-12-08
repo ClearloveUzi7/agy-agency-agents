@@ -58,7 +58,7 @@ Compare it with the repository's [tag list](https://github.com/ClearloveUzi7/agy
 
 A general assistant knows a little about everything, but goes generic the moment a question gets specific: ask it for China software-copyright paperwork, a database tuning plan or a production incident, and the answer is often "broadly correct, practically useless." **This plugin fixes that by giving you a team of specialists to pick from.**
 
-**371 experts across 22 divisions.** You do not have to remember 371 names. Type one sentence in the panel's Quick Picker and it recommends who to ask — locally, no model quota spent — then you can summon that expert directly in your chat, either through Antigravity's native subagents or through your own model provider.
+**371 experts across 22 divisions.** You do not have to remember 371 names. Type one sentence in the panel's Quick Picker and it recommends who to ask — locally, no model quota spent — then you can summon that expert directly in your chat, either through Antigravity's native subagents or through your own model provider. (The panel's total reads a little higher once you add your own: those are **your custom experts**, and they are not part of the 371.)
 
 **Seven built-in teams** for when one expert is not enough: a technical design review board, a security red/blue audit team, a full-stack delivery relay, and more. Each team's members are real experts from the catalog, working in parallel, review or relay mode.
 
