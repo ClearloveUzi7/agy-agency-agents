@@ -4,7 +4,7 @@
  *
  * 数据来源（全部在构建时读取，不手写数字、不凭记忆写引文）：
  *   - docs/audits/expert-specialization/*.json  逐人台账（issues / changes）
- *   - assets/agency-agents-zh/                  现行 371 份提示词
+ *   - assets/agency-agents-zh/                  现行 374 份提示词
  *   - assets/agency-agents/                     英文目录（用于「英文侧现状」实测）
  *   - 上游中文语料（默认取本机 dsh 安装包，可用 AGENCY_UPSTREAM_ZH 覆盖）
  *
@@ -461,7 +461,8 @@ const panelForwardRules = (fwdSlice.match(/^ {6}\[/gm) || []).length;
 const panelToggle = /id="langToggle"/.test(panelText);
 
 // Catalog copy the panel displays, measured through the same API the panel calls.
-const panelExperts = listExperts();
+// 只统计随插件发布的专家：本机的自定义专家属于用户数据，不能进一份公开文档的分母。
+const panelExperts = listExperts().filter((expert) => !expert.isCustom);
 const panelDescEn = panelExperts.filter(
   (item) => item.descriptionEn && item.descriptionEn.trim() !== "" && !han.test(item.descriptionEn)
 ).length;
@@ -720,7 +721,11 @@ push(
   `| 英文目录文件数 | ${enFiles.length} | only-en：${onlyEn.length ? onlyEn.map((f) => `\`${f}\``).join("、") : "无"} |`,
   `| slug 对齐 | only-zh ${onlyZh.length} 份 | 中英目录的提示词文件名一一对应 |`,
   `| 英文正文 CJK 占比 | 中位 ${(enMedianRatio / 100).toFixed(2)}%，最高 ${(enMax.r * 100).toFixed(2)}%（\`${enMax.f}\`） | 只算正文，不含双语 frontmatter；最高一份保留中文术语对照与例句 |`,
-  `| \`##\` 数量与中文源对齐 | 不一致 ${enHeadingMismatch} / ${enCompared} 份 | 重写时以中文标题数作硬校验，不一致就重试；另有 ${enAddedStructuralDiff} 位新增专家结构不同，属英文原创 |`,
+  `| \`##\` 数量与中文源对齐 | 不一致 ${enHeadingMismatch} / ${enCompared} 份 | 重写时以中文标题数作硬校验，不一致就重试；${
+    enAddedStructuralDiff > 0
+      ? `另有 ${enAddedStructuralDiff} 位新增专家结构不同，属英文原创`
+      : "新增专家也按同一规则对齐，无一例外"
+  } |`,
   `| 英文目录 \`NOT RUN\` 覆盖 | ${enNotRun} / ${enNotRunExpected} 份 | 中文源有就必保留 |`,
   `| 英文目录客户端残留 | flagged ${enResidue.flagged} | ${JSON.stringify(enResidue.per)} |`,
   `| 英文目录重写台账 | ${enLedgerUnique} 个文件，失败 ${enLedgerFailed} | \`scripts/rewrite-en-catalog.mjs\`；记录在 \`docs/audits/expert-specialization/en-rewrite-2026-12-05.json\` |`,

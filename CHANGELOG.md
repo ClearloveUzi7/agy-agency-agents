@@ -10,7 +10,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Three operations experts (367 → 371 → 374).** `engineering-oncall-health-analyst` (who is being woken up, which alerts
+- **Three operations experts (371 → 374).** `engineering-oncall-health-analyst` (who is being woken up, which alerts
   never needed an action), `engineering-incident-action-tracker` (action items that outlive the postmortem), and
   `engineering-data-retention-auditor` (records that outlive their retention period). Each ships in both tracks under the
   same slug, six `##` sections each, and a ledger entry in `docs/audits/expert-specialization/additions-2026-12-08-r5.json`.
@@ -30,6 +30,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   evaluation-time figure (367) visible.
 - **`docs/REWRITE-RATIONALE.md`** re-measured the English track: 375 Markdown files (374 prompts + `UPSTREAM.md`), 374/374
   expert descriptions available in both languages.
+
+### Fixed
+
+- **`docs/REWRITE-RATIONALE.md` was counting the builder's own custom experts.** Its panel line read
+  "专家简介 374 / 375 份" because the denominator came from `listExperts()` without the built-in filter: a number in a
+  published document that depended on what the person running the build had saved locally. The generator now filters, the
+  "另有 0 位新增专家结构不同" clause is gone instead of printing a zero as a finding, and `tests/m28-rationale.test.mjs`
+  reads the added count, the panel pair and the English-track file count back against the catalog. The document had
+  drifted two rounds without a test noticing — the same failure the suite-count test exists to prevent.
+- **The summon tool description said "Summon 371 experts".** That string is what a model reads before it calls
+  `agency_summon_expert`; it now says 374.
 
 ### Known limits
 
