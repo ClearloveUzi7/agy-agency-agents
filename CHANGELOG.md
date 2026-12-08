@@ -6,6 +6,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.8] - 2026-12-08
+
+### Fixed
+
+- **The wash samples were a second, older copy of two shipped prompts.** `docs/PROMPT-WASH-SAMPLES.zh-CN.md` opened with
+  "these two are samples, not in the built-in catalog, they do not affect the 371 count" — but both slugs shipped as batch 1
+  (`hr-compensation-review-planner`, `security-prompt-injection-screener`, zh + en tracks). The quoted bodies had also drifted
+  from the shipped files (straight quotes in the doc, 「」 in the catalog; 2553 vs 2764 chars), so a reader copying the sample
+  got the older prompt. The quotes are now byte-identical to the shipped files and the header says they shipped and where they
+  live; to change a prompt, change the catalog file and copy it across.
+- **The evaluation plan lied about its own arithmetic.** `docs/PROMPT-WASH-PLAN.zh-CN.md` said "14 candidates" in the summary
+  table and in the §2 heading, and scheduled "batch 4 (4 experts)" — the tables hold 13 rows and batch 4 holds 3. Counts are now
+  13 / 3 everywhere. Four of the 13 shipped as batch 1 and the §2 intro now says which four, so a reader can tell a proposal from
+  a released expert.
+
+### Added
+
+- **`tests/m22-wash-docs.test.mjs` — the wash documents are now checked against the catalog.** Four assertions: each quoted
+  sample body must equal the shipped file byte for byte; each sample slug must exist in both language tracks; the §2 heading,
+  the summary table and the row count must state the same number, with exactly 4 shipped and the rest absent from the catalog;
+  and the plan's baseline (371 experts / 22 divisions / 7 teams) must match the catalog and `lib/teams.mjs`. Verified by changing
+  one number inside a quoted prompt — the suite goes red. Suite 132 → 136, 21 → 22 files.
+
 ## [1.3.7] - 2026-12-08
 
 ### Added

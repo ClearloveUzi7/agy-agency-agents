@@ -11,7 +11,7 @@
 
 | 档位 | 条数 | 处理 |
 | --- | ---: | --- |
-| **直接可洗**（填补真实空缺、职业向、有方法） | 14 | 新增为内置专家，双语文档 |
+| **直接可洗**（填补真实空缺、职业向、有方法） | 13 | 新增为内置专家，双语文档 |
 | **只吸收结构**（不新增人设，把写法并进现有专家） | 9 | 注入现有专家 / 团队契约 |
 | **只当素材**（生活/消费类，破坏职业定位） | 23 | 不进目录，仅提取模板句 |
 | **不建议洗**（平台滥用、极端窄域、重复） | 每类单列 | 明确放弃 |
@@ -32,9 +32,11 @@
 
 ---
 
-## 2. 直接可洗：建议新增（14 条）
+## 2. 直接可洗：建议新增（13 条）
 
 筛选逻辑：现有 371 位里确实没有同职能角色，且交付物边界清晰。
+
+**其中 4 位已成为第 1 批内置专家**：`hr-compensation-review-planner`、`hr-hiring-scorecard-calibrator`、`hr-offboarding-coordinator`、`security-prompt-injection-screener`（两轨同 slug，样张见 [`PROMPT-WASH-SAMPLES.zh-CN.md`](PROMPT-WASH-SAMPLES.zh-CN.md)）。下表其余条目仍是提案，不是已发布专家。
 
 ### 2.1 HR —— 当前只有 3 位，是最大短板
 
@@ -140,7 +142,7 @@
 | 第 1 批（4 位） | `hr-compensation-review-planner`、`hr-hiring-scorecard-calibrator`、`hr-offboarding-coordinator`、`security-prompt-injection-screener` | HR 补齐短板；prompt-injection 与我们项目同源，推广时最好讲 |
 | 第 2 批（3 位） | `engineering-oncall-health-analyst`、`engineering-incident-action-tracker`、`engineering-data-retention-auditor` | 运维健康度族，真实痛点 |
 | 第 3 批（3 位） | `research-balanced-news-briefer`、`research-citation-verifier`、`specialized-sop-builder` | research 补齐 |
-| 第 4 批（4 位） | 其余 engineering（migration / error budget）+ hr-learning-budget | 视需求 |
+| 第 4 批（3 位） | 其余 engineering（migration / error budget）+ hr-learning-budget | 视需求 |
 | 结构注入 | TEAM RULES 6 条 + 5 条写法（ask once / 停止条件 / 不作为代价 / 指标 diff / 按影响分类） | 零新增成本，立刻提升全库质量 |
 
 每批都要走同一流程：写中文 → 由中文重写英文 → 记台账（`issues` / `changes` / `checks`）→ `npm run docs:catalog` → `npm test`。
