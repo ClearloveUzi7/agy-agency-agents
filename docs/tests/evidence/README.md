@@ -33,7 +33,7 @@ One question per line in `ledger/FULL.jsonl`:
  "evidence":["…quoted from the answer…"],"notes":"…why this score…"}
 ```
 
-`evidence` holds the quotes the score rests on, `notes` holds the reasoning. When a score looks wrong, read those two first.
+`notes` holds the reasoning and is filled in on every line. `evidence` holds the quotes a score rests on: 1015 of the 1516 lines carry at least one, **all 257 `F` lines among them**, while a clean pass with nothing worth quoting leaves the array empty rather than manufacturing a citation. When a score looks wrong, read `notes` first, then `evidence`.
 
 **Why there is only one full ledger:** the original run directory also held per-expert and per-batch cuts (`B0x-<expert>.jsonl`, `B0x.jsonl`) that are slices of the same rows. Publishing all three would make the line count 4734 instead of 1516 and make recomputation harder, not easier. Only the merged final ledger is here; to slice by expert, grep on `expert_id`.
 
@@ -53,7 +53,7 @@ One question per line in `ledger/FULL.jsonl`:
 
 ## What is not here
 
-`cases/` (773 question files), `raw/` (386 verbatim answers, the primary source of the 9879 `NOT RUN` occurrences) and `blind-review/` (763 blind-judging records) total about 16 MB and ship as a release asset (`expert-eval-2026-12-08.zip`) rather than in git: they are bulk text, and the ledger already quotes the passages each score rests on. To re-run the suite, the questions and answers are in that archive.
+`cases/` (773 question files), `raw/` (386 verbatim answers, the primary source of the 9879 `NOT RUN` occurrences) and `blind-review/` (763 blind-judging records) total about 16 MB and ship as a release asset (`expert-eval-2026-12-08.zip`) rather than in git: they are bulk text, and the ledger already quotes the passages the contested scores rest on (every `F` line included). To re-run the suite, the questions and answers are in that archive.
 
 ## Known limits
 

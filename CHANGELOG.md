@@ -6,6 +6,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.6] - 2026-12-08
+
+### Added
+
+- **The suite now recomputes the published report figures instead of trusting them.** `tests/m20-evidence.test.mjs`
+  reads `docs/tests/evidence/ledger/FULL.jsonl` and `docs/tests/FULL.zh-CN.md` side by side: 1516 questions, 367 experts,
+  A 1256 / B 3 / F 257, mean 80.9, red lines R5×256 + R2×2 + R6×1, D4 20.65/25, 29 arbitration records. It also asserts that
+  the six lines whose dimensions do not sum to `total` are exactly the six with an arbitration record, and that no external-pilot
+  line leaked into the native totals. Suite 122 → 127; change a report or a ledger without the other and the suite turns red.
+
+### Fixed
+
+- **Both evidence READMEs overstated what the ledger quotes.** They said `evidence` holds the quotes "each score rests on".
+  It does not: 1015 of the 1516 lines quote at least one passage, and the other 501 carry only a written rationale in `notes`.
+  Every one of the 257 `F` lines does quote, which is the property that matters — a failing score must be auditable. Both READMEs
+  now state the real counts, and m20 pins them (`F` without a quote fails the suite; quoting below half the lines fails too).
+- **A test-count typo that survived three releases.** `docs/RELEASING.zh-CN.md` and both READMEs said `122/120`; the 1.3.4 bump
+  script had replaced only the first `120`. The counts are now `127/127` in both languages, the m1–m19 range is updated to m1–m20,
+  and the pitfall is recorded in the release checklist so the next scripted bump does not repeat it.
+
 ## [1.3.5] - 2026-12-08
 
 ### Added

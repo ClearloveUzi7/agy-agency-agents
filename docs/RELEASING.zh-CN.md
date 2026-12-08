@@ -27,7 +27,7 @@ npm run docs:catalog     # 改了目录 / 新增专家 → 必须重跑
 npm run docs:rationale   # 改了台账 → 必须重跑
 
 # 3. 全量测试
-npm test                 # 期望 122/120
+npm test                 # 期望 127/127
 
 # 4. 提交并推送
 git add -A && git commit -m "chore: release X.Y.Z ..." && git push origin main
@@ -74,11 +74,12 @@ gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <说明文件> --latest
 | 改了专家提示词没重跑导出 | m8 红（要读生成后的 v3 文档） | `npm run docs:review` |
 | PowerShell 里 `git push` 退出码看着是 1 | 实际已成功（stderr 被当成错误） | 看 `xxxx..yyyy  main -> main` 这行，或比对 `git rev-parse HEAD` 与 `origin/main` |
 | 在 PowerShell 里用 `node -e` 跑含正则 / 反引号的代码 | 引号被吞、报 `Missing type name after '['` | 写成 `.mjs` 文件再 `node <file>` |
+| 用脚本改测试数，只替换了第一个数字 | 写成 `122/120`（应为 `122/122`），左右两边都不对，连着三版没人发现 | 改完 `git grep` 一遍旧数字；`X/X` 形态要么两个都改，要么写成 `127/127` 这种两侧相同的 |
 | 本机 118/118，干净克隆却红 | `core.autocrlf` 把生成文档检出成 CRLF，m16 做字节比对就挂（8 项全红） | 测试读文件时把 `\r\n` 归一为 `\n`，并用 `.gitattributes`（`* text=auto eol=lf`）钉住检出换行；发版前从干净克隆跑一次（见下方清单） |
 
 ## 发布前自检清单
 
-- [ ] `npm test` 122/120
+- [ ] `npm test` 127/127
 - [ ] **在干净克隆里再跑一次**：`git clone <repo> $env:TEMP\check`，然后 `cd $env:TEMP\check; npm test`。本机绿不等于提交状态绿——本仓库就因为 CRLF 检出在克隆里红过一次
 - [ ] 五处版本号一致
 - [ ] 中英 README 的内部锚点与文件链接零失效
