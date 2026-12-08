@@ -1,7 +1,7 @@
 # 发布流程（维护者）
 
 > 这份是给改仓库的人看的。普通用户只需要 `git pull` + 重启 Antigravity，见 README 的「30 秒上手」。
-> 里面的命令都在 1.3.0 发版时实际跑过；没跑过的会标 `NOT RUN`。
+> 里面的命令在本仓库发版时实际跑过，坑也实际踩过；没跑过的会标 `NOT RUN`。
 
 ## 一次发版要改的五处版本号
 
@@ -60,7 +60,7 @@ gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <说明文件> --latest
 
 | 坑 | 现象 | 处置 |
 | --- | --- | --- |
-| 版本号只改了四处 | m5 红 | `git grep -n '<旧版本号>'` 定位漏掉的那处 |
+| 版本号只改了四处 | m5 红 | `git grep -n '<旧版本号>'` 定位漏掉的那处；1.3.0 时漏的正是 `CHANGELOG` 那一处，先补上才跑测试，所以没让它真红 |
 | `CHANGELOG` 用 `### Added` 当锚点做插入 | 命中四个历史段，一次加出几十行 | 用 `## [Unreleased]` 段做锚点，并先确认只有一处 |
 | `CHANGELOG.md` 是 CRLF | 正则 `## [Unreleased]\n` 匹配 0 次 | 用 `/^## \[Unreleased\]\r?\n/m` |
 | 改了总数但漏了 SVG 或名册 | m12 / m16 红 | 四处 SVG + 两份 README + `EXPERT_CATALOG*` 一起改；总数与轮次拆分由台账推导，不手写散文 |

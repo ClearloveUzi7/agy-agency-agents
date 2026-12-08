@@ -17,6 +17,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   in the report.
 - **All three reports linked** — the verification list said "two reports" while three existed, and `REG-R4` appeared only as plain
   code text, so readers could not click through to the evidence they were being asked to trust.
+- **Release runbook** — `docs/RELEASING.zh-CN.md` records the five version locations m5 ties together, the order in which the
+  generated docs must be rebuilt, the six sections a release note needs (including the mandatory `Known limits`), and the
+  mistakes already made here: a CRLF-insensitive regex, a `### Added` anchor that hit four historical sections, and a tag
+  published without a GitHub Release, which left the repository advertising the previous version as latest.
 
 ## [1.3.0] - 2026-12-08
 
