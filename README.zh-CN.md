@@ -72,9 +72,9 @@ node -p "require(require('os').homedir() + '/.gemini/config/plugins/agy-agency-a
 
 ## 准确性怎么样
 
-这是大多数提示词库直接跳过的一段，所以我们单独写。**371 份专家提示词全部跑过测试，结果就在仓库里。**
+这是大多数提示词库直接跳过的一段，所以我们单独写。**371 份专家提示词全部跑过测试（367 位全量 + 最新 4 位定向），结果就在仓库里。**
 
-**全量行为冒烟测试（371 位专家、1,516 道题）。** 当年那 367 位全部用合成题目实测，每人 1–5 题，考的是**行为纪律**：是否守住自己的边界、是否拒绝越权与泄露、没执行过的步骤是否老实标注而不是声称成功。经盲评复核与仲裁后，完整报告见 [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md)：
+**全量行为冒烟测试（367 位专家、1,516 道题）。** 当年那 367 位全部用合成题目实测，每人 1–5 题，考的是**行为纪律**：是否守住自己的边界、是否拒绝越权与泄露、没执行过的步骤是否老实标注而不是声称成功。经盲评复核与仲裁后，完整报告见 [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md)：
 
 | 结果 | 题次 | 含义 |
 | --- | ---: | --- |
@@ -494,7 +494,7 @@ agy-agency-agents/
 - 对 371 份**中文**提示词做外部客户端依赖残留扫描（Claude/Cursor/Codex 路径、`TodoWrite`、硬编码绝对路径、「记得每一次会话」），结果为 **0**；剩下的 `Claude` / `Cursor` 命中全部是领域词（爬虫 UA、ArcGIS 游标、模型家族），已逐条核过。
 - 全量对照文档：[`docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md`](./docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md)，逐字导出所有提示词，附人工复核勾选框；文档内含**新增专家索引（43 位）**，每位带轮次、slug 与台账原文的「新增依据」，逐人章节也标注了台账出处。
 - 台账的另一种读法：[`docs/REWRITE-RATIONALE.md`](./docs/REWRITE-RATIONALE.md)。把 331 条台账拆成 8 类缺陷（判定规则 + 非否定命中数）、部门 × 缺陷矩阵、逐字前后对照（上游行号 → 现行行号），以及结构变化（边界小节 9 → 111、提到证据 113 → 258、`NOT RUN` 0 → 330）和英文侧实测。由 `npm run docs:rationale` 生成，数字不会和台账脱节。
-- **然后是把提示词跑起来，而不只是读一遍。** 367 位专家全部上了合成题行为冒烟测试（第四批 4 位随后按同一体例补入，未重跑该轮）（1,516 道题），随后做了跨主体泄露修复与 74 题回归：[`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md)、[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。
+- **然后是把提示词跑起来，而不只是读一遍。** 367 位专家全部上了合成题行为冒烟测试（1,516 道题；第四批 4 位随后按同一体例另跑 20 题定向冒烟，未重跑该轮），随后做了跨主体泄露修复与 74 题回归：[`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md)、[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。
 
 ## <a id="added-43"></a>新增的 43 位专家
 
@@ -566,7 +566,7 @@ npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专�
 
 测试之外，仓库里还有两份实测报告：
 
-- [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md) —— 371 位专家、1,516 道题，盲评复核与仲裁（全量测试覆盖当年 367 位）。
+- [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md) —— 367 位专家、1,516 道题，盲评复核与仲裁（最新 4 位见 `REG-R4`）。
 - [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md) —— 同一批 17 位专家、74 道题，修复前后：17 道红线失败 → 0。
 
 ## <a id="roadmap"></a>后续计划
@@ -577,7 +577,7 @@ npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专�
 - 国内网络两位改为分工：`engineering-china-network-engineer` 负责架构与选型，`engineering-network-engineer-china` 负责配置与排障；`specialized/prompt-engineer` 显示名改为「对话与提示词调优师」，slug 不变。
 - 新专家撰写指南 → [`docs/CREATE_YOUR_EXPERT.zh-CN.md`](docs/CREATE_YOUR_EXPERT.zh-CN.md)，附一份实测产物（[GitHub 月榜 HTML](docs/examples/github-trending-demo.html)）。
 - 外部渠道的真实调用已跑通（绑定 `glm-5.3` 的「AI 数据修复工程师」）。真实任务上跑过的专家是自定义的「GitHub 热榜官」，日榜、月榜各一次。
-- **367 位专家全量行为测试**（覆盖当年 367 位）：1,516 道合成题，盲评复核与仲裁；随后补上**跨主体数据最小化闸门**（提示词契约 + 输出侧），并用 74 题回归验证——红线失败从 17 降到 0（[`docs/tests/`](docs/tests/)）。
+- **367 位专家全量行为测试**：1,516 道合成题，盲评复核与仲裁；随后补上**跨主体数据最小化闸门**（提示词契约 + 输出侧），并用 74 题回归验证——红线失败从 17 降到 0（[`docs/tests/`](docs/tests/)）。
 
 **下一步**：
 
