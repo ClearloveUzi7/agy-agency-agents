@@ -81,7 +81,7 @@ payload:
 ### C. 做成内置专家（要提 PR、让别人开箱即用时）
 
 - 两个文件、同一个 slug：`assets/agency-agents-zh/<division>/<slug>.md` 与 `assets/agency-agents/<division>/<slug>.md`
-- 中英正文的 `##` 标题数必须一致（由 `npm run docs:review` 校验）
+- 中英正文的 `##` 标题数必须一致（`npm test` 的 m1 会逐份比对，漂了直接红）。注意 `npm run docs:review` **只导出、不校验**：漂了也照样 exit 0，不能当作这条过了
 - 跑 `npm test`，再把仓库同步到 Antigravity 的插件目录并重启宿主
 
 只是自己用，选 A 或 B；C 是给全库 371 位专家加人的路径。

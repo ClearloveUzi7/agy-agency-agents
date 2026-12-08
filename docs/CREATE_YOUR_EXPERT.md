@@ -73,7 +73,7 @@ The same action is the edit path (same slug overwrites). Delete with `action: "d
 ### C. Ship it as a built-in expert (for a PR)
 
 - Two files, same slug: `assets/agency-agents-zh/<division>/<slug>.md` and `assets/agency-agents/<division>/<slug>.md`
-- Both bodies must have the same number of `##` headings (`npm run docs:review` checks this)
+- Both bodies must have the same number of `##` headings (`npm test` compares every pair in m1 and fails on drift). Note that `npm run docs:review` **only exports** — it exits 0 even when the counts differ, so a green export is not evidence for this rule
 - Run `npm test`, sync the repo into the Antigravity plugins directory, restart the host
 
 For personal use, pick A or B. C is how you add one of the 371 built-ins.
@@ -88,11 +88,11 @@ Three mechanisms stack up; remove any one and the expert starts asking you quest
 
 | Mechanism | Where | Effect |
 |---|---|---|
-| Summon prefix | the picker inserts a fixed bracketed trigger, then the expert name and a full-width colon | the host routes it to `agency_summon_expert` with the name as `expert` |
+| Summon prefix | the picker inserts the fixed trigger `[专家召唤] ` before the expert name, then a full-width colon — typed out, a summon reads `[专家召唤] GitHub Trending Officer：` | the host routes it to `agency_summon_expert` with the name as `expert` |
 | Default-task clause | prompt section 1: nothing after the colon means run the default task, do not ask back | the tool returns `defaultTask: true` plus an instruction to run the default task immediately |
 | Output contract | prompt sections 3 and 4: file name, HTML structure, four lines in chat | it knows what "done" looks like instead of handing you a markdown list |
 
-The trigger and the colon are Chinese characters because the router keys on them. Do not translate them: click the card, then press Enter.
+The trigger and the colon are Chinese characters because the router keys on them. Do not translate them: click the card, then press Enter — or type `[专家召唤] GitHub Trending Officer：` yourself.
 
 ### 3.2 The five sections of the prompt
 
@@ -129,7 +129,7 @@ Expected result:
 To narrow the scope, that is when you type:
 
 ```text
-... : switch to the weekly list, Rust and Go only, write to reports/
+[专家召唤] GitHub Trending Officer：switch to the weekly list, Rust and Go only, write to reports/
 ```
 
 ### 3.5 What the output looks like

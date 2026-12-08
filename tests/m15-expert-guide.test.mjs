@@ -35,7 +35,13 @@ describe("expert authoring guide ships with a worked example", () => {
 
   it("keeps the English guide free of CJK characters", () => {
     const en = read(EN_GUIDE);
-    assert.doesNotMatch(en, /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]/);
+    // One exemption, deliberately narrow: the summon trigger and its full-width colon are a
+    // protocol token the router keys on (`[专家召唤] <name>：`). Quoting it is the only way an
+    // English-only reader can type a summon, and translating it would break the trigger. Strip
+    // exactly those characters, then nothing Chinese may remain — no blanket fence-stripping,
+    // so a CJK paragraph smuggled into a code block still fails.
+    const stripped = en.split("[专家召唤]").join("").split("：").join("");
+    assert.doesNotMatch(stripped, /[\u3000-\u303f\u3400-\u4dbf\u4e00-\u9fff\uff00-\uffef]/);
   });
 
   it("documents the one-message promise in the Chinese guide", () => {

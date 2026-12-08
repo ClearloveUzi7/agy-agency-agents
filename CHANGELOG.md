@@ -6,6 +6,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.9] - 2026-12-08
+
+### Fixed
+
+- **Both tutorials credited the wrong command for the zh/en heading rule.** `docs/CREATE_YOUR_EXPERT.md` and
+  `docs/CREATE_YOUR_EXPERT.zh-CN.md` told PR authors that `npm run docs:review` checks that a pair of expert files has the same
+  number of `##` headings. It does not: the exporter only writes a Markdown dump. Measured — appended a heading to one side,
+  ran `npm run docs:review`, got exit 0 and a 4.3 MB export. The real enforcer is `npm test`'s m1 (`zhHeadings !== enHeadings`).
+  Both bullets now name `npm test` and say plainly that `docs:review` only exports.
+- **The English tutorial never printed the summon trigger.** It described "a fixed bracketed trigger" and a full-width colon,
+  warned not to translate them, and then showed a typed example that started with `... :` — so an English-only reader had no way
+  to learn the literal string. It now prints `[专家召唤] GitHub Trending Officer：` in the §3.1 table, in the sentence that follows,
+  and in the §3.4 example.
+
+### Added
+
+- **`tests/m23-tutorial.test.mjs` — the authoring tutorial is checked against the product.** Six assertions: the division-key
+  list equals `Object.keys(DIVISION_ZH)` in order; the quoted slug pattern is the regex `lib/state.mjs` enforces; the documented
+  data directory is what `getDataDir()` returns when the env var is unset; both tutorials print the literal summon message the
+  panel builds (`[专家召唤] ${expert.name}：`) with their own expert name; every panel label the tutorial says to click exists in
+  `sidecars/studio/index.html`; and the heading-parity bullet names `npm test`, with any mention of `docs:review` required to say
+  it does not check. Verified by three mutations (rename a division key, restore the false `docs:review` claim, delete the English
+  summon literal) — each turns the suite red. Suite 136 → 142, 22 → 23 files.
+
+### Changed
+
+- **`tests/m15-expert-guide.test.mjs` no longer bans every CJK character from the English guide.** Showing the literal summon
+  message requires six Chinese characters, so the rule now strips exactly `[专家召唤]` and `：` and then forbids any other CJK —
+  including inside code fences, so a Chinese paragraph cannot be smuggled in behind the exemption.
+
 ## [1.3.8] - 2026-12-08
 
 ### Fixed

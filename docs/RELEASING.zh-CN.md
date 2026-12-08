@@ -27,7 +27,7 @@ npm run docs:catalog     # 改了目录 / 新增专家 → 必须重跑
 npm run docs:rationale   # 改了台账 → 必须重跑
 
 # 3. 全量测试
-npm test                 # 期望 136/136
+npm test                 # 期望 142/142
 
 # 4. 提交并推送
 git add -A && git commit -m "chore: release X.Y.Z ..." && git push origin main
@@ -79,7 +79,7 @@ gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <说明文件> --latest
 
 ## 发布前自检清单
 
-- [ ] `npm test` 136/136
+- [ ] `npm test` 142/142
 - [ ] **在干净克隆里再跑一次**：`git clone <repo> $env:TEMP\check`，然后 `cd $env:TEMP\check; npm test`。本机绿不等于提交状态绿——本仓库就因为 CRLF 检出在克隆里红过一次
 - [ ] 五处版本号一致
 - [ ] 中英 README 的内部锚点与文件链接零失效（m21 已自动检查，红了先修链接，不要改测试）
