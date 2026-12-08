@@ -6,6 +6,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.11] - 2026-12-08
+
+### Added
+
+- **`tests/m25-manifest.test.mjs` — the manifests are held to the product they ship.** Four assertions: `plugin.json`'s
+  description states the expert and division counts the catalog actually has (that string is what the plugin manager shows,
+  and nothing recomputes it); its `logo` and the `mcp_config.json` entry point resolve to files that exist; both READMEs state
+  the same number of MCP tools the server registers; and the plugin's display fields and suggested prompts are present, unique
+  and non-trivial. Verified with four mutations — a count one too low, a logo that points nowhere, an entry point that does not
+  exist, and "nine MCP tools" — each goes red. Suite 147 → 151, 24 → 25 files.
+
+### Notes
+
+- The first version of the count assertion compared against `listExperts()`, which reads the live data directory and includes
+  any custom expert a user has created — it failed on this machine with "advertises 371, catalog has 372" while the shipped set
+  was correct. `plugin.json` describes what ships, so the assertion now filters `!isCustom`; the custom expert is how the
+  difference was noticed, not a defect in the manifest.
+
 ## [1.3.10] - 2026-12-08
 
 ### Fixed
