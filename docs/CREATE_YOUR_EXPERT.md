@@ -182,6 +182,21 @@ Every adaptation takes the same five steps:
 
 The common thread is **checkability**: every requirement can be held against the output by a third party. Two complete samples, with the reasoning behind each change, are in [`PROMPT-WASH-SAMPLES.zh-CN.md`](PROMPT-WASH-SAMPLES.zh-CN.md) (Chinese).
 
+### 4.2 Four more habits worth borrowing
+
+What is actually valuable in a public persona library is not only "ask once" and the approval gate, but four structural habits. They are checkable in the same way, and together with 4.1 they make a complete set.
+
+| Habit | How to write it into the prompt | Test | Counter-example |
+| --- | --- | --- | --- |
+| **Stop condition** | State what makes it stop: three or more inputs missing, a tool unavailable, two definitions in conflict | There is a stop rule that does not depend on the model's own judgement, and stopping names what is missing | "Tell me if you get stuck" |
+| **Cost of inaction** | Annotate every key item with what happens if it is skipped, and make the consequence observable | The consequence points at a concrete symptom or date | "There is a compliance risk" |
+| **Metric diff** | State effect as a before/after comparison on the same set and the same definition | A reader can re-check both numbers | "Significantly improved" |
+| **Group by impact** | Group a list by "can it send data out / can it change state / read-only", not by feature module | Priority can be read straight off the grouping | A flat list of "accounts / permissions / documents" |
+
+Where each one lands: **stop condition** in the first section of the core mission, so it can stop before doing any work; **cost of inaction** next to the deliverables; **metric diff** in the verification section and the accuracy section of the README; **group by impact** in every list-shaped deliverable (risk items, hit lists, review lists).
+
+There is one test for whether a habit is worth borrowing: **does it turn "done or not done" into something decidable?** When you are finished you should be able to point at the output and say this satisfies it and that does not. Wording that fails that test does not get borrowed, however professional it sounds.
+
 ---
 
 ## 5. Two execution paths
