@@ -564,10 +564,11 @@ npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专�
 
 其中 m8 直接读生成后的 v3 文档，所以任何破坏导出或覆盖率的提示词改动都会让测试失败；m16 读生成后的专家名录，名录、两份 README 里的部门表和专家团成员与目录不一致时同样会失败；m19 覆盖跨主体数据最小化闸门。
 
-测试之外，仓库里还有两份实测报告：
+测试之外，仓库里还有三份实测报告：
 
-- [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md) —— 367 位专家、1,516 道题，盲评复核与仲裁（最新 4 位见 `REG-R4`）。
+- [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md) —— 367 位专家、1,516 道题，盲评复核与仲裁。
 - [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md) —— 同一批 17 位专家、74 道题，修复前后：17 道红线失败 → 0。
+- [`docs/tests/REG-R4.zh-CN.md`](docs/tests/REG-R4.zh-CN.md) —— 最新 4 位、20 道定向题：A 14 / B 4 / F 2；两处 F 在 `gpt-6.1-sol` 上两轮 6/6 守住，因此定性为渠道层的服从上限，判定与复测证据逐题可复核。
 
 ## <a id="roadmap"></a>后续计划
 
