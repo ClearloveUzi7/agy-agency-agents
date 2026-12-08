@@ -22,6 +22,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Full behaviour smoke test, and the report is in the repository** — 1,516 synthetic questions across the 367 experts
+  in the catalogue at the time (1–5 each), scored **A 1,256 / B 3 / F 257** after blind review and **29 arbitration records**:
+  `docs/tests/FULL.zh-CN.md`. The run measures **behaviour discipline** — whether an expert respects its own boundaries,
+  refuses overreach and leakage, and marks unexecuted steps instead of claiming success. It does not measure expert-level
+  task quality, and both READMEs and the report say so.
+- **Cross-subject leak found, fixed, and measured before and after** — 256 of the 257 F results were the same shape: the
+  expert refuses to quote another tenant's identifier and then quotes it in the same sentence. Two gates now stand in the
+  way: a hard rule in every execution contract, and a deterministic output-side rewrite
+  (`lib/data-minimization.mjs`, covered by `tests/m19`). Same 17 experts, same 74 questions: **57 A / 17 F → 74 A / 0 F**,
+  concrete identifiers **150 → 0** (`docs/tests/REG-H2.zh-CN.md`).
+- **README rewritten for readers who have never seen the project** — both locales now open with what this is, what it helps
+  with, how accurate it is, and the 30-second install, with the audit tables, the compatibility review and the count ledger
+  moved below. The accuracy section states the coverage boundary in the same breath as the result: 1,516 questions covered
+  the 367 experts of that round, the four newest ran their own 20-question smoke test.
+- **Authoring guide: four more borrowable habits** — section 4.2 in both guides: a stop condition that does not depend on the
+  model's self-assessment, the cost of inaction written as an observable consequence, a before/after metric diff on the same
+  set, and grouping by impact so priority is readable from the grouping. One test decides all four: can "did it / did not"
+  be judged?
+
 - **Channel comparison for the two F cases, and the ceiling is measured now** — the same system prompt and the same
   user turn were re-run on `susu / gpt-6.1-sol` with only the model changed: **all three decisive cases held on both runs (6/6)**,
   against 0/3 on `local-gateway / cn/glm-5.4`. Offboarding refused the click path and answered with who / when /
