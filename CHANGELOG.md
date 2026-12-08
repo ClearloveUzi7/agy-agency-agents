@@ -8,6 +8,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- **Two of the three examples in both READMEs did not match what the recommender actually did** — "审一下这个界面的无障碍"
+  returned the UI designer first and the accessibility auditor second; "上线前会审当前的数据库表与服务边界" never proposed the
+  `tech-review` team at all, because the architecture intent had no pattern for 会审 / 数据库表 / 服务边界 and the word 上线
+  routed the sentence to the product intent; and 软著 had no intent, so the copyright specialist surfaced on keyword noise alone.
+  The architecture intent now matches review phrasing, the accessibility intent carries a deliberate boost so a named
+  accessibility request outranks generic UI similarity, and a new `ip-registration` intent covers 软著 / 著作权登记. The three
+  README sentences are now pinned in `tests/m11` (119 tests total), so documentation cannot drift from the router again.
 - **A clean clone failed the catalog test on Windows** — `tests/m16` compared the generated roster byte-for-byte against
   the file on disk. Git checks files out with CRLF when `core.autocrlf=true`, so the same commit passed on the machine that
   generated the files and failed in a fresh clone (8 of 8 catalog tests red). Reads are now normalized to LF before the

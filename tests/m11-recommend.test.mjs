@@ -65,6 +65,23 @@ describe("M11 expert recommender", () => {
     );
   });
 
+  it("routes the three examples printed in the README", () => {
+    // Both READMEs use these three sentences to show what the recommender does.
+    // They are pinned here so the documentation cannot drift away from the router.
+    const a11y = recommendExperts("审一下这个界面的无障碍");
+    assert.equal(a11y.experts[0].slug, "design-wcag-accessibility-auditor");
+
+    const review = recommendExperts("上线前会审当前的数据库表与服务边界");
+    assert.ok(
+      review.teams.some((t) => t.id === "tech-review"),
+      "tech-review must be recommended for a go-live review question"
+    );
+
+    const copyright = recommendExperts("按工作区里的源码整理我的中国软著申请材料");
+    assert.equal(copyright.experts[0].slug, "legal-software-copyright-specialist");
+    assert.ok(copyright.intents.some((i) => i.id === "ip-registration"));
+  });
+
   it("rejects an empty query", () => {
     assert.throws(() => recommendExperts("   "), /non-empty task description/);
   });
