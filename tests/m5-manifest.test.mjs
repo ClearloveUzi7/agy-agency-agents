@@ -1,8 +1,17 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
+
+import { TOOL_DEFINITIONS } from "../mcp-server.mjs";
+import {
+  duplicateMcpServerCopies,
+  hostToolName,
+  hostToolNameProblems,
+  startupCompatibilityWarnings
+} from "../lib/host-compat.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
@@ -71,14 +80,77 @@ describe("M5 Plugin Manifests, Lightweight Skill, and Docs", () => {
     const servers = Object.keys(mcp.mcpServers);
     assert.equal(servers.length, 1, "this test derives the prefix from a single MCP server");
     const server = servers[0];
-    const source = fs.readFileSync(path.join(ROOT, "mcp-server.mjs"), "utf8");
-    const tools = [...new Set([...source.matchAll(/name:\s*"(agency_[a-z_]+)"/g)].map((m) => m[1]))];
-    assert.ok(tools.length >= 8, `found ${tools.length} MCP tools — the parser or the server changed shape`);
+    const tools = TOOL_DEFINITIONS.map((tool) => tool.name);
+    assert.ok(tools.length >= 8, `found ${tools.length} MCP tools — the tool table changed shape`);
 
+    const problems = hostToolNameProblems(plugin.name, server, tools);
+    assert.deepEqual(
+      problems,
+      [],
+      problems.map((entry) => `${entry.tool}: "${entry.full}" (${entry.full.length} chars) is rejected`).join("; "),
+    );
     for (const tool of tools) {
       // The host turns dots in the directory name into underscores.
-      const full = `mcp_${plugin.name.replace(/\./g, "_")}_${server.replace(/\./g, "_")}_${tool}`;
+      const full = hostToolName(plugin.name, server, tool);
       assert.match(full, /^[a-zA-Z0-9_-]{1,64}$/, `${tool}: "${full}" (${full.length} chars) is rejected by Antigravity 2.39 — shorten the tool name`);
+    }
+  });
+
+  it("flags a sibling plugin folder that reuses this plugin's MCP server name", () => {
+    // Observed on 2.39: a `.bak` copy of this plugin left inside the plugins directory declared
+    // the same `mcpServers` key. The host keeps one MCP session per server name, the copy won it,
+    // and its 73–84 character tool names were all rejected — so the real plugin's eight tools
+    // vanished from the session with no UI error. The detector must name the offending folder.
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "agy-host-compat-"));
+    try {
+      const pluginsDir = path.join(root, "plugins");
+      fs.mkdirSync(pluginsDir, { recursive: true });
+      const write = (dirName) => {
+        const dir = path.join(pluginsDir, dirName);
+        fs.mkdirSync(dir, { recursive: true });
+        fs.writeFileSync(
+          path.join(dir, "plugin.json"),
+          JSON.stringify({ name: dirName, version: "0.0.0" }),
+        );
+        fs.writeFileSync(
+          path.join(dir, "mcp_config.json"),
+          JSON.stringify({ mcpServers: { "agy-agency-agents": { command: "node", args: ["./mcp-server.mjs"] } } }),
+        );
+        return dir;
+      };
+
+      const live = write("agy-agency-agents");
+      assert.deepEqual(duplicateMcpServerCopies(live), [], "a single copy must report no duplicates");
+
+      const copyDir = "agy-agency-agents.bak-v1.2.0-20261208";
+      write(copyDir, 8);
+      assert.deepEqual(
+        duplicateMcpServerCopies(live),
+        [{ dir: copyDir, servers: ["agy-agency-agents"] }],
+        "the backup copy must be reported by folder name",
+      );
+
+      const copyWarnings = startupCompatibilityWarnings(path.join(pluginsDir, copyDir), TOOL_DEFINITIONS.map((tool) => tool.name));
+      assert.ok(
+        copyWarnings.some((warning) => warning.includes("64-character limit") && warning.includes(copyDir)),
+        `the longer folder name must be reported as an over-limit tool name; got: ${copyWarnings.join(" | ")}`,
+      );
+      assert.ok(
+        copyWarnings.some((warning) => warning.includes("same MCP server")),
+        `the shared MCP server key must be reported; got: ${copyWarnings.join(" | ")}`,
+      );
+
+      const liveWarnings = startupCompatibilityWarnings(live, TOOL_DEFINITIONS.map((tool) => tool.name));
+      assert.ok(
+        liveWarnings.some((warning) => warning.includes("same MCP server")),
+        `the live copy must learn that a sibling took its server name; got: ${liveWarnings.join(" | ")}`,
+      );
+      assert.ok(
+        !liveWarnings.some((warning) => warning.includes("64-character limit")),
+        `the live copy's own tool names are fine and must not be reported; got: ${liveWarnings.join(" | ")}`,
+      );
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true });
     }
   });
 

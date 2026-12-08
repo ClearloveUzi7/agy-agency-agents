@@ -19,6 +19,7 @@ import {
   upsertCustomExpert
 } from "./lib/state.mjs";
 import { deleteTeam, getTeam, loadTeams, upsertTeam } from "./lib/teams.mjs";
+import { startupCompatibilityWarnings } from "./lib/host-compat.mjs";
 
 const SUPPORTED_PROTOCOL_VERSIONS = new Set([
   "2024-11-05",
@@ -1003,6 +1004,15 @@ export async function handleJsonRpcMessage(message) {
 }
 
 export function startStdioServer() {
+  // Antigravity 2.39 rejects MCP tool names over 64 characters on the host side, per tool and
+  // silently, and keeps one MCP session per server name — so a backup folder inside the plugins
+  // directory can either lose every tool or take the slot away from the real plugin. Neither
+  // failure is visible in the UI; this is the only place that can say it out loud.
+  const pluginDir = path.dirname(fileURLToPath(import.meta.url));
+  for (const warning of startupCompatibilityWarnings(pluginDir, TOOL_DEFINITIONS.map((tool) => tool.name))) {
+    process.stderr.write(`[agy-agency-agents] ${warning}\n`);
+  }
+
   const rl = readline.createInterface({
     input: process.stdin,
     crlfDelay: Infinity

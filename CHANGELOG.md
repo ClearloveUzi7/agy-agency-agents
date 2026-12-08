@@ -8,6 +8,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **A startup self-check for the two silent MCP failures** (`lib/host-compat.mjs`, used by
+  `mcp-server.mjs` and pinned in `tests/m5-manifest.test.mjs`). The host rejects a tool name over
+  64 characters per tool and without any UI error, and it keeps **one MCP session per server name**
+  — so a stale copy of this plugin inside the plugins directory can lose every tool, or take the
+  session slot away from the real plugin. The server now writes one stderr line naming the folder
+  and the offending names, which is the only channel that survives the host's silence.
 - **Two guards for the Antigravity 2.39 manifest limits** (`tests/m5-manifest.test.mjs`). Tool names:
   the host builds `mcp_<plugin-dir>_<server>_<tool>` and rejects anything over 64 characters or outside
   `[A-Za-z0-9_-]`; the rejection is per tool and invisible in the UI — the tools just never appear.
@@ -23,6 +29,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   names to 73–84 characters, so 2.39 rejected every one at startup (`encountered invalid tool …
   violates ^[a-zA-Z0-9_-]{1,64}$`), and its duplicate expert catalog competed with the real one. The
   copy has been moved out of the plugins directory; nothing in this repository referenced it.
+  Because 2.39 also keys **MCP sessions by server name**, that copy had taken the slot: this session
+  listed a `…bak-v1_2_0-20261208…` server with zero tools and none of the eight real ones
+  (`list_resources` → "not allowed in this context" for the live server). Removing the copy restores
+  them on the next app start — MCP sessions are created at startup, not on plugin reload.
 
 ## [1.4.4] - 2026-12-09
 
