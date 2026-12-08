@@ -34,6 +34,18 @@ On Windows (PowerShell): `git clone https://github.com/ClearloveUzi7/agy-agency-
 
 No `npm install`, no hand-written MCP config, no Skill file to copy — the plugin has **zero third-party runtime dependencies**.
 
+**Already installed an older version?** New experts and fixes do not appear locally on their own; pull again:
+
+```bash
+# installed with git clone: just pull
+git -C ~/.gemini/config/plugins/agy-agency-agents pull
+
+# installed by copying files (no .git): back it up, then clone
+mv ~/.gemini/config/plugins/agy-agency-agents ~/.gemini/config/plugins/agy-agency-agents.bak
+```
+
+Then quit and restart Antigravity the same way. **Your custom experts, teams and model channels are not lost** — they live in `~/.gemini/config/agy-agency-agents-data` (override with `AGY_AGENCY_DATA_DIR`), not in the plugin directory, so replacing or deleting the plugin directory leaves them alone.
+
 ## What this is, in plain words
 
 A general assistant knows a little about everything, but goes generic the moment a question gets specific: ask it for China software-copyright paperwork, a database tuning plan or a production incident, and the answer is often "broadly correct, practically useless." **This plugin fixes that by giving you a team of specialists to pick from.**

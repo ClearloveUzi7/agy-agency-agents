@@ -34,6 +34,18 @@ Windows（PowerShell）：`git clone https://github.com/ClearloveUzi7/agy-agency
 
 不用 `npm install`，不用手写 MCP 配置，也不用复制 Skill 文件——**运行时零第三方依赖**。
 
+**已经装过旧版？** 新专家和修复不会自动出现在本地，要重新拉一次：
+
+```bash
+# 用 git clone 装的：直接拉
+git -C ~/.gemini/config/plugins/agy-agency-agents pull
+
+# 当初是复制文件进去的（没有 .git）：先备份再克隆
+mv ~/.gemini/config/plugins/agy-agency-agents ~/.gemini/config/plugins/agy-agency-agents.bak
+```
+
+然后同样完整退出并重启 Antigravity。**你的自定义专家、专家团和模型渠道不会丢**——它们存在 `~/.gemini/config/agy-agency-agents-data`（可用 `AGY_AGENCY_DATA_DIR` 改位置），不在插件目录里，所以删或改插件目录都不影响。
+
 ## 这是什么（说人话）
 
 通用助手什么都懂一点，但问题一具体就容易泛泛而谈：让它整理中国软著申请材料、写数据库优化方案、处理线上事故，给出来的常常是「大方向对、细节用不上」。**这个插件换个思路：不指望一个万能助手，而是给你一群可以点名的专家。**
