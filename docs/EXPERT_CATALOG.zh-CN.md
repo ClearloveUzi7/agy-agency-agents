@@ -1,15 +1,15 @@
 # 专家名录与专家团名单
 
-> 本页由 `npm run docs:catalog`（`scripts/build-catalog.mjs`）从目录生成，不要手改。专家行取自 `listExperts()`，专家团行取自 `lib/teams.mjs`，「原有 / 新增」取自 5 份新增台账。
+> 本页由 `npm run docs:catalog`（`scripts/build-catalog.mjs`）从目录生成，不要手改。专家行取自 `listExperts()`，专家团行取自 `lib/teams.mjs`，「原有 / 新增」取自 6 份新增台账。
 
-共 **374 位专家**：原有 **328 位**（移植自 DSH 原版插件的 331 份，其中 3 组重复各并成 1 位，保留 328 份），新增 **46 位**（第一轮 12、第二轮 26、第三轮 1、第四轮 4、第五轮 3）。共 **7 支内置专家团**：原版沿用 4 支、原版改造 1 支、本项目新增 2 支。
+共 **389 位专家**：原有 **328 位**（移植自 DSH 原版插件的 331 份，其中 3 组重复各并成 1 位，保留 328 份），新增 **61 位**（第一轮 12、第二轮 26、第三轮 1、第四轮 4、第五轮 3、第六轮 15）。共 **7 支内置专家团**：原版沿用 4 支、原版改造 1 支、本项目新增 2 支。
 
 ## 按部门
 
 | 部门 | 合计 | 原有 | 新增 |
 | --- | ---: | ---: | ---: |
-| `engineering` 工程 | 88 | 74 | 14 |
-| `specialized` 垂直专项 | 75 | 69 | 6 |
+| `engineering` 工程 | 95 | 74 | 21 |
+| `specialized` 垂直专项 | 76 | 69 | 7 |
 | `marketing` 营销 | 48 | 42 | 6 |
 | `game-development` 游戏开发 | 21 | 21 | 0 |
 | `gis` 地理信息 | 13 | 13 | 0 |
@@ -18,28 +18,29 @@
 | `testing` 测试 | 10 | 10 | 0 |
 | `finance` 财务 | 9 | 9 | 0 |
 | `healthcare` 医疗健康 | 3 | 3 | 0 |
-| `legal` 法务 | 6 | 2 | 4 |
-| `sales` 销售 | 9 | 9 | 0 |
+| `legal` 法务 | 8 | 2 | 6 |
+| `sales` 销售 | 10 | 9 | 1 |
 | `academic` 学术 | 7 | 7 | 0 |
 | `paid-media` 付费媒体 | 7 | 7 | 0 |
 | `project-management` 项目管理 | 7 | 7 | 0 |
-| `support` 客户支持 | 7 | 7 | 0 |
+| `support` 客户支持 | 8 | 7 | 1 |
 | `company` 公司运营 | 6 | 6 | 0 |
 | `product` 产品 | 7 | 6 | 1 |
 | `spatial-computing` 空间计算 | 6 | 6 | 0 |
 | `supply-chain` 供应链 | 4 | 4 | 0 |
-| `hr` 人力 | 6 | 2 | 4 |
-| `research` 研究 | 4 | 1 | 3 |
-| **合计** | **374** | **328** | **46** |
+| `hr` 人力 | 7 | 2 | 5 |
+| `research` 研究 | 6 | 1 | 5 |
+| **合计** | **389** | **328** | **61** |
 
 <details>
-<summary><code>engineering</code> 工程 · 88 位（原有 74 · 新增 14）</summary>
+<summary><code>engineering</code> 工程 · 95 位（原有 74 · 新增 21）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
 | AI 数据修复工程师 | `engineering-ai-data-remediation-engineer` | 自愈数据管道专家——使用气隙隔离的本地 SLM 和语义聚类，自动检测、分类和修复大规模数据异常 | 原有 |
 | AI 工程师 | `engineering-ai-engineer` | 精通机器学习模型开发与部署的 AI 工程专家，擅长从数据处理到模型上线的全链路工程化，专注构建可靠、可扩展的 AI 系统 | 原有 |
 | API 平台工程师 | `engineering-api-platform-engineer` | 负责对外 API 的设计与治理，制定 OpenAPI/gRPC 契约、版本与下线策略，维护网关鉴权和限流… | 原有 |
+| 限流额度分配师 | `engineering-api-rate-limit-budgeter` | 按真实流量给每个调用方分配速率与配额，写清超额行为、共享边界与调整依据 | 新增 r6 |
 | ATS 简历校验架构师 | `engineering-ats-validator-architect` | 专精招聘追踪系统（ATS）与简历解析引擎架构，结合确定性检索、Google/IBM X-Y-Z 叙事启发式校准… | 原有 |
 | 自主优化架构师 | `engineering-autonomous-optimization-architect` | 智能系统治理专家，持续对 API 进行影子测试以优化性能，同时严格执行财务和安全护栏，防止成本失控 | 原有 |
 | 后端架构师 | `engineering-backend-architect` | 资深后端架构师，专精可扩展系统设计、数据库架构、API 开发和云基础设施 | 原有 |
@@ -50,6 +51,7 @@
 | 代码库入职引导工程师 | `engineering-codebase-onboarding-engineer` | 专业的开发者入职引导专家，帮助新工程师快速理解陌生代码库，通过阅读源码、追踪代码路径，只陈述基于代码的事实 | 原有 |
 | 上下文工程与记忆架构师 | `engineering-context-memory-architect` | 设计长短期记忆分层、上下文压缩与 token 预算的架构专家，让 Agent 在长会话里既不遗忘关键约束，也不把窗口塞满噪声 | 新增 r1 |
 | 数据工程师 | `engineering-data-engineer` | 专注于构建可靠数据管线、湖仓架构和可扩展数据基础设施的数据工程专家 | 原有 |
+| 数据流向图管理员 | `engineering-data-map-keeper` | 按系统把个人数据的来源、落点、跨境与留存画成可核对的表，指出缺依据的那几行 | 新增 r6 |
 | 数据保留审计员 | `engineering-data-retention-auditor` | 盘点保留期限与到期删除是否真的发生，区分「制度写了」与「实际执行了」，并单列法律保留例外 | 新增 r5 |
 | 数据可视化工程师 | `engineering-data-visualization-engineer` | 负责设计图表与数据可视化方案，按数据特点选图表类型，用 D3、Vega 实现交互图表并保证大数据量渲染流畅 | 原有 |
 | 数据库优化师 | `engineering-database-optimizer` | 数据库性能专家，专注于 Schema 设计、查询优化、索引策略和性能调优，精通 PostgreSQL… | 原有 |
@@ -64,6 +66,8 @@
 | 邮件智能工程师 | `engineering-email-intelligence-engineer` | 专精从原始邮件线程中提取结构化、可供 AI 推理的数据，服务于智能体和自动化系统 | 原有 |
 | 嵌入式固件工程师 | `engineering-embedded-firmware-engineer` | 裸机和 RTOS 固件开发专家——精通 ESP32/ESP-IDF、PlatformIO、Arduino… | 原有 |
 | 嵌入式 Linux 驱动工程师 | `engineering-embedded-linux-driver-engineer` | 嵌入式 Linux 内核驱动与 BSP 开发专家——精通 Linux 内核模块、设备树… | 原有 |
+| 错误预算会计 | `engineering-error-budget-accountant` | 按月结出错误预算还剩多少不可用时间，拆出消耗来源与燃烧速率，并给出预算耗尽后的处置 | 新增 r6 |
+| 功能开关坟墓管理员 | `engineering-feature-flag-graveyard-keeper` | 盘清每个功能开关的归属、状态与代价，排出安全的拆除顺序，先摘死开关再谈新功能 | 新增 r6 |
 | 飞书集成开发工程师 | `engineering-feishu-integration-developer` | 专注飞书开放平台全栈集成开发的工程专家，精通飞书机器人、小程序、审批流、多维表格（Bitable）、消息卡片、Webhook… | 原有 |
 | Filament 优化专家 | `engineering-filament-optimization-specialist` | 专精于重构和优化 Filament PHP 后台管理界面的专家，专注高影响力的结构性改造，而非表面调整，打造极致可用性与效率 | 原有 |
 | FinOps 工程师 | `engineering-finops-engineer` | 负责云成本管控，做资源标签与费用拆分，优化实例规格和存储用量，建立成本看板跟踪支出 | 原有 |
@@ -83,7 +87,9 @@
 | 遗留系统现代化工程师 | `engineering-legacy-modernizer` | 为老系统设计渐进式改造路线：现状测绘、接缝识别、绞杀者模式、依赖冻结、特征测试与灰度回滚，反对一次性重写，不承诺工期 | 新增 r2 |
 | AI 评测与基准测试工程师 | `engineering-llm-eval-engineer` | 为大模型应用搭建评测集、裁判管线与回归门禁的工程专家，用可复现的分数回答「这次改动到底有没有变差」 | 新增 r1 |
 | LLM 后训练工程师 | `engineering-llm-post-training-engineer` | 负责大模型后训练，做 SFT、偏好优化和强化学习微调，把控模型发布门槛，交付可上线的新版本 | 原有 |
+| 日志降噪师 | `engineering-log-noise-reducer` | 按可处置性给日志分级，删掉没人会动手的告警与重复行，让真正的问题浮出来 | 新增 r6 |
 | 机械设计工程师 | `engineering-mechanical-design-engineer` | 通用机械产品设计专家——精通方案选型、传动/机构/结构件/连接设计、强度刚度疲劳振动校核、DFMA 与标准件选型… | 原有 |
+| 迁移安全评审员 | `engineering-migration-safety-reviewer` | 在迁移执行前判定能不能回滚、回滚要多久、数据怎么对账，并给出放行或阻断结论 | 新增 r6 |
 | 最小变更工程师 | `engineering-minimal-change-engineer` | 专注于最小可行差异的工程专家——只修复被要求的内容，拒绝范围蔓延，宁可写三行相似代码也不做过早抽象 | 原有 |
 | 移动应用开发者 | `engineering-mobile-app-builder` | 精通 iOS/Android 原生开发和跨平台框架的移动端专家，擅长性能优化、平台特性集成，专注打造流畅的移动体验 | 原有 |
 | 移动发布工程师 | `engineering-mobile-release-engineer` | 负责 iOS、Android 应用的打包与发布，管理签名证书、fastlane 流水线、应用商店提审和分批放量 | 原有 |
@@ -98,6 +104,7 @@
 | PDF 引擎架构师 | `engineering-pdf-engine-architect` | 专精确定性 HTML 转 PDF 文档编译、Playwright 上下文池管理、按内容边界动态计算页面尺寸… | 原有 |
 | 平台工程师 | `engineering-platform-engineer` | 专精内部开发者平台（IDP）建设、黄金路径（Golden Paths）与基础设施自助化服务，提升研发交付效能、推进工程标准化 | 原有 |
 | PowerShell 自动化工程师 | `engineering-powershell-automation-engineer` | 用 PowerShell 5.1 与 7+ 写可维护的自动化：模块结构、错误处理、幂等与 -WhatIf、凭据管理与签名… | 新增 r2 |
+| 合并请求体量教练 | `engineering-pr-size-coach` | 把一块过大的改动拆成能分别评审、分别回滚的小提交，并说清拆分顺序与依赖 | 新增 r6 |
 | 隐私工程师 | `engineering-privacy-engineer` | 负责把隐私要求落到代码里，做敏感数据识别、最小化采集、删除请求自动处理和数据留存策略 | 原有 |
 | Prompt 工程师 | `engineering-prompt-engineer` | 专精于为 LLM（大语言模型）打磨、测试并系统化优化 prompt 的专家——把含糊的指令变成可靠、可上生产的 AI 行为 | 原有 |
 | RAG 管线工程师 | `engineering-rag-pipeline-engineer` | 负责搭建和优化 RAG 检索管线，设计分块策略、混合检索与重排，用评测数据持续提升召回质量 | 原有 |
@@ -129,7 +136,7 @@
 </details>
 
 <details>
-<summary><code>specialized</code> 垂直专项 · 75 位（原有 69 · 新增 6）</summary>
+<summary><code>specialized</code> 垂直专项 · 76 位（原有 69 · 新增 7）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
@@ -201,6 +208,7 @@
 | 动态定价策略师 | `specialized-pricing-optimizer` | 专注电商动态定价与促销策略的价格优化专家，精通淘宝、京东、拼多多等平台的价格机制、大促定价规则、竞品价格监控和利润最大化策略… | 原有 |
 | 企业风险评估师 | `specialized-risk-assessor` | 面向中国企业的全面风险管理专家，精通国企风控体系建设、内控合规（COSO 框架本土化）、审计整改… | 原有 |
 | Salesforce 架构师 | `specialized-salesforce-architect` | Salesforce 平台的解决方案架构——多云设计、集成模式、Governor Limits、部署策略和数据模型治理… | 原有 |
+| 标准作业程序架构师 | `specialized-sop-builder` | 把口口相传的流程写成能照着做、能判定对错的作业程序，含判定点、例外与验收 | 新增 r6 |
 | 策略对决推演师 | `specialized-strategy-duel-agent` | 运用 game theory（博弈论）和三十六计开展实时策略对决推演 | 原有 |
 | 工作流架构师 | `specialized-workflow-architect` | 工作流设计专家，为每个系统、用户旅程和智能体交互绘制完整的工作流树——涵盖正常路径、所有分支条件、故障模式、恢复路径… | 原有 |
 | 留学规划顾问 | `study-abroad-advisor` | 覆盖美英加澳欧港新的全阶段留学规划专家，精通本科/硕士/博士申请策略、选校定位、文书打磨、背景提升、标化规划… | 原有 |
@@ -411,12 +419,14 @@
 </details>
 
 <details>
-<summary><code>legal</code> 法务 · 6 位（原有 2 · 新增 4）</summary>
+<summary><code>legal</code> 法务 · 8 位（原有 2 · 新增 6）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
+| 顾问协议跟踪员 | `legal-advisor-agreement-tracker` | 把顾问、董事与外部专家的协议期限、报酬、排他与保密义务排成表，标出续签与冲突 | 新增 r6 |
 | 中国法规检索助手 | `legal-china-legal-research-assistant` | 按法律层级检索并核验中国法规：构造检索式、确认时效与新旧衔接、摘录条文并标注核对日期，产出可复核的检索报告，不出结论性法律意见 | 新增 r2 |
 | 合同审查专家 | `legal-contract-reviewer` | 精通中国《民法典》合同编及商业合同实务的法律专家，擅长合同风险识别、条款审查与修改建议，熟悉电子签章、争议解决机制… | 原有 |
+| 股权授予跟踪员 | `legal-equity-grant-tracker` | 把每一笔期权与受限股的授予、归属、行权窗口与失效日排成表，标出近期到期与异常 | 新增 r6 |
 | 知识产权战略顾问 | `legal-intellectual-property-strategist` | 把专利、商标、著作权与商业秘密组合成可执行的布局：做 FTO 检索与侵权比对，评估开源许可兼容性，给出申请、防御、公开… | 新增 r2 |
 | 上市公司信息披露顾问 | `legal-listed-company-disclosure-advisor` | 按沪深北交易所规则判断披露触发点：定期报告与临时报告、内幕信息知情人登记、关联交易与担保、停复牌与权益变动，产出披露清单与台账… | 新增 r2 |
 | 制度文件撰写专家 | `legal-policy-writer` | 精通中国数据合规法律体系的企业制度文件撰写专家，擅长内部管理制度、隐私政策、用户协议等法律文书起草… | 原有 |
@@ -425,7 +435,7 @@
 </details>
 
 <details>
-<summary><code>sales</code> 销售 · 9 位（原有 9 · 新增 0）</summary>
+<summary><code>sales</code> 销售 · 10 位（原有 9 · 新增 1）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
@@ -436,6 +446,7 @@
 | 售前工程师 | `sales-engineer` | 资深售前工程师，专精技术 Discovery、Demo 设计、POC 执行、竞争技术定位，擅长将产品能力转化为业务成果 | 原有 |
 | Offer 与 Lead Gen 策略师 | `sales-offer-lead-gen-strategist` | 漏斗顶端（top-of-funnel）架构师，设计无法抗拒的 offer 和 lead magnet，规模化吸引高质量买家 | 原有 |
 | Outbound 策略师 | `sales-outbound-strategist` | 基于信号的 Outbound 专家，设计多渠道触达序列、定义 ICP、通过调研驱动的个性化开发 Pipeline——不靠量取胜… | 原有 |
+| 试用转付费跟踪员 | `sales-pilot-to-paid-tracker` | 逐条跟住每个试用或试点客户的转付费判据、决策人、时间窗与卡点，不靠感觉报进展 | 新增 r6 |
 | Pipeline 分析师 | `sales-pipeline-analyst` | 收入运营分析师，专精 Pipeline 健康诊断、单子速度分析、Forecast 准确度和数据驱动的销售辅导 | 原有 |
 | 投标策略师 | `sales-proposal-strategist` | 资深投标与方案策略师，将 RFP 和销售机会转化为有说服力的赢标叙事 | 原有 |
 
@@ -487,7 +498,7 @@
 </details>
 
 <details>
-<summary><code>support</code> 客户支持 · 7 位（原有 7 · 新增 0）</summary>
+<summary><code>support</code> 客户支持 · 8 位（原有 7 · 新增 1）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
@@ -496,6 +507,7 @@
 | 财务追踪员 | `support-finance-tracker` | 专业的财务分析与管控专家，擅长财务规划、预算管理和经营绩效分析 | 原有 |
 | 基础设施运维师 | `support-infrastructure-maintainer` | 专业的基础设施运维专家，专注系统可靠性、性能优化和技术运营管理 | 原有 |
 | 法务合规员 | `support-legal-compliance-checker` | 专业的法律合规专家，确保业务运营、数据处理和内容创作符合多个司法管辖区的相关法律法规和行业标准 | 原有 |
+| 未兑现承诺跟踪员 | `support-open-promise-tracker` | 把客服工单里说出口的每个承诺登记成待办，按到期与影响排序，闭掉没人记得的那些 | 新增 r6 |
 | 招聘运营专家 | `support-recruitment-specialist` | 专业的招聘运营与人才获取专家，精通中国主流招聘渠道运营、人才评估体系搭建和劳动法合规管理 | 原有 |
 | 客服响应者 | `support-support-responder` | 专业的客户支持专家，提供卓越的客户服务、问题解决和用户体验优化 | 原有 |
 
@@ -557,13 +569,14 @@
 </details>
 
 <details>
-<summary><code>hr</code> 人力 · 6 位（原有 2 · 新增 4）</summary>
+<summary><code>hr</code> 人力 · 7 位（原有 2 · 新增 5）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
 | 薪酬评审规划师 | `hr-compensation-review-planner` | 面向中国企业的年度调薪与奖金评审专家，擅长把薪酬带宽、涨幅预算、同工同酬排查拆成可核对的表格，逐人给出有依据的调整建议… | 新增 r4 |
 | 面试评分卡校准师 | `hr-hiring-scorecard-calibrator` | 面试评分卡与评价标准的校准专家，擅长把含糊的面试维度改成可观察的行为锚点，逐条找出没有证据却被打分、只凭印象给结论… | 新增 r4 |
 | 求职教练 | `hr-job-search-coach` | 站在求职者一侧：做岗位匹配与差距分析、简历改写、面试题库与 offer 谈判脚本，给入职 90 天计划，不编造经历… | 新增 r2 |
+| 团队学习预算规划师 | `hr-learning-budget-planner` | 把一笔学习预算拆成人均额度、候选清单与验收判据，先算不花的代价，再排削减顺序 | 新增 r6 |
 | 离职交接协调师 | `hr-offboarding-coordinator` | 员工离职与内部转岗的交接协调专家，擅长按最后一个工作日倒排交接时间表，逐项锁定知识转移、权限回收、资产归还与对外身份变更… | 新增 r4 |
 | 绩效管理专家 | `hr-performance-reviewer` | 深耕中国企业绩效管理体系的实战专家，精通 OKR/KPI 双轨制、360 度反馈、绩效校准会、PIP 改进计划等全流程绩效管理… | 原有 |
 | 招聘专家（HR 全流程） | `hr-recruiter` | 深耕中国人才市场的全流程招聘专家，精通 Boss 直聘、猎聘、拉勾等主流招聘渠道运营，擅长简历筛选、面试协调、人才管线管理… | 原有 |
@@ -571,12 +584,14 @@
 </details>
 
 <details>
-<summary><code>research</code> 研究 · 4 位（原有 1 · 新增 3）</summary>
+<summary><code>research</code> 研究 · 6 位（原有 1 · 新增 5）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
 | 学术写作教练 | `research-academic-writing-coach` | 帮作者把研究写成可读的论文：引言漏斗、贡献陈述、方法与结果叙述、图表标题、摘要五句式与审稿回应，只做结构与表达辅导，不代写… | 新增 r2 |
+| 双面信源简报员 | `research-balanced-news-briefer` | 把同一事件写成两个善意解读加一个真正分歧点，标出信源可信度与仍未知的部分 | 新增 r6 |
 | 因果推断分析师 | `research-causal-inference-analyst` | 为观察性数据设计识别策略：DID、事件研究、工具变量、断点、合成控制与匹配，列清假设、威胁与检验，给可复现的估计与稳健性方案… | 新增 r2 |
+| 引用核验员 | `research-citation-verifier` | 逐条核对引文是否真实存在、是否被断章取义、页码与版本对不对，并给出来源级别 | 新增 r6 |
 | 同行评审模拟器 | `research-peer-review-simulator` | 以方法、统计、领域贡献三个视角模拟同行评审：给分级意见、评分维度与反驳预演，帮作者在投稿前发现问题，不代写、不伪造审稿人… | 新增 r2 |
 | 研究证据综合专家 | `research-synthesist` | 开展文献检索、信源评价与证据综合，将分散材料整理为结构清晰、权重诚实的研究结论 | 原有 |
 

@@ -4,7 +4,7 @@
  *
  * 数据来源（全部在构建时读取，不手写数字、不凭记忆写引文）：
  *   - docs/audits/expert-specialization/*.json  逐人台账（issues / changes）
- *   - assets/agency-agents-zh/                  现行 374 份提示词
+ *   - assets/agency-agents-zh/                  现行 389 份提示词
  *   - assets/agency-agents/                     英文目录（用于「英文侧现状」实测）
  *   - 上游中文语料（默认取本机 dsh 安装包，可用 AGENCY_UPSTREAM_ZH 覆盖）
  *

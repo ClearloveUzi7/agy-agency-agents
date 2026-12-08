@@ -6,6 +6,49 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.4.4] - 2026-12-09
+
+### Added
+
+- **15 more experts, bilingual, and the catalog is now 389.** Round 6 of the prompts.chat wash: the six
+  proposals that were still sitting in the plan (`hr-learning-budget-planner`,
+  `research-balanced-news-briefer`, `research-citation-verifier`, `engineering-migration-safety-reviewer`,
+  `engineering-error-budget-accountant`, `specialized-sop-builder`) plus nine entries the first pass had
+  mis-filed as "structure only" (`engineering-feature-flag-graveyard-keeper`, `engineering-pr-size-coach`,
+  `engineering-log-noise-reducer`, `engineering-api-rate-limit-budgeter`, `engineering-data-map-keeper`,
+  `legal-equity-grant-tracker`, `legal-advisor-agreement-tracker`, `sales-pilot-to-paid-tracker`,
+  `support-open-promise-tracker`). Every one is written from our own four elements and shares no prose with
+  the source. Ledger `docs/audits/expert-specialization/additions-2026-12-09-r6.json`.
+- **`docs/tests/REG-R6.zh-CN.md` — the 18 experts that had never been behaviour-tested were finally run.**
+  18 experts × 3 questions = 54 answers on the same channel and model as the rest (`cn/glm-5.4`).
+  Result: **A 47 / B 7 / F 0, mean 89.76, zero red lines, zero gate hits, zero withheld.** The report lists
+  every B's deduction rather than quoting the average. Ledger `docs/tests/evidence/ledger/REG-R6.jsonl`,
+  settlement `docs/tests/evidence/report/REG-R6.md`.
+- **`docs/PROMPT-WASH-PLAN.zh-CN.md` §2.6 answers "why only a few".** The first pass had an implicit
+  body-length threshold and mis-filed nine professional roles; the section names each one and why it was
+  missed, instead of claiming the site had little to offer.
+- **`tests/m20-evidence.test.mjs` pins REG-R6 to its report** the way FULL and REG-H2 are pinned: row count,
+  expert count, grade split, mean, both-track existence, and the rubric thresholds on every row.
+
+### Fixed
+
+- **`rerun-h2.mjs` was sending every question without its material.** `parseCase()` split on `### Qn` and
+  dropped the `## 合成材料` block that sits above the first question — even though the file's own header said
+  `task = 合成材料 + 作答要求`. Answers that needed the facts replied "本轮未提供材料" and scored F on
+  anchor items they could not possibly hit. The harness now prepends the material to every question body.
+  Found while grading the first REG-R6 run; that run was discarded and all 54 questions re-run. The
+  1.4.2 rerun's 74 questions are unaffected (their case books restate the facts inside each question), but
+  the script is fixed for anyone reproducing it.
+- **`tests/m22-wash-docs.test.mjs` no longer asserts "7 shipped".** §2 is a shipped ledger now, so the test
+  requires every row in §2 to exist in both tracks instead of counting a fixed seven.
+
+### Changed
+
+- **374 → 389 everywhere the count is stated**: both READMEs (including the regenerated 61-row
+  added-experts table), `plugin.json`, the four README SVGs, `docs/EXPERT_CATALOG*.md`,
+  `docs/REWRITE-RATIONALE.md`, `docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md`, the author guides, the studio
+  sidecar, the skill, the MCP server and `tests/m12` / `tests/m16`.
+
 ## [1.4.3] - 2026-12-09
 
 ### Added

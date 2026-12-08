@@ -76,7 +76,7 @@ The same action is the edit path (same slug overwrites). Delete with `action: "d
 - Both bodies must have the same number of `##` headings (`npm test` compares every pair in m1 and fails on drift). Note that `npm run docs:review` **only exports** — it exits 0 even when the counts differ, so a green export is not evidence for this rule
 - Run `npm test`, sync the repo into the Antigravity plugins directory, restart the host
 
-For personal use, pick A or B. C is how you add one of the 374 built-ins.
+For personal use, pick A or B. C is how you add one of the 389 built-ins.
 
 ---
 

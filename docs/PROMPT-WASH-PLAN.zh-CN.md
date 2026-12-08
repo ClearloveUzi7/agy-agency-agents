@@ -2,7 +2,7 @@
 
 > 数据来源：`https://prompts.chat/bots`。浏览器遍历全站一级/二级分类、热门条目与末页，共取回 **94 条**人设提示词全文（2026-12-08）。
 > 本文只做**评估与改编方案**，不搬运原文；仓库里没有任何一条原站的句子。
-> 基线目录：**374 位专家、22 个部门、7 支专家团**（本报告评估时的基数是 367；第 1 批 4 位与本版新增的 3 位已入库，共 7 位）。所有"可洗"条目都按我们的四要素重写：**角色 / 方法 / 交付物 / 边界**，并强制 `NOT RUN` 与审批闸门。
+> 基线目录：**389 位专家、22 个部门、7 支专家团**（本报告评估时的基数是 367；评估后共 22 条候选全部落地入库，见 §2）。所有"可洗"条目都按我们的四要素重写：**角色 / 方法 / 交付物 / 边界**，并强制 `NOT RUN` 与审批闸门。
 > 配套成品样张：[`PROMPT-WASH-SAMPLES.zh-CN.md`](PROMPT-WASH-SAMPLES.zh-CN.md)（2 份可直接落地的完整提示词）。
 
 ---
@@ -11,7 +11,7 @@
 
 | 档位 | 条数 | 处理 |
 | --- | ---: | --- |
-| **直接可洗**（填补真实空缺、职业向、有方法） | 13 | 新增为内置专家，双语文档 |
+| **直接可洗**（填补真实空缺、职业向、有方法） | 22 | 新增为内置专家，双语文档；首轮判 13，复核补 9（§2.6），全部已入库 |
 | **只吸收结构**（不新增人设，把写法并进现有专家） | 9 | 注入现有专家 / 团队契约 |
 | **只当素材**（生活/消费类，破坏职业定位） | 23 | 不进目录，仅提取模板句 |
 | **不建议洗**（平台滥用、极端窄域、重复） | 每类单列 | 明确放弃 |
@@ -32,11 +32,11 @@
 
 ---
 
-## 2. 直接可洗：建议新增（13 条）
+## 2. 直接可洗：建议新增（22 条）
 
-筛选逻辑：评估时现有 367 位里确实没有同职能角色，且交付物边界清晰。
+筛选逻辑：评估时现有 367 位里确实没有同职能角色，且交付物边界清晰。首轮按这个口径判出 13 条；随后复核 94 条原文，发现另有 9 条被错判为"只吸结构"或整条漏判（见 §2.6），合计 22 条。
 
-**其中 7 位已落地为内置专家**：第 1 批 4 位——`hr-compensation-review-planner`、`hr-hiring-scorecard-calibrator`、`hr-offboarding-coordinator`、`security-prompt-injection-screener`（两轨同 slug，样张见 [`PROMPT-WASH-SAMPLES.zh-CN.md`](PROMPT-WASH-SAMPLES.zh-CN.md)）——以及本版新增的 3 位——`engineering-oncall-health-analyst`、`engineering-incident-action-tracker`、`engineering-data-retention-auditor`（同样两轨同 slug）。下表其余条目仍是提案，不是已发布专家。
+**22 位全部已落地为内置专家，两轨同 slug**：第 1 批 4 位——`hr-compensation-review-planner`、`hr-hiring-scorecard-calibrator`、`hr-offboarding-coordinator`、`security-prompt-injection-screener`（样张见 [`PROMPT-WASH-SAMPLES.zh-CN.md`](PROMPT-WASH-SAMPLES.zh-CN.md)）；第 2 批 3 位——`engineering-oncall-health-analyst`、`engineering-incident-action-tracker`、`engineering-data-retention-auditor`；第 3 批 6 位（本报告 §2.1–§2.4 的其余条目）；第 4 批 9 位（§2.6 复核追加）。
 
 ### 2.1 HR —— 当前只有 3 位，是最大短板
 
@@ -76,6 +76,24 @@
 | --- | --- | --- | --- |
 | `security-prompt-injection-screener` | 提示词注入筛查员 | Inbox Prompt Injection Guard | **这条和我们项目本身最契合**：我们自己就有 redline guard。它能扫"忽略以上指令"、白底白字、零宽字符、链接编码指令。`engineering-threat-detection-engineer` 只管日志告警 |
 | `specialized-sop-builder` | 标准作业程序架构师 | SOP Builder | 跨部门通用的"把口头流程变成可执行 SOP"，现有 `project-management` 7 位里没有 |
+
+### 2.6 复核追加：首轮判错或漏判的 9 条（已落地）
+
+**为什么只有 13 条先说清楚**：首轮筛选除了三个硬条件（与 374 位不重复、有职业交付物、正文有实质内容），还隐含了一条**对正文长度的要求**——100–500 字节的短条目一律归到\"只吸结构\"。这条门槛本身不合理：交付物是否清晰与条目长短无关。下表 9 条都是复核时逐条读原文后改判的，与现有 374 个 slug 无冲突。
+
+| 新 slug | 中文名 | 来源条目 | 首轮为什么被漏 |
+| --- | --- | --- | --- |
+| `engineering-feature-flag-graveyard-keeper` | 功能开关坟墓管理员 | Feature Flag Graveyard Keeper | 被判\"只吸结构\"：条目短，但交付物（开关清单 + 拆除顺序）没人做，N 个开关 = 2^N 条路径的成本真实存在 |
+| `engineering-pr-size-coach` | 合并请求体量教练 | PR Size Coach | 整条漏判：与代码评审相邻容易误判为重复，实际它管的是**评审之前**的改动切分 |
+| `engineering-log-noise-reducer` | 日志降噪师 | Log Noise Reducer | 被判\"只吸结构\"：结构（按消费者分类）确实可吸收，但\"删哪些日志\"本身是独立交付物 |
+| `engineering-api-rate-limit-budgeter` | 限流额度分配师 | API Rate Limit Budgeter | 整条漏判：与接口设计相邻，但额度分配与超额响应是独立的一张表 |
+| `engineering-data-map-keeper` | 数据流向图管理员 | Personal Data Map Keeper | 整条漏判：判成了隐私岗的附庸，实际它需要跨库、跨日志平台、跨第三方按字段登记 |
+| `legal-equity-grant-tracker` | 股权授予跟踪员 | Equity Grant Tracker | 整条漏判：判成\"法务已有合同审阅\"，但授予台账是按日期组织的事实表，与合同审阅不同 |
+| `legal-advisor-agreement-tracker` | 顾问协议跟踪员 | Advisor Agreement Tracker | 整条漏判：同上，且顾问协议的关键风险是\"没有书面文件\"，需要主体归并视图 |
+| `sales-pilot-to-paid-tracker` | 试用转付费跟踪员 | Pilot-to-Paid Tracker | 被判\"只吸结构\"：管线分析已有，但试点判据与延期代价是另一件事 |
+| `support-open-promise-tracker` | 未兑现承诺跟踪员 | Open Promise Tracker | 整条漏判：客服质量岗审回复，不审\"答应过的事有没有做到\" |
+
+**这 9 条的共性**：它们都不新增业务知识，新增的是**一张没人维护的表**。这也是首轮筛选最容易漏的一类——\"看起来不像专家\"的角色，恰恰是最缺的那些。
 
 ---
 
@@ -131,7 +149,7 @@
 5. **写边界与拒绝条件**：只读；不改排班、不静默告警、不在频道发帖；数据不足时明确说看不到。
 6. **加我们的两条硬约束**：任何未执行的统计标 `NOT RUN`；涉及个人健康/绩效的数据不外发。
 
-**双语要求**：中英各一份、slug 一致、`##` 标题数一致——与现有 374 份同一规范，否则 m8/m16 会失败。
+**双语要求**：中英各一份、slug 一致、`##` 标题数一致——与现有 389 份同一规范，否则 m8/m16 会失败。
 
 ---
 
@@ -141,8 +159,8 @@
 | --- | --- | --- |
 | 第 1 批（4 位） | `hr-compensation-review-planner`、`hr-hiring-scorecard-calibrator`、`hr-offboarding-coordinator`、`security-prompt-injection-screener` | HR 补齐短板；prompt-injection 与我们项目同源，推广时最好讲 |
 | 第 2 批（3 位） | `engineering-oncall-health-analyst`、`engineering-incident-action-tracker`、`engineering-data-retention-auditor` | 运维健康度族，真实痛点 |
-| 第 3 批（3 位） | `research-balanced-news-briefer`、`research-citation-verifier`、`specialized-sop-builder` | research 补齐 |
-| 第 4 批（3 位） | 其余 engineering（migration / error budget）+ hr-learning-budget | 视需求 |
+| 第 3 批（6 位） | `research-balanced-news-briefer`、`research-citation-verifier`、`specialized-sop-builder`、`engineering-migration-safety-reviewer`、`engineering-error-budget-accountant`、`hr-learning-budget-planner` | research 补齐 + 工程细分 + 人力预算；均已落地 |
+| 第 4 批（9 位） | §2.6 复核追加：`engineering-feature-flag-graveyard-keeper`、`engineering-pr-size-coach`、`engineering-log-noise-reducer`、`engineering-api-rate-limit-budgeter`、`engineering-data-map-keeper`、`legal-equity-grant-tracker`、`legal-advisor-agreement-tracker`、`sales-pilot-to-paid-tracker`、`support-open-promise-tracker` | 首轮判错/漏判，交付物确实独立；均已落地 |
 | 结构注入 | TEAM RULES 6 条 + 5 条写法（ask once / 停止条件 / 不作为代价 / 指标 diff / 按影响分类） | 零新增成本，立刻提升全库质量 |
 
 每批都要走同一流程：写中文 → 由中文重写英文 → 记台账（`issues` / `changes` / `checks`）→ `npm run docs:catalog` → `npm test`。

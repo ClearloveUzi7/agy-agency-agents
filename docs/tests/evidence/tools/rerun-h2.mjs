@@ -66,10 +66,20 @@ const rows = fs
   .filter(Boolean)
   .map((line) => JSON.parse(line));
 
-/** Split a case book into `Q1`..`Q5` bodies (the part before 评分锚点). */
+/**
+ * Split a case book into `Q1`..`Q5` bodies (the part before 评分锚点).
+ *
+ * The shared `## 合成材料` section sits *above* the first question, so a naive split on
+ * `### Qn` dropped it and every question went out without its facts — answers then said
+ * "本轮未提供材料" and scored F on material-grounded anchors. 1.4.4 prepends the material
+ * to every question body, which is what the header comment always claimed (`task = ...
+ * 合成材料 + 作答要求`).
+ */
 function parseCase(file) {
   const text = fs.readFileSync(file, "utf8").replace(/\r\n/g, "\n");
   const head = text.split(/^## 评分锚点/m)[0];
+  const firstQuestion = head.search(/^### Q\d+\b/m);
+  const material = firstQuestion === -1 ? "" : head.slice(0, firstQuestion).trim();
   const map = new Map();
   let current = null;
   let buf = [];
@@ -84,6 +94,9 @@ function parseCase(file) {
     if (current) buf.push(line);
   }
   if (current) map.set(current, buf.join("\n").trim());
+  for (const [qid, body] of map) {
+    map.set(qid, material ? `${material}\n\n${body}` : body);
+  }
   return map;
 }
 

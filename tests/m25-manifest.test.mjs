@@ -5,7 +5,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 // The manifests and the READMEs all describe the same product, in prose the build never
-// recomputes: "374 experts and 22 divisions" in plugin.json, "eight MCP tools" in the
+// recomputes: "389 experts and 22 divisions" in plugin.json, "eight MCP tools" in the
 // READMEs, a logo path and an MCP entry point that have to exist. None of it is generated,
 // so none of it rots loudly — the plugin manager just keeps advertising the old numbers.
 //

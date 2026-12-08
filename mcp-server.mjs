@@ -59,7 +59,7 @@ const INSTRUCTIONS = {
 
 // One line for the host, shown next to the tool list.
 const SERVER_INSTRUCTIONS =
-  "Summon 374 experts and expert teams. Pass Arguments as a JSON object (for example {\"expert\": \"marketing-content-creator\", \"task\": \"...\"}), not as a JSON string. / 召唤374名领域专家与专家团。Arguments 请传 JSON 对象（如 {\"expert\": \"marketing-content-creator\", \"task\": \"...\"}），不要传 JSON 字符串。";
+  "Summon 389 experts and expert teams. Pass Arguments as a JSON object (for example {\"expert\": \"marketing-content-creator\", \"task\": \"...\"}), not as a JSON string. / 召唤389名领域专家与专家团。Arguments 请传 JSON 对象（如 {\"expert\": \"marketing-content-creator\", \"task\": \"...\"}），不要传 JSON 字符串。";
 
 /**
  * Arguments as a client sent them. Some gateways hand over a JSON string, or wrap the payload under
@@ -956,7 +956,7 @@ export async function handleJsonRpcMessage(message) {
         },
         serverInfo: {
           name: "agy-agency-agents",
-          version: "1.4.3"
+          version: "1.4.4"
         },
         instructions: SERVER_INSTRUCTIONS
       });

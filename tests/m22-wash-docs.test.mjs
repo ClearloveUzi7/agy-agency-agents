@@ -87,7 +87,7 @@ describe("M22 the wash documents describe what actually shipped", () => {
     }
   });
 
-  it("counts the same candidates the plan claims, with 7 of them shipped", () => {
+  it("counts the same candidates the plan claims, and every one of them shipped", () => {
     const planned = plannedSlugs();
     const text = readDoc(PLAN);
     const headline = /## 2\. 直接可洗：建议新增（(\d+) 条）/.exec(text);
@@ -99,20 +99,14 @@ describe("M22 the wash documents describe what actually shipped", () => {
     assert.equal(Number(headline[1]), planned.length, `§2 heading says ${headline[1]}, table lists ${planned.length}`);
     assert.equal(Number(summary[1]), planned.length, `summary says ${summary[1]}, table lists ${planned.length}`);
 
-    const shipped = planned.filter((slugName) => zh.has(slugName));
-    assert.equal(
-      shipped.length,
-      7,
-      `7 of the candidates have shipped (batch 1 plus the three engineering roles added in this release); found ${shipped.length}: ${shipped.join(", ") || "none"}`,
+    // §2 is a shipped ledger now, not a wish list: round 6 landed the last nine, so every
+    // row must exist in both tracks. A new idea goes to §3/§4, never to §2 before it ships.
+    const missing = planned.filter((slugName) => !zh.has(slugName) || !en.has(slugName));
+    assert.deepEqual(
+      missing,
+      [],
+      `§2 lists ${planned.length} directly-washable experts and all of them have shipped; these do not: ${missing.join(", ")}`,
     );
-
-    for (const proposal of planned.filter((slugName) => !zh.has(slugName))) {
-      assert.equal(
-        en.has(proposal),
-        false,
-        `${proposal} shipped in the English track while §2 still lists it as a proposal`,
-      );
-    }
   });
 
   it("keeps the plan's baseline numbers true", async () => {
