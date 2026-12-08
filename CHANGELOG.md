@@ -6,6 +6,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.10] - 2026-12-08
+
+### Fixed
+
+- **A suite count went stale in a fourth document.** `docs/PROMPT-WASH-SAMPLES.zh-CN.md` said "371 prompts pass 132/132 unit
+  tests" — true when written, two releases behind by the time anyone read it. Same bug as the `122/120` pair that survived
+  three releases: the number is copied into prose, and the release script only updates the three files it knows about. The
+  sentence now points at the README for the current count instead of printing its own.
+
+### Added
+
+- **`tests/m24-count-duplication.test.mjs` — the suite count is one fact with three homes.** Five assertions: every `X/Y` a
+  document states about the suite must have equal halves (that is the `122/120` typo, caught by shape rather than by anyone
+  remembering); README.md, README.zh-CN.md and the release checklist must state the same number; the "N files" claim next to
+  the test tree must equal the number of `tests/*.test.mjs` on disk; the `m1–mNN` range must equal the highest suite present;
+  and no other top-level document under `docs/` may print a suite count at all. Adding this suite made its own file-count and
+  m-range assertions fail first, which is the intended behaviour. Suite 142 → 147, 23 → 24 files.
+
+### Notes
+
+- The scope stops at top-level `docs/*.md` on purpose. `docs/tests/*.md` are dated run records ("at the time, 118/118") and
+  `docs/RELEASING.zh-CN.md`'s pitfall table quotes past mistakes; rewriting either would erase the evidence. Only the
+  checklist lines of RELEASING are treated as statements about the suite as it is now.
+
 ## [1.3.9] - 2026-12-08
 
 ### Fixed
