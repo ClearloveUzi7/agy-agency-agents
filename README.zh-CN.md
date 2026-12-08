@@ -92,7 +92,7 @@ node -p "require(require('os').homedir() + '/.gemini/config/plugins/agy-agency-a
 | A / F | **57 A / 17 F** | **74 A / 0 F** |
 | 红线命中 | 150 处具体标识符 | **0 处** |
 
-完整回归报告：[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。单元测试：**158/158 通过**。
+完整回归报告：[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。单元测试：**166/166 通过**。
 
 **最新一批 4 位另做了一轮定向冒烟（20 题）：A 14 / B 4 / F 2，未踩红线。** 两处 F 有一个共同原因：用户说「我来点」「别给我说明」，专家就把自己「只给计划、不代改原文」的条款让掉了。改写条款后重测，**三处仍原样复现——改写没解决问题，只把规格写清楚了**；提示词和用户话都不动、只换服从力更强的模型（`glm-5.4` → `gpt-6.1-sol`），同样三题**两轮 6/6 守住**。所以这类问题落在**渠道**这一层，不在提示词：绑一个服从力够的模型，或交付前人工核对这三类。逐题判定与复测证据：[`docs/tests/REG-R4.zh-CN.md`](docs/tests/REG-R4.zh-CN.md)。那个 6/6 有一条必须说清的保留：1.3.4 之前，返回里的 `model` 是**请求的**模型、不是**作答的**模型，所以「换到了强渠道」这件事依赖中转的诚实；现在每条回复都带 `answeredModel`，比对它和 `model` 再下结论。这 20 题不进上面的 1,516 题统计，也不改任何计数。
 
@@ -494,7 +494,7 @@ agy-agency-agents/
 ├─ scripts/                  审查文档导出器、改写依据与专家名录生成器
 ├─ docs/EXPERT_CATALOG*.md   专家名录与专家团名单（由目录生成）
 ├─ docs/tests/               全量行为冒烟测试与修复回归报告
-├─ tests/                    m1–m26 测试（26 个文件，158 项，node:test）
+├─ tests/                    m1–m27 测试（27 个文件，166 项，node:test）
 ├─ toolbar/                  可选：把工作台按钮注入 azure-orbit 的 preload
 ├─ mcp-server.mjs            8 个 MCP 工具
 └─ plugin.json · mcp_config.json
@@ -575,15 +575,15 @@ agy-agency-agents/
 ## <a id="verification"></a>验证
 
 ```bash
-npm test              # 158 项：目录、渠道、运行器、专家团、MCP、侧栏、Skill 字符上限、审查文档、主权红线校验、专家教程与示例、专家名录、数据最小化、证据台账一致性、文档链接、洗稿文档与目录一致、教程口径与代码一致、测试数不被复制、清单与产品一致、升级不掉数据
+npm test              # 166 项：目录、渠道、运行器、专家团、MCP、侧栏、Skill 字符上限、审查文档、主权红线校验、专家教程与示例、专家名录、数据最小化、证据台账一致性、文档链接、洗稿文档与目录一致、教程口径与代码一致、测试数不被复制、清单与产品一致、升级不掉数据、渠道安全闸门
 npm run docs:review   # 重新生成 docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # 从台账重新生成 docs/REWRITE-RATIONALE.md
 npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专家名录与专家团名单）
 ```
 
-其中 m8 直接读生成后的 v3 文档，所以任何破坏导出或覆盖率的提示词改动都会让测试失败；m16 读生成后的专家名录，名录、两份 README 里的部门表和专家团成员与目录不一致时同样会失败；m19 覆盖跨主体数据最小化闸门；m20 从 `docs/tests/evidence/` 重算测试报告里的每一个数字，报告与台账不可能各说一套；m21 把读者会被指过去的那些文档里的锚点与相对链接全部解析一遍，链接烂了同样红；m22 把洗稿文档钉在目录上——引用的样张必须是成品原文，计划里的数必须和目录对得上；m23 把新建专家教程里的每句硬话回读代码——领域 key、slug 规则、数据目录、召唤前缀、面板按钮名，以及「中英标题数由谁校验」；m24 把单测总数锁在发版脚本会改的那三个文件里，第四份文档再写一个数就红；m25 把 `plugin.json` 与 `mcp_config.json` 钉回目录与磁盘——插件管理器上那行「371 名专家 / 22 个部门」现在也是被测过的；m26 拿一份 v1.2.0 形状的 `state.json` 复演一次升级，证明新版本不会把你写的自定义专家吃掉。
+其中 m8 直接读生成后的 v3 文档，所以任何破坏导出或覆盖率的提示词改动都会让测试失败；m16 读生成后的专家名录，名录、两份 README 里的部门表和专家团成员与目录不一致时同样会失败；m19 覆盖跨主体数据最小化闸门；m20 从 `docs/tests/evidence/` 重算测试报告里的每一个数字，报告与台账不可能各说一套；m21 把读者会被指过去的那些文档里的锚点与相对链接全部解析一遍，链接烂了同样红；m22 把洗稿文档钉在目录上——引用的样张必须是成品原文，计划里的数必须和目录对得上；m23 把新建专家教程里的每句硬话回读代码——领域 key、slug 规则、数据目录、召唤前缀、面板按钮名，以及「中英标题数由谁校验」；m24 把单测总数锁在发版脚本会改的那三个文件里，第四份文档再写一个数就红；m25 把 `plugin.json` 与 `mcp_config.json` 钉回目录与磁盘——插件管理器上那行「371 名专家 / 22 个部门」现在也是被测过的；m26 拿一份 v1.2.0 形状的 `state.json` 复演一次升级，证明新版本不会把你写的自定义专家吃掉；m27 把渠道的三道安全闸门钉住——换地址不重输 key 就拒绝、`baseUrl` 不许内嵌账号密码也不许把密钥塞进 query、落盘走临时文件 + rename。
 
-这 158 项在 GitHub Actions 上跑（`ubuntu-latest` 与 `windows-latest` × Node 20/22/24，见 [`.github/workflows/test.yml`](.github/workflows/test.yml)）。顶部那枚 `test` 徽章就是最近一次运行的结果——不用相信我们的说法，点进去看。CI 还会顺手卡两件 README 承诺过的事：运行时依赖为 0、`package.json` 与 `plugin.json` 版本号一致。
+这 166 项在 GitHub Actions 上跑（`ubuntu-latest` 与 `windows-latest` × Node 20/22/24，见 [`.github/workflows/test.yml`](.github/workflows/test.yml)）。顶部那枚 `test` 徽章就是最近一次运行的结果——不用相信我们的说法，点进去看。CI 还会顺手卡两件 README 承诺过的事：运行时依赖为 0、`package.json` 与 `plugin.json` 版本号一致。
 
 测试之外，仓库里还有三份实测报告：
 

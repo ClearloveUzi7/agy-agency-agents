@@ -956,7 +956,7 @@ export async function handleJsonRpcMessage(message) {
         },
         serverInfo: {
           name: "agy-agency-agents",
-          version: "1.3.12"
+          version: "1.3.13"
         },
         instructions: SERVER_INSTRUCTIONS
       });

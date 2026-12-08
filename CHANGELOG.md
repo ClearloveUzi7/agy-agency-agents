@@ -6,6 +6,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.13] - 2026-12-08
+
+### Added
+
+- **`tests/m27-provider-guards.test.mjs` — the three security guards in `lib/providers.mjs` had no test at all.** Each is
+  written plainly in the source and none was reachable from the suite: a stored API key may not be carried to a different
+  origin unless the user types a fresh key; a `baseUrl` may not embed `user:pass@` or hide the secret in a query parameter;
+  and the file is written through a temporary file plus `rename`, owner-only. Eight assertions, and half of them are the
+  negative side — a path change on the same origin is still allowed, `?region=eu` is not mistaken for a secret, and a
+  refused update leaves the file byte-identical instead of half-written. Suite 158 → 166, 26 → 27 files.
+
+### Notes
+
+- Why these three and not more masking tests: `m2` already covered masking, key rotation and "no plaintext in error
+  messages". What nothing covered was the *address* — the rule that a key stays with the host it was entered for. When that
+  rule breaks the symptom is not an error but a key sent somewhere new, which the user never sees.
+- Mutation-tested eight ways. Seven go red on this machine: origin guard removed, every `baseUrl` change blocked (the
+  over-fix), embedded credentials allowed, query secret allowed, non-http scheme allowed, temp file left behind, and
+  `loadProviders` returning the raw record instead of the masked one. The eighth — `0o600` → `0o644` — survives on Windows,
+  which ignores POSIX modes; that half of the assertion runs on the three `ubuntu-latest` CI jobs and is stated inside the
+  test rather than `skip`ped, so the suite never reports a gap it does not have. Recorded rather than hidden: it is the one
+  guard this machine cannot prove.
+
 ## [1.3.12] - 2026-12-08
 
 ### Added
