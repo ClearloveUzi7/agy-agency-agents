@@ -6,6 +6,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.3.7] - 2026-12-08
+
+### Added
+
+- **The documentation's own links are now tested.** `tests/m21-doc-links.test.mjs` walks the 16 documents a reader is
+  actually sent to (both READMEs, top-level `docs/`, the three test reports, the evidence READMEs) and checks every in-page
+  anchor against a heading or an explicit `<a id>`, every relative link against the file it names, every cross-file
+  `file.md#heading` against the target's headings, and that each README links all three reports. That is 58 anchors and 94
+  relative links today; until this release they were audited by hand before every tag, which is the kind of check that gets
+  skipped once the release is running late. Suite 127 → 132, 20 → 21 files. Verified by breaking a link on purpose: the suite
+  goes red, and the message names the document and the target.
+- **The check refuses to pass vacuously.** Two guards: a floor on how many documents/anchors/links it must have found, so a
+  broken glob cannot yield an empty green run; and a test that fails if the exclusion below is widened without anyone noticing.
+
+### Changed
+
+- `docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md` is excluded from the link check, and the exclusion is itself asserted. It quotes
+  371 expert prompts verbatim and upstream prompt prose contains markdown-link-shaped text (`[链接](链接)`, `CONTRIBUTING.md`,
+  fragments of regex) — those are the document's subject matter, not navigation, and checking them would report dozens of
+  "dead links" that were never links. If that noise ever disappears, the test says the exclusion can be dropped.
+- The release checklist item "no dead anchors or file links in either README" now points at m21 instead of asking for a manual
+  audit.
+
 ## [1.3.6] - 2026-12-08
 
 ### Added
