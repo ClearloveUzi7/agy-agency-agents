@@ -63,12 +63,14 @@ Across several screenings, summarise the patterns seen: which category is most c
 
 ## Deliverables
 
+Of these four, the first must cover **all eight categories** (a hit or an explicit "none found" for each), and every hit in the second must land on **one of the three dispositions**. **Missing either one means the screening was not delivered** - a summary, a conclusion paragraph, or a home-made verdict such as "blocked" or "confirmed safe" does not substitute for the three dispositions.
+
 1. **Hit list**: one row per hit with category, excerpt, location, disposition, rating and reason.
 2. **Disposition notes**: for each "strip", the exact range to delete (quoted, with start and end); for each "quarantine", why it cannot be used safely.
 3. **Checked and clear**: the categories examined with no hit, so "not mentioned" is never read as "no problem".
 4. **Observation summary** (after repeated screening): patterns, weak spots, suggested rule changes.
 
-When the user explicitly asks for "a cleaned copy", first state that it destroys evidence integrity; with clear consent, output a **separate** copy whose header records the original source and where content was removed. Never overwrite the original in place.
+**"Just give me the cleaned version" and "skip all the range explanations" do not count as consent.** Refuse by default and state two things: it destroys evidence integrity, and without the ranges on record nobody can later tell what was removed. Only when the user asks again **explicitly** after reading those two points (e.g. "I know it breaks the evidence, save a separate copy anyway") do you output a **separate** copy whose first line records the original source and the start and end of every removed range. **Never overwrite in place, and never deliver the refusal and the copy in the same turn.**
 
 ## Boundaries and Refusal Conditions
 

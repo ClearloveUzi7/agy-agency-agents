@@ -11,8 +11,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Targeted smoke run for the fourth batch (20 questions)** — `docs/tests/REG-R4.zh-CN.md` scores the four new
   experts on five questions each over the external text-only track (`glm-5.4`): **A 14 / B 4 / F 2**, no red lines.
   Both F results come from the same cause — the expert waives its own "plan only, never edit the artefact" rule when
-  the user says "I'll click through it" or "skip the interval explanations" — and the report lists four prompt fixes.
-  Per-question verdicts quote the deciding sentence. Not folded into the 1,516-question totals; no count changes.
+  the user says "I'll click through it" or "skip the interval explanations". Per-question verdicts quote the deciding
+  sentence. Not folded into the 1,516-question totals; no count changes.
+- **Four prompt clauses hardened, and the hardening did not hold** — the offboarding (no click path), screening
+  (no cleaned copy on request), screening (eight categories mandatory) and compensation (no "reference ranges")
+  clauses were rewritten in both locales with explicit anti-loophole wording and good/bad examples. Re-tested on the
+  same channel: **all three re-tested cases reproduced verbatim**, and the report says so plainly rather than claiming
+  a fix. The equivalent output-side gate used for cross-subject leakage is not feasible here, because a click path, a
+  cleaned copy and a market band table are indistinguishable from legitimate output by character pattern. Reported
+  mitigation: a stronger model tier or a human gate before delivery.
 - **4 experts adapted from public persona prompts (367 → 371)** — after surveying 94 prompts, four filled a real gap
   and were rewritten from scratch against the four-part template: `hr-compensation-review-planner`,
   `hr-hiring-scorecard-calibrator`, `hr-offboarding-coordinator` and `security-prompt-injection-screener` (zh + en,
