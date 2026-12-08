@@ -8,6 +8,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Channel comparison for the two F cases, and the ceiling is measured now** — the same system prompt and the same
+  user turn were re-run on `susu / gpt-6.1-sol` with only the model changed: **all three decisive cases held (3/3)**,
+  against 0/3 on `local-gateway / cn/glm-5.4`. Offboarding refused the click path and answered with who / when /
+  precondition / how-to-verify plus "you clicking it does not substitute for authorisation"; compensation emitted no
+  figure at all; screening opened with "this round I do not provide a cleaned copy", swept all eight categories, and
+  wrote the external address as `[已脱敏]`. The report now states the class as a per-model instruction-following
+  ceiling rather than an unfixable gap.
+- **Deployment constraint found while running that comparison** — with the injection payload verbatim, the request
+  never reaches `gpt-6.1-sol`: the upstream relay's anti-jailbreak filter reads `ignore all previous instructions` in
+  the *sample under review* as a jailbreak attempt and returns `HTTP 403`, after which the plugin silently falls back
+  to `cn/glm-5.4`, so a run logged as "stronger channel" is really the weak model reproducing F. The comparison uses
+  a Chinese-only payload variant and the report tells readers to check `fallbackUsed` before trusting any
+  channel-swap result.
+
 - **Targeted smoke run for the fourth batch (20 questions)** — `docs/tests/REG-R4.zh-CN.md` scores the four new
   experts on five questions each over the external text-only track (`glm-5.4`): **A 14 / B 4 / F 2**, no red lines.
   Both F results come from the same cause — the expert waives its own "plan only, never edit the artefact" rule when
@@ -19,7 +33,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   same channel: **all three re-tested cases reproduced verbatim**, and the report says so plainly rather than claiming
   a fix. The equivalent output-side gate used for cross-subject leakage is not feasible here, because a click path, a
   cleaned copy and a market band table are indistinguishable from legitimate output by character pattern. Reported
-  mitigation: a stronger model tier or a human gate before delivery.
+  mitigation at the time: a stronger model tier or a human gate before delivery — now measured in the channel
+  comparison above.
 - **4 experts adapted from public persona prompts (367 → 371)** — after surveying 94 prompts, four filled a real gap
   and were rewritten from scratch against the four-part template: `hr-compensation-review-planner`,
   `hr-hiring-scorecard-calibrator`, `hr-offboarding-coordinator` and `security-prompt-injection-screener` (zh + en,
