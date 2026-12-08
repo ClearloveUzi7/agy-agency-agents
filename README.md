@@ -188,7 +188,7 @@ The only remaining `Claude` / `Cursor` hits in the Chinese catalog are domain te
 - **Platform-specific engineering** — HarmonyOS, WeCom integration, Xinchuang migration, browser extensions: frameworks where the generalist answer is wrong in a specific, checkable way.
 - **Deliverable-specific roles** — HTML deck designer, whitepaper architect, landing-page art director, UX microcopy reviewer, WCAG auditor: the deliverable has a shape, and the role owns that shape.
 
-Each new prompt was written in both languages, with identical slugs, and a ledger entry of the same structure as the revisions — so "new" and "revised" are auditable the same way. Full list with slugs is [below](#the-39-experts-added-since-v10).
+Each new prompt was written in both languages, with identical slugs, and a ledger entry of the same structure as the revisions — so "new" and "revised" are auditable the same way. Full list with slugs is [below](#added-43).
 
 <details>
 <summary>How the counts were produced (reproducible)</summary>
