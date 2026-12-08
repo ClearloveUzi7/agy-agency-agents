@@ -6,6 +6,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **A clean clone failed the catalog test on Windows** — `tests/m16` compared the generated roster byte-for-byte against
+  the file on disk. Git checks files out with CRLF when `core.autocrlf=true`, so the same commit passed on the machine that
+  generated the files and failed in a fresh clone (8 of 8 catalog tests red). Reads are now normalized to LF before the
+  comparison, and `.gitattributes` pins `* text=auto eol=lf` so the working tree stays LF everywhere. Verified by cloning
+  the repository into an empty directory and running the full suite there: **118/118**. The release runbook now requires
+  that clean-clone run before tagging.
+
 ### Documentation
 
 - **Version self-check** — both READMEs now show how to print the installed plugin version and compare it with the tag list. This
