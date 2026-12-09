@@ -51,23 +51,23 @@ function readTeamMembers(text) {
 describe("M16 Expert catalog document and README roster", () => {
   const data = buildData();
 
-  it("splits the 389 built-ins into 328 original and 61 added experts", () => {
+  it("splits the 401 built-ins into 328 original and 73 added experts", () => {
     assert.equal(listExperts().filter((e) => !e.isCustom).length, data.totals.experts);
-    assert.equal(data.totals.experts, 389);
+    assert.equal(data.totals.experts, 401);
     assert.equal(data.totals.original, 328);
-    assert.equal(data.totals.added, 61);
+    assert.equal(data.totals.added, 73);
     assert.equal(data.totals.original + data.totals.added, data.totals.experts);
     assert.equal(data.divisions.length, 22);
     assert.equal(data.divisions.reduce((n, d) => n + d.total, 0), data.totals.experts);
     assert.equal(data.divisions.reduce((n, d) => n + d.added, 0), data.totals.added);
   });
 
-  it("takes the added set from the six ledgers (12 + 26 + 1 + 4 + 3 + 15, no overlap)", () => {
+  it("takes the added set from the seven ledgers (12 + 26 + 1 + 4 + 3 + 15 + 12, no overlap)", () => {
     const added = loadAddedSlugs();
-    assert.equal(added.size, 61);
+    assert.equal(added.size, 73);
     for (const round of ROUNDS) {
       const inRound = [...added.values()].filter((x) => x.round === round.id);
-      const expected = { r1: 12, r2: 26, r3: 1, r4: 4, r5: 3, r6: 15 }[round.id];
+      const expected = { r1: 12, r2: 26, r3: 1, r4: 4, r5: 3, r6: 15, r7: 12 }[round.id];
       assert.equal(inRound.length, expected, round.id);
       assert.ok(inRound.every((x) => x.file === round.file));
     }
@@ -125,8 +125,8 @@ describe("M16 Expert catalog document and README roster", () => {
   });
 
   for (const [rel, original, added] of [
-    ["README.zh-CN.md", "328", "61"],
-    ["README.md", "328", "61"]
+    ["README.zh-CN.md", "328", "73"],
+    ["README.md", "328", "73"]
   ]) {
     it(`keeps the division table and team members in ${rel} in step with the catalog`, () => {
       const text = read(rel);

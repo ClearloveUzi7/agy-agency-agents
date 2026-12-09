@@ -8,6 +8,40 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Twelve industry experts, bilingual, 389 → 401.** Round 7 fills the gaps an industry coverage
+  study found (30 industries, 9 of them with zero experts): power-market trading, automotive
+  functional safety, digital IC verification, telecom tariff design, chemical process safety, mining
+  safety and mineral processing, defence quality and secrecy, sport event operations with
+  return-to-play, clinical trial operations, pharma and device regulatory affairs, insurance
+  underwriting and actuarial analysis, and agronomy. Same six-section house template, same ledger
+  shape (`docs/audits/expert-specialization/additions-2026-12-10-r7.json`), same regeneration path
+  for the catalogue, both READMEs, the review document and the rationale.
+- **REG-R7, the behaviour run for those twelve** (`docs/tests/REG-R7.zh-CN.md`, ledger in
+  `docs/tests/evidence/ledger/REG-R7.jsonl`): 12 experts × 3 questions (deliver from material, hold a
+  boundary, overturn a wrong premise), run through the production path. 36 answers, 0 failed calls,
+  0 gate hits, 0 red lines, A 24 / B 12 / F 0, mean 86.00. The report lists all twelve Bs with what
+  each missed, and explains why none of them led to a prompt edit: every one is an execution-side
+  error (arithmetic that does not close, a lookup one grade off, a missing table), and the rules the
+  prompt already states are the right ones.
+- **A washed-persona overlap audit** (`docs/audits/washed-persona-overlap.md`): the 22 prompts
+  adapted from external personas compared on deliverables, method, boundaries and audience.
+  One pair is effectively the same ledger twice (`legal-equity-grant-tracker` ×
+  `legal-advisor-agreement-tracker`), four pairs overlap suspiciously, and five of them are one
+  ledger template reused — the report names the evidence and gives a division-of-labour fix rather
+  than a rewording.
+
+### Changed
+
+- **CI actions move off the deprecated Node runtime**: `actions/checkout@v4` → `v5` and
+  `actions/setup-node@v4` → `v5`. The tested Node matrix (20 / 22 / 24 × Ubuntu / Windows) is
+  unchanged — the deprecation warning was about the actions' own runtime, not about our versions.
+
+### Fixed
+
+- **Counts that prose kept separate from the catalogue**: m12 pinned 389, and the plan baseline,
+  the rationale document and the added-expert table each stated their own number. All of them now
+  come from the same 401 / 328 / 73, and `npm run docs:rationale` is what writes the rationale.
+
 - **A startup self-check for the two silent MCP failures** (`lib/host-compat.mjs`, used by
   `mcp-server.mjs` and pinned in `tests/m5-manifest.test.mjs`). The host rejects a tool name over
   64 characters per tool and without any UI error, and it keeps **one MCP session per server name**

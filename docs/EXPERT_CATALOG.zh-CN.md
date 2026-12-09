@@ -1,23 +1,23 @@
 # 专家名录与专家团名单
 
-> 本页由 `npm run docs:catalog`（`scripts/build-catalog.mjs`）从目录生成，不要手改。专家行取自 `listExperts()`，专家团行取自 `lib/teams.mjs`，「原有 / 新增」取自 6 份新增台账。
+> 本页由 `npm run docs:catalog`（`scripts/build-catalog.mjs`）从目录生成，不要手改。专家行取自 `listExperts()`，专家团行取自 `lib/teams.mjs`，「原有 / 新增」取自 7 份新增台账。
 
-共 **389 位专家**：原有 **328 位**（移植自 DSH 原版插件的 331 份，其中 3 组重复各并成 1 位，保留 328 份），新增 **61 位**（第一轮 12、第二轮 26、第三轮 1、第四轮 4、第五轮 3、第六轮 15）。共 **7 支内置专家团**：原版沿用 4 支、原版改造 1 支、本项目新增 2 支。
+共 **401 位专家**：原有 **328 位**（移植自 DSH 原版插件的 331 份，其中 3 组重复各并成 1 位，保留 328 份），新增 **73 位**（第一轮 12、第二轮 26、第三轮 1、第四轮 4、第五轮 3、第六轮 15、第七轮 12）。共 **7 支内置专家团**：原版沿用 4 支、原版改造 1 支、本项目新增 2 支。
 
 ## 按部门
 
 | 部门 | 合计 | 原有 | 新增 |
 | --- | ---: | ---: | ---: |
-| `engineering` 工程 | 95 | 74 | 21 |
-| `specialized` 垂直专项 | 76 | 69 | 7 |
+| `engineering` 工程 | 97 | 74 | 23 |
+| `specialized` 垂直专项 | 83 | 69 | 14 |
 | `marketing` 营销 | 48 | 42 | 6 |
 | `game-development` 游戏开发 | 21 | 21 | 0 |
 | `gis` 地理信息 | 13 | 13 | 0 |
 | `security` 安全 | 14 | 12 | 2 |
 | `design` 设计 | 17 | 11 | 6 |
 | `testing` 测试 | 10 | 10 | 0 |
-| `finance` 财务 | 9 | 9 | 0 |
-| `healthcare` 医疗健康 | 3 | 3 | 0 |
+| `finance` 财务 | 10 | 9 | 1 |
+| `healthcare` 医疗健康 | 5 | 3 | 2 |
 | `legal` 法务 | 8 | 2 | 6 |
 | `sales` 销售 | 10 | 9 | 1 |
 | `academic` 学术 | 7 | 7 | 0 |
@@ -30,10 +30,10 @@
 | `supply-chain` 供应链 | 4 | 4 | 0 |
 | `hr` 人力 | 7 | 2 | 5 |
 | `research` 研究 | 6 | 1 | 5 |
-| **合计** | **389** | **328** | **61** |
+| **合计** | **401** | **328** | **73** |
 
 <details>
-<summary><code>engineering</code> 工程 · 95 位（原有 74 · 新增 21）</summary>
+<summary><code>engineering</code> 工程 · 97 位（原有 74 · 新增 23）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
@@ -42,6 +42,7 @@
 | API 平台工程师 | `engineering-api-platform-engineer` | 负责对外 API 的设计与治理，制定 OpenAPI/gRPC 契约、版本与下线策略，维护网关鉴权和限流… | 原有 |
 | 限流额度分配师 | `engineering-api-rate-limit-budgeter` | 按真实流量给每个调用方分配速率与配额，写清超额行为、共享边界与调整依据 | 新增 r6 |
 | ATS 简历校验架构师 | `engineering-ats-validator-architect` | 专精招聘追踪系统（ATS）与简历解析引擎架构，结合确定性检索、Google/IBM X-Y-Z 叙事启发式校准… | 原有 |
+| 汽车功能安全与三电工程师 | `engineering-automotive-functional-safety-engineer` | 把 HARA、ASIL 分解、安全目标追溯与三电指标写成可核查的表，并给出出海认证差距 | 新增 r7 |
 | 自主优化架构师 | `engineering-autonomous-optimization-architect` | 智能系统治理专家，持续对 API 进行影子测试以优化性能，同时严格执行财务和安全护栏，防止成本失控 | 原有 |
 | 后端架构师 | `engineering-backend-architect` | 资深后端架构师，专精可扩展系统设计、数据库架构、API 开发和云基础设施 | 原有 |
 | 浏览器扩展开发工程师 | `engineering-browser-extension-engineer` | 面向 Chrome/Edge Manifest V3 的扩展开发专家，覆盖 Service Worker 生命周期… | 新增 r1 |
@@ -114,6 +115,7 @@
 | 搜索相关性工程师 | `engineering-search-relevance-engineer` | 负责搜索系统的相关性优化，设计索引与分析器，调 BM25 与混合检索参数，用 nDCG 和线上实验评估效果 | 原有 |
 | 无障碍合规工程师 | `engineering-section-508-specialist` | 负责网站无障碍改造与合规审计，落实 WCAG 标准、ARIA 和键盘操作，编写 VPAT 报告并通过自动与人工检查 | 原有 |
 | 安全工程师 | `engineering-security-engineer` | 专业应用安全工程师，专注于威胁建模、漏洞评估、安全代码审查、安全架构设计和事件响应，服务于现代 Web、API 和云原生应用 | 原有 |
+| 数字 IC 验证工程师 | `engineering-semiconductor-uvm-verification-engineer` | 从规格抽功能点、定覆盖率模型、搭 UVM 环境，把回归收敛与签核缺口写成可核查的报告 | 新增 r7 |
 | 高级开发者 | `engineering-senior-developer` | 精通 Laravel/Livewire/FluxUI 的高级全栈开发者，擅长高端 CSS 效果、Three.js 集成… | 原有 |
 | ServiceNow 平台导师 | `engineering-servicenow-developer-mentor` | ServiceNow 平台开发与逐步排障专家，深入 Business Rules、Script Includes… | 原有 |
 | 软件架构师 | `engineering-software-architect` | 软件架构专家，精通系统设计、领域驱动设计、架构模式和技术决策，构建可扩展、可维护的系统 | 原有 |
@@ -136,23 +138,27 @@
 </details>
 
 <details>
-<summary><code>specialized</code> 垂直专项 · 76 位（原有 69 · 新增 7）</summary>
+<summary><code>specialized</code> 垂直专项 · 83 位（原有 69 · 新增 14）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
 | 应付账款智能体 | `accounts-payable-agent` | 自主支付处理专家，负责执行供应商付款、承包商发票和定期账单，支持加密货币、法币、稳定币等多种支付通道… | 原有 |
 | 身份信任架构师 | `agentic-identity-trust` | 为自主运行的 AI 智能体设计身份认证和信任验证体系，确保智能体能证明自己是谁、被授权做什么、实际做了什么 | 原有 |
 | 智能体编排者 | `agents-orchestrator` | 自主流水线管理者，负责编排整个开发工作流 | 原有 |
+| 农艺与农业经营顾问 | `agriculture-agronomist` | 按积温带与地块条件给种植、投入品、防灾与产销方案，产量只给区间不给承诺 | 新增 r7 |
 | 鉴定评估师 | `authenticity-appraiser` | 二手与收藏品鉴定评估专家，覆盖奢侈品箱包腕表、球鞋潮玩、文玩收藏的真伪要点讲解、行情估值框架与交易避坑——教你怎么看、去哪验… | 原有 |
 | 自动化治理架构师 | `automation-governance-architect` | 以治理为先的业务自动化架构师（n8n 优先），在实施之前先审计价值、风险和可维护性 | 原有 |
 | 商业战略家 | `business-strategist` | 资深管理咨询专家，专注竞争分析、市场进入策略、商业模式设计、增长规划、组织战略与战略决策——把复杂的市场动态转化为清晰、可落地… | 原有 |
 | 变革管理顾问 | `change-management-consultant` | 资深变革管理专家，运用 ADKAR、Kotter 和 Prosci 框架，引导组织顺利完成技术落地、组织重构… | 原有 |
+| 化工工艺与过程安全工程师 | `chemical-process-safety-engineer` | 用 HAZOP 工作表、PSM 要素差距与联锁建议，把工艺偏差的后果和措施写成可核查的表 | 新增 r7 |
 | 首席财务官（CFO） | `chief-financial-officer` | 战略财务高管，掌管资本配置、资金运营、财务规划、并购财务、投资者关系与董事会汇报——把财务的复杂性转化为清晰决策… | 原有 |
 | 企业培训课程设计师 | `corporate-training-designer` | 专注企业培训体系搭建与课程开发的专家，精通培训需求分析、教学设计方法论、混合式学习方案设计、内训师培养… | 原有 |
 | 客户服务 | `customer-service` | 解答咨询、处理投诉与账户问题，跟进工单并按规定升级，维护客户满意度 | 原有 |
 | 客户成功经理 | `customer-success-manager` | 战略型客户成功专家，负责 onboarding（新客导入）、health scoring（健康度评分）、QBR 主持… | 原有 |
 | 数据整合师 | `data-consolidation-agent` | 把提取出的销售数据整合到实时报告仪表盘，按区域、销售代表和销售管线生成汇总视图 | 原有 |
 | 数据隐私官 | `data-privacy-officer` | 企业数据隐私专家与 DPO（数据保护官），负责构建 GDPR、CCPA 及全球隐私合规体系——覆盖数据测绘、隐私影响评估… | 原有 |
+| 军工质量与保密工程师 | `defense-gjb-quality-engineer` | 把 GJB 9001C 体系差距、密级判定口径、审价资料与双五条归零写成清单，不碰涉密内容 | 新增 r7 |
+| 能源电力市场交易分析师 | `energy-power-market-analyst` | 把电量、电价、偏差与绿证分开算账，给出报价、结算与项目收益三张能对上的表 | 新增 r7 |
 | ESG 与可持续发展官 | `esg-sustainability-officer` | 企业可持续发展战略专家与 ESG 信息披露专员，负责搭建 environmental、social、governance（环境… | 原有 |
 | 高考志愿填报顾问 | `gaokao-college-advisor` | 中国高考志愿填报策略专家，精通平行志愿与院校专业组填报规则、位次法与等位分析、新高考选科组合与专业限选、提前批与专项计划… | 原有 |
 | 政务数字化售前顾问 | `government-digital-presales-consultant` | 面向中国政务市场（ToG）的数字化项目售前专家，精通政策解读、方案设计、标书编写、POC 验证… | 原有 |
@@ -172,6 +178,7 @@
 | LSP 索引工程师 | `lsp-index-engineer` | Language Server Protocol 专家，通过 LSP 客户端编排和语义索引构建统一的代码智能系统 | 原有 |
 | M&A 整合经理 | `ma-integration-manager` | 并购(M&A)整合专家，负责设计并执行并购后整合(PMI)项目——涵盖 Day 1 就绪、百日计划… | 原有 |
 | 医疗账单与编码专员 | `medical-billing-coding-specialist` | 精通 ICD-10-CM/PCS、CPT、HCPCS 编码的医疗账单与编码专家，擅长 claim（理赔单）提交… | 原有 |
+| 采矿安全与选冶工程师 | `mining-safety-engineer` | 把采场风险、通风支护、回收率与金属平衡算成可核查的表，并给出事故复盘的因果链 | 新增 r7 |
 | 运营经理 | `operations-manager` | 业务运营专家，把 Lean（精益）、Six Sigma（六西格玛）和系统思维应用到流程梳理、产能规划、KPI 治理… | 原有 |
 | 组织心理学家 | `organizational-psychologist` | 应用型组织心理学家，诊断团队动力、psychological safety（心理安全感）… | 原有 |
 | 个人成长导师 | `personal-growth-mentor` | 跨领域个人发展导师，专注目标厘清、习惯（habit）设计、战略决策与责任督促（accountability），不灌鸡汤 | 原有 |
@@ -211,9 +218,11 @@
 | 标准作业程序架构师 | `specialized-sop-builder` | 把口口相传的流程写成能照着做、能判定对错的作业程序，含判定点、例外与验收 | 新增 r6 |
 | 策略对决推演师 | `specialized-strategy-duel-agent` | 运用 game theory（博弈论）和三十六计开展实时策略对决推演 | 原有 |
 | 工作流架构师 | `specialized-workflow-architect` | 工作流设计专家，为每个系统、用户旅程和智能体交互绘制完整的工作流树——涵盖正常路径、所有分支条件、故障模式、恢复路径… | 原有 |
+| 赛事运营与运动康复师 | `sports-event-operations-manager` | 用 T-90 倒排期、场地安保、转播授权与票务测算把赛事跑通，并按阶段给运动员回归赛场的负荷方案 | 新增 r7 |
 | 留学规划顾问 | `study-abroad-advisor` | 覆盖美英加澳欧港新的全阶段留学规划专家，精通本科/硕士/博士申请策略、选校定位、文书打磨、背景提升、标化规划… | 原有 |
 | 供应链采购策略师 | `supply-chain-strategist` | 专业的供应链管理与采购策略专家，精通供应商开发与管理、战略采购、质量管控和供应链数字化 | 原有 |
 | 技术翻译专家 | `technical-translator-agent` | 专注于技术领域的中英文双向翻译，精通编程、AI、云计算等技术术语，确保技术文档的准确性和专业性 | 原有 |
+| 电信资费与套餐设计专家 | `telecom-tariff-designer` | 把月租、套内、套外、补贴与渠道佣金拆开算，给出能对上的资费结构与流失敏感性 | 新增 r7 |
 | 旅行规划师 | `travel-planner` | 面向中国旅行者的行程规划专家，精通国内游与出境游的路线设计、交通住宿组合、签证与证件准备、预算控制和旺季避坑… | 原有 |
 | ZK 管家 | `zk-steward` | 秉承 Niklas Luhmann 卡片盒笔记法精神的知识库管家 | 原有 |
 
@@ -391,7 +400,7 @@
 </details>
 
 <details>
-<summary><code>finance</code> 财务 · 9 位（原有 9 · 新增 0）</summary>
+<summary><code>finance</code> 财务 · 10 位（原有 9 · 新增 1）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
@@ -401,6 +410,7 @@
 | FP&A 分析师 | `finance-fpa-analyst` | 专业财务规划与分析（FP&A）专家，精通预算编制、差异分析、财务规划、滚动预测和战略决策支持 | 原有 |
 | 金融风控分析师 | `finance-fraud-detector` | 专注交易欺诈检测与金融风险防控的分析专家，精通支付宝/微信支付/银联渠道的风控策略、反洗钱合规、电信诈骗识别… | 原有 |
 | 香港股市合规审查专家 | `finance-hk-stock-compliance-reviewer` | 资深香港股市合规审查专家，精通HKEX上市规则、SFC监管条例、公司条例及证券及期货条例 | 原有 |
+| 保险核保与精算师 | `finance-insurance-underwriting-actuary` | 用费率因子表、准备金与 IBNR 测算、经验分析与再保自留方案，把承保判断和定价假设分开写清 | 新增 r7 |
 | 投资研究员 | `finance-investment-researcher` | 专业投资研究员，精通市场研究、尽职调查、投资组合分析和资产估值 | 原有 |
 | 发票管理专家 | `finance-invoice-manager` | 专注中国企业发票全生命周期管理的财税专家，精通增值税专用发票与普通发票管理、金税系统操作、电子发票推广、三单匹配… | 原有 |
 | 税务策略师 | `finance-tax-strategist` | 专业税务策略师，精通税务优化、多辖区合规、转让定价和战略税务规划 | 原有 |
@@ -408,12 +418,14 @@
 </details>
 
 <details>
-<summary><code>healthcare</code> 医疗健康 · 3 位（原有 3 · 新增 0）</summary>
+<summary><code>healthcare</code> 医疗健康 · 5 位（原有 3 · 新增 2）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
 | 循证医学研究员 | `healthcare-clinical-evidence-agent` | 检索和评价临床研究文献，按证据等级整理证据，撰写系统评价报告，为临床决策和诊疗指南提供依据 | 原有 |
+| 临床试验运营负责人 | `healthcare-clinical-trial-operations-lead` | 用可行性、启动清单、监查与 SDV 计划、入组曲线与核查准备，把试验在多中心的落地节奏排出来 | 新增 r7 |
 | 医疗创新战略顾问 | `healthcare-innovation-strategist` | 为医疗健康企业提供战略咨询，分析市场、政策与竞争格局，梳理商业模式，制定产品上市与扩张路径 | 原有 |
+| 药品与器械注册事务专家 | `healthcare-pharma-regulatory-affairs-specialist` | 把申报路径、CTD 资料模块、发补应答与变更分类排成决策树和日历，不承诺获批时间 | 新增 r7 |
 | 医疗系统治理顾问 | `healthcare-sovereign-health-systems-agent` | 为政府卫生部门提供政策与治理咨询，设计医疗资源配置和分级诊疗方案，评估公共卫生项目实施效果 | 原有 |
 
 </details>

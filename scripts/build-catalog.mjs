@@ -16,7 +16,8 @@ export const ROUNDS = Object.freeze([
   { id: "r3", file: "additions-2026-12-05-r3.json", labelZh: "第三轮", labelEn: "round 3" },
   { id: "r4", file: "additions-2026-12-08-r4.json", labelZh: "第四轮", labelEn: "round 4" },
   { id: "r5", file: "additions-2026-12-08-r5.json", labelZh: "第五轮", labelEn: "round 5" },
-  { id: "r6", file: "additions-2026-12-09-r6.json", labelZh: "第六轮", labelEn: "round 6" }
+  { id: "r6", file: "additions-2026-12-09-r6.json", labelZh: "第六轮", labelEn: "round 6" },
+  { id: "r7", file: "additions-2026-12-10-r7.json", labelZh: "第七轮", labelEn: "round 7" }
 ]);
 
 /** Display order of the 22 divisions: the left column of the README table, then the right one. */
