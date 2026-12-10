@@ -198,3 +198,24 @@
 - 未读英文版。双语同 slug，理论上结构一致，但英文版可能有额外的边界句未反映在中文版里。
 - 判定含主观成分：「同一件事」与「同一方法不同对象」之间的界线靠人判。P2/P3 判可疑重叠、P6（离职交接 × 行动项）判互补，差别只在「轴线是否相同」（对象 vs 时间 vs 可验收性），换一个评审者可能给出不同分档。
 - 未修改任何 `assets/` 文件；未运行 `npm test`；本文只做评估，不含任何提示词改写稿。
+
+---
+
+## 5. 执行记录：P1 已按路线 A 拆分（2026-12-11）
+
+本文写于 2026-12-11 之前，当时只出评估、未动 `assets/`。随后按 §3.1 路线 A 落地，改动如下（台账：`docs/audits/expert-specialization/revisions-2026-12-11.json`）。
+
+| 文件 | 改动 |
+| --- | --- |
+| `assets/agency-agents-zh/legal/legal-equity-grant-tracker.md` | 改名「股权时间轴计算师」；定位从「台账管理」改为「条款到日历的换算」；删掉授予台账、归属时间表、到期清单、异常清单四项，改为测算前提表、节点日历、场景对比（只标差异节点）、口径敏感点清单、条款依据索引 |
+| `assets/agency-agents/legal/legal-equity-grant-tracker.md` | 同步改写，名称 Equity Vesting Date Calculator，`vibe` 改为「先定口径再算日期」 |
+| `assets/agency-agents-zh/legal/legal-advisor-agreement-tracker.md` | 边界加一条分工：台账与提醒归本岗，新方案的节点推演归计算师，同时需要时先取日历 |
+| `assets/agency-agents/legal/legal-advisor-agreement-tracker.md` | 同步加同义段落 |
+
+**slug 不变**（`legal-equity-grant-tracker`），所以 `additions-2026-12-09-r6.json` 的归属、目录轮次、README 的 r6 列都不用重排；r6 台账保留当时的原名作为历史记录，新的改名与拆分另记在 `revisions-2026-12-11.json`。
+
+**为什么是改名而不是只改内容**：改内容后仍叫「跟踪员」，两份名字都在说「我维护台账」，选人时照样会撞。名字必须跟着职责变。
+
+**顺带治掉的一个共用句式**：原两份都以「日期优先于金额」为判断原则。现在计算师保留这句（它就是算日期的），跟踪员的判断原则改为「没有书面文件的状态」，两者不再指向同一条方法论。
+
+**仍未做的**：§3.2 的 P2–P5 四对可疑重叠、§3.3 的一句话级修补（research 来源分级、四个 budget 类否定句、sop/workflow 互斥句）都还没动。它们不是重复，只是容易误选，优先级低于 P1。

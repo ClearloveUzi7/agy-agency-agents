@@ -438,7 +438,7 @@
 | Advisor Agreement Tracker | `legal-advisor-agreement-tracker` | Tracks advisor, board and external-expert agreements by term, fee, exclusivity and confidentiality, and flags renewals… | added (r6) |
 | China Legal Research Assistant | `legal-china-legal-research-assistant` | Researches and verifies PRC legislation by hierarchy — building queries, checking currency and succession, quoting articles with verification dates… | added (r2) |
 | Contract Review Specialist | `legal-contract-reviewer` | China-focused commercial contract specialist covering risk identification, clause review, redlines, electronic signatures, dispute resolution… | original |
-| Equity Grant Tracker | `legal-equity-grant-tracker` | Keeps one row per option or restricted-stock grant - vesting dates, exercise window, expiry, price… | added (r6) |
+| Equity Vesting Date Calculator | `legal-equity-grant-tracker` | Turns a grant's terms and a few assumptions into exact vesting, exercise and expiry dates, with the clause behind each one - no register. | added (r6) |
 | Intellectual Property Strategist | `legal-intellectual-property-strategist` | Builds an executable IP portfolio across patents, trademarks, copyright, and trade secrets, including freedom-to-operate searching… | added (r2) |
 | Listed Company Disclosure Advisor | `legal-listed-company-disclosure-advisor` | Determines disclosure triggers under mainland China exchange rules — periodic and ad-hoc filings, insider registers… | added (r2) |
 | Legal Policy Writer | `legal-policy-writer` | China-focused legal policy writer for internal policies, privacy notices, terms of service, and compliance under PIPL, the Data Security Law… | original |

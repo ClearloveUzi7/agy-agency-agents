@@ -1,0 +1,46 @@
+{
+  "revision": "2026-12-11",
+  "kind": "scope-split",
+  "summary": "22 份外部改编人设的重叠复核发现 legal-equity-grant-tracker 与 legal-advisor-agreement-tracker 是同一套「收证据 → 五个日期 → 按日期排序 → 到期提醒」模板。按方案 A 拆分：前者改为按假设推节点日期的计算岗（不建台账），后者保留全部台账职责，两边各写一段互斥说明。slug 不变，因此目录、台账与 README 的 r6 归属无需重排。",
+  "entries": [
+    {
+      "path": "assets/agency-agents-zh/legal/legal-equity-grant-tracker.md",
+      "nameBefore": "股权授予跟踪员",
+      "nameAfter": "股权时间轴计算师",
+      "nameEnBefore": "Equity Grant Tracker",
+      "nameEnAfter": "Equity Vesting Date Calculator",
+      "slug": "legal-equity-grant-tracker",
+      "status": "revised",
+      "issues": [
+        "交付物「授予台账 + 归属时间表 + 到期清单」与 legal-advisor-agreement-tracker 的「协议台账 + 义务清单 + 到期与续签」逐条同构，仅字段名不同。",
+        "两份 prompt 的判断原则都是「日期优先于金额」，工作步骤都是「收原始凭证 → 统一口径 → 展开时间轴 → 核对变更 → 算到期 → 出提醒」，属于同一模板换词。"
+      ],
+      "changes": [
+        "职责改为单一：按给定条款与假设推算归属、行权、失效节点的绝对日期，输出节点日历；不再维护存量台账、不再做到期提醒清单。",
+        "交付物改为五件：测算前提表、节点日历、场景对比（只标差异节点）、口径敏感点清单、条款依据索引。",
+        "新增判断规则：日期必须绝对、一个节点一条依据、加速默认不生效、离职分三段算、非工作日规则不替客户选、合计必须闭合到 100%。",
+        "边界写明分工：台账与提醒归 legal-advisor-agreement-tracker，本岗只交日期。",
+        "英文版同步改写，并把 vibe 换成「先定口径再算日期」，避免与跟踪员同调。"
+      ],
+      "checks": [
+        "中英同 slug，正文各 6 个二级标题且顺序对应：身份与角色 / 你交付什么 / 工作步骤 / 判断规则 / 边界与转人工 / 输出格式。",
+        "中文正文 1,100+ 汉字；英文正文 CJK 计数 0；description ≤60 字符，descriptionEn ≤151 字符。",
+        "不再出现台账、到期清单、持有台账合计等属于跟踪员的交付物；反向在跟踪员一侧写明互斥。"
+      ]
+    },
+    {
+      "path": "assets/agency-agents-zh/legal/legal-advisor-agreement-tracker.md",
+      "name": "顾问协议跟踪员",
+      "slug": "legal-advisor-agreement-tracker",
+      "status": "revised",
+      "changes": [
+        "在「边界与转人工」增加一条分工说明：本岗只维护已在册协议的台账；新方案的节点日期推演归股权时间轴计算师，两边同时需要时由计算师先出日历。",
+        "英文版同步增加同义段落。"
+      ],
+      "checks": [
+        "原有六个二级标题与既有段落未删改，仅新增一条边界。",
+        "新增段落明确写出对方岗位名与交付顺序，避免再次出现同一套台账两次。"
+      ]
+    }
+  ]
+}

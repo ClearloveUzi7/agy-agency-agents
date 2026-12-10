@@ -572,7 +572,7 @@ agy-agency-agents/
 | `legal` | 顾问协议跟踪员 | `legal-advisor-agreement-tracker` | r6 |
 | `legal` | 中国法规检索助手 | `legal-china-legal-research-assistant` | r2 |
 | `legal` | 中国软著申请材料架构师 | `legal-software-copyright-specialist` | r1 |
-| `legal` | 股权授予跟踪员 | `legal-equity-grant-tracker` | r6 |
+| `legal` | 股权时间轴计算师 | `legal-equity-grant-tracker` | r6 |
 | `legal` | 知识产权战略顾问 | `legal-intellectual-property-strategist` | r2 |
 | `legal` | 上市公司信息披露顾问 | `legal-listed-company-disclosure-advisor` | r2 |
 | `marketing` | 广告合规审查官 | `marketing-ad-compliance-reviewer` | r2 |

@@ -574,7 +574,7 @@ Every expert added after the 331 reviewed upstream ones is listed here by slug, 
 | `legal` | Advisor Agreement Tracker | `legal-advisor-agreement-tracker` | r6 |
 | `legal` | China Legal Research Assistant | `legal-china-legal-research-assistant` | r2 |
 | `legal` | China Software Copyright Specialist | `legal-software-copyright-specialist` | r1 |
-| `legal` | Equity Grant Tracker | `legal-equity-grant-tracker` | r6 |
+| `legal` | Equity Vesting Date Calculator | `legal-equity-grant-tracker` | r6 |
 | `legal` | Intellectual Property Strategist | `legal-intellectual-property-strategist` | r2 |
 | `legal` | Listed Company Disclosure Advisor | `legal-listed-company-disclosure-advisor` | r2 |
 | `marketing` | Ad Compliance Reviewer | `marketing-ad-compliance-reviewer` | r2 |

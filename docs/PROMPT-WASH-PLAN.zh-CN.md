@@ -88,7 +88,7 @@
 | `engineering-log-noise-reducer` | 日志降噪师 | Log Noise Reducer | 被判\"只吸结构\"：结构（按消费者分类）确实可吸收，但\"删哪些日志\"本身是独立交付物 |
 | `engineering-api-rate-limit-budgeter` | 限流额度分配师 | API Rate Limit Budgeter | 整条漏判：与接口设计相邻，但额度分配与超额响应是独立的一张表 |
 | `engineering-data-map-keeper` | 数据流向图管理员 | Personal Data Map Keeper | 整条漏判：判成了隐私岗的附庸，实际它需要跨库、跨日志平台、跨第三方按字段登记 |
-| `legal-equity-grant-tracker` | 股权授予跟踪员 | Equity Grant Tracker | 整条漏判：判成\"法务已有合同审阅\"，但授予台账是按日期组织的事实表，与合同审阅不同 |
+| `legal-equity-grant-tracker` | 股权时间轴计算师 | Equity Vesting Date Calculator | 整条漏判：判成\"法务已有合同审阅\"，但授予台账是按日期组织的事实表，与合同审阅不同。2026-12-11 复核后拆分职责：本岗改为按假设推节点日期（不算台账），台账归 `legal-advisor-agreement-tracker` |
 | `legal-advisor-agreement-tracker` | 顾问协议跟踪员 | Advisor Agreement Tracker | 整条漏判：同上，且顾问协议的关键风险是\"没有书面文件\"，需要主体归并视图 |
 | `sales-pilot-to-paid-tracker` | 试用转付费跟踪员 | Pilot-to-Paid Tracker | 被判\"只吸结构\"：管线分析已有，但试点判据与延期代价是另一件事 |
 | `support-open-promise-tracker` | 未兑现承诺跟踪员 | Open Promise Tracker | 整条漏判：客服质量岗审回复，不审\"答应过的事有没有做到\" |
