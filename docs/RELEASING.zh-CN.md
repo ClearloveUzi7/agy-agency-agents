@@ -48,6 +48,14 @@ gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <说明文件> --latest
 
 第 6 步不做的话，仓库首页的「Latest」还挂着上一版——1.3.0 就踩过这个：tag 有了、Release 没有，访客看到的最新版是 v1.2.0。
 
+## 7. 同步到插件目录（本机自用必做）
+
+```powershell
+pwsh scripts/sync-to-plugin.ps1 -Backup
+```
+
+发布只改了仓库，**宿主读的是 `~/.gemini/config/plugins/agy-agency-agents`**。不同步的结果是仓库 401 位、面板仍是 390 位，而 `npm test` 全绿——两边都不报错，只是你看到的永远是旧版。这个脚本做完会自检四件事：版本号、manifest 描述、`listExperts()` 的专家数、每个 prompt 文件都在副本里。任一项不符直接非零退出。
+
 ## 发布说明写什么
 
 按 `v1.2.0` 起的体例，六段固定：
