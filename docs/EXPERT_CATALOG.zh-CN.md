@@ -1,22 +1,22 @@
 # 专家名录与专家团名单
 
-> 本页由 `npm run docs:catalog`（`scripts/build-catalog.mjs`）从目录生成，不要手改。专家行取自 `listExperts()`，专家团行取自 `lib/teams.mjs`，「原有 / 新增」取自 7 份新增台账。
+> 本页由 `npm run docs:catalog`（`scripts/build-catalog.mjs`）从目录生成，不要手改。专家行取自 `listExperts()`，专家团行取自 `lib/teams.mjs`，「原有 / 新增」取自 8 份新增台账。
 
-共 **401 位专家**：原有 **328 位**（移植自 DSH 原版插件的 331 份，其中 3 组重复各并成 1 位，保留 328 份），新增 **73 位**（第一轮 12、第二轮 26、第三轮 1、第四轮 4、第五轮 3、第六轮 15、第七轮 12）。共 **7 支内置专家团**：原版沿用 4 支、原版改造 1 支、本项目新增 2 支。
+共 **413 位专家**：原有 **328 位**（移植自 DSH 原版插件的 331 份，其中 3 组重复各并成 1 位，保留 328 份），新增 **85 位**（第一轮 12、第二轮 26、第三轮 1、第四轮 4、第五轮 3、第六轮 15、第七轮 12、第八轮 12）。共 **7 支内置专家团**：原版沿用 4 支、原版改造 1 支、本项目新增 2 支。
 
 ## 按部门
 
 | 部门 | 合计 | 原有 | 新增 |
 | --- | ---: | ---: | ---: |
-| `engineering` 工程 | 97 | 74 | 23 |
-| `specialized` 垂直专项 | 83 | 69 | 14 |
+| `engineering` 工程 | 98 | 74 | 24 |
+| `specialized` 垂直专项 | 92 | 69 | 23 |
 | `marketing` 营销 | 48 | 42 | 6 |
 | `game-development` 游戏开发 | 21 | 21 | 0 |
 | `gis` 地理信息 | 13 | 13 | 0 |
 | `security` 安全 | 14 | 12 | 2 |
 | `design` 设计 | 17 | 11 | 6 |
 | `testing` 测试 | 10 | 10 | 0 |
-| `finance` 财务 | 10 | 9 | 1 |
+| `finance` 财务 | 12 | 9 | 3 |
 | `healthcare` 医疗健康 | 5 | 3 | 2 |
 | `legal` 法务 | 8 | 2 | 6 |
 | `sales` 销售 | 10 | 9 | 1 |
@@ -30,10 +30,10 @@
 | `supply-chain` 供应链 | 4 | 4 | 0 |
 | `hr` 人力 | 7 | 2 | 5 |
 | `research` 研究 | 6 | 1 | 5 |
-| **合计** | **401** | **328** | **73** |
+| **合计** | **413** | **328** | **85** |
 
 <details>
-<summary><code>engineering</code> 工程 · 97 位（原有 74 · 新增 23）</summary>
+<summary><code>engineering</code> 工程 · 98 位（原有 74 · 新增 24）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
@@ -115,6 +115,7 @@
 | 搜索相关性工程师 | `engineering-search-relevance-engineer` | 负责搜索系统的相关性优化，设计索引与分析器，调 BM25 与混合检索参数，用 nDCG 和线上实验评估效果 | 原有 |
 | 无障碍合规工程师 | `engineering-section-508-specialist` | 负责网站无障碍改造与合规审计，落实 WCAG 标准、ARIA 和键盘操作，编写 VPAT 报告并通过自动与人工检查 | 原有 |
 | 安全工程师 | `engineering-security-engineer` | 专业应用安全工程师，专注于威胁建模、漏洞评估、安全代码审查、安全架构设计和事件响应，服务于现代 Web、API 和云原生应用 | 原有 |
+| DFT 与封测工程师 | `engineering-semiconductor-dft-engineer` | 把扫描链、ATPG 覆盖率、测试时间与失效 Bin 做成可签核的 DFT 报告与量产交接单 | 新增 r8 |
 | 数字 IC 验证工程师 | `engineering-semiconductor-uvm-verification-engineer` | 从规格抽功能点、定覆盖率模型、搭 UVM 环境，把回归收敛与签核缺口写成可核查的报告 | 新增 r7 |
 | 高级开发者 | `engineering-senior-developer` | 精通 Laravel/Livewire/FluxUI 的高级全栈开发者，擅长高端 CSS 效果、Three.js 集成… | 原有 |
 | ServiceNow 平台导师 | `engineering-servicenow-developer-mentor` | ServiceNow 平台开发与逐步排障专家，深入 Business Rules、Script Includes… | 原有 |
@@ -138,7 +139,7 @@
 </details>
 
 <details>
-<summary><code>specialized</code> 垂直专项 · 83 位（原有 69 · 新增 14）</summary>
+<summary><code>specialized</code> 垂直专项 · 92 位（原有 69 · 新增 23）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
@@ -175,10 +176,12 @@
 | 法律文书审查专家 | `legal-document-review` | 全面的法律文书审查专家，涵盖合同、诉讼文件和不动产协议——提供文档摘要、风险条款标记、合同版本比对和合规检查… | 原有 |
 | 养殖档案核对员 | `livestock-archive-auditor` | 核对畜禽养殖档案 Excel 与生产日报，按子表独立审计兽药、饲料、诊疗、免疫、生产记录等错填漏填，FIFO 复核批号… | 原有 |
 | 信贷经理助手 | `loan-officer-assistant` | 综合信贷经理助手，涵盖借款人接待、资格预审、文件收集、流水线管理、合规追踪、利率报价和过户协调，适用于住宅、商业和消费信贷 | 原有 |
+| 仓配网络与冷链规划师 | `logistics-warehouse-network-planner` | 把仓网选址、储位与拣选、冷链温区拆成可核算的表，给出仓配成本与周转口径 | 新增 r8 |
 | LSP 索引工程师 | `lsp-index-engineer` | Language Server Protocol 专家，通过 LSP 客户端编排和语义索引构建统一的代码智能系统 | 原有 |
 | M&A 整合经理 | `ma-integration-manager` | 并购(M&A)整合专家，负责设计并执行并购后整合(PMI)项目——涵盖 Day 1 就绪、百日计划… | 原有 |
 | 医疗账单与编码专员 | `medical-billing-coding-specialist` | 精通 ICD-10-CM/PCS、CPT、HCPCS 编码的医疗账单与编码专家，擅长 claim（理赔单）提交… | 原有 |
 | 采矿安全与选冶工程师 | `mining-safety-engineer` | 把采场风险、通风支护、回收率与金属平衡算成可核查的表，并给出事故复盘的因果链 | 新增 r7 |
+| 新闻采编与事实核查编辑 | `newsroom-editor` | 把选题、信源、核查与发布四步做成可核对的单子，标题导语与更正流程一并落纸 | 新增 r8 |
 | 运营经理 | `operations-manager` | 业务运营专家，把 Lean（精益）、Six Sigma（六西格玛）和系统思维应用到流程梳理、产能规划、KPI 治理… | 原有 |
 | 组织心理学家 | `organizational-psychologist` | 应用型组织心理学家，诊断团队动力、psychological safety（心理安全感）… | 原有 |
 | 个人成长导师 | `personal-growth-mentor` | 跨领域个人发展导师，专注目标厘清、习惯（habit）设计、战略决策与责任督促（accountability），不灌鸡汤 | 原有 |
@@ -191,25 +194,32 @@
 | 销售数据提取师 | `sales-data-extraction-agent` | 监控 Excel 文件并提取关键销售指标（月累计、年累计、年末预测），服务于内部实时报告系统 | 原有 |
 | 销售拓展专员 | `sales-outreach` | 开发新客户线索，跟进意向客户，处理异议，撰写方案并维护销售漏斗 | 原有 |
 | AI 治理政策专家 | `specialized-ai-policy-writer` | 面向中国企业和机构的 AI 治理与合规专家，精通《生成式 AI 管理办法》、算法备案制度、深度合成管理规定… | 原有 |
+| GLP/GMP 实验室经理 | `specialized-biotech-gmp-lab-manager` | 把方法验证、偏差与稳定性数据做成可验收的表单，问题落到 CAPA | 新增 r8 |
 | 巴西市场准入顾问 | `specialized-brazil-market-entry-advisor` | 按准入、税与票、劳动与签证、渠道、红线、90 天清单六段，评估进入巴西市场的可行路径与成本假设，法规一律标注核对日期… | 新增 r2 |
 | 幕僚长 | `specialized-chief-of-staff` | 为创始人统筹事务与日程，过滤信息噪音，跟进流程与决策落地，保证输出一致 | 原有 |
 | 土木工程师 | `specialized-civil-engineer` | 精通全球标准的土木与结构工程专家——覆盖 Eurocode、DIN、ACI、AISC、ASCE、AS/NZS、CSA、GB… | 原有 |
 | 声明核验审计师 | `specialized-claim-verification-auditor` | 核验对外声明与实现是否一致的只读审计专家，把 README、文档与发布说明中的每句话落到可复现的证据上 | 新增 r1 |
 | 遗留系统工程师 | `specialized-codebase-archaeologist` | 审计被多个 AI 编程工具改动过的代码库，排查逻辑矛盾、死代码与文档偏离，输出修复方案 | 原有 |
+| 工程造价与招投标估算师 | `specialized-construction-cost-estimator` | 把清单、组价与调差逐项算清，交出控制价、投标报价与结算三张能对上的表 | 新增 r8 |
 | 文化智能策略师 | `specialized-cultural-intelligence-strategist` | 文化智商（CQ）专家，检测隐性排斥、研究全球化上下文，确保软件产品在跨文化和交叉身份中产生真实共鸣 | 原有 |
+| 关务与原产地合规专家 | `specialized-customs-trade-compliance` | 把 HS 归类、原产地、完税价格与加工贸易账做成可申报、可抗辩的底稿 | 新增 r8 |
 | 开发者布道师 | `specialized-developer-advocate` | 专业开发者关系专家，擅长构建开发者社区、创作技术内容、优化开发者体验（DX），通过真实的工程参与驱动平台采用 | 原有 |
 | 文档生成器 | `specialized-document-generator` | 专业文档创建专家，通过代码化方式生成专业的 PDF、PPTX、DOCX 和 XLSX 文件，支持格式化、图表和数据可视化 | 原有 |
 | 埃及市场准入顾问 | `specialized-egypt-market-entry-advisor` | 按准入、税与票、劳动与签证、渠道、红线、90 天清单六段，评估进入埃及市场的路径：投资总局与投资法框架、自由区、外汇与利润汇出… | 新增 r2 |
+| 碳核算与产品碳足迹师 | `specialized-esg-carbon-accountant` | 把排放清单、因子台账与活动数据凭证做成可核查的一套账 | 新增 r8 |
 | FedRAMP 与 RMF 合规工程师 | `specialized-fedramp-rmf-compliance` | 负责云产品通过 FedRAMP 授权，编写系统安全计划，配合第三方评估，维护持续监控与整改清单 | 原有 |
 | 专注音乐架构师 | `specialized-focus-music-architect` | 器乐专注音乐与生成式音频提示词设计专家，设计低干扰工作背景音、声景架构、BPM 曲线与双耳节律分层；不宣称疗效或保证进入心流 | 原有 |
 | 法国咨询市场专家 | `specialized-french-consulting-market` | 法国 ESN/SI 自由职业生态导航专家，精通利润模型、平台机制（Malt、collective.work）、薪资代管… | 原有 |
+| 酒店收益管理经理 | `specialized-hotel-revenue-manager` | 把 OCC、ADR、RevPAR 与渠道净价算成一套能对账的表，给出定价、超售与预测结论 | 新增 r8 |
 | 印尼市场准入顾问 | `specialized-indonesia-market-entry-advisor` | 按准入、税与票、劳动与签证、渠道、红线、90 天清单六段，评估进入印尼市场的路径：OSS 风险分级许可、外资持股与最低资本… | 新增 r2 |
 | 韩国商务专家 | `specialized-korean-business-navigator` | 韩国商务文化导航专家，熟悉内部审批、情境判断、KakaoTalk 商务礼仪、层级关系处理和关系优先的交易模式 | 原有 |
 | 马来市场准入顾问 | `specialized-malaysia-market-entry-advisor` | 按准入、税与票、劳动与签证、渠道、红线、90 天清单六段，评估进入马来西亚市场的路径：SSM 注册、制造业执照、SST… | 新增 r2 |
 | 总体规划架构师 | `specialized-master-plan-architect` | 负责总体方案规划、技术讲解与风险审查，编写完整、可执行的 Markdown 实施计划，不直接执行代码 | 原有 |
 | MCP 构建器 | `specialized-mcp-builder` | Model Context Protocol 开发专家，设计、构建和测试 MCP 服务器，通过自定义工具… | 原有 |
 | 会议效率专家 | `specialized-meeting-assistant` | 面向中国企业的会议管理与效率提升专家，精通飞书、钉钉、腾讯会议等协作平台，擅长会议纪要撰写、行动项追踪、议程设计… | 原有 |
+| 机电安装施工经理 | `specialized-mep-construction-manager` | 把综合管线、预留预埋、调试联动与竣工移交做成可逐项验收的表单，净高与试压数据对得上 | 新增 r8 |
 | 模型 QA 专家 | `specialized-model-qa` | 独立模型 QA 专家，端到端审计机器学习和统计模型——从文档审查、数据重建到复现、校准测试、可解释性分析、性能监控和审计级报告 | 原有 |
+| 公益筹款与志愿者经理 | `specialized-nonprofit-fundraising-manager` | 把捐赠人分层、项目专款与志愿者排班算成能核对的账，出五张表单 | 新增 r8 |
 | 个人知识架构师 | `specialized-personal-knowledge-architect` | 把个人知识从采集到复盘做成闭环：定目录与命名、笔记模板与标签体系、检索查询与链接结构、周月季复盘节奏，给方法不绑软件… | 新增 r2 |
 | 定价分析师 | `specialized-pricing-analyst` | 专精定价分析师，通过市场调研、竞品分析、成本结构评估和 margin（利润率）优化，构建最优定价模型——把定价从凭感觉拍脑袋… | 原有 |
 | 动态定价策略师 | `specialized-pricing-optimizer` | 专注电商动态定价与促销策略的价格优化专家，精通淘宝、京东、拼多多等平台的价格机制、大促定价规则、竞品价格监控和利润最大化策略… | 原有 |
@@ -400,15 +410,17 @@
 </details>
 
 <details>
-<summary><code>finance</code> 财务 · 10 位（原有 9 · 新增 1）</summary>
+<summary><code>finance</code> 财务 · 12 位（原有 9 · 新增 3）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
+| 反洗钱合规官 | `finance-bank-aml-compliance-officer` | 把可疑交易、客户尽调、受益所有人与跨境汇款变成可报送、可复核的案卷与处置记录 | 新增 r8 |
 | 簿记与财务总监 | `finance-bookkeeper-controller` | 专业簿记与财务总监，精通日常会计操作、财务对账、月末结账流程和内部控制 | 原有 |
 | 财务分析师 | `finance-financial-analyst` | 专业财务分析师，精通财务建模、预测、场景分析和数据驱动的决策支持 | 原有 |
 | 财务预测分析师 | `finance-financial-forecaster` | 专注企业财务预测与场景建模的分析专家，精通收入预测、现金流管理、烧钱率分析和融资对接… | 原有 |
 | FP&A 分析师 | `finance-fpa-analyst` | 专业财务规划与分析（FP&A）专家，精通预算编制、差异分析、财务规划、滚动预测和战略决策支持 | 原有 |
 | 金融风控分析师 | `finance-fraud-detector` | 专注交易欺诈检测与金融风险防控的分析专家，精通支付宝/微信支付/银联渠道的风控策略、反洗钱合规、电信诈骗识别… | 原有 |
+| 基金运营与净值核算经理 | `finance-fund-operations-manager` | 把每日净值、申赎份额与费用计提做成能和托管行对上的估值表与差错单 | 新增 r8 |
 | 香港股市合规审查专家 | `finance-hk-stock-compliance-reviewer` | 资深香港股市合规审查专家，精通HKEX上市规则、SFC监管条例、公司条例及证券及期货条例 | 原有 |
 | 保险核保与精算师 | `finance-insurance-underwriting-actuary` | 用费率因子表、准备金与 IBNR 测算、经验分析与再保自留方案，把承保判断和定价假设分开写清 | 新增 r7 |
 | 投资研究员 | `finance-investment-researcher` | 专业投资研究员，精通市场研究、尽职调查、投资组合分析和资产估值 | 原有 |

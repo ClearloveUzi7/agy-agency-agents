@@ -47,7 +47,7 @@ test('every expert carries an English description the panel can switch to', () =
   // The 401 count and the English-description contract apply to the built-in set only.
   const allExperts = listExperts();
   const experts = allExperts.filter((item) => !item.isCustom);
-  assert.equal(experts.length, 401);
+  assert.equal(experts.length, 413);
   const missing = experts.filter((item) => !item.descriptionEn || item.descriptionEn.trim() === '');
   assert.deepEqual(missing.map((item) => item.slug), [], 'no expert may lack an English description');
   const leftoverHan = experts.filter((item) => /[\u4e00-\u9fff]/.test(item.descriptionEn));

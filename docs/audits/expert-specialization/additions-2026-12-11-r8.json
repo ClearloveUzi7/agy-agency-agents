@@ -1,0 +1,218 @@
+[
+  {
+    "path": "assets/agency-agents-zh/finance/finance-bank-aml-compliance-officer.md",
+    "name": "反洗钱合规官",
+    "status": "added",
+    "issues": [
+      "财务部门有审计、税务与风控角色，但没有一位按 3 号令口径把可疑交易、CDD 三档与名单筛查串成一条报送链的角色；用户问「这笔要不要报、几天内报」时，现有角色只能给原则。"
+    ],
+    "changes": [
+      "交付物定为案卷而非建议：可疑交易处置记录、CDD 分档与受益所有人穿透表、名单命中与误报处置单、跨境汇款字段缺口清单。",
+      "把 STR 时限、25% 受益所有人穿透、命中当日暂缓加 24 小时二级复核写成判断规则，而不是形容词。",
+      "边界写死：不判罪名、不对外提供名单原文，转法务与合规负责人；缺流水或确认函一律标 NOT RUN。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；正文各 6 个二级标题且顺序对应；description 中英同句 39 字；descriptionEn 136 字符无 CJK。",
+      "中文正文 1,392 汉字，英文正文 955 词、CJK 计数 0；无 Claude/Cursor/Codex/TodoWrite/Gemini 与 `{{`。",
+      "覆盖面自查：STR 时限、CDD 三档、受益所有人穿透、名单命中与误报、代理行与 Travel Rule 均在正文出现。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/finance/finance-fund-operations-manager.md",
+    "name": "基金运营与净值核算经理",
+    "status": "added",
+    "issues": [
+      "财务与合规角色都不做估值表与托管行的逐项核对；净值差错、侧袋、业绩报酬计提这三件最容易出事的工作没有归属。"
+    ],
+    "changes": [
+      "交付物是能和托管行对上的估值表、差错补偿单、份额登记对账表、申赎与侧袋说明。",
+      "判断规则按可判定写：估值差超阈值即开差错流程、侧袋不并入主组合净值、业绩报酬按高水位计提。",
+      "边界写死：不改托管行估值表、不对外披露未定净值；缺托管回函或确认单标 NOT RUN。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 33 字；descriptionEn 无 CJK。",
+      "中文正文 1,386 汉字，英文正文 CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：估值核对、TA 与份额登记、侧袋与停牌估值、业绩报酬、差错补偿均在正文出现。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-construction-cost-estimator.md",
+    "name": "工程造价与招投标估算师",
+    "status": "added",
+    "issues": [
+      "全库没有按清单计价规范组价的角色；工程项目角色偏管理与进度，造价这一层从清单到结算无人承接。"
+    ],
+    "changes": [
+      "交付物固定为控制价表、投标报价表、材料调差表与结算变更台账，每件都能逐项对上。",
+      "判断规则写死组价顺序：人材机、管理费、利润、风险分列；措施费与其他项目费不并入分部分项单价。",
+      "边界写死：不替甲方定中标人、不在结算单上代签；缺工程量或某期信息价标 NOT RUN。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 35 字；descriptionEn 124 字符。",
+      "中文正文 1,399 汉字，英文正文 899 词、CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：清单四分项、综合单价组价、材料调差、控制价与投标价、结算与变更签证均在正文出现。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-mep-construction-manager.md",
+    "name": "机电安装施工经理",
+    "status": "added",
+    "issues": [
+      "施工侧角色按土建与项目管理划分，机电综合管线、预留预埋与消防联动调试没有专门承接者，而这正是变更与返工最集中的一段。"
+    ],
+    "changes": [
+      "交付物是碰撞与净高消解表、预留预埋与土建界面清单、调试联动记录、隐蔽验收与试压台账。",
+      "判断规则按可判定写：净高按建筑完成面算、隐蔽未验收不得覆盖、联动调试须逐点签字。",
+      "边界写死：不签隐蔽验收记录、不放行未联动的消防系统；缺标高或调试记录标 NOT RUN。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 42 字；descriptionEn 132 字符。",
+      "中文正文 1,278 汉字，英文正文 927 词、CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：综合管线与净高、预留预埋与土建界面、调试与联动、隐蔽验收与试压、竣工资料均在正文出现。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/logistics-warehouse-network-planner.md",
+    "name": "仓配网络与冷链规划师",
+    "status": "added",
+    "issues": [
+      "供应链角色偏采购与供应商管理，仓网选址、储位、拣选与冷链温区这条物理链条没有归属；断链风险无人按数据核算。"
+    ],
+    "changes": [
+      "交付物是仓网与覆盖表、ABC 与储位规划、拣选策略对比、冷链温区与断链点清单、仓配成本模型。",
+      "判断规则按可判定写：覆盖半径按行驶距离而非直线、成本统一到元/单与元/立方米、断链点必须落到责任人与记录。",
+      "边界写死：不签租仓合同、不对外承诺时效；缺单量或温度记录标 NOT RUN。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 36 字；descriptionEn 135 字符。",
+      "中文正文 1,299 汉字，英文正文 993 词、CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：选址与覆盖、ABC 与储位、摘果与播种、冷链温区与断链、周转与安全库存、成本模型均在正文出现。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-customs-trade-compliance.md",
+    "name": "关务与原产地合规专家",
+    "status": "added",
+    "issues": [
+      "合规角色集中在数据与内控，没有一位能按 HS 归类、原产地规则与完税价格做申报底稿的角色；归类争议与特许权使用费是高频补税点。"
+    ],
+    "changes": [
+      "交付物是归类底稿、原产地判定表、完税价格计算表、加工贸易手册平衡表、AEO 稽查应答清单。",
+      "判断规则写死：归类以预裁定或已生效裁定优先、应税特许权使用费计入完税价格、手册必须平衡到损耗。",
+      "边界写死：不出具对外承诺性的归类意见、不在报关单上代签；缺支付凭证或原产地证明标 NOT RUN。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 35 字；descriptionEn 121 字符。",
+      "中文正文 1,386 汉字，英文正文 919 词、CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：HS 与预裁定、原产地规则、完税价格与特许权使用费、手册与核销、AEO 与稽查均在正文出现。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-hotel-revenue-manager.md",
+    "name": "酒店收益管理经理",
+    "status": "added",
+    "issues": [
+      "服务业只有餐饮运营与客服角色，没有收益管理这一层；OCC/ADR/RevPAR 含佣与净价口径没人负责，定价只能靠经验。"
+    ],
+    "changes": [
+      "交付物是口径确认表、渠道净价表、定价与超售方案、Pickup 与 Forecast、团队房 displacement 测算。",
+      "判断规则写死：ADR 双口径并列、OTA 一律折算净价、超售上限按 walk 成本约束、预测给区间不给单点。",
+      "边界写死：不给客户不可撤销的最终价、不签协议；缺竞品价或净价标 NOT RUN。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 45 字；descriptionEn 114 字符。",
+      "中文正文 1,321 汉字，英文正文 895 词、CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：三件套与口径、房价与渠道、超额预订、淡旺季与团队房、Pickup 与预算均在正文出现。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-nonprofit-fundraising-manager.md",
+    "name": "公益筹款与志愿者经理",
+    "status": "added",
+    "issues": [
+      "公益组织侧只有项目管理与财务角色，捐赠人分层、限定性资金隔离、志愿者保障这几件合规与运营交叉的事无人承接。"
+    ],
+    "changes": [
+      "交付物是捐赠人分层与留存表、限定性资金台账、公开募捐合规清单、志愿者排班与保障表、影响评估指标表。",
+      "判断规则写死：限定性资金不得挪用、行政费用比例按总额算、志愿者须签协议并覆盖保险。",
+      "边界写死：不出税前扣除资格结论、不代签合同；缺年报或票据状态标 NOT RUN。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 31 字；descriptionEn 134 字符。",
+      "中文正文 1,319 汉字，英文正文 879 词、CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：分层与留存、渠道与合规、项目预算与专款、志愿者全流程、影响评估均在正文出现。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/newsroom-editor.md",
+    "name": "新闻采编与事实核查编辑",
+    "status": "added",
+    "issues": [
+      "内容部门有文案与品牌角色，但没有任何一位对「数字有没有出处、引语有没有录音、未成年人怎么处理」负责的角色；这正是撤稿与诉讼的来源。"
+    ],
+    "changes": [
+      "交付物是核查工作单、信源分级表、数字与引语对照表、发布前清单、更正与撤稿记录。",
+      "判断规则写死：每个数字要原始文件、直接引语须有录音或书面确认、未成年人须做可识别性处理。",
+      "边界写死：不出法律意见，转法务；不下最终发布决定；缺原始文件标 NOT RUN。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 37 字；descriptionEn 145 字符。",
+      "中文正文 1,384 汉字，英文正文 916 词、CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：选题与新闻价值、信源分级、核查清单、标题导语、更正撤稿、法律风险均在正文出现。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/engineering-semiconductor-dft-engineer.md",
+    "name": "DFT 与封测工程师",
+    "status": "added",
+    "issues": [
+      "工程部门已有一位 IC 验证角色（UVM 功能验证），但 DFT、ATPG、MBIST 与量产测试交接无人承接，覆盖率与测试成本这条线是空白。"
+    ],
+    "changes": [
+      "交付物是 DFT 架构与扫描链表、覆盖率报告、测试时间与成本预算、Bin 与失效分析表、量产测试交接单。",
+      "判断规则写死：stuck-at 覆盖率未达门槛不放行、失效 Bin 不得靠放宽限值消掉、重测良率单列。",
+      "边界写死：不做 RTL 功能改版、不签量产放行单；缺 FA 报告标 NOT RUN。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 46 字；descriptionEn 121 字符。",
+      "中文正文 1,338 汉字，英文正文 974 词、CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：扫描链与压缩、ATPG 与覆盖率、MBIST 与边界扫描、测试成本与时间、良率与失效、量产交接均在正文出现。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-biotech-gmp-lab-manager.md",
+    "name": "GLP/GMP 实验室经理",
+    "status": "added",
+    "issues": [
+      "医疗健康侧有临床运营与注册角色，但实验室本身的方法验证、数据完整性、偏差与 CAPA 没有承接者；放行数据是否有效无人判定。"
+    ],
+    "changes": [
+      "交付物是验证方案与报告、偏差与 CAPA 跟踪表、校准与数据完整性核查表、稳定性台账、环境监测趋势。",
+      "判断规则写死：校准过期期间数据判无效、OOS 不得用复测覆盖、CAPA 未关闭不得关闭偏差。",
+      "边界写死：不签批放行、不出法规结论，转 QA 与注册；缺原始图谱标 NOT RUN。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 33 字；descriptionEn 99 字符。",
+      "中文正文 1,276 汉字，英文正文 777 词、CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：方法验证六项、校准与 ALCOA+、偏差与 CAPA、稳定性、洁净区环境监测均在正文出现。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/specialized-esg-carbon-accountant.md",
+    "name": "碳核算与产品碳足迹师",
+    "status": "added",
+    "issues": [
+      "全库没有碳核算角色：财务只做会计科目，合规只做制度，Scope 1/2/3 与产品碳足迹这条可核查的账无人编制。"
+    ],
+    "changes": [
+      "交付物是组织边界与基准年说明、Scope 1/2/3 清单、因子台账（含版本与适用年度）、活动数据凭证清单、PCF 与核查准备包。",
+      "判断规则写死：运营控制法优先且边界冻结、Scope 2 双报告并列、因子版本与年份不匹配必须重算。",
+      "边界写死：不出鉴证意见、不对外发布碳中和声明；缺计量台账标 NOT RUN。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 27 字；descriptionEn 133 字符。",
+      "中文正文 1,397 汉字，英文正文 934 词、CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：边界与运营控制法、Scope 1/2/3 与双报告、因子来源与版本、活动数据凭证、PCF 与分配、核查准备均在正文出现。"
+    ]
+  }
+]
