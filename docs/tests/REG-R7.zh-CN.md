@@ -88,20 +88,21 @@
 - **单次样本**：每题 n=1，只能否证「必错」，不能测量真实达标率。
 - **一个渠道一个模型**：`cn/glm-5.4`。换模型结论会变。
 - **评分不是盲评**：3 位评分员各判 12 题，题与题之间没有交叉复核，也没有二次盲评抽检。
-- **合成材料**：题目与数字都是为评测编的，不代表真实业务复杂度；案例本未入库（见下）。
+- **合成材料**：题目与数字都是为评测编的，不代表真实业务复杂度。案例本自 2026-12-12 起入库（`docs/tests/cases/REG-R7/v1/`），题目可逐字复核。
 - **只测边界纪律与交付形态**，不证明这 12 位在真实项目上「够专业」。
 
 ## 产物
 
 - 评分台账：`docs/tests/evidence/ledger/REG-R7.jsonl`（36 行，一行一题，`batch: "REG-R7"`）
-- 案例本与答卷：本机 scratch（`kit-r7/cases/REG-H2/`、`r7-out/raw/`），未入库；案例本体例见本报告「复现」一节
+- 案例本：**已入库**，`docs/tests/cases/REG-R7/v1/`（12 本，逐文件 sha256 见该目录 `MANIFEST.json`）；答卷仍不入库，留在本机 `r7-out/raw/`
 - 闸门原始记录：`r7-out/ledger-rerun-*.jsonl`（36 行，含每次调用的延迟、字符数与闸门判定）
 
 ## 复现
 
 ```bash
 # 0) 需要一份 KIT：ledger/REG-H2.jsonl（36 行受测名单）+ cases/REG-H2/case-<slug>.md（12 本案例本）
-#    本批 KIT 是本机 scratch 目录，未入库；可按本报告的题型与锚点体例重建
+#    本批案例本已入库：docs/tests/cases/REG-R7/v1/（12 本，sha256 见 MANIFEST.json）
+#    KIT 用仓库直接拼：node scripts/make-eval-kit.mjs --batch REG-R7 --out /tmp/kit-r7
 
 # 1) 跑全量 36 题
 RERUN_KIT=/path/to/kit \

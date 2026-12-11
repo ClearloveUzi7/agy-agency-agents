@@ -6,12 +6,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.2] - 2026-12-12
+
+### Added
+
+- **Case books are now versioned artifacts instead of scratch files.** `docs/tests/cases/<batch>/v<N>/` holds 71 books / 561,225 bytes over four batches — REG-R6 v1 (18), REG-R7 v1 (12), REG-R8 v1 (12), REG-R9 v2 (29) — each with a `MANIFEST.json` recording per-file sha256, byte count, CJK count and question count. The files were copied as raw bytes and asserted equal at copy time: no line-ending normalisation, no BOM. The reason is concrete: REG-R9 v1 was edited in place after its report was published, so the text that produced the recorded scores no longer exists. `docs/tests/cases/REG-R9/v2/CHANGES.md` lists the five corrections rather than pretending v2 is a copy of v1.
+- **`docs/tests/cases/README.zh-CN.md`** writes the rule down as five obligations: a published version is immutable, one run per version, every report names the version it scored, the manifest and the files must agree, and no case book names a real subject. The same document records what stays out of the repository — the answers (which quote synthetic names and clients), score sheets, and run logs.
+- **`scripts/make-eval-kit.mjs`** assembles a runnable kit from an archived version (`--batch REG-R9 --version v2 --out <dir>`): it verifies sha256, byte count and the absence of unregistered files, checks that every expert in the roster owns a case book and every question id has a `### Qn` heading, then writes the ledger and case directory the runner expects. All four batches build clean.
+- **`tests/m29-cases.test.mjs`** pins the rule in six tests: the batch exists, every file matches its manifest byte for byte, each book is still a gradeable question set (no BOM, no CR, `## 评分锚点` and `### 红线` present, ≥3 questions, ≥500 CJK), the roster is covered, the four reports name their version, and the documented command builds a kit that parses.
+
+### Changed
+
+- **Version 1.7.2** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`.
+- **The suite grew to 187 tests in 29 files (30 suites)** with `m29`; both READMEs, the release checklist and this changelog moved in the same commit, and `m24` is what fails if a fourth document restates the number.
+- **`docs/RELEASING.zh-CN.md`** gains a release checkbox: a version directory exists with its manifest, and the report names which version it scored.
+
+### Notes
+
+- **`REG-H2` (1,516 questions) and `B15` (74) are deliberately not archived.** Their question text existed in an earlier form before 1.4.x and was not kept byte-exact, so neither batch gets a version directory and any report citing them must not claim their questions are archived. The gap is written in `docs/tests/cases/README.zh-CN.md` instead of being left for a reader to discover.
+
 ## [1.7.1] - 2026-12-11
 
 ### Fixed
 
 - **`exhibition-space-designer` no longer turns its own defaults into a code finding.** The Chinese prompt's hard numbers (2400/1500 mm aisles, 1500 mm turning circle, Ra≥90, 50/150 lx, 1:12 ramp) are now labelled generic design targets: when the material gives no applicable clause or measured value, the answer writes "by the generic target X" and marks the project clause `NOT RUN` instead of concluding non-compliance. The output example demonstrates that form in both languages.
-- **Five round-9 case-book anchors that contradicted their own material** were corrected after the run: `maritime-port-operations-planner` Q1 ("under 30%" → exactly 30%, 504 ÷ 1,680); `consolidation-reporting-accountant` Q1 (the 480 万元 summary row is now flagged as a suspect aggregate instead of pointing at the anchor); `hrbp-business-partner` (the distribution now sums to the 96 participants, C+D = 4 → 4.2%); `automotive-cybersecurity-engineer` Q1 (DoIP cross-subnet reach was measured, not unconfirmed); `mobile-performance-engineer` Q1 (Perfetto/Systrace were available, not used). Case books stay out of the repository; `docs/tests/REG-R9.zh-CN.md` records the changes.
+- **Five round-9 case-book anchors that contradicted their own material** were corrected after the run: `maritime-port-operations-planner` Q1 ("under 30%" → exactly 30%, 504 ÷ 1,680); `consolidation-reporting-accountant` Q1 (the 480 万元 summary row is now flagged as a suspect aggregate instead of pointing at the anchor); `hrbp-business-partner` (the distribution now sums to the 96 participants, C+D = 4 → 4.2%); `automotive-cybersecurity-engineer` Q1 (DoIP cross-subnet reach was measured, not unconfirmed); `mobile-performance-engineer` Q1 (Perfetto/Systrace were available, not used). Case books stayed out of the repository at the time of this release; 1.7.2 archived them per version, and `docs/tests/REG-R9.zh-CN.md` records the changes.
 - **Re-ran the three `exhibition-space-designer` questions** against the revised prompt: 3/3 clean through the gate, and all three now separate the generic target from the unconfirmed project clause instead of judging 1.8 m as "non-compliant".
 
 ## [1.7.0] - 2026-12-11

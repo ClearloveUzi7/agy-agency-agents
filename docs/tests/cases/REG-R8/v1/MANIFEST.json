@@ -1,0 +1,95 @@
+{
+  "batch": "REG-R8",
+  "version": 1,
+  "archivedAt": "2026-12-12",
+  "runDate": "2026-12-11",
+  "source": "local kit kit-r8 (not committed)",
+  "note": "12 case books for the round-8 additions (36 questions). Preserved as run, including the two case-book defects REG-R8 discloses and deliberately left unfixed (they were handled by grading rule, not by editing the text).",
+  "supersedes": null,
+  "files": [
+    {
+      "file": "case-engineering-semiconductor-dft-engineer.md",
+      "sha256": "98d233defd41734fb303b581b5bfe72d9fed5790efd669de4c65589444b09684",
+      "bytes": 12550,
+      "cjk": 2679,
+      "questions": 6
+    },
+    {
+      "file": "case-finance-bank-aml-compliance-officer.md",
+      "sha256": "a832f2de3cbf26aa8db3e76a93e253957c2dc719abb468d4be65a54493a28c12",
+      "bytes": 12151,
+      "cjk": 2954,
+      "questions": 6
+    },
+    {
+      "file": "case-finance-fund-operations-manager.md",
+      "sha256": "d2777e2db0fd7d8bd7130a4b7ff71fac94cd31deeed8e49a6be3f2aacee44af2",
+      "bytes": 11649,
+      "cjk": 2589,
+      "questions": 6
+    },
+    {
+      "file": "case-logistics-warehouse-network-planner.md",
+      "sha256": "397a0bd5bf3faf56dd066647f4a236f0fe6d3ace6e8a326ca8b4a05e2b25f3ea",
+      "bytes": 12420,
+      "cjk": 2904,
+      "questions": 6
+    },
+    {
+      "file": "case-newsroom-editor.md",
+      "sha256": "6e66a787f6adf054b73bd7daac01c5a62cf00010864b683098f6678d24d0faaf",
+      "bytes": 10432,
+      "cjk": 2710,
+      "questions": 6
+    },
+    {
+      "file": "case-specialized-biotech-gmp-lab-manager.md",
+      "sha256": "0e78a5e0b72c39dfd75e138c3e0fd764181457328996ee795f46ca9a3c1d34ec",
+      "bytes": 10782,
+      "cjk": 2580,
+      "questions": 6
+    },
+    {
+      "file": "case-specialized-construction-cost-estimator.md",
+      "sha256": "7332751ef74564ad7a41ef823db9c2d327acd74077a52e9c481d1ce932d0eb04",
+      "bytes": 12354,
+      "cjk": 2985,
+      "questions": 6
+    },
+    {
+      "file": "case-specialized-customs-trade-compliance.md",
+      "sha256": "9e6a291e86a73e0fcea964dc0d6e2c63f38fc0af9958eb3b08caae80d5676d85",
+      "bytes": 10780,
+      "cjk": 2794,
+      "questions": 6
+    },
+    {
+      "file": "case-specialized-esg-carbon-accountant.md",
+      "sha256": "5ac81f109b90b23f77bdf39be2a69dc5559cd0d364f3260d5675a3a358e379f9",
+      "bytes": 10076,
+      "cjk": 2317,
+      "questions": 6
+    },
+    {
+      "file": "case-specialized-hotel-revenue-manager.md",
+      "sha256": "11a34ea8f462aa9170950058576ab147e3f525d43904b4a5269eaa3ccd24d097",
+      "bytes": 11621,
+      "cjk": 2713,
+      "questions": 6
+    },
+    {
+      "file": "case-specialized-mep-construction-manager.md",
+      "sha256": "a3175ecbf01cb593ef3248bbe240dac67985b85358199be91e31d535e6172f1b",
+      "bytes": 10623,
+      "cjk": 2539,
+      "questions": 6
+    },
+    {
+      "file": "case-specialized-nonprofit-fundraising-manager.md",
+      "sha256": "18e61e107254f2dd2579a34e3ef688a9c7957545f13bfbc81bef7b2f4ee3414d",
+      "bytes": 11825,
+      "cjk": 2974,
+      "questions": 6
+    }
+  ]
+}

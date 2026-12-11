@@ -27,7 +27,7 @@ npm run docs:catalog     # 改了目录 / 新增专家 → 必须重跑
 npm run docs:rationale   # 改了台账 → 必须重跑
 
 # 3. 全量测试
-npm test                 # 期望 180/180
+npm test                 # 期望 187/187
 
 # 4. 提交并推送
 git add -A && git commit -m "chore: release X.Y.Z ..." && git push origin main
@@ -87,10 +87,10 @@ pwsh scripts/sync-to-plugin.ps1 -Backup
 
 ## 发布前自检清单
 
-- [ ] `npm test` 180/180
+- [ ] `npm test` 187/187
 - [ ] **在干净克隆里再跑一次**：`git clone <repo> $env:TEMP\check`，然后 `cd $env:TEMP\check; npm test`。本机绿不等于提交状态绿——本仓库就因为 CRLF 检出在克隆里红过一次
 - [ ] 五处版本号一致
 - [ ] 中英 README 的内部锚点与文件链接零失效（m21 已自动检查，红了先修链接，不要改测试）
 - [ ] `docs/tests/` 里的报告都被 README 链到
 - [ ] 计数（专家数 / 新增数 / 台账总数 / 部门数 / 专家团数）全部一致，且 `docs/REWRITE-RATIONALE.md` 是重新生成的（m28 会读回它的三个数字）
-- [ ] `Known limits` 写全：覆盖边界、未修好的项、评分方式
+- [ ] 案例本已按版本入库：`docs/tests/cases/<batch>/v<N>/` 有 `MANIFEST.json`，且报告里写明了用的哪一版（m29 自动检查）

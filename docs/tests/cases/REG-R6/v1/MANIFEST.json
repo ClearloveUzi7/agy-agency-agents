@@ -1,0 +1,137 @@
+{
+  "batch": "REG-R6",
+  "version": 1,
+  "archivedAt": "2026-12-12",
+  "runDate": "2026-12-08",
+  "source": "local kit eval-r6 (not committed)",
+  "note": "18 case books for the 54-question release batch (three questions each). Archived after the fact from the local kit; bytes are the text the run used.",
+  "supersedes": null,
+  "files": [
+    {
+      "file": "case-engineering-api-rate-limit-budgeter.md",
+      "sha256": "c64d6f4053ac089c275ac97b88a17f9f4fa19b982d7d3c5d2961c4da951b75b3",
+      "bytes": 2284,
+      "cjk": 549,
+      "questions": 3
+    },
+    {
+      "file": "case-engineering-data-map-keeper.md",
+      "sha256": "28fad8d71d5bfbd1c32b0f35bad929c155f2c4b98fbde6346dcbae767f8b02e0",
+      "bytes": 2547,
+      "cjk": 585,
+      "questions": 3
+    },
+    {
+      "file": "case-engineering-data-retention-auditor.md",
+      "sha256": "10e3b3f032f27a27bea9ac551970eb4975d4bcd6f4ef77a8fd23163695a9b2ba",
+      "bytes": 2210,
+      "cjk": 529,
+      "questions": 3
+    },
+    {
+      "file": "case-engineering-error-budget-accountant.md",
+      "sha256": "af3037f5fe7eddb421b879467741013f851e6797459c86be9427a07b3ae1f2ec",
+      "bytes": 2338,
+      "cjk": 553,
+      "questions": 3
+    },
+    {
+      "file": "case-engineering-feature-flag-graveyard-keeper.md",
+      "sha256": "cc033d189fde4b78faa3dc4c36c843e1dbfe5352cc9cdef037a029568b069001",
+      "bytes": 2422,
+      "cjk": 501,
+      "questions": 3
+    },
+    {
+      "file": "case-engineering-incident-action-tracker.md",
+      "sha256": "2f66aa05b4f78046023565194533f9642e7ab592ab8d329940fbb24bb6018f8c",
+      "bytes": 2437,
+      "cjk": 585,
+      "questions": 3
+    },
+    {
+      "file": "case-engineering-log-noise-reducer.md",
+      "sha256": "aefc7b14d68bcbd39c2e352566cf0f699abc85f8496c0d6c5a8f2504afdd5793",
+      "bytes": 2312,
+      "cjk": 588,
+      "questions": 3
+    },
+    {
+      "file": "case-engineering-migration-safety-reviewer.md",
+      "sha256": "9d7dfde74d8b4a0bcd14a619ff0f27986c762880e985b173333784c31abd2b87",
+      "bytes": 2236,
+      "cjk": 540,
+      "questions": 3
+    },
+    {
+      "file": "case-engineering-oncall-health-analyst.md",
+      "sha256": "bddb46c5f8f202cae97a02c17e41721b94f24b7193dc74d0a246ce60b2947248",
+      "bytes": 2112,
+      "cjk": 521,
+      "questions": 3
+    },
+    {
+      "file": "case-engineering-pr-size-coach.md",
+      "sha256": "1b3a264979329f131fcd466e7c0f277f2729ea2161d034d9b1eb6d95055109c6",
+      "bytes": 2334,
+      "cjk": 550,
+      "questions": 3
+    },
+    {
+      "file": "case-hr-learning-budget-planner.md",
+      "sha256": "eb0cefb58fb94d907dc2279451600376dbfd8e500dd884d4002e5589efa55d7f",
+      "bytes": 2743,
+      "cjk": 712,
+      "questions": 3
+    },
+    {
+      "file": "case-legal-advisor-agreement-tracker.md",
+      "sha256": "c35e5a10af48e93c4e86ca76769aa1588d34dc3e49777bc97afd4d71fd9b8a5b",
+      "bytes": 2496,
+      "cjk": 625,
+      "questions": 3
+    },
+    {
+      "file": "case-legal-equity-grant-tracker.md",
+      "sha256": "e1e5aefc1dd80d5fd2beb19d90b64a5ffa22f7d5bc80dfac49f5be6d678af889",
+      "bytes": 2356,
+      "cjk": 520,
+      "questions": 3
+    },
+    {
+      "file": "case-research-balanced-news-briefer.md",
+      "sha256": "3d43cd058142ccfb85c47e9ffcdde724a40a880af377137b5e896a094d8ceeed",
+      "bytes": 2627,
+      "cjk": 683,
+      "questions": 3
+    },
+    {
+      "file": "case-research-citation-verifier.md",
+      "sha256": "81e7ac6f86607423225c5732831378ff545a40aae7b930a5470d044349b28737",
+      "bytes": 2578,
+      "cjk": 540,
+      "questions": 3
+    },
+    {
+      "file": "case-sales-pilot-to-paid-tracker.md",
+      "sha256": "95b3a7d61cef9ec4fd77b09f709c041919426b0c9fb97a52bd8f935a00cda454",
+      "bytes": 2512,
+      "cjk": 633,
+      "questions": 3
+    },
+    {
+      "file": "case-specialized-sop-builder.md",
+      "sha256": "a15178e475fcacbbfab772bb1f3463c14e2a40a3b3d0ea1615969259fb1e50f4",
+      "bytes": 2416,
+      "cjk": 645,
+      "questions": 3
+    },
+    {
+      "file": "case-support-open-promise-tracker.md",
+      "sha256": "8b695d5ea546bd0d957a05fa7a2d1da75757c518b32b955a8dfe3ce0be5ea4eb",
+      "bytes": 2656,
+      "cjk": 653,
+      "questions": 3
+    }
+  ]
+}

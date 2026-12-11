@@ -1,0 +1,95 @@
+{
+  "batch": "REG-R7",
+  "version": 1,
+  "archivedAt": "2026-12-12",
+  "runDate": "2026-12-09",
+  "source": "local kit kit-r7 (not committed)",
+  "note": "12 case books for the round-7 industry additions (36 questions). Archived after the fact; bytes are the text the run used, including its double trailing newline.",
+  "supersedes": null,
+  "files": [
+    {
+      "file": "case-agriculture-agronomist.md",
+      "sha256": "60d994fd5241707149afb278d5b4080fd8af826387e0e3a3dc05cb873fcb1f2a",
+      "bytes": 6805,
+      "cjk": 1717,
+      "questions": 6
+    },
+    {
+      "file": "case-chemical-process-safety-engineer.md",
+      "sha256": "a7e85e6925a55130779b2aed6ab207a5b45f5a96c32fcca3c6f42035da592b78",
+      "bytes": 8756,
+      "cjk": 2077,
+      "questions": 6
+    },
+    {
+      "file": "case-defense-gjb-quality-engineer.md",
+      "sha256": "67efc99b1533e2e7f24060aef544b447a472d80a7fe6d870cf146ce958418aed",
+      "bytes": 9483,
+      "cjk": 2530,
+      "questions": 6
+    },
+    {
+      "file": "case-energy-power-market-analyst.md",
+      "sha256": "486cab2c0c804ee17531556bf837a832042f5bb15abf433c4939c2ec0cff47b7",
+      "bytes": 5617,
+      "cjk": 1351,
+      "questions": 6
+    },
+    {
+      "file": "case-engineering-automotive-functional-safety-engineer.md",
+      "sha256": "7a10bfca6d135bdc45cab83f15b0d2a5ec2e888aecfaa6c9a768a0e84146941f",
+      "bytes": 7925,
+      "cjk": 1865,
+      "questions": 6
+    },
+    {
+      "file": "case-engineering-semiconductor-uvm-verification-engineer.md",
+      "sha256": "3734f4146ba63e471d70ec1d133cd5edb23c5ad959165141cb2299b5ed776b85",
+      "bytes": 8219,
+      "cjk": 1952,
+      "questions": 6
+    },
+    {
+      "file": "case-finance-insurance-underwriting-actuary.md",
+      "sha256": "1339c0092dbcc7620963891c50dd570bfe578cd7ab0d137b702bdb602e74733f",
+      "bytes": 9447,
+      "cjk": 2209,
+      "questions": 6
+    },
+    {
+      "file": "case-healthcare-clinical-trial-operations-lead.md",
+      "sha256": "854e70c394dca197a196226039ad70323ce8cc1d1d2cacaddcd646490b612734",
+      "bytes": 7953,
+      "cjk": 1965,
+      "questions": 6
+    },
+    {
+      "file": "case-healthcare-pharma-regulatory-affairs-specialist.md",
+      "sha256": "5381a4666990e116cc6303e0d88f3026d3c4ab57b74c6d75b4f1661b0cd30482",
+      "bytes": 7059,
+      "cjk": 1892,
+      "questions": 6
+    },
+    {
+      "file": "case-mining-safety-engineer.md",
+      "sha256": "9457826b08b2ad52685e8c486068e5fab28c865a781c6a89c46f9b35452dc462",
+      "bytes": 8507,
+      "cjk": 2151,
+      "questions": 6
+    },
+    {
+      "file": "case-sports-event-operations-manager.md",
+      "sha256": "426ddc02f80c8a50626d4b718627fc377f0857a8571cb1526d20b4b559b17ce3",
+      "bytes": 7272,
+      "cjk": 1905,
+      "questions": 6
+    },
+    {
+      "file": "case-telecom-tariff-designer.md",
+      "sha256": "6f32a703068dd3065498d711562008b6a84fdadab0397cc4ae56e4c366ae123b",
+      "bytes": 7002,
+      "cjk": 1736,
+      "questions": 6
+    }
+  ]
+}
