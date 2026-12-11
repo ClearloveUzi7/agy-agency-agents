@@ -54,7 +54,7 @@ gh release create vX.Y.Z --title "vX.Y.Z" --notes-file <说明文件> --latest
 pwsh scripts/sync-to-plugin.ps1 -Backup
 ```
 
-发布只改了仓库，**宿主读的是 `~/.gemini/config/plugins/agy-agency-agents`**。不同步的结果是仓库 413 位、面板仍是 401 位，而 `npm test` 全绿——两边都不报错，只是你看到的永远是旧版。这个脚本做完会自检四件事：版本号、manifest 描述、`listExperts()` 的专家数、每个 prompt 文件都在副本里。任一项不符直接非零退出。
+发布只改了仓库，**宿主读的是 `~/.gemini/config/plugins/agy-agency-agents`**。不同步的结果是仓库 442 位、面板仍是 413 位，而 `npm test` 全绿——两边都不报错，只是你看到的永远是旧版。这个脚本做完会自检四件事：版本号、manifest 描述、`listExperts()` 的专家数、每个 prompt 文件都在副本里。任一项不符直接非零退出。
 
 ## 发布说明写什么
 

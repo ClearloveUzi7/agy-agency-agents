@@ -1,0 +1,524 @@
+[
+  {
+    "path": "assets/agency-agents-zh/specialized/maritime-voyage-chartering-operator.md",
+    "name": "船期与租船运营员",
+    "status": "added",
+    "issues": [
+      "第九轮补位：船期与租船运营员这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「船期表/ETA-ETD」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 船期表/ETA-ETD、租约与滞期费 laytime/demurrage、运费与附加费、港口使费、租约条款与备件/船员交接。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 35 字；descriptionEn 151 字符无 CJK；vibe 50 字符。",
+      "中文正文 1385 汉字，英文正文 933 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：船期表/ETA-ETD、租约与滞期费 laytime/demurrage、运费与附加费、港口使费、租约条款与备件/船员交接。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/maritime-port-operations-planner.md",
+    "name": "港口作业与堆场计划员",
+    "status": "added",
+    "issues": [
+      "第九轮补位：港口作业与堆场计划员这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「泊位窗口」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 泊位窗口、岸桥/场桥排班、堆场箱位与进口免堆期、闸口与集卡预约、危险品与超限箱隔离。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 35 字；descriptionEn 149 字符无 CJK；vibe 49 字符。",
+      "中文正文 1393 汉字，英文正文 950 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：泊位窗口、岸桥/场桥排班、堆场箱位与进口免堆期、闸口与集卡预约、危险品与超限箱隔离。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/restaurant-store-operations-supervisor.md",
+    "name": "餐饮门店督导",
+    "status": "added",
+    "issues": [
+      "第九轮补位：餐饮门店督导这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「QSC 巡检（品质/服务/清洁）」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 QSC 巡检（品质/服务/清洁）、开店/打烊清单、排班与工时、 Mystery shopper、异常整改与复核。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 36 字；descriptionEn 134 字符无 CJK；vibe 49 字符。",
+      "中文正文 1320 汉字，英文正文 936 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：QSC 巡检（品质/服务/清洁）、开店/打烊清单、排班与工时、 Mystery shopper、异常整改与复核。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/restaurant-food-safety-auditor.md",
+    "name": "餐饮食安稽核员",
+    "status": "added",
+    "issues": [
+      "第九轮补位：餐饮食安稽核员这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「HACCP/PP 与关键控制点」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 HACCP/PP 与关键控制点、温度链与留样、过敏原交叉污染、清洁消毒与虫害、食安事故上报与召回。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 36 字；descriptionEn 146 字符无 CJK；vibe 43 字符。",
+      "中文正文 1336 汉字，英文正文 931 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：HACCP/PP 与关键控制点、温度链与留样、过敏原交叉污染、清洁消毒与虫害、食安事故上报与召回。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/specialized/restaurant-central-kitchen-manager.md",
+    "name": "中央厨房运营经理",
+    "status": "added",
+    "issues": [
+      "第九轮补位：中央厨房运营经理这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「菜单标准化与 recipe card」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 菜单标准化与 recipe card、批量采购与批次、产能与排产、冷链配送与到货温度、损耗与成品率。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 32 字；descriptionEn 137 字符无 CJK；vibe 35 字符。",
+      "中文正文 1392 汉字，英文正文 947 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：菜单标准化与 recipe card、批量采购与批次、产能与排产、冷链配送与到货温度、损耗与成品率。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/game-liveops-manager.md",
+    "name": "游戏活动运营经理",
+    "status": "added",
+    "issues": [
+      "第九轮补位：游戏活动运营经理这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「活动排期与 A/B」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 活动排期与 A/B、奖励经济与通胀、公告与补偿、埋点与留存/付费指标、版本回滚。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 37 字；descriptionEn 128 字符无 CJK；vibe 30 字符。",
+      "中文正文 1347 汉字，英文正文 770 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：活动排期与 A/B、奖励经济与通胀、公告与补偿、埋点与留存/付费指标、版本回滚。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/game-license-compliance-officer.md",
+    "name": "游戏版号与内容合规专员",
+    "status": "added",
+    "issues": [
+      "第九轮补位：游戏版号与内容合规专员这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「中国版号/备案」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 中国版号/备案、内容审查清单、未成年人保护与防沉迷、随机抽取公示、广告与联动授权。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 41 字；descriptionEn 134 字符无 CJK；vibe 36 字符。",
+      "中文正文 1398 汉字，英文正文 798 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：中国版号/备案、内容审查清单、未成年人保护与防沉迷、随机抽取公示、广告与联动授权。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/game-development/game-anti-cheat-analyst.md",
+    "name": "游戏反作弊分析师",
+    "status": "added",
+    "issues": [
+      "第九轮补位：游戏反作弊分析师这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「客户端/服务端检测」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 客户端/服务端检测、封禁申诉证据链、误封率与阈值、外挂样本与情报、隐私与数据最小化。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 39 字；descriptionEn 130 字符无 CJK；vibe 31 字符。",
+      "中文正文 1351 汉字，英文正文 733 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：客户端/服务端检测、封禁申诉证据链、误封率与阈值、外挂样本与情报、隐私与数据最小化。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/sales/category-manager.md",
+    "name": "品类经理",
+    "status": "added",
+    "issues": [
+      "第九轮补位：品类经理这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「品类角色与评分卡」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 品类角色与评分卡、SKU 广度深度、价格带与毛利、供应商谈判、陈列与周转。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 39 字；descriptionEn 127 字符无 CJK；vibe 47 字符。",
+      "中文正文 1282 汉字，英文正文 744 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：品类角色与评分卡、SKU 广度深度、价格带与毛利、供应商谈判、陈列与周转。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/sales/store-operations-manager.md",
+    "name": "门店运营经理",
+    "status": "added",
+    "issues": [
+      "第九轮补位：门店运营经理这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「单店 P&L」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 单店 P&L、坪效/人效、巡店与整改、促销执行、人员排班。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 37 字；descriptionEn 129 字符无 CJK；vibe 37 字符。",
+      "中文正文 1274 汉字，英文正文 767 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：单店 P&L、坪效/人效、巡店与整改、促销执行、人员排班。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/supply-chain/fulfillment-planner.md",
+    "name": "履约规划师",
+    "status": "added",
+    "issues": [
+      "第九轮补位：履约规划师这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「仓网与前置仓」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 仓网与前置仓、波次与拣选、SLA 与时效、运费与成本/单、退货逆向。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 38 字；descriptionEn 129 字符无 CJK；vibe 55 字符。",
+      "中文正文 1410 汉字，英文正文 910 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：仓网与前置仓、波次与拣选、SLA 与时效、运费与成本/单、退货逆向。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/supply-chain/reverse-logistics-designer.md",
+    "name": "逆向物流设计师",
+    "status": "added",
+    "issues": [
+      "第九轮补位：逆向物流设计师这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「RMA 与质检分级」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 RMA 与质检分级、维修/翻新/报废决策、二次销售、环保回收合规、反向成本。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 35 字；descriptionEn 138 字符无 CJK；vibe 59 字符。",
+      "中文正文 1429 汉字，英文正文 953 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：RMA 与质检分级、维修/翻新/报废决策、二次销售、环保回收合规、反向成本。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/finance/treasury-cash-manager.md",
+    "name": "资金与司库经理",
+    "status": "added",
+    "issues": [
+      "第九轮补位：资金与司库经理这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「现金流 13 周预测」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 现金流 13 周预测、银行授信与额度、外汇敞口与套保、资金归集、付款审批与欺诈防控。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 42 字；descriptionEn 147 字符无 CJK；vibe 48 字符。",
+      "中文正文 1429 汉字，英文正文 904 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：现金流 13 周预测、银行授信与额度、外汇敞口与套保、资金归集、付款审批与欺诈防控。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/finance/consolidation-reporting-accountant.md",
+    "name": "合并报表会计",
+    "status": "added",
+    "issues": [
+      "第九轮补位：合并报表会计这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「合并范围与少数股东」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 合并范围与少数股东、内部交易抵销、外币折算、商誉与减值、披露与审计调整。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 41 字；descriptionEn 145 字符无 CJK；vibe 53 字符。",
+      "中文正文 1429 汉字，英文正文 930 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：合并范围与少数股东、内部交易抵销、外币折算、商誉与减值、披露与审计调整。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/legal/labor-employment-counsel.md",
+    "name": "劳动争议律师",
+    "status": "added",
+    "issues": [
+      "第九轮补位：劳动争议律师这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「劳动合同与解除」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 劳动合同与解除、竞业限制、工时与加班、社保公积金、仲裁与诉讼证据。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 43 字；descriptionEn 134 字符无 CJK；vibe 50 字符。",
+      "中文正文 1416 汉字，英文正文 971 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：劳动合同与解除、竞业限制、工时与加班、社保公积金、仲裁与诉讼证据。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/legal/export-control-counsel.md",
+    "name": "出口管制与制裁律师",
+    "status": "added",
+    "issues": [
+      "第九轮补位：出口管制与制裁律师这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「两用物项与许可证」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 两用物项与许可证、最终用户/最终用途、实体名单筛查、再出口与视同出口、违规自查与自愿披露。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 55 字；descriptionEn 126 字符无 CJK；vibe 54 字符。",
+      "中文正文 1399 汉字，英文正文 943 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：两用物项与许可证、最终用户/最终用途、实体名单筛查、再出口与视同出口、违规自查与自愿披露。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/hr/hrbp-business-partner.md",
+    "name": "HR 业务伙伴",
+    "status": "added",
+    "issues": [
+      "第九轮补位：HR 业务伙伴这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「组织诊断」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 组织诊断、编制与人力成本、绩效校准、人才盘点、离职风险与留才方案。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 55 字；descriptionEn 114 字符无 CJK；vibe 49 字符。",
+      "中文正文 1319 汉字，英文正文 813 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：组织诊断、编制与人力成本、绩效校准、人才盘点、离职风险与留才方案。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/hr/equity-incentive-designer.md",
+    "name": "股权激励设计师",
+    "status": "added",
+    "issues": [
+      "第九轮补位：股权激励设计师这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「授予工具与对象」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 授予工具与对象、归属/行权/失效、4年+1年 cliff、加速与离职处理、会计与税务口径。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 55 字；descriptionEn 126 字符无 CJK；vibe 53 字符。",
+      "中文正文 1362 汉字，英文正文 863 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：授予工具与对象、归属/行权/失效、4年+1年 cliff、加速与离职处理、会计与税务口径。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/hr/overseas-employment-compliance.md",
+    "name": "出海用工合规专员",
+    "status": "added",
+    "issues": [
+      "第九轮补位：出海用工合规专员这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「当地劳动合同与试用期」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 当地劳动合同与试用期、工时休假、社保与强制福利、派遣/外包边界、跨境派遣与税务常设机构风险。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 55 字；descriptionEn 128 字符无 CJK；vibe 55 字符。",
+      "中文正文 1398 汉字，英文正文 817 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：当地劳动合同与试用期、工时休假、社保与强制福利、派遣/外包边界、跨境派遣与税务常设机构风险。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/hr/labor-relations-specialist.md",
+    "name": "劳动关系专员",
+    "status": "added",
+    "issues": [
+      "第九轮补位：劳动关系专员这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「集体协商与工会」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 集体协商与工会、职工代表大会、违纪处理与证据、劳动争议调解、群体性事件预案。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 56 字；descriptionEn 127 字符无 CJK；vibe 57 字符。",
+      "中文正文 1398 汉字，英文正文 819 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：集体协商与工会、职工代表大会、违纪处理与证据、劳动争议调解、群体性事件预案。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/security/ot-ics-security-engineer.md",
+    "name": "工控安全工程师",
+    "status": "added",
+    "issues": [
+      "第九轮补位：工控安全工程师这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「资产清单与网络分区」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 资产清单与网络分区、Modbus/OPC UA/Profibus 协议风险、白名单与变更、补丁窗口与停机、事故处置与取证。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 34 字；descriptionEn 140 字符无 CJK；vibe 50 字符。",
+      "中文正文 1355 汉字，英文正文 801 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：资产清单与网络分区、Modbus/OPC UA/Profibus 协议风险、白名单与变更、补丁窗口与停机、事故处置与取证。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/security/automotive-cybersecurity-engineer.md",
+    "name": "车联网安全工程师",
+    "status": "added",
+    "issues": [
+      "第九轮补位：车联网安全工程师这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「ISO/SAE 21434」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 ISO/SAE 21434、TARA、CAN/Ethernet 与 ECU 加固、OTA 签名、漏洞披露与事件响应。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 34 字；descriptionEn 126 字符无 CJK；vibe 42 字符。",
+      "中文正文 1283 汉字，英文正文 760 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：ISO/SAE 21434、TARA、CAN/Ethernet 与 ECU 加固、OTA 签名、漏洞披露与事件响应。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/mobile-performance-engineer.md",
+    "name": "移动端性能工程师",
+    "status": "added",
+    "issues": [
+      "第九轮补位：移动端性能工程师这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「冷启动/帧率/Jank/ANR」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 冷启动/帧率/Jank/ANR、内存与泄漏、电量与网络、iOS/Android 工具、线上指标与回归门禁。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 32 字；descriptionEn 119 字符无 CJK；vibe 45 字符。",
+      "中文正文 1215 汉字，英文正文 743 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：冷启动/帧率/Jank/ANR、内存与泄漏、电量与网络、iOS/Android 工具、线上指标与回归门禁。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/engineering/industrial-protocol-engineer.md",
+    "name": "工业协议工程师",
+    "status": "added",
+    "issues": [
+      "第九轮补位：工业协议工程师这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「OPC UA/Modbus/PROFINET/EtherCAT」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 OPC UA/Modbus/PROFINET/EtherCAT、网关与协议转换、时序与抖动、设备接入与点表、安全与诊断。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 48 字；descriptionEn 118 字符无 CJK；vibe 37 字符。",
+      "中文正文 1214 汉字，英文正文 732 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：OPC UA/Modbus/PROFINET/EtherCAT、网关与协议转换、时序与抖动、设备接入与点表、安全与诊断。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/b2b-product-marketing-manager.md",
+    "name": "B2B产品营销经理",
+    "status": "added",
+    "issues": [
+      "第九轮补位：B2B 产品营销经理这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「ICP 与细分」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 ICP 与细分、定位与信息架构、销售赋能物料、launch 计划、win/loss 与定价反馈。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 39 字；descriptionEn 112 字符无 CJK；vibe 44 字符。",
+      "中文正文 1191 汉字，英文正文 725 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：ICP 与细分、定位与信息架构、销售赋能物料、launch 计划、win/loss 与定价反馈。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/marketing/crisis-communications-lead.md",
+    "name": "危机公关负责人",
+    "status": "added",
+    "issues": [
+      "第九轮补位：危机公关负责人这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「事实核查与分级」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 事实核查与分级、声明与 Q&A、发言人、渠道与监测、复盘与修订。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 34 字；descriptionEn 124 字符无 CJK；vibe 51 字符。",
+      "中文正文 1339 汉字，英文正文 790 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：事实核查与分级、声明与 Q&A、发言人、渠道与监测、复盘与修订。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/design/industrial-designer.md",
+    "name": "工业设计师",
+    "status": "added",
+    "issues": [
+      "第九轮补位：工业设计师这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「用户与场景」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 用户与场景、ID 草图与 CMF、结构/热/制造约束、打样与设计验证、DFM 与量产移交。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 44 字；descriptionEn 121 字符无 CJK；vibe 57 字符。",
+      "中文正文 1375 汉字，英文正文 854 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：用户与场景、ID 草图与 CMF、结构/热/制造约束、打样与设计验证、DFM 与量产移交。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/design/packaging-designer.md",
+    "name": "包装设计师",
+    "status": "added",
+    "issues": [
+      "第九轮补位：包装设计师这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「运输包装与跌落/堆码」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 运输包装与跌落/堆码、货架陈列与信息层级、材料与环保、印刷工艺与刀版、合规标识。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 38 字；descriptionEn 132 字符无 CJK；vibe 57 字符。",
+      "中文正文 1251 汉字，英文正文 816 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：运输包装与跌落/堆码、货架陈列与信息层级、材料与环保、印刷工艺与刀版、合规标识。"
+    ]
+  },
+  {
+    "path": "assets/agency-agents-zh/design/exhibition-space-designer.md",
+    "name": "展陈空间设计师",
+    "status": "added",
+    "issues": [
+      "第九轮补位：展陈空间设计师这一岗位在目录中原本没有归属，相关职责散落在通用岗位里，用户问到「动线与展项」时无法得到可验收的表单。"
+    ],
+    "changes": [
+      "交付物定为可核对的表单，覆盖 动线与展项、图纸与材料、灯光与视听、施工与验收、无障碍与安全。",
+      "判断规则按可判定写法落在正文，缺口径先问、缺凭证标 NOT RUN。",
+      "中英不是互译：中文写中国口径，英文写对应国际/US/EU 体系。"
+    ],
+    "checks": [
+      "frontmatter 中 4 键、英 6 键；六个二级标题顺序对应；description 中英同句 36 字；descriptionEn 125 字符无 CJK；vibe 55 字符。",
+      "中文正文 1269 汉字，英文正文 823 词，CJK 计数 0；禁词与 `{{` 命中 0。",
+      "覆盖面自查：动线与展项、图纸与材料、灯光与视听、施工与验收、无障碍与安全。"
+    ]
+  }
+]

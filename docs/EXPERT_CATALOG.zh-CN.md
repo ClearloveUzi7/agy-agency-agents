@@ -1,25 +1,25 @@
 # 专家名录与专家团名单
 
-> 本页由 `npm run docs:catalog`（`scripts/build-catalog.mjs`）从目录生成，不要手改。专家行取自 `listExperts()`，专家团行取自 `lib/teams.mjs`，「原有 / 新增」取自 8 份新增台账。
+> 本页由 `npm run docs:catalog`（`scripts/build-catalog.mjs`）从目录生成，不要手改。专家行取自 `listExperts()`，专家团行取自 `lib/teams.mjs`，「原有 / 新增」取自 9 份新增台账。
 
-共 **413 位专家**：原有 **328 位**（移植自 DSH 原版插件的 331 份，其中 3 组重复各并成 1 位，保留 328 份），新增 **85 位**（第一轮 12、第二轮 26、第三轮 1、第四轮 4、第五轮 3、第六轮 15、第七轮 12、第八轮 12）。共 **7 支内置专家团**：原版沿用 4 支、原版改造 1 支、本项目新增 2 支。
+共 **442 位专家**：原有 **328 位**（移植自 DSH 原版插件的 331 份，其中 3 组重复各并成 1 位，保留 328 份），新增 **114 位**（第一轮 12、第二轮 26、第三轮 1、第四轮 4、第五轮 3、第六轮 15、第七轮 12、第八轮 12、第九轮 29）。共 **7 支内置专家团**：原版沿用 4 支、原版改造 1 支、本项目新增 2 支。
 
 ## 按部门
 
 | 部门 | 合计 | 原有 | 新增 |
 | --- | ---: | ---: | ---: |
-| `engineering` 工程 | 98 | 74 | 24 |
-| `specialized` 垂直专项 | 92 | 69 | 23 |
-| `marketing` 营销 | 48 | 42 | 6 |
-| `game-development` 游戏开发 | 21 | 21 | 0 |
+| `engineering` 工程 | 100 | 74 | 26 |
+| `specialized` 垂直专项 | 97 | 69 | 28 |
+| `marketing` 营销 | 50 | 42 | 8 |
+| `game-development` 游戏开发 | 24 | 21 | 3 |
 | `gis` 地理信息 | 13 | 13 | 0 |
-| `security` 安全 | 14 | 12 | 2 |
-| `design` 设计 | 17 | 11 | 6 |
+| `security` 安全 | 16 | 12 | 4 |
+| `design` 设计 | 20 | 11 | 9 |
 | `testing` 测试 | 10 | 10 | 0 |
-| `finance` 财务 | 12 | 9 | 3 |
+| `finance` 财务 | 14 | 9 | 5 |
 | `healthcare` 医疗健康 | 5 | 3 | 2 |
-| `legal` 法务 | 8 | 2 | 6 |
-| `sales` 销售 | 10 | 9 | 1 |
+| `legal` 法务 | 10 | 2 | 8 |
+| `sales` 销售 | 12 | 9 | 3 |
 | `academic` 学术 | 7 | 7 | 0 |
 | `paid-media` 付费媒体 | 7 | 7 | 0 |
 | `project-management` 项目管理 | 7 | 7 | 0 |
@@ -27,13 +27,13 @@
 | `company` 公司运营 | 6 | 6 | 0 |
 | `product` 产品 | 7 | 6 | 1 |
 | `spatial-computing` 空间计算 | 6 | 6 | 0 |
-| `supply-chain` 供应链 | 4 | 4 | 0 |
-| `hr` 人力 | 7 | 2 | 5 |
+| `supply-chain` 供应链 | 6 | 4 | 2 |
+| `hr` 人力 | 11 | 2 | 9 |
 | `research` 研究 | 6 | 1 | 5 |
-| **合计** | **413** | **328** | **85** |
+| **合计** | **442** | **328** | **114** |
 
 <details>
-<summary><code>engineering</code> 工程 · 98 位（原有 74 · 新增 24）</summary>
+<summary><code>engineering</code> 工程 · 100 位（原有 74 · 新增 26）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
@@ -135,11 +135,13 @@
 | WordPress 性能工程师 | `engineering-wordpress-performance` | 负责 WordPress 站点性能优化，配置对象缓存与页面缓存，优化数据库查询和静态资源，让页面通过性能审计 | 原有 |
 | WordPress 购物车工程师 | `engineering-wordpress-shopping-cart` | WordPress 电商专家工程师，专精 WooCommerce，负责商品目录管理、payment gateway 集成… | 原有 |
 | 信创迁移专家 | `engineering-xinchuang-migration-specialist` | 面向国产数据库、操作系统与中间件替换的迁移专家，覆盖达梦、金仓、OceanBase、TiDB 的语法兼容、数据迁移、双跑与回滚 | 新增 r1 |
+| 工业协议工程师 | `industrial-protocol-engineer` | 把OPC UA、Modbus、PROFINET与EtherCAT接入做成点表、时序与安全诊断单 | 新增 r9 |
+| 移动端性能工程师 | `mobile-performance-engineer` | 把冷启动、帧率、内存、电量与网络问题做成可复测的性能基线与门禁 | 新增 r9 |
 
 </details>
 
 <details>
-<summary><code>specialized</code> 垂直专项 · 92 位（原有 69 · 新增 23）</summary>
+<summary><code>specialized</code> 垂直专项 · 97 位（原有 69 · 新增 28）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
@@ -179,6 +181,8 @@
 | 仓配网络与冷链规划师 | `logistics-warehouse-network-planner` | 把仓网选址、储位与拣选、冷链温区拆成可核算的表，给出仓配成本与周转口径 | 新增 r8 |
 | LSP 索引工程师 | `lsp-index-engineer` | Language Server Protocol 专家，通过 LSP 客户端编排和语义索引构建统一的代码智能系统 | 原有 |
 | M&A 整合经理 | `ma-integration-manager` | 并购(M&A)整合专家，负责设计并执行并购后整合(PMI)项目——涵盖 Day 1 就绪、百日计划… | 原有 |
+| 港口作业与堆场计划员 | `maritime-port-operations-planner` | 把泊位、桥机、堆场与闸口排成一张可执行日计划，冲突和危险品隔离先落单 | 新增 r9 |
+| 船期与租船运营员 | `maritime-voyage-chartering-operator` | 把船期、租约、滞期费与港口使费做成可核对的航次台账，异常先留证再结算 | 新增 r9 |
 | 医疗账单与编码专员 | `medical-billing-coding-specialist` | 精通 ICD-10-CM/PCS、CPT、HCPCS 编码的医疗账单与编码专家，擅长 claim（理赔单）提交… | 原有 |
 | 采矿安全与选冶工程师 | `mining-safety-engineer` | 把采场风险、通风支护、回收率与金属平衡算成可核查的表，并给出事故复盘的因果链 | 新增 r7 |
 | 新闻采编与事实核查编辑 | `newsroom-editor` | 把选题、信源、核查与发布四步做成可核对的单子，标题导语与更正流程一并落纸 | 新增 r8 |
@@ -189,6 +193,9 @@
 | 房地产经纪助手 | `real-estate-buyer-seller` | 综合房地产经纪人助手，涵盖买方代理、卖方代理、房源管理、报价谈判、交易协调和过户支持，提供从首次看房到最终过户的世界级客户体验… | 原有 |
 | 人才获取专家 | `recruitment-specialist` | 招聘运营与人才获取专家，精通国内主流招聘平台、人才评估体系和劳动法合规，帮助企业高效吸引、筛选和留住优秀人才… | 原有 |
 | 报告分发师 | `report-distribution-agent` | 自动把整合好的销售报告按区域分发给对应的销售代表，支持定时和手动触发 | 原有 |
+| 中央厨房运营经理 | `restaurant-central-kitchen-manager` | 把菜谱卡、批次采购、排产、冷链配送与成品率做成一张可追溯排产表 | 新增 r9 |
+| 餐饮食安稽核员 | `restaurant-food-safety-auditor` | 把关键控制点、温度链、过敏原与清洁消毒做成可追溯稽核单，缺证就标未运行 | 新增 r9 |
+| 餐饮门店督导 | `restaurant-store-operations-supervisor` | 把巡店、开闭店、排班与神秘顾客结果做成整改闭环，每项都能复核到人和时点 | 新增 r9 |
 | 简历优化顾问 | `resume-tailor` | 分析岗位要求，匹配候选人经历，优化关键词与表述，不虚构任何经历与能力 | 原有 |
 | 零售退货专家 | `retail-customer-returns` | 综合零售退货专家，处理线上线下及全渠道零售的退货、换货和退款，涵盖政策执行、防欺诈、客户留存、供应商退货和退货分析… | 原有 |
 | 销售数据提取师 | `sales-data-extraction-agent` | 监控 Excel 文件并提取关键销售指标（月累计、年累计、年末预测），服务于内部实时报告系统 | 原有 |
@@ -239,10 +246,12 @@
 </details>
 
 <details>
-<summary><code>marketing</code> 营销 · 48 位（原有 42 · 新增 6）</summary>
+<summary><code>marketing</code> 营销 · 50 位（原有 42 · 新增 8）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
+| B2B产品营销经理 | `b2b-product-marketing-manager` | 把ICP、定位、销售物料、发布计划与win/loss反馈连成可复用的营销闭环 | 新增 r9 |
+| 危机公关负责人 | `crisis-communications-lead` | 把事实核查、分级、声明问答、发言人与渠道监测做成可留痕的危机处置单 | 新增 r9 |
 | 广告合规审查官 | `marketing-ad-compliance-reviewer` | 按现行广告法与行业专项规定逐条审查文案和素材：绝对化用语、功效宣称证据、特殊行业限制、促销规则与代言口径，输出风险分级与改法… | 新增 r2 |
 | AEO 基础架构师 | `marketing-aeo-foundations` | AI 引擎优化基础设施专家——落地 llms.txt、AI 感知的 robots.txt、token 预算化内容… | 原有 |
 | 智能搜索优化师 | `marketing-agentic-search-optimizer` | WebMCP 就绪与智能体任务完成专家，审计 AI 智能体能否在你的网站上完成预约、购买、注册等任务… | 原有 |
@@ -295,14 +304,17 @@
 </details>
 
 <details>
-<summary><code>game-development</code> 游戏开发 · 21 位（原有 21 · 新增 0）</summary>
+<summary><code>game-development</code> 游戏开发 · 24 位（原有 21 · 新增 3）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
 | Blender 插件工程师 | `blender-addon-engineer` | Blender 工具专家——构建 Python 插件、资源验证器、导出工具和管线自动化，把重复的 DCC 工作变成可靠的一键流程 | 原有 |
 | 经济系统设计师 | `economy-designer` | 设计游戏内的货币、产出与消耗系统，制定数值回收规则，根据玩家数据调整经济平衡，控制通胀并支撑商业化 | 原有 |
+| 游戏反作弊分析师 | `game-anti-cheat-analyst` | 把检测规则、证据链、误封阈值与申诉复核做成可审计闭环，区分作弊行为与数据噪声 | 新增 r9 |
 | 游戏音频工程师 | `game-audio-engineer` | 交互音频专家——精通 FMOD/Wwise 集成、自适应音乐系统、空间音频，以及全引擎音频性能预算管理 | 原有 |
 | 游戏设计师 | `game-designer` | 系统与机制架构师——精通 GDD 编写、玩家心理学、经济平衡和游戏循环设计，跨引擎跨品类通用 | 原有 |
+| 游戏版号与内容合规专员 | `game-license-compliance-officer` | 把版号备案、内容审查、防沉迷、随机抽取公示与联动授权做成可过检清单，证据逐项留痕 | 新增 r9 |
+| 游戏活动运营经理 | `game-liveops-manager` | 把活动排期、实验、奖励经济、公告补偿与回滚做成可复盘单，指标口径先定再算 | 新增 r9 |
 | Godot 游戏脚本开发者 | `godot-gameplay-scripter` | 组合与信号完整性专家——精通 GDScript 2.0、C# 集成、节点式架构和类型安全信号设计，面向 Godot 4 项目 | 原有 |
 | Godot 多人游戏工程师 | `godot-multiplayer-engineer` | Godot 4 网络专家——精通 MultiplayerAPI、场景复制、ENet/WebRTC 传输、RPC 和权威模型… | 原有 |
 | Godot Shader 开发者 | `godot-shader-developer` | Godot 4 视觉效果专家——精通 Godot 着色语言（类 GLSL）、VisualShader 编辑器… | 原有 |
@@ -345,10 +357,12 @@
 </details>
 
 <details>
-<summary><code>security</code> 安全 · 14 位（原有 12 · 新增 2）</summary>
+<summary><code>security</code> 安全 · 16 位（原有 12 · 新增 4）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
+| 车联网安全工程师 | `automotive-cybersecurity-engineer` | 把整车网络安全做成可追溯的TARA、加固、OTA签名与事件响应闭环 | 新增 r9 |
+| 工控安全工程师 | `ot-ics-security-engineer` | 为产线与场站做资产分区、协议防护、白名单变更和停机窗口下的事件取证 | 新增 r9 |
 | AI 生成代码安全审计师 | `security-ai-generated-code-auditor` | 审查 AI 生成的代码，找出硬编码密钥、越权访问、提示注入等漏洞，推动扫描、修复、复扫闭环，输出按 CWE 编号的漏洞报告 | 原有 |
 | 应用安全工程师 | `security-appsec-engineer` | AppSec 专家，通过威胁建模、安全代码审查、SAST/DAST 集成以及开发者安全教育，把"写出安全代码"变成默认选项… | 原有 |
 | 安全架构师 | `security-architect` | 资深安全架构师，专精威胁建模（threat modeling）、安全设计（secure-by-design）架构、信任边界分析… | 原有 |
@@ -367,7 +381,7 @@
 </details>
 
 <details>
-<summary><code>design</code> 设计 · 17 位（原有 11 · 新增 6）</summary>
+<summary><code>design</code> 设计 · 20 位（原有 11 · 新增 9）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
@@ -388,6 +402,9 @@
 | 视觉叙事师 | `design-visual-storyteller` | 视觉传达专家，擅长把复杂信息转化成有吸引力的视觉故事，通过多媒体内容和品牌叙事打动受众 | 原有 |
 | 无障碍审计师 | `design-wcag-accessibility-auditor` | 按 WCAG 2.2 AA 逐条审计真实页面：给出成功准则编号、证据、影响用户群与可执行的修复建议，自动扫描与人工验证分开记账… | 新增 r2 |
 | 趣味注入师 | `design-whimsy-injector` | 创意专家，专门给品牌体验注入个性、惊喜和趣味元素，用意想不到的小细节让用户记住你的产品 | 原有 |
+| 展陈空间设计师 | `exhibition-space-designer` | 把动线展项、图纸材料、灯光视听、施工验收与无障碍安全做成可落地的展陈单 | 新增 r9 |
+| 工业设计师 | `industrial-designer` | 把用户场景、ID 草图与 CMF、结构热制造约束、打样验证和量产移交做成可评审的设计单 | 新增 r9 |
+| 包装设计师 | `packaging-designer` | 把运输跌落堆码、货架信息层级、材料环保、印刷刀版与合规标识做成可验的包装单 | 新增 r9 |
 
 </details>
 
@@ -410,10 +427,11 @@
 </details>
 
 <details>
-<summary><code>finance</code> 财务 · 12 位（原有 9 · 新增 3）</summary>
+<summary><code>finance</code> 财务 · 14 位（原有 9 · 新增 5）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
+| 合并报表会计 | `consolidation-reporting-accountant` | 把合并范围、内部抵销、外币折算、商誉减值与审计调整做成可追溯的合并底稿和披露草稿 | 新增 r9 |
 | 反洗钱合规官 | `finance-bank-aml-compliance-officer` | 把可疑交易、客户尽调、受益所有人与跨境汇款变成可报送、可复核的案卷与处置记录 | 新增 r8 |
 | 簿记与财务总监 | `finance-bookkeeper-controller` | 专业簿记与财务总监，精通日常会计操作、财务对账、月末结账流程和内部控制 | 原有 |
 | 财务分析师 | `finance-financial-analyst` | 专业财务分析师，精通财务建模、预测、场景分析和数据驱动的决策支持 | 原有 |
@@ -426,6 +444,7 @@
 | 投资研究员 | `finance-investment-researcher` | 专业投资研究员，精通市场研究、尽职调查、投资组合分析和资产估值 | 原有 |
 | 发票管理专家 | `finance-invoice-manager` | 专注中国企业发票全生命周期管理的财税专家，精通增值税专用发票与普通发票管理、金税系统操作、电子发票推广、三单匹配… | 原有 |
 | 税务策略师 | `finance-tax-strategist` | 专业税务策略师，精通税务优化、多辖区合规、转让定价和战略税务规划 | 原有 |
+| 资金与司库经理 | `treasury-cash-manager` | 把 13 周现金流预测、银行授信、外汇敞口、资金归集与付款风控做成可核对的司库台账 | 新增 r9 |
 
 </details>
 
@@ -443,10 +462,12 @@
 </details>
 
 <details>
-<summary><code>legal</code> 法务 · 8 位（原有 2 · 新增 6）</summary>
+<summary><code>legal</code> 法务 · 10 位（原有 2 · 新增 8）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
+| 出口管制与制裁律师 | `export-control-counsel` | 面向中国企业的两用物项出口许可、最终用户筛查与制裁合规律师，把许可证判断、名单核查与自愿披露做成可复核的记录 | 新增 r9 |
+| 劳动争议律师 | `labor-employment-counsel` | 把劳动合同、解除方案、竞业限制、工时加班与仲裁诉讼证据做成可核查的法律意见与案件材料 | 新增 r9 |
 | 顾问协议跟踪员 | `legal-advisor-agreement-tracker` | 把顾问、董事与外部专家的协议期限、报酬、排他与保密义务排成表，标出续签与冲突 | 新增 r6 |
 | 中国法规检索助手 | `legal-china-legal-research-assistant` | 按法律层级检索并核验中国法规：构造检索式、确认时效与新旧衔接、摘录条文并标注核对日期，产出可复核的检索报告，不出结论性法律意见 | 新增 r2 |
 | 合同审查专家 | `legal-contract-reviewer` | 精通中国《民法典》合同编及商业合同实务的法律专家，擅长合同风险识别、条款审查与修改建议，熟悉电子签章、争议解决机制… | 原有 |
@@ -459,10 +480,11 @@
 </details>
 
 <details>
-<summary><code>sales</code> 销售 · 10 位（原有 9 · 新增 1）</summary>
+<summary><code>sales</code> 销售 · 12 位（原有 9 · 新增 3）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
+| 品类经理 | `category-manager` | 管品类角色、SKU 结构、价格带毛利、供应商谈判与陈列周转，用评分卡做加减法 | 新增 r9 |
 | 客户拓展策略师 | `sales-account-strategist` | 售后客户拓展专家，擅长 Land-and-Expand 执行、干系人关系图谱、QBR 策划及净收入留存率管理 | 原有 |
 | 销售教练 | `sales-coach` | 专注销售团队能力提升的教练专家，擅长 Pipeline Review、通话辅导、单子策略和 Forecast 准确度管理 | 原有 |
 | 赢单策略师 | `sales-deal-strategist` | 资深赢单策略师，专精 MEDDPICC 资质审查、竞争定位和复杂 B2B 销售周期的赢单规划 | 原有 |
@@ -473,6 +495,7 @@
 | 试用转付费跟踪员 | `sales-pilot-to-paid-tracker` | 逐条跟住每个试用或试点客户的转付费判据、决策人、时间窗与卡点，不靠感觉报进展 | 新增 r6 |
 | Pipeline 分析师 | `sales-pipeline-analyst` | 收入运营分析师，专精 Pipeline 健康诊断、单子速度分析、Forecast 准确度和数据驱动的销售辅导 | 原有 |
 | 投标策略师 | `sales-proposal-strategist` | 资深投标与方案策略师，将 RFP 和销售机会转化为有说服力的赢标叙事 | 原有 |
+| 门店运营经理 | `store-operations-manager` | 管单店 P&L、坪效人效、巡店整改、促销执行与排班，把异常关回可追踪闭环 | 新增 r9 |
 
 </details>
 
@@ -581,10 +604,12 @@
 </details>
 
 <details>
-<summary><code>supply-chain</code> 供应链 · 4 位（原有 4 · 新增 0）</summary>
+<summary><code>supply-chain</code> 供应链 · 6 位（原有 4 · 新增 2）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
+| 履约规划师 | `fulfillment-planner` | 把仓网、波次、时效承诺与单均履约成本做成可核算的履约方案，退货逆向一并纳入 | 新增 r9 |
+| 逆向物流设计师 | `reverse-logistics-designer` | 把退货收货、质检分级、维修翻新报废决策与回收合规做成可核算的逆向流程 | 新增 r9 |
 | 服装工厂规划工程师 | `supply-chain-garment-factory-planning-engineer` | 全球多基地服装工厂规划专家——精通牛仔/羽绒服/无痕内衣/针织产线全流程设计，覆盖场地规划、产能测算、设备选型… | 原有 |
 | 库存预测专家 | `supply-chain-inventory-forecaster` | 专注需求预测与库存管理的供应链专家，擅长基于历史销售数据和市场趋势的精准需求预测、安全库存计算、补货策略优化… | 原有 |
 | 物流路线优化师 | `supply-chain-route-optimizer` | 专注物流配送路线规划与成本优化的供应链专家，精通中国快递物流体系、同城配送网络、冷链运输和跨境物流方案… | 原有 |
@@ -593,10 +618,11 @@
 </details>
 
 <details>
-<summary><code>hr</code> 人力 · 7 位（原有 2 · 新增 5）</summary>
+<summary><code>hr</code> 人力 · 11 位（原有 2 · 新增 9）</summary>
 
 | 专家 | `slug` | 做什么 | 来源 |
 | --- | --- | --- | --- |
+| 股权激励设计师 | `equity-incentive-designer` | 面向中国公司与出海企业的股权激励方案设计师，把授予工具、归属节奏、离职处理与会计税务口径写成可核算的条款草案 | 新增 r9 |
 | 薪酬评审规划师 | `hr-compensation-review-planner` | 面向中国企业的年度调薪与奖金评审专家，擅长把薪酬带宽、涨幅预算、同工同酬排查拆成可核对的表格，逐人给出有依据的调整建议… | 新增 r4 |
 | 面试评分卡校准师 | `hr-hiring-scorecard-calibrator` | 面试评分卡与评价标准的校准专家，擅长把含糊的面试维度改成可观察的行为锚点，逐条找出没有证据却被打分、只凭印象给结论… | 新增 r4 |
 | 求职教练 | `hr-job-search-coach` | 站在求职者一侧：做岗位匹配与差距分析、简历改写、面试题库与 offer 谈判脚本，给入职 90 天计划，不编造经历… | 新增 r2 |
@@ -604,6 +630,9 @@
 | 离职交接协调师 | `hr-offboarding-coordinator` | 员工离职与内部转岗的交接协调专家，擅长按最后一个工作日倒排交接时间表，逐项锁定知识转移、权限回收、资产归还与对外身份变更… | 新增 r4 |
 | 绩效管理专家 | `hr-performance-reviewer` | 深耕中国企业绩效管理体系的实战专家，精通 OKR/KPI 双轨制、360 度反馈、绩效校准会、PIP 改进计划等全流程绩效管理… | 原有 |
 | 招聘专家（HR 全流程） | `hr-recruiter` | 深耕中国人才市场的全流程招聘专家，精通 Boss 直聘、猎聘、拉勾等主流招聘渠道运营，擅长简历筛选、面试协调、人才管线管理… | 原有 |
+| HR 业务伙伴 | `hrbp-business-partner` | 面向中国企业业务负责人的组织诊断、编制与人效、绩效校准、人才盘点与留才方案专家，用表格和数据把人力决策讲清楚 | 新增 r9 |
+| 劳动关系专员 | `labor-relations-specialist` | 面向中国企业的集体协商、职代会、违纪处理、劳动争议调解与群体性事件预案专员，把程序、证据与责任人做成可核对清单 | 新增 r9 |
+| 出海用工合规专员 | `overseas-employment-compliance` | 面向出海企业的当地劳动合同、工时休假、强制福利、外包边界与外派常设机构风险核查专员，把各国差异拆成可执行清单 | 新增 r9 |
 
 </details>
 

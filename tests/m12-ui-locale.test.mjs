@@ -44,10 +44,10 @@ test('UI dictionary swaps chrome only and survives a round trip', () => {
 
 test('every expert carries an English description the panel can switch to', () => {
   // listExperts() reads the live data dir, so a custom expert created on this machine may be present.
-  // The 401 count and the English-description contract apply to the built-in set only.
+  // The 442 count and the English-description contract apply to the built-in set only.
   const allExperts = listExperts();
   const experts = allExperts.filter((item) => !item.isCustom);
-  assert.equal(experts.length, 413);
+  assert.equal(experts.length, 442);
   const missing = experts.filter((item) => !item.descriptionEn || item.descriptionEn.trim() === '');
   assert.deepEqual(missing.map((item) => item.slug), [], 'no expert may lack an English description');
   const leftoverHan = experts.filter((item) => /[\u4e00-\u9fff]/.test(item.descriptionEn));

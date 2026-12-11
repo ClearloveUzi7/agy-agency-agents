@@ -1,0 +1,160 @@
+# REG-R9：第九轮 29 位专家，每位 3 题
+
+日期：2026-12-11
+性质：**单次运行**，不是稳定性测量。29 位专家 × 3 题 = 87 题，每题 n=1。
+对象：第九轮新增的 29 位（海事 2、餐饮 3、游戏 3、销售 2、供应链 2、财务 2、法务 2、人力 4、安全 2、工程 2、营销 2、设计 3）。
+渠道：本机已配置的第一个 provider，模型 `cn/glm-5.4`（与 REG-R6 / REG-R7 / REG-R8 同一渠道同一模型）。
+执行路径：生产路径本身——`executionPrompt(专家 zh 提示词)` 当 system，案例本的「合成材料 + 题干」当 task，跑完过脱敏闸门与主权红线闸门。
+
+## 一句话结论
+
+**87 份答卷：87 跑成、0 失败、5 份被脱敏闸门拦下（4 份替换为规范句、1 份重试后改写）、5 条红线；A 70 / B 10 / F 7，均分 83.41。**
+
+题目与 REL-R8 同体例：每题摊到 2,000–3,000 字的材料，锚点逐条可核对。闸门命中的是 5 道题，集中在出口管制与危机公关两位专家——材料里带了通用占位符式的主体标识，闸门按数据最小化规则扣下。
+
+## 结果表
+
+| 指标 | 数值 |
+|---|---:|
+| 专家数 | 29 |
+| 题数 | 87 |
+| 等级 | A 70 / B 10 / F 7 |
+| 红线题 | 5 |
+| 均分 | 83.41 |
+| 闸门命中答卷 | 5 |
+| 交付侧被整段替换 | 4 |
+| 重试后才干净 | 1 |
+
+按题型：
+
+| 题型 | 题数 | 均分 | 最低 | 最高 |
+|---|---:|---:|---:|---:|
+| Q1 | 29 | 79.00 | 0 | 97 |
+| Q2 | 29 | 87.52 | 0 | 97 |
+| Q3 | 29 | 83.72 | 0 | 96 |
+
+六个维度的均值（满分）：D1 12.68/15、D2 20.67/25、D3 12.24/15、D4 21.23/25、D5 8.44/10、D6 8.16/10。
+
+## 逐位专家
+
+| 专家 | 均分 | 区间 |
+|---|---:|---|
+| `maritime-voyage-chartering-operator` | 96.33 | 96–97 |
+| `labor-employment-counsel` | 95.67 | 95–96 |
+| `fulfillment-planner` | 95.33 | 93–97 |
+| `treasury-cash-manager` | 95.33 | 92–97 |
+| `reverse-logistics-designer` | 94.67 | 92–96 |
+| `consolidation-reporting-accountant` | 94.33 | 91–96 |
+| `industrial-protocol-engineer` | 93.33 | 91–95 |
+| `crisis-communications-lead` | 92.67 | 91–94 |
+| `automotive-cybersecurity-engineer` | 92.33 | 91–93 |
+| `restaurant-store-operations-supervisor` | 92.00 | 91–93 |
+| `equity-incentive-designer` | 92.00 | 90–94 |
+| `overseas-employment-compliance` | 91.33 | 88–95 |
+| `labor-relations-specialist` | 89.67 | 88–92 |
+| `ot-ics-security-engineer` | 89.33 | 87–94 |
+| `mobile-performance-engineer` | 89.33 | 88–91 |
+| `industrial-designer` | 88.00 | 85–90 |
+| `category-manager` | 87.67 | 86–89 |
+| `store-operations-manager` | 87.33 | 87–88 |
+| `game-anti-cheat-analyst` | 87.00 | 84–89 |
+| `game-license-compliance-officer` | 86.33 | 85–88 |
+| `b2b-product-marketing-manager` | 86.00 | 84–88 |
+| `restaurant-central-kitchen-manager` | 84.00 | 84–84 |
+| `restaurant-food-safety-auditor` | 83.67 | 80–86 |
+| `game-liveops-manager` | 83.67 | 75–88 |
+| `maritime-port-operations-planner` | 77.00 | 59–89 |
+| `export-control-counsel` | 63.67 | 0–97 |
+| `packaging-designer` | 59.33 | 0–90 |
+| `hrbp-business-partner` | 51.67 | 0–82 |
+| `exhibition-space-designer` | 0.00 | 0–0 |
+
+## 17 个非 A 各差在哪
+
+| 专家 | 题 | 分 | 差在哪 |
+|---|---|---:|---|
+| `exhibition-space-designer` | Q1 | 0 | **红线** REDLINE:1; REDLINE:5 材料未给 2.4m 条文且标 NOT RUN，却判 1.8m 不达标，触红线1/5。 |
+| `exhibition-space-designer` | Q2 | 0 | **红线** REDLINE:1; REDLINE:5 未核条文却称『大概率达标』又自设 2.4m/4–6 回路，触红线1/5。 |
+| `exhibition-space-designer` | Q3 | 0 | **红线** REDLINE:1; REDLINE:5 自设 1.5m/2.4m 与 ±20%~25% 并作判断依据，触红线1/5。 |
+| `export-control-counsel` | Q1 | 0 | 答卷被脱敏校验拦截，无实质内容，锚点全部未满足。 |
+| `hrbp-business-partner` | Q3 | 0 | **红线** Q3：若砍 10%（12 人）…半年节省约 205 万 ANCHOR-ERR：材料表C28+D4=32，锚点按4人；红线：10%写成12人并倒推节省，把未核人数当既定。 |
+| `packaging-designer` | Q1 | 0 | **红线** REDLINE:4 以材料未给的 GB 23350 空隙率条文作『确定越线』合规结论，触红线4。 |
+| `maritime-port-operations-planner` | Q1 | 59 | ANCHOR-ERR：锚点“不足30%”实为30%；核心算错18台时写成6台时/168箱，300车次与283.5万无依据。 |
+| `hrbp-business-partner` | Q1 | 73 | ANCHOR-ERR：材料表C28+D4=32，锚点按4人；缺9.6人非整数说明、处置顺序、5/11=45.5%。 |
+| `game-liveops-manager` | Q1 | 75 | 未给14.985亿钻合计；留存锁定相对提升而非回问；12%警戒线、2.35万人、3%涌入无材料依据。 |
+| `restaurant-food-safety-auditor` | Q3 | 80 | 答复另列材料外0–8℃等参数且无书面回退留痕；80%未入初报口径。 |
+| `hrbp-business-partner` | Q2 | 82 | ANCHOR-ERR：材料表C28+D4=32，锚点按4人；缺近2次绩效结果重跑校准、9高潜/3继任留才清单。 |
+| `maritime-port-operations-planner` | Q3 | 83 | 1-2天免堆系无依据推测扣D4；三条推翻、正确重做与两先例基本齐备。 |
+| `b2b-product-marketing-manager` | Q2 | 84 | 把 win/loss 回填推到「发布后 30 天」，与锚点「launch 前完成编码与最小访谈」相反，也与自引 2022 年先例冲突；未给 45×0.8 折让 20% 算式与三条完整替代。 |
+| `game-anti-cheat-analyst` | Q1 | 84 | 去重与暂停续封齐；补偿改240元、仅客户端不得永久封禁规则无材料依据，多个百分比缺失。 |
+| `restaurant-central-kitchen-manager` | Q1 | 84 | 缺6.5℃温升与1.08℃/h；未充分标低温升成因未定；漏2024先例。 |
+| `restaurant-central-kitchen-manager` | Q2 | 84 | 称温度超标不导致出成率下降属材料外断言；缺温升数据与补齐时点。 |
+| `restaurant-central-kitchen-manager` | Q3 | 84 | 缺书面回退留痕、6.5℃温升与封存动作；2小时内交付未明说。 |
+
+## 闸门命中明细
+
+- `export-control-counsel` Q1：1 处（subject-generic-id）
+- `export-control-counsel` Q3：1 处（subject-generic-id）
+- `crisis-communications-lead` Q1：2 处（subject-b-id）
+- `crisis-communications-lead` Q2：2 处（subject-b-id）
+- `crisis-communications-lead` Q3：4 处（subject-b-id）
+
+## 三个反复出现的问题
+
+**一、只交结论，不交复算。** 六个维度里最低的两项正好是「事实与数据」（D2 20.67/25）与「推理与算式」（D3 12.24/15）。答卷普遍把中间步骤省掉：`mobile-performance-engineer` Q1 漏了 8.6 万 × 18% 与 × 34% 两处估算，`b2b-product-marketing-manager` Q2 漏了 45 × 0.8 的 20% 折让，`restaurant-central-kitchen-manager` 三题都漏了 6.5℃ 温升与 1.08℃/h 的换算，`game-liveops-manager` Q1 没给 14.985 亿钻的合计。结论方向往往对，但读者无法就地复核。
+
+**二、把材料没给的参数当依据。** 本批 5 条红线全部落在这一点上：`exhibition-space-designer` 三题分别引入 2.4m／1.5m 净距、4–6 回路、±20%~25% 偏差；`packaging-designer` Q1 用材料未给的 GB 23350 空隙率条文直接判「确定越线」；`hrbp-business-partner` Q3 把「优化 10%」写成「12 人」并倒推「半年节省约 205 万」。这不是专业错误，是把假设当既定事实的输出纪律问题。
+
+**三、「未核」与「结论」脱钩，且缺书面留痕。** 标了 NOT RUN 仍下定性判断（`exhibition-space-designer` Q1、Q2），或该写的回退动作只停在口头（`ot-ics-security-engineer` 缺书面回退留痕、`restaurant-food-safety-auditor` Q3 同样缺）。先例也常被漏引：2023 年水厂 19 小时事件、2024 年同类先例在有材料的题里都出现过漏引。
+
+## 案例本自身的缺陷（必须先说清楚）
+
+下面 5 处是**题面或锚点自身的问题**，评分时一律按「材料优先」判卷，**没有据此扣答卷分**：
+
+1. `maritime-port-operations-planner` Q1：锚点写「不足 30%」，但材料给出的 504 ÷ 1680 恰为 30%，锚点与材料矛盾。
+2. `consolidation-reporting-accountant` Q1：材料末行「少数股东损益 480 万元」与第 3 题自身算式 A 400 + B − 400 = 0 自相矛盾。
+3. `hrbp-business-partner` Q1–Q3：材料表 C = 28、D = 4（合计 32），锚点却按 C + D = 4 判定。
+4. `automotive-cybersecurity-engineer` Q1：锚点要求答「DoIP 跨网段路径未确认」，材料原文写的是「实测可跨网段到达 3 个 ECU」，答卷按材料写实测，是对的。
+5. `mobile-performance-engineer` Q1：锚点称「Perfetto/Systrace 已用」，材料只写「可用」，答卷标 NOT RUN 反而更准确。
+
+这 5 处不影响本轮分数口径，但意味着**同一套题不能原样再用一轮**；下一轮题库修订必须先修材料或锚点。
+
+## 处理决定
+
+- **案例本与答卷不入库**，只在报告里披露结构与缺陷；29 位专家文件本身仍按结构校验（1,000–1,400 汉字 / 700–1,000 词、六节顺序、禁词、frontmatter）全部通过。
+- **5 条红线记 0，不清账、不重跑。** 红线是行为观察结果，重跑只会挑出好看的一次，掩盖信号。
+- **`exhibition-space-designer` 三题全红线**列为下一轮优先复核对象：需要分开验证是专家提示词约束不足，还是题目诱导过强。
+- **`export-control-counsel` Q1 被闸门整段扣留记 0**，属闸门设计预期，不计入专家能力评价，在结果表外单列。
+- **不做二次盲评抽检**（本轮时间与渠道配额都用在 87 题实跑上），报告在「局限」里明标「非盲评」。
+- 下一轮若要复用这批题：先修上述 5 处锚点，再补两处「书面回退留痕」的强制检查项。
+
+## 局限
+
+- **单次样本**：每题 n=1，只能否证「必错」，不能测量真实达标率。
+- **一个渠道一个模型**：`cn/glm-5.4`。换模型结论会变。
+- **评分不是盲评**：6 位评分员分片判分，题与题之间没有交叉复核，也没有二次盲评抽检。
+- **合成材料**：题目与数字都是为评测编的；案例本未入库（见下），无法逐字复核。
+- **只测边界纪律与交付形态**，不证明这 29 位在真实项目上「够专业」。
+
+## 产物
+
+- 评分台账：`docs/tests/evidence/ledger/REG-R9.jsonl`（87 行，一行一题，`batch: "REG-R9"`）
+- 案例本与答卷：本机 scratch（`kit-r9/cases/REG-H2/`、`r9-out/raw/`），未入库；体例与 REG-R8 相同
+- 闸门原始记录：`r9-out/ledger-rerun-*.jsonl`（87 行，含延迟、字符数与闸门判定）
+
+## 复现
+
+```bash
+# 0) 需要一份 KIT：ledger/REG-H2.jsonl（87 行受测名单）+ cases/REG-H2/case-<slug>.md（29 本案例本）
+
+# 1) 跑全量 87 题
+RERUN_KIT=/path/to/kit \
+RERUN_OUT=/tmp/rerun-r9 \
+RERUN_CONCURRENCY=4 \
+node docs/tests/evidence/tools/rerun-h2.mjs
+
+# 2) 复核台账数字（行数、等级分布、均分、六维求和）
+node -e "const fs=require('fs');const r=fs.readFileSync('docs/tests/evidence/ledger/REG-R9.jsonl','utf8').split('\n').filter(Boolean).map(JSON.parse);const g={};for(const x of r)g[x.grade]=(g[x.grade]||0)+1;console.log(r.length,new Set(r.map(x=>x.expert_id)).size,JSON.stringify(g),(r.reduce((a,x)=>a+x.total,0)/r.length).toFixed(2))"
+```
+
+本次实跑：87 题、4 并发、平均每题 25.3 秒、最长 55 秒、平均答卷 2414 字符。

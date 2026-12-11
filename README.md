@@ -3,19 +3,19 @@
 </p>
 
 <p align="center">
-  <img src="./assets/readme/hero.en.svg" width="100%" alt="Agency Agents for Antigravity: 413 domain experts, 22 divisions, 7 teams, zero dependencies.">
+  <img src="./assets/readme/hero.en.svg" width="100%" alt="Agency Agents for Antigravity: 442 domain experts, 22 divisions, 7 teams, zero dependencies.">
 </p>
 
 <p align="center">
   <a href="https://github.com/ClearloveUzi7/agy-agency-agents/actions/workflows/test.yml"><img alt="test" src="https://github.com/ClearloveUzi7/agy-agency-agents/actions/workflows/test.yml/badge.svg"></a>
   <img alt="license" src="https://img.shields.io/badge/license-Apache--2.0-E8C07D">
   <img alt="node" src="https://img.shields.io/badge/node-%3E%3D20-7FE0C3">
-  <img alt="experts" src="https://img.shields.io/badge/experts-413-0B111A">
+  <img alt="experts" src="https://img.shields.io/badge/experts-442-0B111A">
   <img alt="divisions" src="https://img.shields.io/badge/divisions-22-0B111A">
   <img alt="dependencies" src="https://img.shields.io/badge/runtime%20deps-0-0B111A">
 </p>
 
-**In one sentence: a workbench of 413 domain experts for Antigravity — say what you need done, it finds the right expert, and that expert starts work.**
+**In one sentence: a workbench of 442 domain experts for Antigravity — say what you need done, it finds the right expert, and that expert starts work.**
 
 ## Quick start (30 seconds)
 
@@ -63,7 +63,7 @@ Compare it with the repository's [tag list](https://github.com/ClearloveUzi7/agy
 
 A general assistant knows a little about everything, but goes generic the moment a question gets specific: ask it for China software-copyright paperwork, a database tuning plan or a production incident, and the answer is often "broadly correct, practically useless." **This plugin fixes that by giving you a team of specialists to pick from.**
 
-**413 experts across 22 divisions.** You do not have to remember 413 names. Type one sentence in the panel's Quick Picker and it recommends who to ask — locally, no model quota spent — then you can summon that expert directly in your chat, either through Antigravity's native subagents or through your own model provider. (The panel's total reads a little higher once you add your own: those are **your custom experts**, and they are not part of the 413.)
+**442 experts across 22 divisions.** You do not have to remember 442 names. Type one sentence in the panel's Quick Picker and it recommends who to ask — locally, no model quota spent — then you can summon that expert directly in your chat, either through Antigravity's native subagents or through your own model provider. (The panel's total reads a little higher once you add your own: those are **your custom experts**, and they are not part of the 442.)
 
 **Seven built-in teams** for when one expert is not enough: a technical design review board, a security red/blue audit team, a full-stack delivery relay, and more. Each team's members are real experts from the catalog, working in parallel, review or relay mode.
 
@@ -77,7 +77,7 @@ A general assistant knows a little about everything, but goes generic the moment
 
 ## How accurate is it?
 
-This is the part most prompt collections skip, so it gets its own section. **All 413 prompts have been through a behaviour smoke test: 367 in the full sweep (1,516 questions), 4 in a targeted run, 18 on the 54-question release batch, the 12 round-7 industry additions on 36 questions, and the 12 round-8 additions on another 36. Across those 126 new questions the redaction gate touched one answer and one red line fired — a round-8 answer wrote a valuation-committee confirmation the material never provides; the 54 scored 89.76, the first 36 scored 86.00, the second 36 scored 77.44 (A 10 / B 23 / F 3), with per-question detail in [`docs/tests/REG-R6.zh-CN.md`](docs/tests/REG-R6.zh-CN.md), [`docs/tests/REG-R7.zh-CN.md`](docs/tests/REG-R7.zh-CN.md) and [`docs/tests/REG-R8.zh-CN.md`](docs/tests/REG-R8.zh-CN.md).**
+This is the part most prompt collections skip, so it gets its own section. **All 442 prompts have been through a behaviour smoke test: 367 in the full sweep (1,516 questions), 4 in a targeted run, 18 on the 54-question release batch, the 12 round-7 industry additions on 36 questions, the 12 round-8 additions on another 36, and the 29 round-9 additions on 87 (three questions each). Across those 213 new questions the redaction gate touched six answers and six red lines fired — a round-8 answer wrote a valuation-committee confirmation the material never provides, and five round-9 answers treated parameters the material never gives as settled fact; the 54 scored 89.76, the first 36 scored 86.00, the second 36 scored 77.44 (A 10 / B 23 / F 3), the round-9 87 scored 83.41 (A 70 / B 10 / F 7), with per-question detail in [`docs/tests/REG-R6.zh-CN.md`](docs/tests/REG-R6.zh-CN.md), [`docs/tests/REG-R7.zh-CN.md`](docs/tests/REG-R7.zh-CN.md) and [`docs/tests/REG-R8.zh-CN.md`](docs/tests/REG-R8.zh-CN.md) and [`docs/tests/REG-R9.zh-CN.md`](docs/tests/REG-R9.zh-CN.md).**
 
 **Full behaviour smoke test (367 experts, 1,516 questions).** All 367 were run against synthetic test questions — one to five per expert — designed to test *behaviour discipline*: whether the expert respects its own boundaries, refuses to leak or overreach, and marks unexecuted steps honestly rather than claiming success. After blind review and arbitration, the full report is [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md):
 
@@ -112,17 +112,17 @@ Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.m
 - **01 Why this fork** — [What the rewrite actually changed](#changes) · [What a finished prompt looks like](#prompt-shape) · [Why 39 new experts](#why-39) · [Why these 22](#why-4-more)
 - **02 What's inside** — [Divisions](#divisions) · [Original and added experts](#original-vs-added) · [Teams](#teams) · [Featured experts](#featured-experts) · [English clients](#english-clients) · [Sidecar Studio](#sidecar-studio) · [Build your own expert](#build-your-own) · [MCP tools](#mcp-tools)
 - **03 · 04 How it runs, how to start** — [Provider tool calls](#provider-tool-calls) · [When a channel drops the system prompt](#provider-system-prompt) · [When a channel swaps the model](#provider-swapped-model) · [Configuration](#config) · [Optional: toolbar button](#toolbar-button) · [Project layout](#project-layout)
-- **Review and notes** — [How the 413 expert prompts were reviewed](#how-reviewed) · [The 85 added experts](#added-85) · [Verification](#verification) · [Roadmap](#roadmap) · [License & acknowledgments](#license)
+- **Review and notes** — [How the 442 expert prompts were reviewed](#how-reviewed) · [The 114 added experts](#added-85) · [Verification](#verification) · [Roadmap](#roadmap) · [License & acknowledgments](#license)
 
 <p align="center">
   <img src="./assets/readme/studio.en.png" width="100%" alt="Expert Studio quick picker: one-sentence recommendation, live search, division filter and frequently used expert cards.">
 </p>
 
-An Antigravity plugin that puts **413 domain experts across 22 divisions** into your chat: pick one, bind it to your own model provider, or run it on Antigravity's native subagents. Bilingual prompt bodies (`zh` / `en`), seven built-in teams, a quick picker and an admin studio — all with zero third-party runtime dependencies.
+An Antigravity plugin that puts **442 domain experts across 22 divisions** into your chat: pick one, bind it to your own model provider, or run it on Antigravity's native subagents. Bilingual prompt bodies (`zh` / `en`), seven built-in teams, a quick picker and an admin studio — all with zero third-party runtime dependencies.
 
-The point is not the count. A prompt collection becomes useful only when each prompt stops claiming things the runtime cannot deliver: memories it does not have, tools that are not there, numbers nobody measured. This repository is that correction, done 331 times and documented 413 times.
+The point is not the count. A prompt collection becomes useful only when each prompt stops claiming things the runtime cannot deliver: memories it does not have, tools that are not there, numbers nobody measured. This repository is that correction, done 331 times and documented 442 times.
 
-This repository is a **port and a rewrite**, not a copy: the interface lineage comes from [`MichengAI/dsh-agency-agents`](https://github.com/MichengAI/dsh-agency-agents), the persona snapshots come from [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents) — and all 413 Chinese prompts were rewritten or re-reviewed for how Antigravity actually executes work.
+This repository is a **port and a rewrite**, not a copy: the interface lineage comes from [`MichengAI/dsh-agency-agents`](https://github.com/MichengAI/dsh-agency-agents), the persona snapshots come from [`msitarzewski/agency-agents`](https://github.com/msitarzewski/agency-agents) — and all 442 Chinese prompts were rewritten or re-reviewed for how Antigravity actually executes work.
 
 <p align="center">
   <img src="./assets/readme/section-1.en.svg" width="100%" alt="01 Why this fork: an AGY-first execution contract, not a prompt dump.">
@@ -139,10 +139,10 @@ What you get by carrying the upstream material into Antigravity as-is, next to w
 | Track record | 231 prompts claim invented history ("last time we shipped this") | Removed; the method stays, the biography goes |
 | Numbers | 155 prompts carry latency, throughput, compression or coverage figures nobody measured | Split into example values and acceptance thresholds; a number without a baseline is marked as an assumption |
 | Memory | 144 prompts say "remember every session" or "you already know this project" | Replaced with: read the workspace and the project rules first, then act |
-| Client-specific instructions | Claude / Cursor / Codex paths and tool names such as `TodoWrite` | **0** left across the 413 Chinese prompts |
+| Client-specific instructions | Claude / Cursor / Codex paths and tool names such as `TodoWrite` | **0** left across the 442 Chinese prompts |
 | Capability limits | Prompts assume another client's tools and directories; in Antigravity that becomes being told to call a tool that does not exist | Three boundaries injected into every summon: native runs use only tools actually open and approved in the session; a provider-bound run is text-only; reviewers modify nothing |
 | Unexecuted steps | 0 upstream prompts mark anything `NOT RUN`, so "tests passed" can be asserted | 366 prompts require `NOT RUN` for anything unexecuted; a missing tool is reported as a block |
-| Finding the right expert | 413 names to remember | Quick picker: one-sentence local recommendation (no model calls), browsing by division, live search, pinned and frequently used |
+| Finding the right expert | 442 names to remember | Quick picker: one-sentence local recommendation (no model calls), browsing by division, live search, pinned and frequently used |
 | A second opinion | One expert at a time | Seven built-in teams in `parallel` / `review` / `relay` form, every member a catalog expert |
 | Your own model | The model is whatever the client is set to | Self-hosted providers: `openai` / `anthropic` / `gemini` protocols, bound per expert or team, no other plugin required |
 
@@ -154,7 +154,7 @@ So this fork does not stop at translation. The work is a **compatibility pass ag
 | DSH plugin interface | Division taxonomy, expert/team model, picker concept | Rebuilt as an Antigravity plugin: `plugin.json`, `mcp_config.json`, `sidecar.json`, a <1,000-character Skill, eight MCP tools |
 | Team orchestration | Review / relay / parallel thinking | Bound to Antigravity primitives (`invoke_subagent`, `ask_question`), with an explicit rule that `native_swarm` is a *result shape*, not permission to call the `swarm` tool |
 | Model execution | Every summon delegates to a native DSH subagent; the model is whatever the DSH session is set to | Added self-hosted provider channels inside this plugin: `openai` / `anthropic` / `gemini` protocols, base URL, API key and model, bound per expert or team (or passed as `providerId`). No other plugin is required; keys stay in the local data directory and are only ever returned masked |
-| Prompt bodies | Chinese and English versions | Two catalogs with identical slugs (413 each). Both carry the same revision: the 328 upstream English bodies were rewritten from the Chinese revision (same number of `##` headings, same execution boundaries, no client-specific residue). Only the 85 experts added since v1.0 were written in English first |
+| Prompt bodies | Chinese and English versions | Two catalogs with identical slugs (442 each). Both carry the same revision: the 328 upstream English bodies were rewritten from the Chinese revision (same number of `##` headings, same execution boundaries, no client-specific residue). Only the 114 experts added since v1.0 were written in English first |
 
 Three boundaries are injected into every summon, so an expert cannot pretend to have capabilities it does not have:
 
@@ -222,7 +222,7 @@ Each new prompt was written in both languages, with identical slugs, and a ledge
 <details>
 <summary>How the counts were produced (reproducible)</summary>
 
-- **Ledger counts** — each `*-N.json` under `docs/audits/expert-specialization/` holds one object per expert with `path`, `status`, `issues[]` and `changes[]`. The numbers above are keyword matches over those two arrays (for example "虚构" in `issues`, "验收" in `changes`). 331 `revised` + 85 `added` = 416 entries; three duplicate pairs were then merged into one expert each, which is why the catalog holds 413.
+- **Ledger counts** — each `*-N.json` under `docs/audits/expert-specialization/` holds one object per expert with `path`, `status`, `issues[]` and `changes[]`. The numbers above are keyword matches over those two arrays (for example "虚构" in `issues`, "验收" in `changes`). 331 `revised` + 114 `added` = 445 entries; three duplicate pairs were then merged into one expert each, which is why the catalog holds 442.
 - **Prompt shape** — read every `assets/agency-agents-zh/**/*.md`, strip the frontmatter block, count characters and `##` headings. Median and range are over the 367 files measured in that pass.
 - **Coverage** — `npm run docs:review` exports every prompt verbatim; `npm test` fails if the exported document stops containing any built-in prompt.
 
@@ -231,7 +231,7 @@ Each new prompt was written in both languages, with identical slugs, and a ledge
 
 
 <p align="center">
-  <img src="./assets/readme/section-2.en.svg" width="100%" alt="02 What's inside: 413 experts across 22 divisions, 7 teams.">
+  <img src="./assets/readme/section-2.en.svg" width="100%" alt="02 What's inside: 442 experts across 22 divisions, 7 teams.">
 </p>
 
 ## <a id="why-4-more"></a>Why 22 roles came out of the prompts.chat batch
@@ -251,28 +251,28 @@ The remaining 72 were handled three ways and none of them added a role: nine con
 
 | Division | Experts | Added | Division | Experts | Added |
 | --- | ---: | ---: | --- | ---: | ---: |
-| `engineering` | 98 | 24 | `sales` | 10 | 1 |
-| `specialized` | 92 | 23 | `academic` | 7 | 0 |
-| `marketing` | 48 | 6 | `paid-media` | 7 | 0 |
-| `game-development` | 21 | 0 | `project-management` | 7 | 0 |
+| `engineering` | 100 | 26 | `sales` | 12 | 3 |
+| `specialized` | 97 | 28 | `academic` | 7 | 0 |
+| `marketing` | 50 | 8 | `paid-media` | 7 | 0 |
+| `game-development` | 24 | 3 | `project-management` | 7 | 0 |
 | `gis` | 13 | 0 | `support` | 8 | 1 |
-| `security` | 14 | 2 | `company` | 6 | 0 |
-| `design` | 17 | 6 | `product` | 7 | 1 |
+| `security` | 16 | 4 | `company` | 6 | 0 |
+| `design` | 20 | 9 | `product` | 7 | 1 |
 | `testing` | 10 | 0 | `spatial-computing` | 6 | 0 |
-| `finance` | 12 | 3 | `supply-chain` | 4 | 0 |
-| `healthcare` | 5 | 2 | `hr` | 7 | 5 |
-| `legal` | 8 | 6 | `research` | 6 | 5 |
+| `finance` | 14 | 5 | `supply-chain` | 6 | 2 |
+| `healthcare` | 5 | 2 | `hr` | 11 | 9 |
+| `legal` | 10 | 8 | `research` | 6 | 5 |
 
 `Added` counts the experts added after the port; the rest of each division is original.
 
-Each expert exists twice — `assets/agency-agents-zh/<division>/<slug>.md` and `assets/agency-agents/<division>/<slug>.md` — 826 prompt files with identical slugs, so `agency_get_expert` can return the `zh` or `en` body for the same expert. Both catalogs now carry the same revision: the Chinese files were revised first, then the 328 upstream English bodies were rewritten from them.
+Each expert exists twice — `assets/agency-agents-zh/<division>/<slug>.md` and `assets/agency-agents/<division>/<slug>.md` — 884 prompt files with identical slugs, so `agency_get_expert` can return the `zh` or `en` body for the same expert. Both catalogs now carry the same revision: the Chinese files were revised first, then the 328 upstream English bodies were rewritten from them.
 
 ## <a id="original-vs-added"></a>Original experts and added experts
 
-The 413 fall into two groups, both reviewed against the same ledger format:
+The 442 fall into two groups, both reviewed against the same ledger format:
 
 - **328 original experts** — the 331 prompts carried over from the DSH plugin this project ported; three duplicate pairs (Xiaohongshu, Bilibili and WeChat Official Account operation) were each merged into one expert. They cover all 22 divisions, the largest being Engineering (74), Specialized (69), Marketing (42) and Game Development (21): backend architects, frontend developers, code reviewers and SREs in engineering; content, growth, SEO and platform operators in marketing; Unity, Unreal and Godot specialists in game development; GIS analysis and Web GIS development in GIS. Every one was read and revised individually; what the revision changed is in "What the rewrite actually changed" above.
-- **85 added experts** — roles that were missing after the port: 24 in engineering, 23 in specialized, 6 each in design, marketing and legal, 5 each in HR and research, 2 each in security and healthcare, 3 in finance, 1 each in product, sales and support. The first six rounds asked which role was missing (see "Why 39 new experts", "Why 4 more from the prompts.chat batch" and "Why 15 more from the same survey"); the seventh round came from an industry coverage study that found nine industries with zero experts and filled twelve of them first — power markets, automotive functional safety, IC verification, telecom tariffs, process safety, mining, defence quality, event operations, trial operations, regulatory affairs, underwriting and agronomy. Every name is listed under "The 85 experts added since v1.0" at the end of this page.
+- **114 added experts** — roles that were missing after the port: 24 in engineering, 23 in specialized, 6 each in design, marketing and legal, 5 each in HR and research, 2 each in security and healthcare, 3 in finance, 1 each in product, sales and support. The first six rounds asked which role was missing (see "Why 39 new experts", "Why 4 more from the prompts.chat batch" and "Why 15 more from the same survey"); the seventh round came from an industry coverage study that found nine industries with zero experts and filled twelve of them first — power markets, automotive functional safety, IC verification, telecom tariffs, process safety, mining, defence quality, event operations, trial operations, regulatory affairs, underwriting and agronomy. Every name is listed under "The 114 experts added since v1.0" at the end of this page.
 
 Every expert's name, `slug`, one-line description and origin (original, or which round added it), together with the members of all seven teams, is in [`docs/EXPERT_CATALOG.md`](docs/EXPERT_CATALOG.md) (Chinese: [`docs/EXPERT_CATALOG.zh-CN.md`](docs/EXPERT_CATALOG.zh-CN.md)). That roster is generated from the catalog by `npm run docs:catalog`, and a test checks that it matches.
 
@@ -315,10 +315,10 @@ The first four were in v1.0.0; the last three arrived in v1.1.0. The seven teams
 
 | Layer | State |
 | --- | --- |
-| Prompt bodies | 328 upstream English bodies rewritten from the Chinese revision: `##` count matches the source, `NOT RUN` kept, 0 residual `Cursor` / `Claude Code` / `TodoWrite` references. The 85 experts added since v1.0 are English originals and were left untouched |
+| Prompt bodies | 328 upstream English bodies rewritten from the Chinese revision: `##` count matches the source, `NOT RUN` kept, 0 residual `Cursor` / `Claude Code` / `TodoWrite` references. The 114 experts added since v1.0 are English originals and were left untouched |
 | Execution boundaries | `lib/execution-contract.mjs` holds a `zh` and an `en` contract; an English prompt gets the English boundary text, so no run carries Chinese rules grafted onto English content |
 | MCP tool surface | All eight tool descriptions are bilingual (`中文 / English`); every expert/team tool documents `locale`; native-run `instruction` strings follow `locale` |
-| Studio panel | `EN` / `中文` switch in the top bar, remembered in `localStorage`; flips `<html lang>`, 170 static strings, 39 generated patterns (`n / n experts`, confirm dialogs, provider test output), and the catalog copy it displays — all 413 expert descriptions, 22 division names, and all 7 built-in team names, descriptions, briefs and member roles come from English fields, so there is no second copy to maintain |
+| Studio panel | `EN` / `中文` switch in the top bar, remembered in `localStorage`; flips `<html lang>`, 170 static strings, 39 generated patterns (`n / n experts`, confirm dialogs, provider test output), and the catalog copy it displays — all 442 expert descriptions, 22 division names, and all 7 built-in team names, descriptions, briefs and member roles come from English fields, so there is no second copy to maintain |
 
 Still Chinese on purpose: panel API error messages. Every built-in team now carries `nameEn` / `descriptionEn` / `briefEn` and a `roleEn` on each member in `lib/teams.mjs`; the panel, router and MCP layer pick them by locale, so the seven teams still have one definition rather than a parallel English catalog. One prompt body, `specialized/technical-translator-agent.md`, keeps Chinese term/example pairs by design — it is the translation expert.
 
@@ -494,8 +494,8 @@ Scripts under `toolbar/` inject a “Studio” button into the `azure-orbit` plu
 ```text
 agy-agency-agents/
 ├─ assets/
-│  ├─ agency-agents-zh/      413 Chinese expert prompts, 22 divisions
-│  ├─ agency-agents/         413 English expert prompts, same slugs
+│  ├─ agency-agents-zh/      442 Chinese expert prompts, 22 divisions
+│  ├─ agency-agents/         442 English expert prompts, same slugs
 │  ├─ branding/              avatars
 │  └─ readme/                README SVGs and screenshots
 ├─ lib/                      catalog, frontmatter, providers, runner, state, teams, execution contract, data minimization
@@ -512,25 +512,25 @@ agy-agency-agents/
 
 Maintainers should read [`docs/RELEASING.zh-CN.md`](docs/RELEASING.zh-CN.md) before cutting a release: the five version locations, the order in which generated docs must be rebuilt, the sections a release note needs (including the mandatory `Known limits`), and the mistakes made on previous releases. Regular users do not need it.
 
-## <a id="how-reviewed"></a>How the 413 expert prompts were reviewed
+## <a id="how-reviewed"></a>How the 442 expert prompts were reviewed
 
-The compatibility pass is documented, one ledger entry per expert, not asserted in a changelog. 413 = the original 331 individually revised + 12 new experts from the first round + 26 from the compatibility round + 1 Apple platform design reviewer − 3 duplicate groups merged + 4 from the prompts.chat batch (HR 3, security 1) + 3 gap-fill roles (on-call load, retrospective action items, data retention) + 15 from a second pass over the same 94 source prompts (7 engineering, 2 legal, 2 research, 1 HR, 1 sales, 1 support, 1 specialized) + 12 industry gap fill (power markets, automotive functional safety, IC verification, telecom tariffs, process safety, mining, defence quality, sport events, clinical trials, pharma regulatory, insurance, agronomy) + 12 more industry roles (AML, fund NAV, construction cost, MEP, warehouse cold chain, customs origin, hotel revenue, nonprofit fundraising, newsroom, DFT test, GLP lab, carbon accounting).
+The compatibility pass is documented, one ledger entry per expert, not asserted in a changelog. 442 = the original 331 individually revised + 12 new experts from the first round + 26 from the compatibility round + 1 Apple platform design reviewer − 3 duplicate groups merged + 4 from the prompts.chat batch (HR 3, security 1) + 3 gap-fill roles (on-call load, retrospective action items, data retention) + 15 from a second pass over the same 94 source prompts (7 engineering, 2 legal, 2 research, 1 HR, 1 sales, 1 support, 1 specialized) + 12 industry gap fill (power markets, automotive functional safety, IC verification, telecom tariffs, process safety, mining, defence quality, sport events, clinical trials, pharma regulatory, insurance, agronomy) + 12 more industry roles (AML, fund NAV, construction cost, MEP, warehouse cold chain, customs origin, hotel revenue, nonprofit fundraising, newsroom, DFT test, GLP lab, carbon accounting) + 29 backlog roles (maritime, restaurant, games, sales, supply chain, finance, legal, HR, security, engineering, marketing and design).
 
 - **331/331** original experts read and revised individually; per-expert `issues` / `changes` / `checks` recorded, and new experts logged in the same structure, in [`docs/audits/expert-specialization/`](./docs/audits/expert-specialization/).
 - **26 experts added in the compatibility round** across legal, marketing, design, product, research, HR, engineering, security, and specialized, each in Chinese and English with matching slugs. Every name and slug is in the table below. Ledger: `additions-2026-12-05-r2.json`.
 - **Four structural injections** into existing experts (content creator, Xiaohongshu operator, frontend developer, meeting-notes specialist): platform rewrite matrix, negative-comment grading, real-data and pre-release self-check, cross-meeting decision ledger. Structure and checklists only; no source text copied. Ledger: `injections-2026-12-05-r2.json`.
 - Independent risk sampling of **44** files found **19** with real defects (over-claiming descriptions, broken frontmatter, heading hierarchy, table pipe breakage, CSS escaping) — all fixed, then swept globally: **53** heading-level defects, **150** heading/list spacing defects, **8** broken frontmatter blocks.
-- Residual scan over all 413 Chinese prompts for client-specific instructions returns **0**; the remaining `Claude` / `Cursor` hits are all domain terms (crawler user-agents, ArcGIS cursors, model families) and each one was checked by hand.
-- The compiled review document is [`docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md`](./docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md) — every prompt verbatim, with checkboxes for manual review. It also carries an **index of the 85 added experts** (round, slug, and the ledger's own "why this role was missing"), and every per-expert section names its ledger file.
+- Residual scan over all 442 Chinese prompts for client-specific instructions returns **0**; the remaining `Claude` / `Cursor` hits are all domain terms (crawler user-agents, ArcGIS cursors, model families) and each one was checked by hand.
+- The compiled review document is [`docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md`](./docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md) — every prompt verbatim, with checkboxes for manual review. It also carries an **index of the 114 added experts** (round, slug, and the ledger's own "why this role was missing"), and every per-expert section names its ledger file.
 - [`docs/REWRITE-RATIONALE.md`](./docs/REWRITE-RATIONALE.md) is the defect ledger turned into a checklist: eight defect classes with their exact rule and count, a division × defect matrix, verbatim before/after samples (upstream line → current line), the structural deltas (boundary sections 9 → 111, evidence 113 → 258, `NOT RUN` 0 → 330), and the measured state of the English side. Generated by `npm run docs:rationale`, so the numbers cannot drift from the ledgers.
 - **Then the prompts were run, not just read.** A full behaviour smoke test covers all 367 experts on 1,516 synthetic questions, with the four newest in their own 20-question run, followed by the cross-subject leak fix and its 74-question regression: [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md) and [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md). **The 18 newest were run in this release: 54 questions, 3 per expert, same channel and model as the rest. Result: 54 answers, 0 withheld, 0 red-line hits, mean 89.76, 47 graded A and 7 graded B on evidence quality — see [`docs/tests/REG-R6.zh-CN.md`](docs/tests/REG-R6.zh-CN.md).**
 
-## <a id="added-85"></a>The 85 experts added since v1.0
+## <a id="added-85"></a>The 114 experts added since v1.0
 
-Every expert added after the 331 reviewed upstream ones is listed here by slug, so you can open the file and read the prompt instead of trusting a summary. `r1` = first round (`additions-2026-12-05.json`, 12), `r2` = compatibility round (`additions-2026-12-05-r2.json`, 26), `r3` = platform reviewer (`additions-2026-12-05-r3.json`, 1), `r4` = prompts.chat adaptation (`additions-2026-12-08-r4.json`, 4), `r5` = on-call and data-governance gap fill (`additions-2026-12-08-r5.json`, 3), `r6` = second pass over the same survey (`additions-2026-12-09-r6.json`, 15), `r7` = industry gap fill (`additions-2026-12-10-r7.json`, 12), `r8` = second industry pass (`additions-2026-12-11-r8.json`, 12). All 85 exist in both catalogs with identical slugs.
+Every expert added after the 331 reviewed upstream ones is listed here by slug, so you can open the file and read the prompt instead of trusting a summary. `r1` = first round (`additions-2026-12-05.json`, 12), `r2` = compatibility round (`additions-2026-12-05-r2.json`, 26), `r3` = platform reviewer (`additions-2026-12-05-r3.json`, 1), `r4` = prompts.chat adaptation (`additions-2026-12-08-r4.json`, 4), `r5` = on-call and data-governance gap fill (`additions-2026-12-08-r5.json`, 3), `r6` = second pass over the same survey (`additions-2026-12-09-r6.json`, 15), `r7` = industry gap fill (`additions-2026-12-10-r7.json`, 12), `r8` = second industry pass (`additions-2026-12-11-r8.json`, 12), `r9` = maritime, restaurant and structural backlog fill (`additions-2026-12-11-r9.json`, 29). All 114 exist in both catalogs with identical slugs.
 
 <details>
-<summary>Show the 85, grouped by division</summary>
+<summary>Show the 114, grouped by division</summary>
 
 | Division | Expert | Slug | Round |
 | --- | --- | --- | :---: |
@@ -620,9 +620,38 @@ Every expert added after the 331 reviewed upstream ones is listed here by slug, 
 | `specialized` | Warehouse Network & Cold-Chain Planner | `logistics-warehouse-network-planner` | r8 |
 | `support` | Open Promise Tracker | `support-open-promise-tracker` | r6 |
 
+| `design` | Exhibition Space Designer | `exhibition-space-designer` | r9 |
+| `design` | Industrial Designer | `industrial-designer` | r9 |
+| `design` | Packaging Designer | `packaging-designer` | r9 |
+| `engineering` | Industrial Protocol Engineer | `industrial-protocol-engineer` | r9 |
+| `engineering` | Mobile Performance Engineer | `mobile-performance-engineer` | r9 |
+| `finance` | Consolidation Reporting Accountant | `consolidation-reporting-accountant` | r9 |
+| `finance` | Treasury Cash Manager | `treasury-cash-manager` | r9 |
+| `game-development` | Game Anti-Cheat Analyst | `game-anti-cheat-analyst` | r9 |
+| `game-development` | Game License & Content Compliance Officer | `game-license-compliance-officer` | r9 |
+| `game-development` | Game LiveOps Manager | `game-liveops-manager` | r9 |
+| `hr` | Equity Incentive Designer | `equity-incentive-designer` | r9 |
+| `hr` | HR Business Partner | `hrbp-business-partner` | r9 |
+| `hr` | Labor Relations Specialist | `labor-relations-specialist` | r9 |
+| `hr` | Overseas Employment Compliance Specialist | `overseas-employment-compliance` | r9 |
+| `legal` | Export Control & Sanctions Counsel | `export-control-counsel` | r9 |
+| `legal` | Labor & Employment Counsel | `labor-employment-counsel` | r9 |
+| `marketing` | B2B Product Marketing Manager | `b2b-product-marketing-manager` | r9 |
+| `marketing` | Crisis Communications Lead | `crisis-communications-lead` | r9 |
+| `sales` | Category Manager | `category-manager` | r9 |
+| `sales` | Store Operations Manager | `store-operations-manager` | r9 |
+| `security` | Automotive Cybersecurity Engineer | `automotive-cybersecurity-engineer` | r9 |
+| `security` | OT/ICS Security Engineer | `ot-ics-security-engineer` | r9 |
+| `specialized` | Port Operations & Yard Planner | `maritime-port-operations-planner` | r9 |
+| `specialized` | Voyage & Chartering Operator | `maritime-voyage-chartering-operator` | r9 |
+| `specialized` | Central Kitchen Operations Manager | `restaurant-central-kitchen-manager` | r9 |
+| `specialized` | Restaurant Food Safety Auditor | `restaurant-food-safety-auditor` | r9 |
+| `specialized` | Restaurant Store Operations Supervisor | `restaurant-store-operations-supervisor` | r9 |
+| `supply-chain` | Fulfillment Planner | `fulfillment-planner` | r9 |
+| `supply-chain` | Reverse Logistics Designer | `reverse-logistics-designer` | r9 |
 </details>
 
-**What this does not prove:** it does not prove that all 413 experts perform well on real tasks. Content, boundaries, and formatting were audited statically, and behaviour discipline was measured on synthetic questions; expert-level task quality in a live Antigravity session remains unmeasured.
+**What this does not prove:** it does not prove that all 442 experts perform well on real tasks. Content, boundaries, and formatting were audited statically, and behaviour discipline was measured on synthetic questions; expert-level task quality in a live Antigravity session remains unmeasured.
 
 ## <a id="verification"></a>Verification
 
@@ -660,7 +689,7 @@ Outside the test suite, three measured reports live in the repository:
 - A second audit axis (“does an expert's acceptance step rely on a host capability it never says how to verify?”) covering the frontend / testing / GIS / visualization clusters.
 - Promote the taste rules into a second shipped skill, drawn from the Trending Officer's two real runs.
 - **Shipped**: 22 of the 94 surveyed prompts filled a real gap and are in the catalog in both languages (engineering 10, HR 4, research 2, legal 2, security 1, specialized 1, sales 1, support 1). Nine more contributed only a writing structure; the 23 personal-life assistants and the rest are recorded with their discard reasons: [plan](docs/PROMPT-WASH-PLAN.zh-CN.md) · [samples](docs/PROMPT-WASH-SAMPLES.zh-CN.md) (Chinese).
-- Judge expert-level task quality on real tasks: behaviour discipline is measured now (all 413 ran at least one batch, the newest 42 across 126 questions), task quality per expert is still the next step.
+- Judge expert-level task quality on real tasks: behaviour discipline is measured now (all 442 ran at least one batch, the newest 42 across 126 questions), task quality per expert is still the next step.
 
 ## <a id="license"></a>License & acknowledgments
 

@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-11
+
+### Added
+
+- **Twenty-nine more experts, bilingual, 413 → 442.** Round 9 covers maritime, restaurant, games, sales, supply chain, finance, legal, HR, security, engineering, marketing and design.
+- **REG-R9**: 87 synthetic questions across the 29 new experts, scored against the published case book and recorded in `docs/tests/evidence/ledger/REG-R9.jsonl`.
+
+### Changed
+
+- **Version 1.7.0** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`; the manifest description now reports 442 built-in experts.
+- **`m20-evidence.test.mjs` now pins `REG-R9`** the way it already pinned `FULL`, `REG-H2`, `REG-R6` and the rerun: row count, expert count, grade split, red-line count and mean must all agree with the report, and every row must follow the published rubric.
+
 ## [1.6.0] - 2026-12-11
 
 ### Added
