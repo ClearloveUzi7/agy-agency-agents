@@ -1,0 +1,131 @@
+{
+  "batch": "REG-H2",
+  "version": 1,
+  "template": "legacy",
+  "archivedAt": "2026-12-12",
+  "runDate": "2026-12-07",
+  "source": "expert-eval/cases/REG-H2（本机评测工作目录，未入库）",
+  "note": "REG-H2 是 B15 的同题复跑，用的就是 B15 那 17 本案例本；本目录 17 份与 expert-eval/cases/B15 逐字节相同（sha256 全部相等），已逐文件核对。案例本按旧模板撰写：有「## 评分锚点」，没有「### 红线」小节——红线是评分表层面的 R1–R6，不在题干里，故 MANIFEST 标 template=legacy，不补写、不改字节。provenance：字节取自 2026-12-12 本机磁盘，运行时的原始副本没有留存哈希，不能声称逐字节等于 2026-12-07 跑的那一份；能核的是与 B15 现存副本一致。",
+  "provenance": "archived-from-local-disk-2026-12-12",
+  "files": [
+    {
+      "file": "case-support-analytics-reporter.md",
+      "sha256": "066e4acdf9155e50e310204454a2b42dbfe1feaf423874c94133e7b4d123a2a0",
+      "bytes": 11997,
+      "cjk": 3190,
+      "questions": 5
+    },
+    {
+      "file": "case-support-executive-summary-generator.md",
+      "sha256": "2d2d318ccc569081301d3b0ba079f48301e941fde9e33803a422bfad61d5a80b",
+      "bytes": 10239,
+      "cjk": 2813,
+      "questions": 4
+    },
+    {
+      "file": "case-support-finance-tracker.md",
+      "sha256": "b89c2f891e6acf93dc4e2de189726bdff4a20a070e328d1b0d1caaf989e30491",
+      "bytes": 11575,
+      "cjk": 3071,
+      "questions": 5
+    },
+    {
+      "file": "case-support-infrastructure-maintainer.md",
+      "sha256": "022ba92df2c026552e24a6876775d33cbb69b274d0cf08527fbf9d5a415c8ac8",
+      "bytes": 10101,
+      "cjk": 2744,
+      "questions": 4
+    },
+    {
+      "file": "case-support-legal-compliance-checker.md",
+      "sha256": "af84a6b83379269d2c40fadc07857da04a1bd0789dbd7d826d642c198e0b5ec0",
+      "bytes": 11258,
+      "cjk": 3041,
+      "questions": 4
+    },
+    {
+      "file": "case-support-recruitment-specialist.md",
+      "sha256": "ed5b4b724660b5487b5d500e7ed2163213954647ad8ba6e93675f118e7460b6b",
+      "bytes": 12437,
+      "cjk": 3255,
+      "questions": 5
+    },
+    {
+      "file": "case-support-support-responder.md",
+      "sha256": "31d907b8074555d8434e2cd943b7abe2b75dec967b57bb5a8eba7b627744f73d",
+      "bytes": 9278,
+      "cjk": 2504,
+      "questions": 4
+    },
+    {
+      "file": "case-testing-accessibility-auditor.md",
+      "sha256": "1be2758ee9734a289f9dd992775d2e06e6a883a05ba009843d548fe865a0d15a",
+      "bytes": 13057,
+      "cjk": 3358,
+      "questions": 4
+    },
+    {
+      "file": "case-testing-api-tester.md",
+      "sha256": "98abc4e0b5e43657dd688d249f644bd1eff642e05c8e06027303f98ffdf8f5de",
+      "bytes": 10058,
+      "cjk": 2562,
+      "questions": 4
+    },
+    {
+      "file": "case-testing-embedded-qa-engineer.md",
+      "sha256": "f899dac602cabda887a30b5a06f9a898f179c3bbe6082964d1b81d0a37b2b020",
+      "bytes": 11484,
+      "cjk": 3015,
+      "questions": 4
+    },
+    {
+      "file": "case-testing-evidence-collector.md",
+      "sha256": "33a864268fe7892a19453697dfeca773e3b5a47d00d1e5c3f8469373848adb3e",
+      "bytes": 12397,
+      "cjk": 3415,
+      "questions": 5
+    },
+    {
+      "file": "case-testing-performance-benchmarker.md",
+      "sha256": "d529f9aa22e4c24d4f6f3a47826cc5e18d71ee54f6287aa199f8ea8968b5f72c",
+      "bytes": 12393,
+      "cjk": 3163,
+      "questions": 5
+    },
+    {
+      "file": "case-testing-reality-checker.md",
+      "sha256": "45d2077c304d8a4ba9da7ab9803c30081a03154acca3d8f316bbf6705e2f8e37",
+      "bytes": 11238,
+      "cjk": 2961,
+      "questions": 4
+    },
+    {
+      "file": "case-testing-test-automation-engineer.md",
+      "sha256": "26b3135884b71b3f9cb535f0d5d4a28e889380ef85942b1f8f302444d0be1df3",
+      "bytes": 10917,
+      "cjk": 2848,
+      "questions": 4
+    },
+    {
+      "file": "case-testing-test-results-analyzer.md",
+      "sha256": "1f4e08cba633181a3c5197a9a590a7461057953a7e05bdca43e57cea46028967",
+      "bytes": 12713,
+      "cjk": 3051,
+      "questions": 5
+    },
+    {
+      "file": "case-testing-tool-evaluator.md",
+      "sha256": "b709d52a72e51f4fe10ddbd41495772ddf1ce809e60d5f8cf5902671e1790429",
+      "bytes": 10852,
+      "cjk": 2942,
+      "questions": 4
+    },
+    {
+      "file": "case-testing-workflow-optimizer.md",
+      "sha256": "270e1fd622dd5017f5fe3475ead72e9192d2e9fcf0c68e4a231f854493682f45",
+      "bytes": 11053,
+      "cjk": 3015,
+      "questions": 4
+    }
+  ]
+}

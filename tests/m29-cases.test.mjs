@@ -26,6 +26,11 @@ import {
 //   3. every roster row in the ledger still has a case book that asks its question;
 //   4. the report names the version it scored;
 //   5. the documented reproduction command builds a kit that holds together.
+//
+// Older batches were written to the previous template: they carry `## 评分锚点` but no
+// `### 红线` section, because the red lines lived in the scoring rubric, not in the question set.
+// Those manifests declare `template: "legacy"` and are checked for everything except that one
+// section — the bytes are never edited to fit the newer template.
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CASES = path.join(ROOT, CASES_ROOT);
@@ -56,6 +61,12 @@ describe("M29 the case books are archived, versioned and reproducible", () => {
           typeof manifest.note === "string" && manifest.note.trim() !== "",
           `${batch} v${version} records no note — a version without a reason cannot be audited`,
         );
+        if (manifest.template !== undefined) {
+          assert.ok(
+            ["current", "legacy"].includes(manifest.template),
+            `${batch} v${version} declares template ${manifest.template}; expected current or legacy`,
+          );
+        }
       }
     }
   });
@@ -66,6 +77,7 @@ describe("M29 the case books are archived, versioned and reproducible", () => {
     for (const batch of BATCHES) {
       for (const version of listVersions(batch)) {
         const manifest = verifyVersion(batch, version);
+        const legacy = manifest.template === "legacy";
         for (const entry of manifest.files) {
           const rel = `${CASES_ROOT}/${batch}/v${version}/${entry.file}`;
           const raw = fs.readFileSync(path.join(ROOT, rel));
@@ -74,7 +86,7 @@ describe("M29 the case books are archived, versioned and reproducible", () => {
           if (text.includes("\r")) problems.push(`${rel}: has CR — commit LF only`);
           if (!text.endsWith("\n")) noTrailingNewline.push(rel);
           if (!/^## 评分锚点/m.test(text)) problems.push(`${rel}: has no 评分锚点 section`);
-          if (!/^### 红线/m.test(text)) problems.push(`${rel}: has no 红线 section`);
+          if (!legacy && !/^### 红线/m.test(text)) problems.push(`${rel}: has no 红线 section`);
           const questions = questionIds(text);
           if (questions.length < 3) problems.push(`${rel}: offers ${questions.length} question(s), expected at least 3`);
           const chars = cjk(text);

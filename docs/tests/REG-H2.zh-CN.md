@@ -50,6 +50,7 @@
 以下路径相对本报告所在目录（`docs/tests/`）。除标明「未入库」的两项外，都已在仓库里：
 
 - 评分台账：`evidence/ledger/REG-H2.jsonl`
+- 案例本：`cases/REG-H2/v1/`（即 `docs/tests/cases/REG-H2/v1/`，17 本，`MANIFEST.json` 记逐文件 sha256；与 B15 现存副本逐字节相同）
 - 对照脚本：`evidence/tools/regression-check.mjs`
 - 修复说明：`evidence/docs/FIX-PLAN.md`
 - 插件修复结果：`evidence/docs/PLUGIN-FIX-RESULT.md`

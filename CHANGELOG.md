@@ -6,6 +6,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.3] - 2026-12-12
+
+### Fixed
+
+- **`packaging-designer` no longer turns an unread standard into a verdict.** REG-R9 answered "void ratio 58 percent, so it exceeds the GB 23350 limit" from a clause the brief never supplied. Both prompts now open their judgement rules with **clause precedence**: the standard numbers name a check, not the clause text; a void-ratio, layer, x-height or delta-E limit must come from the standard version or the measurement in the brief, otherwise the answer writes "per <standard>, limit pending" and marks `NOT RUN` — never "fails" or "compliant". The worked example was rewritten the same way, because an example that asserts a verdict teaches the verdict.
+- **`hrbp-business-partner` no longer converts a ratio into a headcount and a saving.** REG-R9 Q3 turned "cut 10 percent" into "12 people" and back-computed "about 2.05m saved in half a year", presenting an unverified denominator as settled. Both prompts now state that a ratio stays a ratio unless the brief supplies the denominator and the cost per head; an illustration must read "if N people (assumption, denominator from …)" and the saving is labelled an estimate.
+- Both fixes are in the Chinese and English prompt; the Chinese ones are re-exported into `docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md` (442 experts, 4,738,024 bytes), which `m8` checks.
+
+### Added
+
+- **`docs/tests/cases/REG-H2/v1/`** — the 17 case books of the H2 regression (74 questions, 193,047 bytes), with a per-file sha256 manifest. They are byte-identical to the B15 books (17/17 sha256 equal, checked file by file), so the repository stores one copy and both reports point at it. The manifest declares `template: "legacy"`: the older format has `## 评分锚点` but no `### 红线` section, because red lines lived in the scoring rubric rather than the question set, and the bytes are archived as they are rather than edited to fit the newer template.
+- **`tests/m29-cases.test.mjs` accepts the legacy template** without weakening anything else: a manifest may declare `template: "legacy"`, which skips only the `### 红线` requirement; byte equality, `## 评分锚点`, question count, CJK floor, roster coverage and report citation are still enforced. Any other `template` value fails.
+- **Provenance is written down, not implied.** The REG-H2 manifest and `docs/tests/cases/README.zh-CN.md` say the bytes were taken from local disk on 2026-12-12 and that no hash of the 2026-12-07 run-time copy survives — so the archive claims identity with the B15 copy, not with the exact bytes that run read.
+
+### Changed
+
+- **Version 1.7.3** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`.
+- **`docs/tests/REG-H2.zh-CN.md` and `docs/tests/evidence/report/B15.md`** name the archived directory and state that B15 is not copied twice.
+
+### Notes
+
+- **The 1,516-question corpus (B01–B14, P01) is still not archived**, and the rule file now says why in one place: those batches have no score ledger in this repository (only arbitration files), and nothing proves the files on disk are the ones the runs read. Legacy-template support was the easy blocker; the missing ledger and the missing provenance are the real ones.
+
 ## [1.7.2] - 2026-12-12
 
 ### Added
@@ -23,7 +46,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Notes
 
-- **`REG-H2` (1,516 questions) and `B15` (74) are deliberately not archived.** Their question text existed in an earlier form before 1.4.x and was not kept byte-exact, so neither batch gets a version directory and any report citing them must not claim their questions are archived. The gap is written in `docs/tests/cases/README.zh-CN.md` instead of being left for a reader to discover.
+- **`REG-H2` (1,516 questions) and `B15` (74) were not archived at this release.**（**2026-12-12 补记**：`REG-H2` v1 已于 1.7.3 入库，见该版本条目；`B15` 与之逐字节相同，不再重复复制。） Their question text existed in an earlier form before 1.4.x and was not kept byte-exact, so neither batch gets a version directory and any report citing them must not claim their questions are archived. The gap is written in `docs/tests/cases/README.zh-CN.md` instead of being left for a reader to discover.
 
 ## [1.7.1] - 2026-12-11
 
