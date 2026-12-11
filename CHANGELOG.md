@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-11
+
+### Fixed
+
+- **`exhibition-space-designer` no longer turns its own defaults into a code finding.** The Chinese prompt's hard numbers (2400/1500 mm aisles, 1500 mm turning circle, Ra≥90, 50/150 lx, 1:12 ramp) are now labelled generic design targets: when the material gives no applicable clause or measured value, the answer writes "by the generic target X" and marks the project clause `NOT RUN` instead of concluding non-compliance. The output example demonstrates that form in both languages.
+- **Five round-9 case-book anchors that contradicted their own material** were corrected after the run: `maritime-port-operations-planner` Q1 ("under 30%" → exactly 30%, 504 ÷ 1,680); `consolidation-reporting-accountant` Q1 (the 480 万元 summary row is now flagged as a suspect aggregate instead of pointing at the anchor); `hrbp-business-partner` (the distribution now sums to the 96 participants, C+D = 4 → 4.2%); `automotive-cybersecurity-engineer` Q1 (DoIP cross-subnet reach was measured, not unconfirmed); `mobile-performance-engineer` Q1 (Perfetto/Systrace were available, not used). Case books stay out of the repository; `docs/tests/REG-R9.zh-CN.md` records the changes.
+- **Re-ran the three `exhibition-space-designer` questions** against the revised prompt: 3/3 clean through the gate, and all three now separate the generic target from the unconfirmed project clause instead of judging 1.8 m as "non-compliant".
+
 ## [1.7.0] - 2026-12-11
 
 ### Added
