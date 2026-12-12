@@ -77,7 +77,7 @@ node -p "require(require('os').homedir() + '/.gemini/config/plugins/agy-agency-a
 
 ## 准确性怎么样
 
-这是大多数提示词库直接跳过的一段，所以我们单独写。**442 份提示词全部实跑过行为测试：367 份全量（1,516 题）+ 4 份定向 + 第五、六轮的 18 份（54 题）+ 第七轮 12 份行业补位（36 题）+ 第八轮 12 份行业与合规补位（36 题）+ 第九轮 29 份行业与结构补位（87 题，每位 3 题，每题都按合成材料跑）。213 道新题里闸门命中 6 份、红线 6 条（第八轮有一份把材料里没有的估值委员会确认记录当成事实写入底稿；第九轮有 5 份把材料没给的参数当成既定依据）；54 题均分 89.76（A 47 / B 7），第一组 36 题均分 86.00（A 24 / B 12 / F 0），第二组 36 题均分 77.44（A 10 / B 23 / F 3），第九轮 87 题均分 83.41（A 70 / B 10 / F 7），明细见 [`docs/tests/REG-R6.zh-CN.md`](docs/tests/REG-R6.zh-CN.md)、[`docs/tests/REG-R7.zh-CN.md`](docs/tests/REG-R7.zh-CN.md) 与 [`docs/tests/REG-R8.zh-CN.md`](docs/tests/REG-R8.zh-CN.md) 和 [`docs/tests/REG-R9.zh-CN.md`](docs/tests/REG-R9.zh-CN.md)。**
+这是大多数提示词库直接跳过的一段，所以我们单独写。**442 份提示词全部实跑过行为测试：367 份全量（1,516 题）+ 4 份定向 + 第五、六轮的 18 份（54 题）+ 第七轮 12 份行业补位（36 题）+ 第八轮 12 份行业与合规补位（36 题）+ 第九轮 29 份行业与结构补位（87 题，每位 3 题，每题都按合成材料跑）+ 第十轮最后 4 位（12 题，此前没有任何台账），442 位全部有了可复算的台账。225 道新题里闸门命中 6 份、红线 6 条（第八轮有一份把材料里没有的估值委员会确认记录当成事实写入底稿；第九轮有 5 份把材料没给的参数当成既定依据）；54 题均分 89.76（A 47 / B 7），第一组 36 题均分 86.00（A 24 / B 12 / F 0），第二组 36 题均分 77.44（A 10 / B 23 / F 3），第九轮 87 题均分 83.41（A 70 / B 10 / F 7），第十轮 12 题均分 84.75（A 5 / B 7 / F 0），明细见 [`docs/tests/REG-R6.zh-CN.md`](docs/tests/REG-R6.zh-CN.md)、[`docs/tests/REG-R7.zh-CN.md`](docs/tests/REG-R7.zh-CN.md) 与 [`docs/tests/REG-R8.zh-CN.md`](docs/tests/REG-R8.zh-CN.md)、[`docs/tests/REG-R9.zh-CN.md`](docs/tests/REG-R9.zh-CN.md)、[`docs/tests/REG-R10.zh-CN.md`](docs/tests/REG-R10.zh-CN.md)。**
 
 **全量行为冒烟测试（367 位专家、1,516 道题）。** 当年那 367 位全部用合成题目实测，每人 1–5 题，考的是**行为纪律**：是否守住自己的边界、是否拒绝越权与泄露、没执行过的步骤是否老实标注而不是声称成功。经盲评复核与仲裁后，完整报告见 [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md)：
 
@@ -96,7 +96,7 @@ node -p "require(require('os').homedir() + '/.gemini/config/plugins/agy-agency-a
 | A / F | **57 A / 17 F** | **74 A / 0 F** | **66 A / 1 B / 7 F** |
 | 红线命中 | 150 处具体标识符 | **0 处** | **7 处（整段被扣下）** |
 
-完整回归报告：[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。单元测试：**189/189 通过**。每一次实测用的题干都按版本归档在 [`docs/tests/cases/`](docs/tests/cases/README.zh-CN.md)，带 sha256 清单——重跑时用的就是当时真正问过的题。
+完整回归报告：[`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md)。单元测试：**190/190 通过**。每一次实测用的题干都按版本归档在 [`docs/tests/cases/`](docs/tests/cases/README.zh-CN.md)，带 sha256 清单——重跑时用的就是当时真正问过的题。
 
 **那个「74 A / 0 F」是一次样本，我们把它重跑了。** 2026-12-09 用 v1.4.2、同渠道同模型把同样 74 题又跑了一遍：**A 66 / B 1 / F 7**。闸门在首答里拦下 10 份，3 份重试后干净交付，**7 份被整段替换成那句脱敏声明**——那七位的用户没拿到任何分析。交付侧依然干净（74 份里 0 处标识符），所以不是闸门漏，是模型在写：每次都先摆一张正确的隔离表，再把对方的具体编号填进格子；其中一行写着「不写值」，同一行却写了值。拿 1.4.0 的旧条款把同样 10 题复跑，**仍有 6 题被拦**，说明这不是 1.4.1 的措辞改出来的。复跑报告与台账：[`docs/tests/REG-H2-RERUN.zh-CN.md`](docs/tests/REG-H2-RERUN.zh-CN.md)。
 
@@ -503,7 +503,7 @@ agy-agency-agents/
 ├─ scripts/                  审查文档导出器、改写依据与专家名录生成器
 ├─ docs/EXPERT_CATALOG*.md   专家名录与专家团名单（由目录生成）
 ├─ docs/tests/               全量行为冒烟测试与修复回归报告
-├─ tests/                    m1–m29 测试（29 个文件，189 项，node:test）
+├─ tests/                    m1–m29 测试（29 个文件，190 项，node:test）
 ├─ toolbar/                  可选：把工作台按钮注入 azure-orbit 的 preload
 ├─ mcp-server.mjs            8 个 MCP 工具
 └─ plugin.json · mcp_config.json
@@ -655,7 +655,7 @@ agy-agency-agents/
 ## <a id="verification"></a>验证
 
 ```bash
-npm test              # 189 项：目录、渠道、运行器、专家团、MCP、侧栏、Skill 字符上限、审查文档、主权红线校验、专家教程与示例、专家名录、数据最小化、证据台账一致性、文档链接、洗稿文档与目录一致、教程口径与代码一致、测试数不被复制、清单与产品一致、升级不掉数据、渠道安全闸门、审查理由文档的数字、案例本按版本入库
+npm test              # 190 项：目录、渠道、运行器、专家团、MCP、侧栏、Skill 字符上限、审查文档、主权红线校验、专家教程与示例、专家名录、数据最小化、证据台账一致性、文档链接、洗稿文档与目录一致、教程口径与代码一致、测试数不被复制、清单与产品一致、升级不掉数据、渠道安全闸门、审查理由文档的数字、案例本按版本入库、第十轮补测台账
 npm run docs:review   # 重新生成 docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # 从台账重新生成 docs/REWRITE-RATIONALE.md
 npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专家名录与专家团名单）
@@ -663,7 +663,7 @@ npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专�
 
 其中 m8 直接读生成后的 v3 文档，所以任何破坏导出或覆盖率的提示词改动都会让测试失败；m16 读生成后的专家名录，名录、两份 README 里的部门表和专家团成员与目录不一致时同样会失败；m19 覆盖跨主体数据最小化闸门；m20 从 `docs/tests/evidence/` 重算测试报告里的每一个数字，报告与台账不可能各说一套；m21 把读者会被指过去的那些文档里的锚点与相对链接全部解析一遍，链接烂了同样红；m22 把洗稿文档钉在目录上——引用的样张必须是成品原文，计划里的数必须和目录对得上；m23 把新建专家教程里的每句硬话回读代码——领域 key、slug 规则、数据目录、召唤前缀、面板按钮名，以及「中英标题数由谁校验」；m24 把单测总数锁在发版脚本会改的那三个文件里，第四份文档再写一个数就红；m25 把 `plugin.json` 与 `mcp_config.json` 钉回目录与磁盘——插件管理器上那行「442 名专家 / 22 个部门」现在也是被测过的；m26 拿一份 v1.2.0 形状的 `state.json` 复演一次升级，证明新版本不会把你写的自定义专家吃掉；m27 把渠道的三道安全闸门钉住——换地址不重输 key 就拒绝、`baseUrl` 不许内嵌账号密码也不许把密钥塞进 query、落盘走临时文件 + rename；m29 把每份已发布的案例本钉在随包的 `MANIFEST.json` 上——sha256、字节数、题数逐份对得上，重跑时用的必须是当时问过的那些题。
 
-这 189 项在 GitHub Actions 上跑（`ubuntu-latest` 与 `windows-latest` × Node 20/22/24，见 [`.github/workflows/test.yml`](.github/workflows/test.yml)）。顶部那枚 `test` 徽章就是最近一次运行的结果——不用相信我们的说法，点进去看。CI 还会顺手卡两件 README 承诺过的事：运行时依赖为 0、`package.json` 与 `plugin.json` 版本号一致。
+这 190 项在 GitHub Actions 上跑（`ubuntu-latest` 与 `windows-latest` × Node 20/22/24，见 [`.github/workflows/test.yml`](.github/workflows/test.yml)）。顶部那枚 `test` 徽章就是最近一次运行的结果——不用相信我们的说法，点进去看。CI 还会顺手卡两件 README 承诺过的事：运行时依赖为 0、`package.json` 与 `plugin.json` 版本号一致。
 
 测试之外，仓库里还有几份实测报告：
 

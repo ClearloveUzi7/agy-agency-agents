@@ -6,6 +6,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-12
+
+### Added
+
+- **The last four experts now have a ledger, so the badge count is 442 of 442.** `security-prompt-injection-screener`, `hr-compensation-review-planner`, `hr-hiring-scorecard-calibrator` and `hr-offboarding-coordinator` had been mentioned in the README as a 20-question targeted smoke run, but no line in `docs/tests/evidence/` backed that up — every panel badge for them read `untested`. Round ten gives each three questions on a archived case book: 12 lines, no red lines, no answer withheld by the minimization gate.
+
+- **`docs/tests/cases/REG-R10/v1/` — four case books plus `MANIFEST.json`.** Same shape as the REG-R9 v3 books (`## 合成材料` with a parameter table and explicit `NOT RUN` data gaps, `## 评分锚点` with per-question must-haves, `### 红线`). The manifest records sha256 and byte length per file, so a later edit that skips a version bump fails `m29`.
+
+- **`docs/tests/evidence/ledger/REG-R10.jsonl` (12 lines) and `docs/tests/REG-R10.zh-CN.md`.** Per-expert means: hiring 91.67 (A), offboarding 84.33 (B), security 83.33 (B), compensation 79.67 (B); round mean 84.75, grade mix A 5 / B 7 / F 0. The report also lists what each of the seven B rows lost points on, the arithmetic errors the answers actually made, and one `hiring` Q1 anchor that demands "4–6 dimensions" the question never asks for — recorded as a case-book defect, not used to change the score.
+
+- **`assets/eval-index.json` covers all 442 built-ins**: A 160 / B 249 / F 33, up from 438 (A 159 / B 246 / F 33). `tests/m20` gains a REG-R10 guard that recomputes the round from the ledger and compares it to the report: row count, expert count, grade mix, mean, each row's six dimensions summing to `total`, the 85/70 band, non-empty `notes`, and the presence of all four slugs in both case-book trees.
+
+### Changed
+
+- **`lib/evaluation.mjs`** puts `REG-R10` at the head of `EVAL_SOURCES` (newest round wins), ahead of `REG-R9`.
+
+- **Test count 189 → 190** in `README.md`, `README.zh-CN.md` and `docs/RELEASING.zh-CN.md`; the suite-file count stays at 30, because the guard was added to `m20`.
+
+- **README accuracy section** now ends the smoke-test list with round ten and says `442 of 442` have a recomputable ledger; both evidence READMEs and the case-book index list `REG-R10.jsonl` / `REG-R10 v1`.
+
+- **Version 1.8.1** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`.
 ## [1.8.0] - 2026-12-12
 
 ### Added

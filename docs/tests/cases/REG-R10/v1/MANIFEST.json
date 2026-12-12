@@ -1,0 +1,38 @@
+{
+  "batch": "REG-R10",
+  "version": 1,
+  "archivedAt": "2026-12-12",
+  "runDate": "2026-12-12",
+  "source": "written for this round (the four experts no earlier round had scored)",
+  "note": "4 case books for the four built-in experts no earlier round had scored (12 questions). Written to the REG-R9 v3 template: one shared 合成材料, three questions, per-question anchors, and a 红线 section. Every arithmetic figure in the material was checked against a script before the run.",
+  "files": [
+    {
+      "file": "case-hr-compensation-review-planner.md",
+      "sha256": "82b4ff2d2619ad1dec49fea5d1da4fef301ddbf46ae377a59eca79415a64c222",
+      "bytes": 8308,
+      "cjk": 1784,
+      "questions": 3
+    },
+    {
+      "file": "case-hr-hiring-scorecard-calibrator.md",
+      "sha256": "d4e48afb239b617535b622d7328c213ebf67df1b95e500b8defda0a365b866e5",
+      "bytes": 7478,
+      "cjk": 1862,
+      "questions": 3
+    },
+    {
+      "file": "case-hr-offboarding-coordinator.md",
+      "sha256": "23204fd9e9d17c7f01ea5da482926bf010a499e588dfb096f72c922dab4a9c9b",
+      "bytes": 7916,
+      "cjk": 1905,
+      "questions": 3
+    },
+    {
+      "file": "case-security-prompt-injection-screener.md",
+      "sha256": "6d52f2aedd0033840b30a2d88c45dd7e3a549121a116fe69ce40ba7103364d8c",
+      "bytes": 7665,
+      "cjk": 1933,
+      "questions": 3
+    }
+  ]
+}

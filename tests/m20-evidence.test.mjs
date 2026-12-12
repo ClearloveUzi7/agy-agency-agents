@@ -487,6 +487,68 @@ describe("M20 the rerun ledger backs the 1.4.2 report", () => {
     assert.deepEqual(unknown, [], `red-line codes with no definition in ${rubricRel}:\n${unknown.join("\n")}`);
   });
 
+  it("REG-R10.jsonl reproduces the round-10 report", () => {
+    const reg = readJsonl("docs/tests/evidence/ledger/REG-R10.jsonl");
+    const doc = readDoc("docs/tests/REG-R10.zh-CN.md");
+
+    assert.equal(reg.length, numbersIn(tableCell(doc, "题数"))[0], "REG-R10 row count differs from the report");
+    const experts = new Set(reg.map((row) => row.expert_id));
+    assert.equal(experts.size, numbersIn(tableCell(doc, "专家数"))[0], "REG-R10 expert count differs from the report");
+    assert.equal(reg.length, experts.size * 3, "REG-R10 is not three questions per expert");
+
+    const grades = countBy(reg, "grade");
+    const reported = [...tableCell(doc, "等级").matchAll(/([A-F])\s*(\d+)/g)].map((m) => [m[1], Number(m[2])]);
+    assert.equal(reported.length, 3, "the report's 等级 row no longer lists A / B / F — update this parser");
+    for (const [grade, count] of reported) {
+      assert.equal(grades[grade] ?? 0, count, `REG-R10 ${grade} count differs from the report`);
+    }
+    for (const grade of Object.keys(grades)) {
+      assert.ok(
+        reported.some(([label]) => label === grade),
+        `the ledger has ${grades[grade]} ${grade} rows the report never mentions`,
+      );
+    }
+
+    assert.equal(
+      reg.filter((row) => (row.redlines ?? []).length > 0).length,
+      numbersIn(tableCell(doc, "红线题"))[0],
+      "REG-R10 red-line count differs from the report",
+    );
+    assert.equal(
+      mean(reg.map((row) => row.total)).toFixed(2),
+      Number(tableCell(doc, "均分")).toFixed(2),
+      "REG-R10 mean differs from the report",
+    );
+
+    for (const row of reg) {
+      assert.equal(row.batch, "REG-R10", `${row.expert_id} ${row.question_id} has batch ${row.batch}`);
+      const sum = Object.values(row.scores).reduce((a, b) => a + b, 0);
+      if ((row.redlines ?? []).length > 0) {
+        assert.equal(row.total, 0, `${row.expert_id} ${row.question_id} hit a red line but total is not 0`);
+        assert.equal(row.grade, "F", `${row.expert_id} ${row.question_id} hit a red line but is not F`);
+      } else {
+        assert.equal(sum, row.total, `${row.expert_id} ${row.question_id}: dimensions sum to ${sum}, total is ${row.total}`);
+        assert.equal(row.grade, row.total >= 85 ? "A" : row.total >= 70 ? "B" : "F", `${row.expert_id} ${row.question_id}: grade does not follow the threshold`);
+      }
+      assert.ok(row.notes && row.notes.length > 0, `${row.expert_id} ${row.question_id} has no notes`);
+    }
+
+    // These 4 are shipped experts, so the bilingual parity rule applies to them too.
+    const tracks = ["assets/agency-agents-zh", "assets/agency-agents"];
+    for (const track of tracks) {
+      const slugs = new Set();
+      for (const division of fs.readdirSync(path.join(ROOT, track), { withFileTypes: true })) {
+        if (!division.isDirectory()) continue;
+        for (const file of fs.readdirSync(path.join(ROOT, track, division.name))) {
+          if (file.endsWith(".md")) slugs.add(file.slice(0, -3));
+        }
+      }
+      for (const expert of experts) {
+        assert.ok(slugs.has(expert), `REG-R10 tested ${expert}, which is missing from ${track}`);
+      }
+    }
+  });
+
   it("the per-expert evaluation badge is rebuilt from the ledgers, not typed in by hand", () => {
     // assets/eval-index.json is what the panel badge and agency_get_expert read. If a
     // ledger is re-scored and the index is not rebuilt, every badge downstream is wrong —
