@@ -24,6 +24,7 @@
 | `ledger/EXT/*.jsonl` | 外部轨试点，2 位专家、9 行，**不可与上面合并统计** |
 | `ledger/arbitration/*.jsonl` | 14 个批次共 29 条盲评推翻记录：原判 / 盲判 / 决定 / 最终值 |
 | `../RUBRIC.zh-CN.md` | 评分口径正本（六维、等级、红线 1–5 与适用边界、判分方法、输出格式）；R6 起的定向轮都按它判 |
+| [`../../../assets/eval-index.json`](../../../assets/eval-index.json) | 由这些台账生成的逐专家索引（面板徽标与 `agency_get_expert` 的 `evaluation` 读它）；`m20` 重建后逐字段比对，改了台账不重建就红 |
 | `report/` | 21 份批次结算报告（`B01.md`…`B15.md`、`P01.md`、`EXT.md`、`FULL.md`、`PROGRESS.md`、`REG-H2.md`、`REG-R6.md`） |
 | `roster/` | 每批的受测名单与状态 |
 | `validation/` | 建题、跑题、盲评抽取、合并、红线的校验日志 |

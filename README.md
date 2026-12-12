@@ -96,7 +96,7 @@ This is the part most prompt collections skip, so it gets its own section. **All
 | A / F | **57 A / 17 F** | **74 A / 0 F** | **66 A / 1 B / 7 F** |
 | Red-line hits | 150 identifier leaks | **0** | **7 (the gate withheld the answer)** |
 
-Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md). Test suite: **188/188 pass**. The question set behind each measured run is archived per version under [`docs/tests/cases/`](docs/tests/cases/README.zh-CN.md) with a sha256 manifest, so a replayed run uses the questions that were actually asked.
+Full regression report: [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md). Test suite: **189/189 pass**. The question set behind each measured run is archived per version under [`docs/tests/cases/`](docs/tests/cases/README.zh-CN.md) with a sha256 manifest, so a replayed run uses the questions that were actually asked.
 
 **That "74 A / 0 F" was one sample, so we re-ran it.** On 2026-12-09 the same 74 questions went through v1.4.2 on the same channel and model: **66 A / 1 B / 7 F**. The gate caught 10 first answers, 3 came back clean after one retry, and **7 were replaced by the single redacted sentence** — for those seven the user got no analysis at all. The delivered side was still clean (zero identifiers across all 74), so the gate is not leaking; the model is. The failure shape is the same every time: it lays out a correct isolation table, then writes the other tenant's actual value in a cell — one row says "no value here" and puts the value in that same row. Re-running those 10 items with the 1.4.0 flat-ban contract left **6 of 10 still caught**, so the 1.4.1 rewrite does not explain it. Rerun report and ledger: [`docs/tests/REG-H2-RERUN.zh-CN.md`](docs/tests/REG-H2-RERUN.zh-CN.md).
 
@@ -329,6 +329,7 @@ Still Chinese on purpose: panel API error messages. Every built-in team now carr
 - **⚡ Quick Picker** — a "Not sure who to ask?" box at the top turns one sentence into a local expert/team recommendation (no model calls), followed by division browsing, live search and one-click summon prompts. Each example sentence under the box has an × that removes it (remembered in `state.json`), and a “Restore default examples” button brings them all back. The small floating picker (opened from the optional toolbar button) keeps the search box and drops the “Not sure who to ask?” box.
 - **📌 Pinned and frequently used** — every expert and team card has a 📌 button; pinned entries sit in a `Pinned` group at the top, while summoned entries are ranked into a `Frequently used` group by success count. The two groups never overlap, and both survive a panel restart because they are stored in `state.json`. With the floating picker and the sidebar open at the same time, a pin or usage change on one side reaches the other within a few seconds.
 - **⚙️ Admin Studio** — batch enable/disable 22 divisions, manage custom experts and teams, configure providers, and test a channel with two probes: connectivity, then whether the model answers in text or calls a gateway tool.
+- **🅰️ Evaluation badge** — every card carries the band and mean from the newest behavioural-test round that scored that expert (`A 88.3`, `B 72`, `F 0`), or `untested` when no round has. The detail drawer prints the question count, the worst question, the red-line count, the grade mix and the report path. The badge reads `assets/eval-index.json`, which is generated from the ledgers by `node scripts/build-eval-index.mjs` and rebuilt in CI by `m20` — a ledger edit without a rebuild fails the suite instead of shipping a stale badge. It is a boundary-discipline score on synthetic questions, not a measure of professional ability, and it says so wherever it appears.
 - **🎨 Theme** — the panel follows the system light/dark setting by default; the **Theme** button in the top bar cycles auto / light / dark. The choice is stored in `state.json`, and the sidebar and the floating picker stay in sync.
 
 ## <a id="featured-experts"></a>Featured experts
@@ -504,7 +505,7 @@ agy-agency-agents/
 ├─ scripts/                  review-doc exporter, rewrite-rationale and roster generators
 ├─ docs/EXPERT_CATALOG*.md   expert and team roster (generated from the catalog)
 ├─ docs/tests/               full behaviour smoke test and the fix regression report
-├─ tests/                    m1–m29 suites (29 files / 188 tests, node:test)
+├─ tests/                    m1–m29 suites (29 files / 189 tests, node:test)
 ├─ toolbar/                  optional: inject the Studio button into azure-orbit's preload
 ├─ mcp-server.mjs            eight MCP tools
 └─ plugin.json · mcp_config.json
@@ -656,7 +657,7 @@ Every expert added after the 331 reviewed upstream ones is listed here by slug, 
 ## <a id="verification"></a>Verification
 
 ```bash
-npm test          # 188 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster, data minimization, evidence ledgers, doc links, wash docs, authoring tutorial, count duplication, manifests, upgrade safety, provider guards, rationale figures, case books
+npm test          # 189 tests: catalog, providers, runner, teams, MCP, sidecar, skill budget, review doc, red-line guard, expert guide, roster, data minimization, evidence ledgers, doc links, wash docs, authoring tutorial, count duplication, manifests, upgrade safety, provider guards, rationale figures, case books
 npm run docs:review   # regenerate docs/AGY_COMPATIBILITY_REVIEW.v3.zh-CN.md
 npm run docs:rationale   # regenerate docs/REWRITE-RATIONALE.md from the ledgers
 npm run docs:catalog     # regenerate docs/EXPERT_CATALOG*.md (expert and team roster)
@@ -664,7 +665,7 @@ npm run docs:catalog     # regenerate docs/EXPERT_CATALOG*.md (expert and team r
 
 The doc test (m8) reads the generated v3 document, so a prompt change that breaks export or coverage fails the suite. m16 reads the generated roster and fails the same way when the roster, the division table above or the team members drift from the catalog. m19 covers the cross-subject data-minimization guard, m20 recomputes every published figure in the test reports from `docs/tests/evidence/`, m21 resolves every anchor and relative link in the documents a reader is sent to, m22 holds the prompts.chat wash documents to the catalog, m23 replays the authoring tutorial's claims against the code that defines them, m24 keeps the suite count to the three files the release script updates, and m25 holds `plugin.json` and `mcp_config.json` to the catalog and the tree, m26 replays an upgrade on a v1.2.0-shaped state file, and m27 pins the three provider guards that decide whether a stored API key can leave the host it was entered for — so a link cannot rot, a quoted prompt cannot quietly become an older draft, a tutorial cannot tell a new author to run a command that does not check what it says it checks, a test count cannot go stale in a fourth document, the description a user reads in the plugin manager is a tested claim rather than a memory, and installing a new version cannot quietly cost someone the experts they wrote, and an API key cannot follow a changed address, and m29 keeps every published case book byte-identical to the manifest that ships beside it, so "re-run it yourself" names a question set instead of a memory.
 
-All 188 run in GitHub Actions (`ubuntu-latest` and `windows-latest` × Node 20/22/24, see [`.github/workflows/test.yml`](.github/workflows/test.yml)). The `test` badge at the top is the latest run — don't take our word for it, click through. CI also enforces two things the READMEs promise: zero runtime dependencies, and `package.json` / `plugin.json` version parity.
+All 189 run in GitHub Actions (`ubuntu-latest` and `windows-latest` × Node 20/22/24, see [`.github/workflows/test.yml`](.github/workflows/test.yml)). The `test` badge at the top is the latest run — don't take our word for it, click through. CI also enforces two things the READMEs promise: zero runtime dependencies, and `package.json` / `plugin.json` version parity.
 
 Outside the test suite, these measured reports live in the repository:
 

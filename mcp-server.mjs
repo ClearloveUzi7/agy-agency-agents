@@ -19,6 +19,7 @@ import {
   upsertCustomExpert
 } from "./lib/state.mjs";
 import { deleteTeam, getTeam, loadTeams, upsertTeam } from "./lib/teams.mjs";
+import { getEvaluation } from "./lib/evaluation.mjs";
 import { startupCompatibilityWarnings } from "./lib/host-compat.mjs";
 
 const SUPPORTED_PROTOCOL_VERSIONS = new Set([
@@ -154,7 +155,7 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: "agency_get_expert",
-    description: "按 slug 或唯一名称获取专家完整元数据、prompt 正文及模型绑定配置。 / Fetch one expert's full metadata, prompt body and model binding by slug or unique name.",
+    description: "按 slug 或唯一名称获取专家完整元数据、prompt 正文、模型绑定配置，以及该专家的行为测评记录（`evaluation`，未测评时为 null）。 / Fetch one expert's full metadata, prompt body, model binding and its behavioural-test record (`evaluation`, null when no round has scored it).",
     inputSchema: {
       type: "object",
       required: ["expert"],
@@ -381,7 +382,15 @@ async function handleGetExpert(args = {}) {
   if (typeof args.expert !== "string" || args.expert.trim() === "") {
     throw new Error("Parameter 'expert' must be a non-empty string");
   }
-  return getExpertPrompt(args.expert, args.locale);
+  const expert = getExpertPrompt(args.expert, args.locale);
+  // The badge, in full: which round scored this expert, what the round's numbers were,
+  // and where the report is. null means no round has scored them yet — say so rather
+  // than let a caller read a missing field as a clean pass.
+  const evaluation = getEvaluation(expert.slug);
+  return {
+    ...expert,
+    evaluation: evaluation ?? null
+  };
 }
 
 async function handleListTeams(args = {}) {
@@ -957,7 +966,7 @@ export async function handleJsonRpcMessage(message) {
         },
         serverInfo: {
           name: "agy-agency-agents",
-          version: "1.7.7"
+          version: "1.8.0"
         },
         instructions: SERVER_INSTRUCTIONS
       });

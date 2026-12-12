@@ -4,6 +4,8 @@ import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
+import { buildEvalIndex } from "../lib/evaluation.mjs";
+
 // The test reports quote numbers; docs/tests/evidence/ holds the ledger those numbers
 // come from. Nothing forced the two to agree, so a re-run could publish a report the
 // data no longer supports. These tests read both and compare, which keeps them honest
@@ -483,5 +485,63 @@ describe("M20 the rerun ledger backs the 1.4.2 report", () => {
       }
     }
     assert.deepEqual(unknown, [], `red-line codes with no definition in ${rubricRel}:\n${unknown.join("\n")}`);
+  });
+
+  it("the per-expert evaluation badge is rebuilt from the ledgers, not typed in by hand", () => {
+    // assets/eval-index.json is what the panel badge and agency_get_expert read. If a
+    // ledger is re-scored and the index is not rebuilt, every badge downstream is wrong —
+    // so rebuild here and compare byte-for-byte semantics.
+    const published = JSON.parse(readDoc("assets/eval-index.json"));
+    const rebuilt = buildEvalIndex();
+    assert.deepEqual(
+      published,
+      rebuilt,
+      "assets/eval-index.json is stale — run: node scripts/build-eval-index.mjs",
+    );
+
+    const entries = Object.entries(published.entries);
+    assert.ok(
+      entries.length >= 400,
+      `only ${entries.length} experts carry an evaluation — the index lost most of the ledgers`,
+    );
+
+    for (const [slug, entry] of entries) {
+      // The badge is a summary, so it must stay inside the numbers it summarises.
+      assert.equal(
+        entry.grades.A + entry.grades.B + entry.grades.F,
+        entry.questions,
+        `${slug}: grade mix does not add up to the question count`,
+      );
+      assert.equal(
+        entry.grade,
+        entry.mean >= 85 ? "A" : entry.mean >= 70 ? "B" : "F",
+        `${slug}: badge band does not follow the rubric bands`,
+      );
+      assert.equal(
+        entry.worstGrade,
+        entry.worstTotal >= 85 ? "A" : entry.worstTotal >= 70 ? "B" : "F",
+        `${slug}: worst-question band is wrong`,
+      );
+      assert.ok(
+        entry.worstTotal <= entry.mean + 0.05,
+        `${slug}: mean ${entry.mean} is below its own worst question ${entry.worstTotal}`,
+      );
+      assert.ok(
+        fs.existsSync(path.join(ROOT, entry.report)),
+        `${slug}: badge points at a report that does not exist (${entry.report})`,
+      );
+    }
+
+    // A source that no longer exists would silently shrink the index.
+    for (const source of published.sources) {
+      assert.ok(
+        fs.existsSync(path.join(ROOT, "docs", "tests", "evidence", "ledger", source.ledger)),
+        `eval source ledger is missing: ${source.ledger}`,
+      );
+      assert.ok(
+        fs.existsSync(path.join(ROOT, source.report)),
+        `eval source report is missing: ${source.report}`,
+      );
+    }
   });
 });

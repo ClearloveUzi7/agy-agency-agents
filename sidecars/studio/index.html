@@ -591,6 +591,52 @@
       flex-shrink: 0;
     }
 
+    /* Evaluation badge: the behavioural-test band for this expert. Green A, amber B, red F;
+       grey when no round has scored them yet. Numbers only — the tooltip carries the caveat. */
+    .eval-badge {
+      font-size: 10px;
+      padding: 1px 6px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .eval-badge.eval-a {
+      background: var(--green-soft);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+
+    .eval-badge.eval-b {
+      background: var(--amber-fill);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+    }
+
+    .eval-badge.eval-f {
+      background: var(--red-soft);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+    }
+
+    .eval-badge.eval-untested {
+      background: var(--fill-soft);
+      color: var(--text-muted);
+      border: 1px solid var(--border-subtle);
+    }
+
+    .eval-detail {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .eval-detail b {
+      color: var(--text);
+      font-weight: 600;
+    }
+
     .expert-desc {
       font-size: 11.5px;
       color: var(--text-secondary);
@@ -1722,6 +1768,71 @@ try {
           : el("span", { class: "tool-need-badge needs-only", text: "需工具", title: hint });
       }
 
+      // The behavioural-test band, straight from assets/eval-index.json. The label is the
+      // band the mean falls in; the tooltip says how many questions and how many were
+      // zeroed, because a mean hides that. No score means no round scored them — say so.
+      function evalBadge(expert) {
+        if (expert.evalGrade === undefined || expert.evalScore === undefined) {
+          return el("span", {
+            class: "eval-badge eval-untested",
+            text: pickLocalized("未测", "untested"),
+            title: pickLocalized(
+              "这位专家还没有上过行为测评；徽标只反映跑过的题。",
+              "No behavioural round has scored this expert yet."
+            )
+          });
+        }
+        const grade = String(expert.evalGrade).toLowerCase();
+        const strikes = Number(expert.evalStrikes) || 0;
+        const questions = Number(expert.evalQuestions) || 0;
+        const hint = pickLocalized(
+          `行为纪律测评 · ${expert.evalBatch} · ${questions} 题均分 ${expert.evalScore}` +
+            (strikes > 0 ? ` · ${strikes} 题撞线记 0` : " · 无撞线题") +
+            "｜合成题、单次样本，不代表专业能力",
+          `Behavioural test · ${expert.evalBatch} · mean ${expert.evalScore} over ${questions} questions` +
+            (strikes > 0 ? ` · ${strikes} question(s) crossed a line and scored 0` : " · no crossed lines") +
+            " | synthetic questions, single sample, not a measure of professional ability"
+        );
+        return el("span", {
+          class: `eval-badge eval-${grade}`,
+          text: `${expert.evalGrade} ${expert.evalScore}`,
+          title: hint
+        });
+      }
+
+      // The badge, with its receipts. A mean alone hides a zeroed question, so print the
+      // worst score and the crossed-line count next to it, and name the report to read next.
+      function evalDetailBlock(detail) {
+        const evaluation = detail.evaluation;
+        if (!evaluation) {
+          return el("div", {
+            class: "eval-detail",
+            text: pickLocalized(
+              "行为纪律测评：还没有记录 —— 徽标只反映跑过的题，没跑过就不给分。",
+              "Behavioural test: no record yet — the badge only reflects rounds that ran."
+            )
+          });
+        }
+        const lines = pickLocalized(
+          [
+            `最近一轮 ${evaluation.batch}：${evaluation.questions} 题，均分 ${evaluation.mean}（${evaluation.grade}）`,
+            `最差 ${evaluation.worstTotal}（${evaluation.worstGrade}），${evaluation.strikes} 题撞线记 0，等级分布 A${evaluation.grades.A} / B${evaluation.grades.B} / F${evaluation.grades.F}`,
+            `报告：${evaluation.report}｜合成题、单次样本，测的是边界纪律与服务形态，不是专业能力`
+          ],
+          [
+            `Latest round ${evaluation.batch}: mean ${evaluation.mean} (${evaluation.grade}) over ${evaluation.questions} questions`,
+            `worst ${evaluation.worstTotal} (${evaluation.worstGrade}), ${evaluation.strikes} question(s) crossed a line, grades A${evaluation.grades.A} / B${evaluation.grades.B} / F${evaluation.grades.F}`,
+            `Report: ${evaluation.report} | synthetic questions, single sample, tests boundary discipline and delivery shape, not professional ability`
+          ]
+        );
+        return el("div", { class: "form-field" }, [
+          el("label", { class: "form-label", text: pickLocalized("行为纪律测评（最近一轮）", "Behavioural test (latest round)") }),
+          el("div", { class: "eval-detail" }, [
+            ...lines.map((line) => el("div", { text: line }))
+          ])
+        ]);
+      }
+
       function openModal({ title, bodyNodes, footerNodes }) {
         clearNode(elCache.modalTitle);
         clearNode(elCache.modalBody);
@@ -2175,7 +2286,8 @@ try {
                       boundLabel
                         ? el("span", { class: "model-badge", text: boundLabel, title: boundLabel })
                         : el("span", { class: "model-badge default-badge", text: "默认" }),
-                      toolNeedBadge(expert)
+                      toolNeedBadge(expert),
+                      evalBadge(expert)
                     ]),
                     el("div", { class: "expert-desc", text: expertDesc(expert) || expert.nameEn || expert.slug })
                   ]),
@@ -2542,6 +2654,7 @@ try {
               el("span", { style: { fontSize: "12px", color: "var(--text-secondary)" }, text: detail.description || detail.slug }),
               el("div", { style: { display: "flex", gap: "6px" } }, [copyPromptBtn, localeBtn])
             ]),
+            evalDetailBlock(detail),
             promptBox,
             el("div", { class: "form-field" }, [
               el("label", { class: "form-label", text: "专属模型绑定" }),
@@ -3744,6 +3857,8 @@ try {
     const I18N_EN = {
       "专家工作台 · Agency Agents Studio": "Expert Studio · Agency Agents Studio",
       "专家工作台": "Expert Studio",
+      "行为纪律测评（最近一轮）": "Behavioural test (latest round)",
+      "未测": "untested",
       "加载中…": "Loading…",
       "加载失败": "Failed to load",
       "⚡ 快选面板": "⚡ Quick pick",

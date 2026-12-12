@@ -165,11 +165,24 @@ describe("M4 Studio Sidecar Server", () => {
     assert.equal(Object.keys(listData.divisionsEn).length, 22);
     assert.ok(listData.items.every((e) => e.descriptionEn && e.divisionEn));
 
+    // The evaluation badge travels with the list (compact) and the detail (full). A card
+    // with a score must carry all four compact fields, or the panel draws a half badge.
+    const scored = listData.items.find((e) => e.slug === "engineering-ai-engineer");
+    assert.ok(scored, "the AI engineer should be in an engineering + AI search");
+    for (const key of ["evalGrade", "evalScore", "evalQuestions", "evalStrikes", "evalBatch"]) {
+      assert.ok(key in scored, `scored expert is missing ${key}`);
+    }
+    assert.ok(["A", "B", "F"].includes(scored.evalGrade));
+
     const detailRes = await fetch(`${baseUrl}/api/experts/engineering-ai-engineer?locale=zh`);
     assert.equal(detailRes.status, 200);
     const detail = await detailRes.json();
     assert.equal(detail.slug, "engineering-ai-engineer");
     assert.match(detail.prompt, /AI 工程师/);
+    assert.ok(detail.evaluation, "the detail must carry the evaluation record");
+    assert.equal(detail.evaluation.grade, scored.evalGrade);
+    assert.equal(detail.evaluation.questions, scored.evalQuestions);
+    assert.match(detail.evaluation.report, /^docs\/tests\/.+\.md$/);
 
     const toggleOff = await fetch(`${baseUrl}/api/experts/engineering-ai-engineer/toggle`, {
       method: "POST",

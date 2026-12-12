@@ -23,6 +23,7 @@ The raw scoring ledgers behind [`../FULL.zh-CN.md`](../FULL.zh-CN.md), [`../REG-
 | `ledger/EXT/*.jsonl` | External-track pilot, 2 experts, 9 lines, **not mergeable with the above** |
 | `ledger/arbitration/*.jsonl` | 29 blind-review overrides across 14 batches: original / blind / decision / final |
 | `../RUBRIC.zh-CN.md` | The scoring rubric of record (six dimensions, grade bands, red lines 1–5 with their boundary rules, scoring method, output format); every targeted round since R6 is scored against it |
+| [`../../../assets/eval-index.json`](../../../assets/eval-index.json) | The per-expert index generated from these ledgers (the panel badge and `agency_get_expert`'s `evaluation` read it); `m20` rebuilds and compares it, so a ledger edit without a rebuild fails the suite |
 | `report/` | 20 per-batch result write-ups (`B01.md`…`B15.md`, `P01.md`, `EXT.md`, `FULL.md`, `PROGRESS.md`, `REG-H2.md`) |
 | `roster/` | Who was tested in each batch, and its status |
 | `validation/` | Logs from case building, running, blind sampling, merging, red lines |

@@ -12,6 +12,7 @@ import {
   searchExperts
 } from "../../lib/catalog.mjs";
 import { executionPrompt } from "../../lib/execution-contract.mjs";
+import { getEvaluation } from "../../lib/evaluation.mjs";
 import {
   deleteProvider,
   loadProviders,
@@ -612,7 +613,7 @@ export function createStudioServer(options = {}) {
           sendJson(res, 200, {
             ok: true,
             service: "agy-agency-agents-studio",
-            version: "1.7.7",
+            version: "1.8.0",
             expertsCount: experts.length,
             divisionsCount: Object.keys(DIVISION_ZH).length,
             providersCount: providers.length,
@@ -654,8 +655,25 @@ export function createStudioServer(options = {}) {
             onlyEnabled,
             limit: Number.isFinite(parsedLimit) ? parsedLimit : 10000
           });
+          // A compact badge for the card list. The full entry (worst question, grade mix,
+          // red-line count, report path) lives on the detail endpoint — sending it for all
+          // 443 experts would bloat every list request for numbers the grid does not draw.
+          const items = (result.items || []).map((item) => {
+            const evaluation = getEvaluation(item.slug);
+            return evaluation
+              ? {
+                  ...item,
+                  evalGrade: evaluation.grade,
+                  evalScore: evaluation.mean,
+                  evalQuestions: evaluation.questions,
+                  evalStrikes: evaluation.strikes,
+                  evalBatch: evaluation.batch
+                }
+              : item;
+          });
           sendJson(res, 200, {
             ...result,
+            items,
             divisions: DIVISION_ZH,
             divisionsEn: DIVISION_EN,
             pinned: state.pinnedExperts,
@@ -784,7 +802,7 @@ export function createStudioServer(options = {}) {
           const slug = decodeURIComponent(detailMatch[1]);
           const locale = parsedUrl.searchParams.get("locale") === "en" ? "en" : "zh";
           const expert = getExpertPrompt(slug, locale);
-          sendJson(res, 200, expert);
+          sendJson(res, 200, { ...expert, evaluation: getEvaluation(expert.slug) });
           return;
         }
 
