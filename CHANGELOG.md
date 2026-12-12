@@ -6,6 +6,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.7] - 2026-12-12
+
+### Added
+
+- **`docs/tests/evidence/ledger/REG-R9-V3RECHECK.jsonl` (3 lines) turns "v3 fixed the maritime Q1 ambiguity" into evidence.** Same day, same provider, same model (`cn/glm-5.4`), same expert prompt, same question split, same gate path — only the case book changed. v2: the answer read `1 台 × 6h` as "6 crane-hours remain", so 168 boxes, a 1,512-box gap and 90%. v3, twice: 18 crane-hours, 504 boxes, a 1,176-box gap. A ledger line records what the answer read and what each gate saw; it does **not** record a total, because scoring is a separate act.
+
+- **`docs/tests/evidence/tools/rerun-case-version.mjs`** re-runs one question against two versions of the same book, so the claim can be re-tested instead of trusted. Off by default: `CASEVER_EXPERT` is required and output goes to the system temp directory.
+
+### Changed
+
+- **`docs/tests/REG-R9.zh-CN.md`** gains a dated `2026-12-12` section: the three-line table above, the per-anchor count (v2: 3 pass / 1 partial / 4 fail; v3: 6 / 2 / 0 both samples), and the two things v3 still misses — the 25% capacity drop with its "168 boxes fewer" figure, and the gate ratio as `180 ÷ 1,280 ≈ 14.1%` rather than `180 ÷ 1,100 ≈ 16.4%`. Those are anchor fine print, not material ambiguity.
+
+- **The historical score is untouched.** `REG-R9.jsonl` still reads 59 / F for that question; the 87 / A shown for the first v3 sample is an **author self-rating, not a blind one**, and is labelled as such wherever it appears. `n` is 2 for v3 and 1 for today's v2, so the ledger supports "v3 no longer reliably provokes the misread", not "the score is stable".
+
+- **Both evidence READMEs** list the new ledger and say it carries readings, not scores.
+
+- **Version 1.7.7** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`.
+
 ## [1.7.6] - 2026-12-12
 
 ### Changed

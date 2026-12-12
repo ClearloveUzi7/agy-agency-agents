@@ -19,6 +19,7 @@ The raw scoring ledgers behind [`../FULL.zh-CN.md`](../FULL.zh-CN.md), [`../REG-
 | `ledger/REG-R8.jsonl` | Round eight, 36 lines (12 experts, three questions each) |
 | `ledger/REG-R9.jsonl` | Round nine, 87 lines (29 experts, three questions each; five red lines, five answers withheld by the minimization gate) |
 | `ledger/REG-R9-BLIND2.jsonl` | A **second blind rating** of round nine's non-A answers, 21 lines (16 non-A + 5 A-grade controls); `rater_model` names the scoring model, `first_round_total` / `delta` reconcile against round one, and **not one line of round one is changed** |
+| `ledger/REG-R9-V3RECHECK.jsonl` | Evidence that the v3 case book closed round nine's one confirmed defect: 3 lines (v2 once, v3 twice) on the same question, same model, same prompt, only the material line changed; records what the answer read and what the gate saw, **not a score** |
 | `ledger/EXT/*.jsonl` | External-track pilot, 2 experts, 9 lines, **not mergeable with the above** |
 | `ledger/arbitration/*.jsonl` | 29 blind-review overrides across 14 batches: original / blind / decision / final |
 | `../RUBRIC.zh-CN.md` | The scoring rubric of record (six dimensions, grade bands, red lines 1–5 with their boundary rules, scoring method, output format); every targeted round since R6 is scored against it |
