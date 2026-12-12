@@ -9,5 +9,11 @@
     "打开专家工作台面板",
     "列出所有内置专家团并说明适用场景"
   ],
-  "license": "Apache-2.0"
+  "license": "Apache-2.0",
+  "author": {
+    "name": "ClearloveUzi7",
+    "url": "https://github.com/ClearloveUzi7"
+  },
+  "homepage": "https://github.com/ClearloveUzi7/agy-agency-agents",
+  "repository": "https://github.com/ClearloveUzi7/agy-agency-agents"
 }
