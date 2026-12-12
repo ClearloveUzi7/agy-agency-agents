@@ -4,6 +4,11 @@
 //
 //   <out>/ledger/REG-H2.jsonl   roster projected from docs/tests/evidence/ledger/<batch>.jsonl
 //   <out>/cases/REG-H2/*.md     the case books of one archived version
+//   <out>/RUBRIC.md             the scoring rubric of record, copied verbatim
+//
+// The rubric used to exist only inside each round's working kit, so the rules a round was scored
+// under died with the kit and no two rounds could be compared. It now lives in the repository and
+// every kit carries a copy, which is what a rater is supposed to read.
 //
 // Why: the reports used to say "the case books live in local scratch, not committed", which made
 // the run unreproducible and made a case-book fix unauditable. Case books are now versioned under
@@ -24,6 +29,8 @@ export const CASES_ROOT = "docs/tests/cases";
 export const LEDGER_ROOT = "docs/tests/evidence/ledger";
 /** rerun-h2.mjs only looks in these two directories; a kit must use one of them. */
 export const KIT_CASE_DIR = "REG-H2";
+/** The scoring rules travel with the kit; a kit without them cannot be re-scored. */
+export const RUBRIC_REL = "docs/tests/RUBRIC.zh-CN.md";
 
 const read = (rel) => fs.readFileSync(path.join(ROOT, rel), "utf8");
 
@@ -139,6 +146,12 @@ export function buildKit({ batch, version, out }) {
   if (problems.length) throw new Error(`kit would not cover its roster:\n  ${problems.join("\n  ")}`);
 
   fs.writeFileSync(path.join(ledgerDir, "REG-H2.jsonl"), rows.map((row) => JSON.stringify(row)).join("\n") + "\n", "utf8");
+
+  if (!fs.existsSync(path.join(ROOT, RUBRIC_REL))) {
+    throw new Error(`${RUBRIC_REL} is missing — a kit must carry the rubric it is scored under`);
+  }
+  fs.copyFileSync(path.join(ROOT, RUBRIC_REL), path.join(out, "RUBRIC.md"));
+
   return { cases: manifest.files.length, rows: rows.length, dirRel };
 }
 

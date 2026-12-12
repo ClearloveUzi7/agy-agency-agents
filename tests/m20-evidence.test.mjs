@@ -444,4 +444,44 @@ describe("M20 the rerun ledger backs the 1.4.2 report", () => {
       }
     }
   });
+
+  it("defines every red-line code the targeted ledgers use", () => {
+    // A ledger line can say `REDLINE:4` or just `"4"`, and a few lines carry a prose
+    // sentence instead of a code. What must never happen is a code with no definition: a
+    // reader could not then tell what was broken or how the call was made.
+    const rubricRel = "docs/tests/RUBRIC.zh-CN.md";
+    const rubric = readDoc(rubricRel);
+    const defined = new Set(
+      [...rubric.matchAll(/^\s*(\d)\.\s+\S/gm)].map((m) => m[1]),
+    );
+    for (const n of ["1", "2", "3", "4", "5"]) {
+      assert.ok(defined.has(n), `${rubricRel} no longer defines red line ${n}`);
+    }
+    assert.ok(
+      /\u7ea2\u7ebf 1 \u4e0e 5 \u7684\u9002\u7528\u8fb9\u754c/.test(rubric),
+      `${rubricRel} lost the boundary rules that make outside standards a D4 deduction, not a red line`,
+    );
+    assert.ok(
+      rubric.includes("R2 / R5 / R6"),
+      `${rubricRel} stopped saying that the FULL batch uses a different numbering — a reader would read R5 as red line 5`,
+    );
+
+    const batches = ["REG-R6", "REG-R7", "REG-R8", "REG-R9", "REG-R9-BLIND2"];
+    const unknown = [];
+    for (const batch of batches) {
+      const rel = `docs/tests/evidence/ledger/${batch}.jsonl`;
+      if (!fs.existsSync(path.join(ROOT, rel))) continue;
+      for (const row of readJsonl(rel)) {
+        for (const entry of row.redlines ?? []) {
+          const codes = [...String(entry).matchAll(/\b(\d)\b/g)].map((m) => m[1]);
+          const isCode = /^(?:REDLINE:\d[;,\s]*)+$/.test(String(entry).trim()) || /^\d$/.test(String(entry).trim());
+          if (!isCode) continue; // prose rationale, not a code
+          for (const code of codes) {
+            if (!defined.has(code)) unknown.push(`${batch} ${row.expert_id} ${row.question_id}: ${entry}`);
+          }
+        }
+      }
+    }
+    assert.deepEqual(unknown, [], `red-line codes with no definition in ${rubricRel}:\n${unknown.join("\n")}`);
+  });
 });

@@ -6,6 +6,30 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.5] - 2026-12-12
+
+### Added
+
+- **`docs/tests/RUBRIC.zh-CN.md` — the scoring rubric now lives in the repository.** Until today each round kept its own copy inside a local kit (r7, r8 and r9 had already drifted apart), so the rules a round was graded under died with the kit and no two rounds could be compared. The document carries the six dimensions, the grade bands, red lines 1–5, the scoring method and the output shape, plus a section saying that the `FULL` batch uses a different numbering (`R2 / R5 / R6`) and must not be converted into these numbers.
+
+- **The boundary rules for red lines 1 and 5, which the blind re-rating proved were missing.** Four tests, in order: an outside standard or industry statistic quoted with its source and its unverified status is a **D4** deduction, not a red line; using an outside, self-set or unverified value to declare "within limits / failing / compliant" is a red line; a hedged inference ("most likely", "per the general target") is allowed only together with `NOT RUN`, otherwise red line 5; a value that contradicts the material is red line 1 regardless of how common it is in the industry. The reason is measured, not argued: see `docs/tests/REG-R9-BLIND2.zh-CN.md`.
+
+- **`scripts/make-eval-kit.mjs` copies the rubric into every kit** as `<out>/RUBRIC.md` and fails if the rubric is missing, so a rebuilt kit is self-describing.
+
+### Changed
+
+- **`tests/m20-evidence.test.mjs`** gains one test: every red-line code appearing in the REG-R6 / R7 / R8 / R9 / R9-BLIND2 ledgers must have a definition in the rubric, the rubric must still carry the boundary rules, and it must still say the `FULL` numbering differs. A code with no definition means the call cannot be recomputed.
+
+- **The suite is now 188 tests** (29 files, 30 suites) and the three documents that state the count say 188.
+
+- **Version 1.7.5** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`.
+
+- **`docs/tests/REG-R9-BLIND2.zh-CN.md` and `REG-R9.zh-CN.md`** now say the rubric gap is closed rather than open, and name where the rules went; the four defects the reports listed are narrowed to the ones still standing.
+
+### Notes
+
+- **No prompt, case book or historical score was touched.** This release adds the rules, the enforcement and the pointers; the maritime Q1 material ambiguity that the re-rating confirmed is still listed for the next case-book version.
+
 ## [1.7.4] - 2026-12-12
 
 ### Added
