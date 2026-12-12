@@ -6,6 +6,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.2] - 2026-12-12
+
+### Added
+
+- **Short summon names (`assets/aliases.json`: 316 generated, 8 curated).** Summoning used to require the exact slug (`hr-hiring-scorecard-calibrator`) or the exact display name. Now a built-in slug that starts with its own division also answers to the part after it — `backend-architect` for `engineering-backend-architect` — plus a handful of hand-written Chinese names (`面试校准`, `软著`, `提示词注入`). Resolution order is slug > alias > display name, so nothing that worked before changes meaning and an alias can never shadow a real slug or a display name. `agency_get_expert` also returns `aliases`, so a caller can see how else the expert may be addressed.
+
+- **`scripts/build-aliases.mjs` derives the mechanical layer and keeps the curated one.** `--check` fails when the file has drifted from the catalog; regenerating preserves hand edits instead of overwriting them. The generator refuses to mint an alias that collides with a slug or a display name, and skips a short form two divisions share (`threat-detection-engineer` stays explicit) — a short name that silently picks one of two experts is worse than typing the full slug.
+
+- **`lib/aliases.mjs`** memoizes the file on mtime and treats a missing file as "no aliases" rather than an error, so a test catalog root that carries only expert markdown still works.
+
+- **The team has a size cap: 10 members.** A team fans out to one subagent per member, so every member costs a context and a turn; past ten the merge stops being reviewable by a human. `MAX_TEAM_MEMBERS` is enforced when a custom team is saved and asserted for every built-in team. Larger work belongs in a `relay`, not a crowd.
+
+- **Three guards that close drift classes found by reading an external skill vault.** `m5` now compares the expert count in `skills/agency-agents/SKILL.md` against the catalog; `m9` scans all 885 prompt files for Claude Code-only syntax (`$ARGUMENTS`, `subagent_type`, `Task tool`, `[Extended thinking:`); `m1` runs `build-aliases.mjs --check` and re-asserts that no alias collides.
+
+### Changed
+
+- **`skills/agency-agents/SKILL.md` said `401` experts; the catalog has 442.** That description is what the skills list shows the model, and it had been wrong for several releases — `m5` only checked frontmatter validity and length, never the number. Fixed to 442 and the number is now derived-and-checked.
+
+- **Test count 190 → 195** in `README.md`, `README.zh-CN.md` and `docs/RELEASING.zh-CN.md`; still 29 suite files, because every guard landed in an existing file.
+
+- **Both READMEs** document short names next to the tool table.
+
+- **Version 1.8.2** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`.
 ## [1.8.1] - 2026-12-12
 
 ### Added

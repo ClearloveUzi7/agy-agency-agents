@@ -6,6 +6,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 
 import { TOOL_DEFINITIONS } from "../mcp-server.mjs";
+import { listExperts } from "../lib/catalog.mjs";
 import {
   duplicateMcpServerCopies,
   hostToolName,
@@ -196,6 +197,18 @@ describe("M5 Plugin Manifests, Lightweight Skill, and Docs", () => {
     assert.match(body, /agency_summon_expert/);
     assert.match(body, /agency_summon_team/);
     assert.match(body, /agency_open_ui/);
+
+    // The count a user reads in the skills list is a generated fact, not prose. Before this
+    // assertion the description still said "401" long after the catalog had reached 442, and
+    // nothing failed — the same drift class a catalog-drift check exists to catch.
+    const claimed = frontmatter.match(/(\d+)\s*名/);
+    assert.ok(claimed, "SKILL.md description must state how many experts it summons");
+    const builtin = listExperts().filter((item) => !item.isCustom).length;
+    assert.equal(
+      Number(claimed[1]),
+      builtin,
+      `SKILL.md says ${claimed[1]} experts, the catalog has ${builtin} — update the description`
+    );
   });
 
   it("validates LICENSE, NOTICE, README.md, README.zh-CN.md, and assets/icon.svg exist", () => {

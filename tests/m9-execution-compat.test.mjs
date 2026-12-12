@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { executionPrompt, teamInstruction, RELAY_HANDOFF } from '../lib/execution-contract.mjs';
 import { getExpertPrompt } from '../lib/catalog.mjs';
 
@@ -92,4 +93,31 @@ test('routing instructions retain lightweight identity and explicit swarm bounda
  assert.match(skill, /mode: "info"/);
  assert.match(skill, /不是调用 swarm 的授权/);
  assert.match(skill, /外部模型接口仅处理已提供文本/);
+});
+
+test('no expert prompt carries Claude Code-only syntax', () => {
+  // These prompts were ported from Claude Code agents, where `$ARGUMENTS` is substituted,
+  // `subagent_type` picks a named agent, and `[Extended thinking: ...]` is a directive.
+  // Antigravity does none of that, so any of them in a prompt is a silent no-op the model
+  // then tries to honour. Measured today: 0 hits across 885 files — this test keeps it 0.
+  const root = fileURLToPath(new URL('../assets/', import.meta.url));
+  const walk = (dir, out = []) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = `${dir}/${entry.name}`;
+      if (entry.isDirectory()) walk(full, out);
+      else if (entry.name.endsWith('.md')) out.push(full);
+    }
+    return out;
+  };
+  const files = walk(root);
+  assert.ok(files.length >= 800, `expected both catalog trees, found ${files.length} files`);
+
+  const offenders = [];
+  for (const file of files) {
+    const text = fs.readFileSync(file, 'utf8');
+    for (const pattern of [/\$ARGUMENTS/, /subagent_type/, /\bTask tool\b/, /\[Extended thinking:/]) {
+      if (pattern.test(text)) offenders.push(`${file.slice(root.length)}: ${pattern}`);
+    }
+  }
+  assert.deepEqual(offenders, [], `Claude Code-only syntax found:\n${offenders.join('\n')}`);
 });

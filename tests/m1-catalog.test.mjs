@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
@@ -29,6 +30,8 @@ import {
   upsertCustomExpert
 } from "../lib/state.mjs";
 import { bindingWarning, detectToolNeed, textOnlyNote } from "../lib/tool-need.mjs";
+import { clearAliasCache, loadAliases, resolveAlias } from "../lib/aliases.mjs";
+import { BUILTIN_TEAMS, MAX_TEAM_MEMBERS, upsertTeam } from "../lib/teams.mjs";
 
 let tempDir;
 let prevDataDir;
@@ -398,5 +401,99 @@ describe("zh/en prompt parity", () => {
     }
 
     assert.deepEqual(problems, [], `zh/en heading drift:\n${problems.join("\n")}`);
+  });
+});
+
+describe("short summon aliases", () => {
+  const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+
+  it("resolves a generated alias, a curated Chinese alias, and any casing", () => {
+    const long = getExpertPrompt("engineering-backend-architect", "zh");
+    const short = getExpertPrompt("backend-architect", "zh");
+    assert.equal(short.slug, "engineering-backend-architect");
+    assert.equal(short.prompt, long.prompt);
+
+    assert.equal(getExpertPrompt("Backend-Architect", "zh").slug, short.slug);
+    assert.equal(getExpertPrompt("面试校准", "zh").slug, "hr-hiring-scorecard-calibrator");
+    assert.equal(getExpertPrompt("软著", "zh").slug, "legal-software-copyright-specialist");
+
+    // An alias never beats a real slug: the slug is looked up first.
+    assert.equal(resolveAlias("product-manager"), null);
+    assert.equal(getExpertPrompt("product-manager").slug, "product-manager");
+
+    assert.throws(() => getExpertPrompt("no-such-alias"), /not found/i);
+    // Two divisions end in `threat-detection-engineer`, so the tail is deliberately not an
+    // alias: a short name that silently picks one of them would be worse than the full slug.
+    assert.equal(resolveAlias("threat-detection-engineer"), null);
+    assert.throws(() => getExpertPrompt("threat-detection-engineer"), /not found/i);
+  });
+
+  it("keeps assets/aliases.json derivable from the catalog and collision-free", () => {
+    const check = spawnSync(process.execPath, ["scripts/build-aliases.mjs", "--check"], {
+      cwd: repoRoot,
+      encoding: "utf8"
+    });
+    assert.equal(
+      check.status,
+      0,
+      `assets/aliases.json drifted from the catalog — run: node scripts/build-aliases.mjs\n${check.stderr || check.stdout}`
+    );
+
+    clearAliasCache();
+    const { generated, curated } = loadAliases();
+    const experts = listExperts();
+    const slugs = new Set(experts.map((item) => item.slug));
+    const names = new Set(experts.flatMap((item) => [item.name, item.nameEn]).filter(Boolean));
+
+    assert.ok(
+      Object.keys(generated).length >= 250,
+      `expected a few hundred short names, got ${Object.keys(generated).length}`
+    );
+    for (const [alias, slug] of Object.entries({ ...generated, ...curated })) {
+      assert.ok(slugs.has(slug), `alias ${alias} points at a missing expert: ${slug}`);
+      assert.equal(slugs.has(alias), false, `alias ${alias} shadows a real slug`);
+      assert.equal(names.has(alias), false, `alias ${alias} shadows a display name`);
+    }
+    for (const alias of Object.keys(curated)) {
+      assert.match(alias, /[\u4e00-\u9fff]/, `curated alias ${alias} should be a hand-written Chinese name`);
+    }
+  });
+
+  it("resolves aliases case-insensitively without touching slugs", () => {
+    assert.equal(resolveAlias("backend-architect"), "engineering-backend-architect");
+    assert.equal(resolveAlias("BACKEND-ARCHITECT"), "engineering-backend-architect");
+    assert.equal(resolveAlias(""), null);
+    assert.equal(resolveAlias(undefined), null);
+  });
+});
+
+describe("team size discipline", () => {
+  it("keeps every built-in team at or under the cap and rejects a larger custom team", () => {
+    for (const team of BUILTIN_TEAMS) {
+      assert.ok(
+        team.members.length <= MAX_TEAM_MEMBERS,
+        `built-in team ${team.id} has ${team.members.length} members, cap is ${MAX_TEAM_MEMBERS}`
+      );
+    }
+    assert.ok(MAX_TEAM_MEMBERS <= 10, "past ten members a merge stops being reviewable by a human");
+
+    const members = listExperts()
+      .filter((item) => !item.isCustom)
+      .slice(0, MAX_TEAM_MEMBERS + 1)
+      .map((item) => ({ slug: item.slug, role: "probe" }));
+    assert.equal(members.length, MAX_TEAM_MEMBERS + 1);
+    assert.throws(
+      () => upsertTeam({ id: "too-many-members", name: "超员测试团", mode: "parallel", members }),
+      new RegExp(`cap is ${MAX_TEAM_MEMBERS}`)
+    );
+
+    // Exactly at the cap is accepted, so the failure above is about size, not about teams.
+    const accepted = upsertTeam({
+      id: "at-the-cap",
+      name: "满员测试团",
+      mode: "parallel",
+      members: members.slice(0, MAX_TEAM_MEMBERS)
+    });
+    assert.equal(accepted.members.length, MAX_TEAM_MEMBERS);
   });
 });

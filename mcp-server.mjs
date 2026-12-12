@@ -19,6 +19,7 @@ import {
   upsertCustomExpert
 } from "./lib/state.mjs";
 import { deleteTeam, getTeam, loadTeams, upsertTeam } from "./lib/teams.mjs";
+import { aliasesFor } from "./lib/aliases.mjs";
 import { getEvaluation } from "./lib/evaluation.mjs";
 import { startupCompatibilityWarnings } from "./lib/host-compat.mjs";
 
@@ -155,12 +156,12 @@ export const TOOL_DEFINITIONS = [
   },
   {
     name: "agency_get_expert",
-    description: "按 slug 或唯一名称获取专家完整元数据、prompt 正文、模型绑定配置，以及该专家的行为测评记录（`evaluation`，未测评时为 null）。 / Fetch one expert's full metadata, prompt body, model binding and its behavioural-test record (`evaluation`, null when no round has scored it).",
+    description: "按 slug、短别名或唯一名称获取专家完整元数据、prompt 正文、模型绑定配置、该专家的行为测评记录（`evaluation`，未测评时为 null），以及该专家可用的别名列表（`aliases`）。 / Fetch one expert's full metadata, prompt body, model binding, its behavioural-test record (`evaluation`, null when no round has scored it) and the short names it answers to (`aliases`), by slug, short alias or unique name.",
     inputSchema: {
       type: "object",
       required: ["expert"],
       properties: {
-        expert: { type: "string", description: "专家 slug 或唯一名称" },
+        expert: { type: "string", description: "专家 slug、短别名（如 backend-architect）或唯一名称" },
         locale: { type: "string", enum: ["zh", "en"], description: "语言版本，默认 zh / Language version, defaults to zh" }
       }
     }
@@ -178,12 +179,12 @@ export const TOOL_DEFINITIONS = [
   {
     name: "agency_summon_expert",
     description:
-      "召唤指定专家执行任务：若传入 providerId 或专家已绑定外部模型，则调用外部模型直接返回结果；否则返回原生 subagent 调用所需 prompt 与指引。外部调用是纯文本、没有工具；返回里带 warning 时先转告用户。 / Summon one expert: if providerId is passed or the expert has an external model bound, that model is called and its answer returned; otherwise you get the prompt plus instructions for a native subagent call. An external call is text-only with no tools; when the result carries a warning, relay it to the user first.",
+      "召唤指定专家执行任务（可用 slug、短别名或唯一名称）：若传入 providerId 或专家已绑定外部模型，则调用外部模型直接返回结果；否则返回原生 subagent 调用所需 prompt 与指引。外部调用是纯文本、没有工具；返回里带 warning 时先转告用户。 / Summon one expert by slug, short alias or unique name: if providerId is passed or the expert has an external model bound, that model is called and its answer returned; otherwise you get the prompt plus instructions for a native subagent call. An external call is text-only with no tools; when the result carries a warning, relay it to the user first.",
     inputSchema: {
       type: "object",
       required: ["expert"],
       properties: {
-        expert: { type: "string", description: "专家 slug 或唯一名称" },
+        expert: { type: "string", description: "专家 slug、短别名（如 backend-architect）或唯一名称" },
         task: {
           type: "string",
           description:
@@ -389,7 +390,10 @@ async function handleGetExpert(args = {}) {
   const evaluation = getEvaluation(expert.slug);
   return {
     ...expert,
-    evaluation: evaluation ?? null
+    evaluation: evaluation ?? null,
+    // How else this expert may be addressed. Resolution order is slug > alias > display
+    // name, so these are alternatives, never precedence over the slug.
+    aliases: aliasesFor(expert.slug)
   };
 }
 
@@ -966,7 +970,7 @@ export async function handleJsonRpcMessage(message) {
         },
         serverInfo: {
           name: "agy-agency-agents",
-          version: "1.8.1"
+          version: "1.8.2"
         },
         instructions: SERVER_INSTRUCTIONS
       });
