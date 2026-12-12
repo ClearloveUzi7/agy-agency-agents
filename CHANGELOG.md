@@ -6,6 +6,29 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.4] - 2026-12-12
+
+### Added
+
+- **A second, blind rating of round nine's non-A answers** (`docs/tests/REG-R9-BLIND2.zh-CN.md`, ledger `docs/tests/evidence/ledger/REG-R9-BLIND2.jsonl`, 21 lines). The question it answers is narrow and was left open by REG-R9: were those 17 non-A answers weak, or was the question set unfair? 16 non-A answers plus 5 A-grade controls were re-rated by a separate session that could not see the first-round scores; two controls sit exactly on the A floor to expose a harsh or lenient rater.
+
+- The finding, in numbers: **11 of 17 verdicts hold** (4 red lines reproduced independently, 7 scores within the ±10 noise band with the same missing items named), **3 were the question's or the rubric's fault**, and **3 cannot be re-rated at all** (one answer withheld by the minimization gate, two answered from material the case book has since changed).
+
+- **The red-line definition has two defensible readings, measured rather than argued.** Under the literal reading ("any specific number the brief did not supply is fabrication") a second rater scored 19 of 21 items as red line 1, including 4 of the 5 A-grade controls; the first round could not have produced a single 85+ score under that reading. The same rater scored two materially identical behaviours 0 and 81 within one batch. The report proposes one boundary sentence and states plainly that red-line counts are not comparable across rounds until it is added.
+
+- **One material line is genuinely ambiguous** and cost 28 points: the case book row `岸桥可用调整 | 1 台 × 6 小时 = 6 台时` reads either as "6 crane-hours remain" (how the answer read it) or "6 crane-hours were moved away" (what the anchor requires). The other reader marked it `ANCHOR-ERR` and scored the same answer 87. This is the only question-set defect the re-rating confirmed; it is listed for the next case-book version rather than edited in place.
+
+### Changed
+
+- **Version 1.7.4** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`.
+- **`docs/tests/REG-R9.zh-CN.md`** gains a dated section pointing at the re-rating, because the report said "no blind re-rating was done" and that sentence was true only when it was written.
+- **`docs/tests/evidence/README.md` / `README.zh-CN.md`** now list the R7, R8, R9 and R9-BLIND2 ledgers; the table had stopped at R6 while the files kept arriving.
+
+### Notes
+
+- **No historical score changed.** Not one line of `docs/tests/evidence/ledger/REG-R9.jsonl` was edited; the new ledger records the second opinion beside the first, with `first_round_total` and `delta` so the two can be reconciled without a joining script.
+- **The re-rating is `cn/glm-5.4`, one rater per item, calibrated on five controls** whose absolute deltas were 1, 3, 6, 9 and 14. It is not an inter-rater agreement study; the report says so, and a second rater whose controls all failed was discarded rather than averaged in.
+
 ## [1.7.3] - 2026-12-12
 
 ### Fixed

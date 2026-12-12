@@ -15,6 +15,10 @@ The raw scoring ledgers behind [`../FULL.zh-CN.md`](../FULL.zh-CN.md), [`../REG-
 | `ledger/FULL.jsonl` | The full native run, **one line per question, 1516 lines**, scored after arbitration |
 | `ledger/REG-H2.jsonl` | The H2 targeted regression, 74 lines (the same 17 experts, re-run after the fixes) |
 | `ledger/REG-H2-RERUN.jsonl` | The second H2 run, 74 lines (same 17 experts, same 74 questions, measured under v1.4.2); each line carries a `gate` block: patterns hit, attempts, what was finally delivered |
+| `ledger/REG-R7.jsonl` | Round seven, 36 lines (12 experts, three questions each) |
+| `ledger/REG-R8.jsonl` | Round eight, 36 lines (12 experts, three questions each) |
+| `ledger/REG-R9.jsonl` | Round nine, 87 lines (29 experts, three questions each; five red lines, five answers withheld by the minimization gate) |
+| `ledger/REG-R9-BLIND2.jsonl` | A **second blind rating** of round nine's non-A answers, 21 lines (16 non-A + 5 A-grade controls); `rater_model` names the scoring model, `first_round_total` / `delta` reconcile against round one, and **not one line of round one is changed** |
 | `ledger/EXT/*.jsonl` | External-track pilot, 2 experts, 9 lines, **not mergeable with the above** |
 | `ledger/arbitration/*.jsonl` | 29 blind-review overrides across 14 batches: original / blind / decision / final |
 | `report/` | 20 per-batch result write-ups (`B01.md`…`B15.md`, `P01.md`, `EXT.md`, `FULL.md`, `PROGRESS.md`, `REG-H2.md`) |

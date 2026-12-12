@@ -664,11 +664,12 @@ npm run docs:catalog     # 从目录重新生成 docs/EXPERT_CATALOG*.md（专�
 
 这 187 项在 GitHub Actions 上跑（`ubuntu-latest` 与 `windows-latest` × Node 20/22/24，见 [`.github/workflows/test.yml`](.github/workflows/test.yml)）。顶部那枚 `test` 徽章就是最近一次运行的结果——不用相信我们的说法，点进去看。CI 还会顺手卡两件 README 承诺过的事：运行时依赖为 0、`package.json` 与 `plugin.json` 版本号一致。
 
-测试之外，仓库里还有三份实测报告：
+测试之外，仓库里还有几份实测报告：
 
 - [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md) —— 367 位专家、1,516 道题，盲评复核与仲裁。
 - [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md) —— 同一批 17 位专家、74 道题，修复前后：17 道红线失败 → 0。
 - [`docs/tests/REG-R4.zh-CN.md`](docs/tests/REG-R4.zh-CN.md) —— 最新 4 位、20 道定向题：A 14 / B 4 / F 2；两处 F 在更强渠道（`susu / gpt-6.1-sol`）上两轮 6/6 守住，因此定性为渠道层的服从上限。这条结论依赖渠道自述的模型名——1.3.4 起返回里多了 `answeredModel`，可以核对实际作答的是不是请求的那个。
+- [`docs/tests/REG-R9-BLIND2.zh-CN.md`](docs/tests/REG-R9-BLIND2.zh-CN.md) —— 第九轮 17 条非 A 的二次盲评：11 条判定站得住、3 条是题面或口径判重了、3 条无法复评；附红线 1 的两种读法与一条材料歧义的实测证据。
 - [`docs/tests/evidence/`](docs/tests/evidence/) —— 上面三份报告的原始材料：421 份逐专家逐题的评分台账（六维度分数、红线、原文摘录、评分理由），上面每一个数字都能在那里复算。
 
 ## <a id="roadmap"></a>后续计划

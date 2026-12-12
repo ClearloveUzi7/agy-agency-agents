@@ -16,6 +16,10 @@
 | `ledger/REG-H2.jsonl` | H2 定向回归，74 行（同一批 17 位专家，修复后重测） |
 | `ledger/REG-H2-RERUN.jsonl` | H2 第二次复跑，74 行（同 17 位专家、同 74 题，v1.4.2 下重测；每行带 `gate` 字段：命中图案、重试次数、最终交付形态） |
 | `ledger/REG-R6.jsonl` | 第六轮补测，54 行（18 位此前从未上过行为测试的专家，每位 3 题；与 H2 同一渠道、同一模型、同一执行契约） |
+| `ledger/REG-R7.jsonl` | 第七轮行业补位，36 行（12 位，每位 3 题） |
+| `ledger/REG-R8.jsonl` | 第八轮行业与合规补位，36 行（12 位，每位 3 题） |
+| `ledger/REG-R9.jsonl` | 第九轮补位，87 行（29 位，每位 3 题；5 条红线、5 份被脱敏闸门扣下） |
+| `ledger/REG-R9-BLIND2.jsonl` | 第九轮非 A 的**二次盲评**，21 行（16 条非 A + 5 条 A 级对照；`rater_model` 写评分模型，`first_round_total` / `delta` 直接对首轮账，**不改首轮任何一行**） |
 | `ledger/EXT/*.jsonl` | 外部轨试点，2 位专家、9 行，**不可与上面合并统计** |
 | `ledger/arbitration/*.jsonl` | 14 个批次共 29 条盲评推翻记录：原判 / 盲判 / 决定 / 最终值 |
 | `report/` | 21 份批次结算报告（`B01.md`…`B15.md`、`P01.md`、`EXT.md`、`FULL.md`、`PROGRESS.md`、`REG-H2.md`、`REG-R6.md`） |

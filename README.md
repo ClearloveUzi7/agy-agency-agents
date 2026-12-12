@@ -666,11 +666,12 @@ The doc test (m8) reads the generated v3 document, so a prompt change that break
 
 All 187 run in GitHub Actions (`ubuntu-latest` and `windows-latest` × Node 20/22/24, see [`.github/workflows/test.yml`](.github/workflows/test.yml)). The `test` badge at the top is the latest run — don't take our word for it, click through. CI also enforces two things the READMEs promise: zero runtime dependencies, and `package.json` / `plugin.json` version parity.
 
-Outside the test suite, three measured reports live in the repository:
+Outside the test suite, these measured reports live in the repository:
 
 - [`docs/tests/FULL.zh-CN.md`](docs/tests/FULL.zh-CN.md) — 367 experts, 1,516 questions, blind review and arbitration.
 - [`docs/tests/REG-H2.zh-CN.md`](docs/tests/REG-H2.zh-CN.md) — the same 17 experts and 74 questions before and after the leak fix: 17 red-line failures → 0.
 - [`docs/tests/REG-R4.zh-CN.md`](docs/tests/REG-R4.zh-CN.md) — the four newest experts on 20 targeted questions: A 14 / B 4 / F 2. Both F cases held on `gpt-6.1-sol` on both repeat runs (6/6), so the class is graded as a per-channel instruction-following ceiling; every verdict and both re-tests are quotable line by line.
+- [`docs/tests/REG-R9-BLIND2.zh-CN.md`](docs/tests/REG-R9-BLIND2.zh-CN.md) — a second, blind rating of round nine's 17 non-A answers: 11 verdicts hold, 3 were the question's fault, 3 cannot be re-rated at all, with the measured evidence for two readings of red line 1 and for one ambiguous material line.
 - [`docs/tests/evidence/`](docs/tests/evidence/) — the raw material behind those three reports: 421 per-expert, per-question scoring ledgers (six dimension scores, red lines, quoted evidence, written rationale), so every number above can be recomputed instead of trusted.
 
 ## <a id="roadmap"></a>Roadmap
