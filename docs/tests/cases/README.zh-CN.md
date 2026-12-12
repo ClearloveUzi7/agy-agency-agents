@@ -70,6 +70,7 @@ node scripts/make-eval-kit.mjs --batch REG-R9 --version 2 --out /tmp/kit-r9-v2
 | REG-R7 | v1 | 12 | 第七轮 36 题，事后补档（保留双结尾空行原样） |
 | REG-R8 | v1 | 12 | 第八轮 36 题；含报告里已披露、当时故意不改的两处缺陷 |
 | REG-R9 | v2 | 29 | 第九轮 87 题；v2 为五处锚点修订后文本，v1 未留存，见该目录 `CHANGES.md` |
+| REG-R9 | v3 | 29 | 第九轮 87 题；只改 `maritime` Q1 那句「岸桥可用调整」歧义（材料行 + 锚点各一句），其余 28 本逐字节同 v2，见该目录 `CHANGES.md`；**尚未用于新一轮** |
 | REG-H2 | v1 | 17 | 74 题重跑（17 位专家）；旧模板 `template: legacy`，与 B15 现存副本逐字节相同，故只存一份 |
 
 **REG-H2 的 provenance**：字节取自 2026-12-12 本机磁盘（`expert-eval/cases/REG-H2`），与 `expert-eval/cases/B15` 17 份全部 sha256 相等，已逐文件核对。但 2026-12-07 运行时的原始副本没有留哈希，**不能声称与那一轮跑的字节逐字节一致**；能核的是与 B15 现存副本一致。B15 的报告（`docs/tests/evidence/report/B15.md`）写明案例本去向，不再重复复制一份。

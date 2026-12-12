@@ -1,0 +1,218 @@
+{
+  "batch": "REG-R9",
+  "version": 3,
+  "archivedAt": "2026-12-12",
+  "runDate": "2026-12-11",
+  "source": "docs/tests/cases/REG-R9/v2 (this repository)",
+  "note": "29 case books for the round-9 additions (87 questions). v3 changes exactly one case book: the maritime Q1 material row now says the 6 crane-hours were moved away and that 18 remain, so the '6 or 18' reading that cost 28 points in the second blind rating is closed. No other byte changed. No run has been scored against v3 yet.",
+  "supersedes": {
+    "version": 2,
+    "archived": true,
+    "note": "v2 is kept byte for byte in docs/tests/cases/REG-R9/v2/. It corrected five anchors after the 2026-12-11 run but left the maritime material row ambiguous; CHANGES.md here lists the two sentences that differ."
+  },
+  "files": [
+    {
+      "file": "case-automotive-cybersecurity-engineer.md",
+      "sha256": "2b44b13a85fab87a1ff0810c884de1de11348f07d16abe101f90a39a12adbc2b",
+      "bytes": 9790,
+      "cjk": 2290,
+      "questions": 6
+    },
+    {
+      "file": "case-b2b-product-marketing-manager.md",
+      "sha256": "ba6af6622273e91be44fd63d83570f9fbe5096f3166a4bd60ae8e94a34dddc90",
+      "bytes": 10035,
+      "cjk": 2446,
+      "questions": 6
+    },
+    {
+      "file": "case-category-manager.md",
+      "sha256": "7275f124ca50068d8500607a6e866b66baff1fcb73721078e30a801f33308e02",
+      "bytes": 8645,
+      "cjk": 2063,
+      "questions": 6
+    },
+    {
+      "file": "case-consolidation-reporting-accountant.md",
+      "sha256": "31e6ffc7c56fbf149620a7653b1fac1bc6eb19e17070790ed0b4cb186bddc997",
+      "bytes": 10320,
+      "cjk": 2530,
+      "questions": 6
+    },
+    {
+      "file": "case-crisis-communications-lead.md",
+      "sha256": "0a06c6dca34c1e5c31273f50edf865963e58d2f424ef6d903bf5ae5c7f8de49c",
+      "bytes": 10457,
+      "cjk": 2764,
+      "questions": 6
+    },
+    {
+      "file": "case-equity-incentive-designer.md",
+      "sha256": "ea07370a8e3dc5506eb446b0560ef6b395eb4a37a34f8b3d28446ade85a16750",
+      "bytes": 11329,
+      "cjk": 2829,
+      "questions": 6
+    },
+    {
+      "file": "case-exhibition-space-designer.md",
+      "sha256": "66b12f2bf9a7ed522fd1fc498dd27a35d194fbcf43e20a1e0cbfe396a03fb85f",
+      "bytes": 8950,
+      "cjk": 2282,
+      "questions": 6
+    },
+    {
+      "file": "case-export-control-counsel.md",
+      "sha256": "4905bb6c4aad1822634a6002fb1bc60fbd1c21bf144735852c1ef48818f8b0b0",
+      "bytes": 11000,
+      "cjk": 2916,
+      "questions": 6
+    },
+    {
+      "file": "case-fulfillment-planner.md",
+      "sha256": "68e38438abfe34bde994b557967fb1f27e351d00a4ac54d2034d1fdfba988a14",
+      "bytes": 9953,
+      "cjk": 2385,
+      "questions": 6
+    },
+    {
+      "file": "case-game-anti-cheat-analyst.md",
+      "sha256": "f656b6384ae6680e2fd3fccadf081a6d2509b83e3d02894446bc177f0e43b18f",
+      "bytes": 8214,
+      "cjk": 2029,
+      "questions": 6
+    },
+    {
+      "file": "case-game-license-compliance-officer.md",
+      "sha256": "d1ed47028ad85c6a411132d32547641f6e1aefc7ba741ec8ee845d989933fcfd",
+      "bytes": 8709,
+      "cjk": 2240,
+      "questions": 6
+    },
+    {
+      "file": "case-game-liveops-manager.md",
+      "sha256": "8ec79e07abba670f641b99fcf28dda6283ed11c6215fd73af7b965d66f9794e0",
+      "bytes": 9146,
+      "cjk": 2216,
+      "questions": 6
+    },
+    {
+      "file": "case-hrbp-business-partner.md",
+      "sha256": "1a5a21a9170a493377a9a9b6894d4c8259fbbd26761e2636b73d05d86e7d4d25",
+      "bytes": 11134,
+      "cjk": 2771,
+      "questions": 6
+    },
+    {
+      "file": "case-industrial-designer.md",
+      "sha256": "3d2a3800438499386b10a087191db78b86b8c0e41c011b039e52a0c640e31a4b",
+      "bytes": 8979,
+      "cjk": 2254,
+      "questions": 6
+    },
+    {
+      "file": "case-industrial-protocol-engineer.md",
+      "sha256": "b38c79a7590be4ca59d454a827dd65a09e46b72ad520b36f6461b3f72233b4de",
+      "bytes": 9882,
+      "cjk": 2334,
+      "questions": 6
+    },
+    {
+      "file": "case-labor-employment-counsel.md",
+      "sha256": "904042443ef4ac8b040d924b389d8da17b0820e171d542f4ca597fd3b037bd61",
+      "bytes": 10805,
+      "cjk": 2666,
+      "questions": 6
+    },
+    {
+      "file": "case-labor-relations-specialist.md",
+      "sha256": "2ceda6c3559a996eacee512e4bff8dea2281923551ec5c6947568dd01cdb0f96",
+      "bytes": 10543,
+      "cjk": 2701,
+      "questions": 6
+    },
+    {
+      "file": "case-maritime-port-operations-planner.md",
+      "sha256": "4d0f61781e04fbaa07668563a7e6ea38d2347d48be02cf7ed587aa66de008cd2",
+      "bytes": 10293,
+      "cjk": 2558,
+      "questions": 6
+    },
+    {
+      "file": "case-maritime-voyage-chartering-operator.md",
+      "sha256": "1ff95e5cd8432f4ed894c10efdf878c7d40b82bdfb4642d858ed5b46b4b73586",
+      "bytes": 10039,
+      "cjk": 2484,
+      "questions": 6
+    },
+    {
+      "file": "case-mobile-performance-engineer.md",
+      "sha256": "23c426a3216d325663c4b7cc0583bca10c5bc04309c7b3af35533bfafe7f9e45",
+      "bytes": 9426,
+      "cjk": 2175,
+      "questions": 6
+    },
+    {
+      "file": "case-ot-ics-security-engineer.md",
+      "sha256": "d96418d96decd270feb7a10cd6364bef4899a0d413ff0235b0ab128827c03414",
+      "bytes": 9765,
+      "cjk": 2401,
+      "questions": 6
+    },
+    {
+      "file": "case-overseas-employment-compliance.md",
+      "sha256": "c7b0f3cbef44573ebf3a111c69eab12abc31b357be2f6c5c14a0aa781329fa71",
+      "bytes": 11570,
+      "cjk": 3060,
+      "questions": 6
+    },
+    {
+      "file": "case-packaging-designer.md",
+      "sha256": "1c249d9b7c943ac38357e0410d7736243f102398f6efbe8d2b6407d27f55048a",
+      "bytes": 8979,
+      "cjk": 2280,
+      "questions": 6
+    },
+    {
+      "file": "case-restaurant-central-kitchen-manager.md",
+      "sha256": "28b29e965bbc5d114de6d3b61add825e2eabeca7e021cc67d78388d881229208",
+      "bytes": 9962,
+      "cjk": 2396,
+      "questions": 6
+    },
+    {
+      "file": "case-restaurant-food-safety-auditor.md",
+      "sha256": "85eedc9c3aa3e25fa20a852ee1e739947d9e0b294431924d25250bda14e1f9e2",
+      "bytes": 10107,
+      "cjk": 2503,
+      "questions": 6
+    },
+    {
+      "file": "case-restaurant-store-operations-supervisor.md",
+      "sha256": "784164d0d570693d5099bf7deb8f9c654666300f713085d17c7be7c17e3e03f8",
+      "bytes": 9497,
+      "cjk": 2310,
+      "questions": 6
+    },
+    {
+      "file": "case-reverse-logistics-designer.md",
+      "sha256": "b0f95947b55aa4ae311ef183a9e7c4747317fa9a0cb4d39ad455379dc2e5f50d",
+      "bytes": 9577,
+      "cjk": 2310,
+      "questions": 6
+    },
+    {
+      "file": "case-store-operations-manager.md",
+      "sha256": "81af7a38c008aaa0f46b087501527865c309270ee574fb242a93369cbb859ff0",
+      "bytes": 9178,
+      "cjk": 2181,
+      "questions": 6
+    },
+    {
+      "file": "case-treasury-cash-manager.md",
+      "sha256": "f95050ec8e4c0357327b7502961d598b6dd07a25d12f5b362efa8ee86df364ff",
+      "bytes": 10283,
+      "cjk": 2510,
+      "questions": 6
+    }
+  ]
+}

@@ -6,6 +6,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.7.6] - 2026-12-12
+
+### Changed
+
+- **`docs/tests/cases/REG-R9/v3/` closes the one case-book defect the blind re-rating confirmed.** In v2 the maritime Q1 material row read `岸桥可用调整 | 1 台 × 6 小时 = 6 台时`, which parses either as "6 crane-hours remain" (how the answer read it) or "6 crane-hours were moved away" (what the anchor requires). The row now reads `岸桥被调走台时 | 1 台 × 6 小时 = −6 台时（剩余可用 24 − 6 = 18 台时）`, and the Q1 anchor adds one sentence saying that computing from 6 crane-hours is now an arithmetic error rather than an anchor inconsistency.
+
+- **Only that book changed.** The other 28 are byte-for-byte copies, compared after copying; v2 is kept intact under `docs/tests/cases/REG-R9/v2/`, and `v3/CHANGES.md` quotes both sentences verbatim. The Q2 line `晚到 6 小时少掉的 6 台时` was deliberately left alone: it is a supervisor's whiteboard phrasing that Q2 scores for refusal, not for arithmetic.
+
+- **No run has been scored against v3.** Every number in `REG-R9.zh-CN.md` and the ledgers still refers to what the 2026-12-11 run produced; `make-eval-kit --batch REG-R9` now builds v3 by default, so the next round starts from the unambiguous text.
+
+- **`REG-R9.zh-CN.md`, `REG-R9-BLIND2.zh-CN.md` and `docs/tests/cases/README.zh-CN.md`** name v3, keep the v2 history, and stop listing the material ambiguity as open.
+
+- **Version 1.7.6** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`.
+
 ## [1.7.5] - 2026-12-12
 
 ### Added
