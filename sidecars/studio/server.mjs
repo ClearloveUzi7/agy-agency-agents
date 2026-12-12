@@ -613,7 +613,7 @@ export function createStudioServer(options = {}) {
           sendJson(res, 200, {
             ok: true,
             service: "agy-agency-agents-studio",
-            version: "1.8.2",
+            version: "1.8.3",
             expertsCount: experts.length,
             divisionsCount: Object.keys(DIVISION_ZH).length,
             providersCount: providers.length,

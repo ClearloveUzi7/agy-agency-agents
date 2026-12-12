@@ -6,6 +6,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.3] - 2026-12-13
+
+### Added
+
+- **`agy-market.json` declares the taxonomy the marketplace reads.** `categories` (`agents-reasoning`, `skills-workflows`) and ten `tags`, English and Chinese, so the plugin can be filed and searched instead of landing with no category at all. `plugin.json` is a fifteen-key whitelist and cannot carry either field; this file is the only place they exist.
+
+### Changed
+
+- **`plugin.json` now says where the plugin lives.** `author`, `homepage`, `repository` and nine `keywords` were missing, and a manifest without `repository` makes the host report that the plugin declares no verifiable update source — even though the project is public on GitHub and carries releases. The update check now has somewhere to look.
+
+- **Version 1.8.3** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`.
+
 ## [1.8.2] - 2026-12-12
 
 ### Added
