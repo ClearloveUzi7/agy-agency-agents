@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "pluginRoot": ".",
+  "categories": [
+    "agents-reasoning",
+    "skills-workflows"
+  ],
+  "tags": [
+    "experts",
+    "multi-agent",
+    "expert-team",
+    "subagent",
+    "sidecar",
+    "mcp",
+    "workflow",
+    "专家",
+    "专家团",
+    "多代理"
+  ]
+}

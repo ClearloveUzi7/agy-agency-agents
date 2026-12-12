@@ -15,5 +15,16 @@
     "url": "https://github.com/ClearloveUzi7"
   },
   "homepage": "https://github.com/ClearloveUzi7/agy-agency-agents",
-  "repository": "https://github.com/ClearloveUzi7/agy-agency-agents"
+  "repository": "https://github.com/ClearloveUzi7/agy-agency-agents",
+  "keywords": [
+    "experts",
+    "multi-agent",
+    "expert-team",
+    "subagent",
+    "mcp",
+    "sidecar",
+    "专家",
+    "专家团",
+    "多代理"
+  ]
 }
