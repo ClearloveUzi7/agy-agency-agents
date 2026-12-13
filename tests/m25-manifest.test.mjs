@@ -33,6 +33,37 @@ function registeredTools() {
 }
 
 describe("M25 the manifests describe the product they ship", () => {
+  it("states one version in all four places that ship it", async () => {
+    // The version is stated in package.json, plugin.json, the MCP handshake and the panel
+    // header. CI compared only the first two, so the other two could lag a whole release
+    // while every check stayed green — the panel would advertise a version the server did
+    // not report. `scripts/bump-version.mjs` rewrites all four; this asserts they agree.
+    const { spawnSync } = await import("node:child_process");
+    const declared = [readJson("package.json").version, readJson("plugin.json").version];
+    const reported = [
+      /version:\s*"(\d+\.\d+\.\d+)"/.exec(read("mcp-server.mjs"))?.[1],
+      /version:\s*"(\d+\.\d+\.\d+)"/.exec(read("sidecars/studio/server.mjs"))?.[1],
+    ];
+    assert.deepEqual(
+      [...declared, ...reported],
+      [declared[0], declared[0], declared[0], declared[0]],
+      `the four version literals disagree: package.json ${declared[0]}, plugin.json ${declared[1]}, ` +
+        `mcp-server.mjs ${reported[0]}, sidecars/studio/server.mjs ${reported[1]} — ` +
+        "run: node scripts/bump-version.mjs <version>",
+    );
+
+    const check = spawnSync(
+      process.execPath,
+      ["scripts/bump-version.mjs", declared[0], "--check"],
+      { cwd: ROOT, encoding: "utf8" },
+    );
+    assert.equal(
+      check.status,
+      0,
+      `scripts/bump-version.mjs no longer finds every version target:\n${check.stderr || check.stdout}`,
+    );
+  });
+
   it("states the expert and division counts the catalog actually has", async () => {
     const { DIVISION_ZH, listExperts } = await import("../lib/catalog.mjs");
     const description = readJson("plugin.json").description;

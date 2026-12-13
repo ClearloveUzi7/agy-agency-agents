@@ -161,6 +161,40 @@ describe("catalog and search", () => {
   });
 });
 
+describe("catalog index cache", () => {
+  it("returns copies, and notices a prompt file added to the same division directory", () => {
+    const root = path.join(tempDir, "cache-catalog");
+    const dir = path.join(root, "agency-agents-zh", "engineering");
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, "cache-probe-one.md"),
+      "---\nname: 缓存探针一号\ndescription: 第一次\n---\n正文",
+      "utf8"
+    );
+
+    process.env.AGENCY_CATALOG_ROOT = root;
+    const first = listExperts();
+    assert.equal(first.filter((item) => item.slug === "cache-probe-one").length, 1);
+
+    // A second call comes from the cache. It must still be a fresh array of fresh objects:
+    // a caller that decorates an entry must not hand that decoration to the next caller.
+    const second = listExperts();
+    assert.notEqual(second, first, "listExperts() handed back the cached array itself");
+    assert.notEqual(second[0], first[0], "listExperts() handed back a cached expert object itself");
+    assert.deepEqual(second, first);
+
+    // Adding a file changes the directory, so the signature changes and the index is rebuilt.
+    fs.writeFileSync(
+      path.join(dir, "cache-probe-two.md"),
+      "---\nname: 缓存探针二号\ndescription: 第二次\n---\n正文",
+      "utf8"
+    );
+    const third = listExperts();
+    assert.equal(third.filter((item) => item.slug === "cache-probe-two").length, 1);
+    assert.equal(third.filter((item) => item.slug === "cache-probe-one").length, 1);
+  });
+});
+
 describe("state persistence and custom experts", () => {
   it("supports enable/disable, model binding, and custom expert CRUD in isolated AGY_AGENCY_DATA_DIR", () => {
     assert.equal(getDataDir(), path.join(tempDir, "data"));

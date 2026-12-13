@@ -6,13 +6,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.5] - 2026-12-13
+
+### Added
+
+- **`scripts/bump-version.mjs`, and a test that stops trusting the release author.** The version is stated in four files: `package.json`, `plugin.json`, `mcp-server.mjs` (the MCP handshake) and `sidecars/studio/server.mjs` (the panel header). CI compared the first two and nothing else, so the other two could lag an entire release while every check stayed green — the panel advertising one version and the server reporting another. `M25` now asserts all four literals agree and that `bump-version.mjs --check` still finds each target; the script rewrites all four in one command and refuses to reformat anything but the version line. (The `M24` comment referred to "the bump script" for two releases; no such script existed until now.)
+
+- **`listExperts()` is memoized.** It read all 884 frontmatter blocks on every call — about 170 ms on Windows — and it sits on the path of every search, every panel render and three MCP tools. Warm calls now take 55 ms and `searchExperts()` 50 ms (from 156 ms); the full suite dropped from **68.5 s to 30.2 s**, almost entirely because `M8` no longer re-scans the catalog dozens of times. The cache is keyed by a signature of every prompt file's mtime and size, the branding directory and `state.json`, so a prompt edit, an added or removed expert, an enable toggle, a model binding or a custom expert all invalidate it without anyone remembering to. Callers get copies, so a caller that decorates an entry cannot poison the next one. The remaining 37 ms is 884 `stat` calls; going lower would mean trusting directory mtimes and missing in-place frontmatter edits.
+
+- **`clearCatalogCache()`** exported for tests that want a cold start.
+
 ### Fixed
 
 - **CI has been red since v1.8.2, and the cause was the machine's locale, not the code.** `scripts/build-aliases.mjs` sorted the alias maps with `localeCompare`. Under a `zh-CN` locale Chinese keys sort by pinyin; under the `C`/`en` locale a Linux runner uses, they sort by code point. So the same catalog serialized to a different byte order on CI than on the development machine, and `--check` reported *"curated block differs from the file"* with no content change at all — on all six matrix legs (Node 20/22/24 × ubuntu/windows), while `npm test` stayed green locally. The sort is now a code-unit comparison, which is identical everywhere, and `assets/aliases.json` was regenerated. Six consecutive failing runs (`2898df7` onward) trace back to this one line.
 
 ### Changed
 
-- **The README banners now print the counts the catalog actually has.** The four hand-written SVGs still said `401` experts and a `374 experts` chip while the catalog held 442 — three releases after the prose was corrected, because nothing derives a picture from the data. `hero.zh/en.svg` and `section-2.zh/en.svg` now say 442, the repository description says 442 instead of 367, and `tests/m24-count-duplication.test.mjs` gained **M24b**, which reads all four banners and fails when any expert, division or team count disagrees with `listExperts()`, `DIVISION_ZH` or `BUILTIN_TEAMS`. The suite is now **197 tests**.
+- **The README banners now print the counts the catalog actually has.** The four hand-written SVGs still said `401` experts and a `374 experts` chip while the catalog held 442 — three releases after the prose was corrected, because nothing derives a picture from the data. `hero.zh/en.svg` and `section-2.zh/en.svg` now say 442, the repository description says 442 instead of 367, and `tests/m24-count-duplication.test.mjs` gained **M24b**, which reads all four banners and fails when any expert, division or team count disagrees with `listExperts()`, `DIVISION_ZH` or `BUILTIN_TEAMS`. The suite is now **199 tests**.
+
+- **Version 1.8.5** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`, written by the new script.
+- **Test count 197 → 199** in `README.md`, `README.zh-CN.md` and `docs/RELEASING.zh-CN.md`.
 
 ## [1.8.4] - 2026-12-13
 

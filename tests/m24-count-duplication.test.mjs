@@ -158,7 +158,7 @@ describe("M24 the suite count has three homes and one value", () => {
     assert.deepEqual(
       offenders,
       [],
-      `top-level docs restate the suite count, which only the bump script updates in three files — point at README instead:\n${offenders.join("\n")}`,
+      `top-level docs restate the suite count, which only scripts/bump-version.mjs and the release checklist touch in three files — point at README instead:\n${offenders.join("\n")}`,
     );
   });
 });
