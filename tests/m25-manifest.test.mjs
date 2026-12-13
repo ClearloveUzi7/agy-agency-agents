@@ -33,6 +33,20 @@ function registeredTools() {
 }
 
 describe("M25 the manifests describe the product they ship", () => {
+  it("keeps plugin.json keywords identical to the marketplace tags", () => {
+    // Two files describe what this plugin is: `agy-market.json` (the taxonomy the market
+    // reads) and `plugin.json` (the manifest the host reads). They used to disagree — nine
+    // keywords against fourteen tags — so the answer depended on who asked.
+    const keywords = readJson("plugin.json").keywords;
+    const tags = readJson("agy-market.json").tags;
+    assert.deepEqual(
+      keywords,
+      tags,
+      "plugin.json keywords drifted from agy-market.json tags — run: node scripts/sync-keywords.mjs",
+    );
+    assert.equal(new Set(tags).size, tags.length, `agy-market.json repeats a tag: ${tags.join(", ")}`);
+  });
+
   it("states one version in all four places that ship it", async () => {
     // The version is stated in package.json, plugin.json, the MCP handshake and the panel
     // header. CI compared only the first two, so the other two could lag a whole release
