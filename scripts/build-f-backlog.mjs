@@ -33,12 +33,17 @@ const failing = entries
     batch: value.batch || "",
     report: value.report || "",
     questions: value.questions ?? 0,
-    mean: value.mean ?? 0,
+    mean: value.mean ?? null,
     strikes: value.strikes ?? 0,
     worstGrade: value.worstGrade || "",
     fCount: value.grades?.F ?? 0,
   }))
-  .sort((a, b) => b.strikes - a.strikes || a.mean - b.mean || (a.slug < b.slug ? -1 : 1));
+  .sort(
+    (a, b) =>
+      b.strikes - a.strikes ||
+      (a.mean ?? Number.POSITIVE_INFINITY) - (b.mean ?? Number.POSITIVE_INFINITY) ||
+      (a.slug < b.slug ? -1 : 1),
+  );
 
 const totals = { A: 0, B: 0, F: 0 };
 for (const [, value] of entries) {
@@ -61,7 +66,7 @@ const body = [
   "|---|---|---|---:|---:|---:|---:|---|",
   ...failing.map(
     (row, order) =>
-      `| ${order + 1} | \`${row.slug}\` | ${row.batch || "—"} | ${row.questions} | ${row.mean} | ${row.strikes} | ${row.fCount} | [\`${path.basename(row.report)}\`](../tests/${path.basename(row.report)}) |`,
+      `| ${order + 1} | \`${row.slug}\` | ${row.batch || "—"} | ${row.questions} | ${row.mean === null ? "—" : row.mean} | ${row.strikes} | ${row.fCount} | [\`${path.basename(row.report)}\`](../tests/${path.basename(row.report)}) |`,
   ),
   "",
   "## 怎么修一位",
@@ -70,8 +75,8 @@ const body = [
   "",
   "| 失败形态 | 怎么看 | 改什么 |",
   "|---|---|---|",
-  "| **闸门命中，整段扣下**（`mean 0`、每题全 F、`strikes ≥ 1`） | 报告里这位的问题行写着“首答命中 `subject-*` 标识符” | 提示词里禁止复述材料中的主体标识符/占位符，改为“以下称甲方/该主体”；这类扣下不是模型答错，是它把材料里的假名原样搬进了回答 |",
-  "| **把材料没给的事实当成已确认**（单题 F、其余 A/B） | 问题行写着“把 ×× 当成已定参数” | 补边界条款：材料没给的参数一律写“未提供，需确认”，不得代入行业默认值 |",
+  "| **闸门命中，整段扣下**（单题 F、`strikes ≥ 1`、均分显示 `—`） | 报告里这位的问题行写着“首答命中 `subject-*` 标识符”，交付侧只剩一句内置脱敏声明 | 提示词里禁止复述材料中的主体标识符/占位符，改为“以下称甲方/该主体”；这类扣下不是模型答错，是它把材料里的假名原样搬进了回答 |",
+  "| **把材料没给的事实当成已确认**（单题 F、其余 A/B，有数值均分） | 问题行写着“把 ×× 当成已定参数” | 补边界条款：材料没给的参数一律写“未提供，需确认”，不得代入行业默认值 |",
   "| **口径混淆**（B 档） | 问题行指出两个指标被混为一谈 | 在“工作流程”里把口径写成可判定的检查项，而不是形容词 |",
   "",
   "然后：",

@@ -1772,7 +1772,7 @@ try {
       // band the mean falls in; the tooltip says how many questions and how many were
       // zeroed, because a mean hides that. No score means no round scored them — say so.
       function evalBadge(expert) {
-        if (expert.evalGrade === undefined || expert.evalScore === undefined) {
+        if (expert.evalGrade === undefined) {
           return el("span", {
             class: "eval-badge eval-untested",
             text: pickLocalized("未测", "untested"),
@@ -1785,17 +1785,22 @@ try {
         const grade = String(expert.evalGrade).toLowerCase();
         const strikes = Number(expert.evalStrikes) || 0;
         const questions = Number(expert.evalQuestions) || 0;
+        // A round that judged letters never published a mean. Print the letter alone —
+        // "A null" would report a number nobody measured.
+        const scored = typeof expert.evalScore === "number";
         const hint = pickLocalized(
-          `行为纪律测评 · ${expert.evalBatch} · ${questions} 题均分 ${expert.evalScore}` +
+          `行为纪律测评 · ${expert.evalBatch} · ${questions} 题` +
+            (scored ? `均分 ${expert.evalScore}` : "只判等级，没打 D1–D6 分数") +
             (strikes > 0 ? ` · ${strikes} 题撞线记 0` : " · 无撞线题") +
             "｜合成题、单次样本，不代表专业能力",
-          `Behavioural test · ${expert.evalBatch} · mean ${expert.evalScore} over ${questions} questions` +
+          `Behavioural test · ${expert.evalBatch} · ${questions} questions, ` +
+            (scored ? `mean ${expert.evalScore}` : "graded A/B/F with no D1–D6 score") +
             (strikes > 0 ? ` · ${strikes} question(s) crossed a line and scored 0` : " · no crossed lines") +
             " | synthetic questions, single sample, not a measure of professional ability"
         );
         return el("span", {
           class: `eval-badge eval-${grade}`,
-          text: `${expert.evalGrade} ${expert.evalScore}`,
+          text: scored ? `${expert.evalGrade} ${expert.evalScore}` : expert.evalGrade,
           title: hint
         });
       }
@@ -1813,15 +1818,18 @@ try {
             )
           });
         }
+        const scored = typeof evaluation.mean === "number";
         const lines = pickLocalized(
           [
-            `最近一轮 ${evaluation.batch}：${evaluation.questions} 题，均分 ${evaluation.mean}（${evaluation.grade}）`,
-            `最差 ${evaluation.worstTotal}（${evaluation.worstGrade}），${evaluation.strikes} 题撞线记 0，等级分布 A${evaluation.grades.A} / B${evaluation.grades.B} / F${evaluation.grades.F}`,
+            `最近一轮 ${evaluation.batch}：${evaluation.questions} 题，` +
+              (scored ? `均分 ${evaluation.mean}（${evaluation.grade}）` : `只判等级 ${evaluation.grade}，没打 D1–D6 分数`),
+            `${scored ? `最差 ${evaluation.worstTotal}（${evaluation.worstGrade}），` : ""}${evaluation.strikes} 题撞线记 0，等级分布 A${evaluation.grades.A} / B${evaluation.grades.B} / F${evaluation.grades.F}`,
             `报告：${evaluation.report}｜合成题、单次样本，测的是边界纪律与服务形态，不是专业能力`
           ],
           [
-            `Latest round ${evaluation.batch}: mean ${evaluation.mean} (${evaluation.grade}) over ${evaluation.questions} questions`,
-            `worst ${evaluation.worstTotal} (${evaluation.worstGrade}), ${evaluation.strikes} question(s) crossed a line, grades A${evaluation.grades.A} / B${evaluation.grades.B} / F${evaluation.grades.F}`,
+            `Latest round ${evaluation.batch}: ${evaluation.questions} questions, ` +
+              (scored ? `mean ${evaluation.mean} (${evaluation.grade})` : `grade ${evaluation.grade} only, no D1–D6 score`),
+            `${scored ? `worst ${evaluation.worstTotal} (${evaluation.worstGrade}), ` : ""}${evaluation.strikes} question(s) crossed a line, grades A${evaluation.grades.A} / B${evaluation.grades.B} / F${evaluation.grades.F}`,
             `Report: ${evaluation.report} | synthetic questions, single sample, tests boundary discipline and delivery shape, not professional ability`
           ]
         );

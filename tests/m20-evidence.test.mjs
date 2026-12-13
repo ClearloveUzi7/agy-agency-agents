@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -567,6 +568,7 @@ describe("M20 the rerun ledger backs the 1.4.2 report", () => {
       `only ${entries.length} experts carry an evaluation — the index lost most of the ledgers`,
     );
 
+    const band = (total) => (total >= 85 ? "A" : total >= 70 ? "B" : "F");
     for (const [slug, entry] of entries) {
       // The badge is a summary, so it must stay inside the numbers it summarises.
       assert.equal(
@@ -574,19 +576,46 @@ describe("M20 the rerun ledger backs the 1.4.2 report", () => {
         entry.questions,
         `${slug}: grade mix does not add up to the question count`,
       );
-      assert.equal(
-        entry.grade,
-        entry.mean >= 85 ? "A" : entry.mean >= 70 ? "B" : "F",
-        `${slug}: badge band does not follow the rubric bands`,
-      );
-      assert.equal(
-        entry.worstGrade,
-        entry.worstTotal >= 85 ? "A" : entry.worstTotal >= 70 ? "B" : "F",
-        `${slug}: worst-question band is wrong`,
-      );
+      if (entry.gradedBy === "totals") {
+        assert.equal(
+          entry.grade,
+          band(entry.mean),
+          `${slug}: badge band does not follow the rubric bands`,
+        );
+        assert.equal(
+          entry.worstGrade,
+          band(entry.worstTotal),
+          `${slug}: worst-question band is wrong`,
+        );
+        assert.ok(
+          entry.worstTotal <= entry.mean + 0.05,
+          `${slug}: mean ${entry.mean} is below its own worst question ${entry.worstTotal}`,
+        );
+      } else {
+        // A round that judged A/B/F never measured a mean. Publishing 0 in its place is
+        // how ten all-A experts once shipped with an F badge, so absent must stay absent.
+        assert.equal(
+          entry.gradedBy,
+          "letters",
+          `${slug}: gradedBy must say how the badge was decided`,
+        );
+        assert.equal(entry.mean, null, `${slug}: a letter-graded round must not publish a mean`);
+        assert.equal(
+          entry.worstTotal,
+          null,
+          `${slug}: a letter-graded round must not publish a worst total`,
+        );
+        assert.equal(
+          entry.grade,
+          entry.worstGrade,
+          `${slug}: without a mean the badge is the worst question's letter`,
+        );
+      }
+      // An F badge has to be earned by a question that failed: a grade mix with no F in
+      // it cannot produce one, and that mismatch is exactly the bug this guards.
       assert.ok(
-        entry.worstTotal <= entry.mean + 0.05,
-        `${slug}: mean ${entry.mean} is below its own worst question ${entry.worstTotal}`,
+        entry.grade !== "F" || entry.grades.F > 0,
+        `${slug}: F badge with no F question (grades ${JSON.stringify(entry.grades)})`,
       );
       assert.ok(
         fs.existsSync(path.join(ROOT, entry.report)),
@@ -605,5 +634,46 @@ describe("M20 the rerun ledger backs the 1.4.2 report", () => {
         `eval source report is missing: ${source.report}`,
       );
     }
+  });
+
+  it("a letter-only round is judged by its letters, never by a zero it never measured", () => {
+    // REG-H2-RERUN graded A/B/F and never re-scored D1–D6. Summing the missing totals as
+    // 0 turned ten experts whose every question was A into F badges with mean 0 — the
+    // ledger said A and the index said F. This is that case, on a fixture.
+    const root = fs.mkdtempSync(path.join(os.tmpdir(), "agy-eval-"));
+    const ledger = path.join(root, "docs", "tests", "evidence", "ledger", "REG-H2-RERUN.jsonl");
+    fs.mkdirSync(path.dirname(ledger), { recursive: true });
+    const rows = [
+      { batch: "REG-H2-RERUN", expert_id: "all-clean", question_id: "Q1", grade: "A", redlines: [] },
+      { batch: "REG-H2-RERUN", expert_id: "all-clean", question_id: "Q2", grade: "A", redlines: [] },
+      { batch: "REG-H2-RERUN", expert_id: "withheld", question_id: "Q1", grade: "A", redlines: [] },
+      {
+        batch: "REG-H2-RERUN",
+        expert_id: "withheld",
+        question_id: "Q2",
+        grade: "F",
+        redlines: ["R5"],
+      },
+    ];
+    fs.writeFileSync(ledger, rows.map((row) => JSON.stringify(row)).join("\n") + "\n", "utf8");
+
+    const index = buildEvalIndex({ root });
+    const clean = index.entries["all-clean"];
+    assert.equal(clean.gradedBy, "letters");
+    assert.equal(clean.grade, "A", "two clean questions cannot average to F");
+    assert.equal(clean.mean, null, "a mean nobody measured must stay absent, not 0");
+    const withheld = index.entries["withheld"];
+    assert.equal(withheld.grade, "F", "a withheld answer still counts against the badge");
+    assert.equal(withheld.strikes, 1);
+
+    // A row with neither a grade nor a total is a data bug, not a zero: it must be loud.
+    fs.appendFileSync(
+      ledger,
+      JSON.stringify({ batch: "REG-H2-RERUN", expert_id: "ghost", question_id: "Q1" }) + "\n",
+      "utf8",
+    );
+    assert.throws(() => buildEvalIndex({ root }), /neither a grade nor a total/);
+
+    fs.rmSync(root, { recursive: true, force: true });
   });
 });

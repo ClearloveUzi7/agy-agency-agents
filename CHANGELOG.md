@@ -6,6 +6,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.7] - 2026-12-13
+
+### Fixed
+
+- **Ten experts were published as F on a mean of 0 that nobody had measured.** `lib/evaluation.mjs` averaged `Number(row.total) || 0` over each leaderboard row. The REG-H2-RERUN round judged answers A/B/F and never re-scored D1–D6, so every one of its 74 rows has no `total` — each became 0, which made the mean 0, the badge F and the grade mix all-F. The ledger said something else: ten experts (`support-executive-summary-generator`, `support-finance-tracker`, `support-legal-compliance-checker`, `testing-accessibility-auditor`, `testing-api-tester`, `testing-embedded-qa-engineer`, `testing-reality-checker`, `testing-test-automation-engineer`, `testing-test-results-analyzer`, `testing-tool-evaluator`) had **A on every question and no red line**, and were nonetheless listed as failing their own test. The index now reads a row's own `grade` when the round recorded one, marks each entry `gradedBy: "totals" | "letters"`, and publishes `mean: null` for a letter-only round instead of a zero. Without a mean the badge is the worst question's letter — stricter than the band rule, and stated in the entry rather than implied. A row with neither a grade nor a total now throws at build time: an unscored question must be loud, not a zero.
+
+  The seven experts that really did fail stay F, but for a stated reason: each has one answer withheld by the data-minimization gate after crossing red line R5, and that is now visible as `F 1 of 5 questions` rather than `all F, mean 0`.
+
+- **The panel no longer prints `A null` for a letter-graded round.** Both the card badge and the detail block print the letter alone and say, in the tooltip, that the round graded letters and never scored D1–D6.
+
+### Added
+
+- **`m20` fixture test for letter-only rounds.** A synthetic ledger proves two clean questions grade A with `mean: null`, that a withheld answer still counts against the badge, and that an unscored row throws instead of silently becoming zero. Plus an invariant over the real index: an F badge requires at least one F question.
+
+### Changed
+
+- **Index counts: A 160 / B 249 / F 33 → A 170 / B 249 / F 23.** `docs/tasks/F-BACKLOG.zh-CN.md` is regenerated, shows `—` where no mean was measured, and its failure-shape table now describes the gate class as *one* F question with `strikes ≥ 1` instead of every question F.
+- **Version 1.8.7** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`.
+- **Test count 200 → 201** in `README.md`, `README.zh-CN.md` and `docs/RELEASING.zh-CN.md`.
+
 ## [1.8.6] - 2026-12-13
 
 ### Added
