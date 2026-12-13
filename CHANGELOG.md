@@ -6,6 +6,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.4] - 2026-12-13
+
+### Changed
+
+- **Five marketplace categories instead of two.** `agy-market.json` now declares `agents-reasoning`, `skills-workflows`, `security`, `creative-media` and `writing-knowledge`, in that order — the market panel renders only the first two on a card and lists the rest on the detail page, so the two that describe what the plugin itself does come first. `data-science` and `cloud-devops` were considered and left out on purpose: those shelves hold tools, and a library of 22 divisions is neither a notebook nor a deploy pipeline.
+
+- **Four search tags added** — `code-review`, `security-audit`, `design`, `writing`. Tags feed the marketplace search text, not the category row.
+
+- **Version 1.8.4** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`.
+
 ## [1.8.3] - 2026-12-13
 
 ### Added

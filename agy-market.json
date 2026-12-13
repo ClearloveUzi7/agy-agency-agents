@@ -3,7 +3,10 @@
   "pluginRoot": ".",
   "categories": [
     "agents-reasoning",
-    "skills-workflows"
+    "skills-workflows",
+    "security",
+    "creative-media",
+    "writing-knowledge"
   ],
   "tags": [
     "experts",
@@ -13,6 +16,10 @@
     "sidecar",
     "mcp",
     "workflow",
+    "code-review",
+    "security-audit",
+    "design",
+    "writing",
     "专家",
     "专家团",
     "多代理"
