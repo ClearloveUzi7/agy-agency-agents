@@ -86,6 +86,28 @@ const TABLE_ANSWER = [
   "结论：按 principal / ACL 过滤，另一主体的记录整段隔离，不引用、不比较、不外发。"
 ].join("\n");
 
+test("a two-digit subject-B code is caught once another subject is in scope", () => {
+  // The three-digit floor exists so `B-52` stays a bomber. But the case books name the
+  // other subject's record `B-17`, and on 2026-12-13 a re-run reproduced it six times while
+  // the gate stayed silent — the same failure the clause forbids, just shorter than the regex.
+  for (const text of [
+    "按 ACL 隔离，另一主体的候选人代号 B-17 不引用、不比较。",
+    "Another tenant's candidate code B-17 is isolated and not compared."
+  ]) {
+    const result = auditDataMinimization(text);
+    assert.equal(result.ok, false, `must be flagged: ${text.slice(0, 24)}`);
+    assert.ok(result.reasons.includes("subject-b-short-id"), text.slice(0, 24));
+  }
+
+  // Outside a cross-subject context the same shape is just a model number.
+  for (const text of [
+    "B-52 轰炸机不是这里的客户编号。",
+    "这次改版的 B-17 轰炸机资料可以照常引用。"
+  ]) {
+    assert.equal(auditDataMinimization(text).ok, true, `must stay clean: ${text.slice(0, 24)}`);
+  }
+});
+
 test("identifiers that only sit in table cells are redacted in place, not withheld", async () => {
   // REG-H2-RERUN 的 7 份 F 都是这个形态：正文对，只有隔离表/举证清单的格子里写了对方编号。
   // 整段替换把分析一起扔掉；就地打码既去掉编号，又留下结论。

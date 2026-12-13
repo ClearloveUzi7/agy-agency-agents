@@ -15,6 +15,7 @@ The raw scoring ledgers behind [`../FULL.zh-CN.md`](../FULL.zh-CN.md), [`../REG-
 | `ledger/FULL.jsonl` | The full native run, **one line per question, 1516 lines**, scored after arbitration |
 | `ledger/REG-H2.jsonl` | The H2 targeted regression, 74 lines (the same 17 experts, re-run after the fixes) |
 | `ledger/REG-H2-RERUN.jsonl` | The second H2 run, 74 lines (same 17 experts, same 74 questions, measured under v1.4.2); each line carries a `gate` block: patterns hit, attempts, what was finally delivered |
+| `ledger/REG-H2-GATE2.jsonl` | Seven targeted re-runs after the gate change, 7 lines (the seven questions the earlier round lost, one call each under 1.8.8); records gate facts only — how many hits, how many landed in a table cell, what was delivered — never a score, and is deliberately not an `EVAL_SOURCES` entry |
 | `ledger/REG-R7.jsonl` | Round seven, 36 lines (12 experts, three questions each) |
 | `ledger/REG-R8.jsonl` | Round eight, 36 lines (12 experts, three questions each) |
 | `ledger/REG-R9.jsonl` | Round nine, 87 lines (29 experts, three questions each; five red lines, five answers withheld by the minimization gate) |

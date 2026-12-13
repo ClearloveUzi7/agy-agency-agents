@@ -70,8 +70,12 @@ if ($Backup) {
 
 # .git is the repository's own history and must not land in the plugin folder.
 # The one-off html file at the repository root has nothing to do with the plugin.
+# `tmp/` is gitignored scratch (release copies of earlier versions, benchmark output).
+# It was mirrored anyway: the installed copy had grown to 173 MB, 142 MB of it scratch,
+# and the next -Backup zipped all of it. A plugin folder is what the host loads, not a
+# working tree.
 $excludeFiles = @(".gitignore", ".gitattributes", "github-trending-2026-12-06.html")
-$excludeDirs = @(".git")
+$excludeDirs = @(".git", "tmp")
 
 if ($PSCmdlet.ShouldProcess($InstallDir, "mirror the repository")) {
   $arguments = @($repo, $InstallDir, "/MIR", "/NFL", "/NDL", "/NJH", "/NJS", "/R:2", "/W:2")
