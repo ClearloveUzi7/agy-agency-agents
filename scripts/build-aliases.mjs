@@ -25,6 +25,13 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FILE = path.join(ROOT, "assets", "aliases.json");
 const MIN_ALIAS_LENGTH = 4;
 
+// Sorting must not depend on the machine's locale. `localeCompare` orders Chinese keys by
+// pinyin under a `zh` locale and by code point under `C`/`en`, so the same catalog serialized
+// to a different file order on CI than on a zh-CN developer machine, and
+// `--check` reported "curated block differs from the file" with no content change at all.
+// A plain code-unit comparison is identical on every platform.
+const byCodeUnit = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+
 // Chinese short names worth typing by hand. Kept deliberately small: every entry is a
 // judgement call, and the generator validates that its target still exists.
 const DEFAULT_CURATED = Object.freeze({
@@ -68,7 +75,7 @@ function buildGenerated() {
     if (names.has(short)) continue; // would shadow a display name
     generated[short] = owners[0];
   }
-  return Object.fromEntries(Object.entries(generated).sort(([a], [b]) => a.localeCompare(b)));
+  return Object.fromEntries(Object.entries(generated).sort(([a], [b]) => byCodeUnit(a, b)));
 }
 
 function readExisting() {
@@ -86,7 +93,7 @@ function mergedCurated(existing) {
       if (typeof alias === "string" && typeof slug === "string") curated[alias] = slug;
     }
   }
-  return Object.fromEntries(Object.entries(curated).sort(([a], [b]) => a.localeCompare(b)));
+  return Object.fromEntries(Object.entries(curated).sort(([a], [b]) => byCodeUnit(a, b)));
 }
 
 function assertTargetsExist(curated, generated) {

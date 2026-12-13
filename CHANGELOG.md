@@ -6,6 +6,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- **CI has been red since v1.8.2, and the cause was the machine's locale, not the code.** `scripts/build-aliases.mjs` sorted the alias maps with `localeCompare`. Under a `zh-CN` locale Chinese keys sort by pinyin; under the `C`/`en` locale a Linux runner uses, they sort by code point. So the same catalog serialized to a different byte order on CI than on the development machine, and `--check` reported *"curated block differs from the file"* with no content change at all — on all six matrix legs (Node 20/22/24 × ubuntu/windows), while `npm test` stayed green locally. The sort is now a code-unit comparison, which is identical everywhere, and `assets/aliases.json` was regenerated. Six consecutive failing runs (`2898df7` onward) trace back to this one line.
+
+### Changed
+
+- **The README banners now print the counts the catalog actually has.** The four hand-written SVGs still said `401` experts and a `374 experts` chip while the catalog held 442 — three releases after the prose was corrected, because nothing derives a picture from the data. `hero.zh/en.svg` and `section-2.zh/en.svg` now say 442, the repository description says 442 instead of 367, and `tests/m24-count-duplication.test.mjs` gained **M24b**, which reads all four banners and fails when any expert, division or team count disagrees with `listExperts()`, `DIVISION_ZH` or `BUILTIN_TEAMS`. The suite is now **197 tests**.
+
 ## [1.8.4] - 2026-12-13
 
 ### Changed

@@ -321,13 +321,13 @@
     "zhihu-strategist": "marketing-zhihu-strategist"
   },
   "curated": {
-    "白皮书": "marketing-whitepaper-architect",
     "代码评审": "engineering-code-reviewer",
     "技术写作": "engineering-technical-writer",
-    "离职交接": "hr-offboarding-coordinator",
-    "面试校准": "hr-hiring-scorecard-calibrator",
-    "软著": "legal-software-copyright-specialist",
     "提示词注入": "security-prompt-injection-screener",
-    "薪酬评审": "hr-compensation-review-planner"
+    "白皮书": "marketing-whitepaper-architect",
+    "离职交接": "hr-offboarding-coordinator",
+    "薪酬评审": "hr-compensation-review-planner",
+    "软著": "legal-software-copyright-specialist",
+    "面试校准": "hr-hiring-scorecard-calibrator"
   }
 }

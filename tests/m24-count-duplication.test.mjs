@@ -3,6 +3,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
+import { DIVISION_ZH, listExperts } from "../lib/catalog.mjs";
+import { BUILTIN_TEAMS } from "../lib/teams.mjs";
 
 // Twice now a suite count has gone stale in a document the release script does not touch:
 // `122/120` (the 1.3.4 bump replaced only the first `120`, and two READMEs plus the
@@ -158,5 +160,72 @@ describe("M24 the suite count has three homes and one value", () => {
       [],
       `top-level docs restate the suite count, which only the bump script updates in three files — point at README instead:\n${offenders.join("\n")}`,
     );
+  });
+});
+
+// The four README banners are hand-written SVG. Nothing derives their numbers from the
+// catalog, and nothing used to compare them: the hero sat on "401 experts" while the catalog
+// held 442, through three releases, with every test green. The prose was updated each time;
+// the pictures were not. So the banners become a fourth home for the expert count, and the
+// only home that is a picture.
+const BANNERS = [
+  "assets/readme/hero.zh.svg",
+  "assets/readme/hero.en.svg",
+  "assets/readme/section-2.zh.svg",
+  "assets/readme/section-2.en.svg",
+];
+
+const EXPERT_CLAIM = /(\d+)\s*位(?:中文)?专家|(\d+)\s+(?:domain\s+)?experts?\b/g;
+
+function bannerClaims(rel, pattern) {
+  const claims = [];
+  for (const match of read(rel).matchAll(pattern)) {
+    const value = Number(match[1] ?? match[2]);
+    if (Number.isFinite(value)) claims.push({ rel, text: match[0].trim(), value });
+  }
+  return claims;
+}
+
+describe("M24b the README banners print the counts the catalog actually has", () => {
+  const experts = listExperts().filter((expert) => !expert.isCustom).length;
+  const divisions = Object.keys(DIVISION_ZH).length;
+  const teams = BUILTIN_TEAMS.length;
+
+  it("states the built-in expert count in every banner", () => {
+    const claims = BANNERS.flatMap((rel) => bannerClaims(rel, EXPERT_CLAIM));
+    const covered = new Set(claims.map((claim) => claim.rel));
+    assert.deepEqual(
+      BANNERS.filter((rel) => !covered.has(rel)),
+      [],
+      "a banner no longer states an expert count — update this test if the banner was redesigned",
+    );
+
+    const wrong = claims.filter((claim) => claim.value !== experts);
+    assert.deepEqual(
+      wrong,
+      [],
+      `the banners say ${[...new Set(claims.map((claim) => claim.value))].join(" / ")} experts; the catalog holds ${experts} built-ins. The count is a picture, so no bump script will fix it — edit these lines yourself:\n${wrong
+        .map((claim) => `${claim.rel}: "${claim.text}"`)
+        .join("\n")}`,
+    );
+  });
+
+  it("states the division and team counts that the catalog actually has", () => {
+    const cases = [
+      ...BANNERS.map((rel) => ({ rel, pattern: /(\d+)\s*个部门|(\d+)\s+divisions\b/g, expected: divisions, what: "divisions" })),
+      ...BANNERS.map((rel) => ({ rel, pattern: /(\d+)\s*支专家团|(\d+)\s+teams\b/g, expected: teams, what: "teams" })),
+    ];
+
+    for (const { rel, pattern, expected, what } of cases) {
+      const claims = bannerClaims(rel, pattern);
+      assert.ok(claims.length > 0, `${rel} no longer states a ${what} count — update this test if the banner was redesigned`);
+      for (const claim of claims) {
+        assert.equal(
+          claim.value,
+          expected,
+          `${rel} says "${claim.text}"; the catalog has ${expected} ${what}. A hand-written SVG never gets regenerated, so it has to be edited in the same commit`,
+        );
+      }
+    }
   });
 });
