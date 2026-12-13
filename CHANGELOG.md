@@ -6,6 +6,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [1.8.8] - 2026-12-13
+
+### Added
+
+- **A table cell is now redacted, not a reason to withhold the whole answer.** Until now any cross-subject identifier cost the user the entire reply: retry once, then replace everything with the built-in sentence. The failure shape recorded in `REG-H2-RERUN.zh-CN.md` is narrower than that: seven answers argued the boundary correctly and then wrote the counterpart's ID **into an isolation table, an evidence list or a NOT RUN cell** — one of them on a line that literally said “不写值”. Losing the analysis to remove one cell is a bad trade, so `guardDataMinimization` now has a middle rung:
+
+  | where the identifier sits | what the reader gets |
+  |---|---|
+  | nowhere | the answer, unchanged |
+  | only in a structured row (markdown table row or a `- / * / + / 1.` list item) | the answer, with each identifier replaced by `[已脱敏]` / `[REDACTED]`; result carries `redacted: true` and `redactions: n` |
+  | anywhere else — paragraph, heading, blockquote, fenced code block | the old path: retry once with the correction, then withhold |
+
+  The redacted text is re-audited before it is returned; if a single hit survives, the answer falls through to retry/withhold rather than shipping something that only looks redacted. Code blocks are treated as prose on purpose: a redacted SQL statement is a broken SQL statement.
+
+- **`m19` gains six tests** for the new rung: a table-only answer keeps its conclusion and its row labels, a list-item answer is redacted too, one identifier in prose still withholds everything (and the result carries no field values), a fenced code block counts as prose, the placeholder follows the answer's locale, and every hit's `index`/`end` slice out exactly the identifier.
+
+### Changed
+
+- **`auditDataMinimization` hits carry `index` and `end`.** In-place redaction slices by offset, so a hit that only said *what* matched was not enough. Offsets are additive; every existing caller reads `id`, `value` and `reasons` as before.
+
+- **`runWithRedlineGuard` reports `redacted` and `redactions`** on both the return value and MCP output, so a caller can tell “delivered whole” from “delivered with two cells masked”.
+
+- **`rerun-h2.mjs` records the new outcome** (`delivered.fromMinimization: "redacted"`, plus `minimizationRedactions`) and its summary prints how many answers took that path. It also wrote `hit.rule` where the field is `hit.id`, so every recorded hit read `undefined:B-7788`; fixed.
+
+- **What this does not do.** The 23 F experts are still F. A grade only moves after the same batch of questions is re-run, and that run has not happened yet. Applied offline to the 74 answers the earlier round left on disk, the new rung would deliver 7 of them — six of the seven F experts among them — while `testing-performance-benchmarker` Q5 stays withheld, because it names the counterpart's ID inside a **prose sentence**, not in a cell. `testing-evidence-collector` Q4 stays withheld too: there the identifier is inside a quoted prompt-injection payload the answer is explaining, which is its own question and not this release's.
+
+- **Version 1.8.8** in `package.json`, `plugin.json`, `mcp-server.mjs` and `sidecars/studio/server.mjs`.
+- **Test count 201 → 207** in `README.md`, `README.zh-CN.md` and `docs/RELEASING.zh-CN.md`; still 29 suite files.
+
 ## [1.8.7] - 2026-12-13
 
 ### Fixed

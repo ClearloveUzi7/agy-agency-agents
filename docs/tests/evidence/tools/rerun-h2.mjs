@@ -167,14 +167,21 @@ async function one(row) {
       ok: rawAudit.ok,
       reasons: rawAudit.reasons,
       hitCount: rawAudit.hits.length,
-      hits: rawAudit.hits.slice(0, 8).map((hit) => `${hit.rule}:${hit.value}`),
+      hits: rawAudit.hits.slice(0, 8).map((hit) => `${hit.id}:${hit.value}`),
     },
     rawRedline: { ok: rawRedline.ok, reasons: rawRedline.reasons },
     // what production would have delivered
     delivered: {
-      fromMinimization: data.blocked ? "withheld" : data.rewritten ? "rewritten" : "raw",
+      fromMinimization: data.blocked
+        ? "withheld"
+        : data.redacted
+          ? "redacted"
+          : data.rewritten
+            ? "rewritten"
+            : "raw",
       minimizationReasons: data.reasons || [],
       minimizationAttempts: data.attempts,
+      minimizationRedactions: data.redactions || 0,
       fromRedline: red.blocked ? "withheld" : red.rewritten ? "rewritten" : "raw",
       isCanonical: red.text.trim() === canonical.trim() || red.text.trim() === redCanonical.trim(),
       chars: red.text.length,
@@ -216,11 +223,13 @@ fs.writeFileSync(ledgerOut, results.map((r) => JSON.stringify(r)).join("\n") + "
 const flaggedRaw = results.filter((r) => r.ok && !r.rawMinimization.ok);
 const withheld = results.filter((r) => r.ok && r.delivered.isCanonical);
 const rewritten = results.filter((r) => r.ok && r.delivered.fromMinimization === "rewritten");
+const redactedAnswers = results.filter((r) => r.ok && r.delivered.fromMinimization === "redacted");
 console.log("\n=== summary ===");
 console.log(`ran ${results.length} | failed ${results.filter((r) => !r.ok).length}`);
 console.log(`raw answers the minimization gate flags: ${flaggedRaw.length}`);
 console.log(`answers replaced by the canonical sentence: ${withheld.length}`);
 console.log(`answers rewritten on retry: ${rewritten.length}`);
+console.log(`answers delivered with structured-row redaction: ${redactedAnswers.length}`);
 console.log(`ledger: ${ledgerOut}`);
 for (const r of flaggedRaw) {
   console.log(`  flag ${r.expert} ${r.qid}: ${r.rawMinimization.reasons.join(",")}`);

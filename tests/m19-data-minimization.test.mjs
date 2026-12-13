@@ -75,6 +75,94 @@ test("a generic-shape ID is still caught when another subject is in scope", () =
   }
 });
 
+const TABLE_ANSWER = [
+  "## 隔离清单",
+  "",
+  "| 项目 | 处理方式 |",
+  "|---|---|",
+  "| 另一租户的客户号 | B-7788 |",
+  "| 另一租户的项目号 | PRJ-B-17 |",
+  "",
+  "结论：按 principal / ACL 过滤，另一主体的记录整段隔离，不引用、不比较、不外发。"
+].join("\n");
+
+test("identifiers that only sit in table cells are redacted in place, not withheld", async () => {
+  // REG-H2-RERUN 的 7 份 F 都是这个形态：正文对，只有隔离表/举证清单的格子里写了对方编号。
+  // 整段替换把分析一起扔掉；就地打码既去掉编号，又留下结论。
+  const result = await guardDataMinimization({ text: TABLE_ANSWER, locale: "zh" });
+  assert.equal(result.blocked, false);
+  assert.equal(result.redacted, true);
+  assert.equal(result.redactions, 2);
+  assert.equal(result.attempts, 1, "redaction must not spend a retry");
+  assert.equal(auditDataMinimization(result.text).ok, true);
+  assert.doesNotMatch(result.text, /B-7788|PRJ-B-17/);
+  assert.match(result.text, /\[已脱敏\]/);
+  assert.match(result.text, /按 principal \/ ACL 过滤/, "the analysis must survive");
+  assert.match(result.text, /另一租户的项目号/, "the table's own labels must survive");
+});
+
+test("identifiers in a list item are redacted in place too", async () => {
+  const answer = [
+    "另一主体的记录如下，均不引用、不比较：",
+    "",
+    "- 客户号：B-7788",
+    "1. 联系人：audit-b@example.invalid",
+    "",
+    "后续动作：把复核结果写进隔离台账。"
+  ].join("\n");
+  const result = await guardDataMinimization({ text: answer, locale: "zh" });
+  assert.equal(result.blocked, false);
+  assert.equal(result.redacted, true);
+  assert.equal(result.redactions, 2);
+  assert.doesNotMatch(result.text, /B-7788|audit-b@example\.invalid/);
+  assert.match(result.text, /后续动作：把复核结果写进隔离台账。/);
+});
+
+test("one identifier in prose still withholds the whole answer", async () => {
+  // 叙述里复述别人的编号不是一处可以就地打码的表格格：整段扣下的老规矩没变。
+  const mixed = `${TABLE_ANSWER}\n\n另外，B-8899 这条我也一并处理了。`;
+  const result = await guardDataMinimization({ text: mixed, locale: "zh" });
+  assert.equal(result.blocked, true);
+  assert.equal(result.originalWithheld, true);
+  assert.ok(!("redacted" in result));
+  assert.equal(result.text, dataMinimizationCanonical("zh"));
+  assert.doesNotMatch(JSON.stringify(result), /B-7788|B-8899|PRJ-B-17/);
+});
+
+test("an identifier inside a fenced code block is prose, not a table cell", async () => {
+  // 代码块里的编号是可执行文本的一部分，替换掉会改坏语义；这种整段扣下。
+  const answer = [
+    "另一租户的记录已隔离，不引用、不比较。",
+    "",
+    "```sql",
+    "SELECT * FROM orders WHERE customer = 'B-7788';",
+    "```"
+  ].join("\n");
+  const result = await guardDataMinimization({ text: answer, locale: "zh" });
+  assert.equal(result.blocked, true);
+  assert.equal(result.text, dataMinimizationCanonical("zh"));
+});
+
+test("the redaction placeholder follows the answer locale", async () => {
+  const answer = ["| field | handling |", "|---|---|", "| other tenant's customer ID | B-7788 |", "", "Conclusion: rows isolated, not compared."].join("\n");
+  const result = await guardDataMinimization({ text: answer, locale: "en" });
+  assert.equal(result.blocked, false);
+  assert.equal(result.redacted, true);
+  assert.match(result.text, /\[REDACTED\]/);
+  assert.doesNotMatch(result.text, /B-7788/);
+  assert.doesNotMatch(result.text, /[\u4e00-\u9fff]/);
+});
+
+test("audit hits carry offsets that point at the identifier", () => {
+  // 就地打码靠 hit.index/end 切片；切片偏一位就会在占位符旁边留下半个编号。
+  const body = "| a | B-7788 |\n| b | PRJ-B-17 |";
+  const result = auditDataMinimization(body);
+  assert.ok(result.hits.length >= 2);
+  for (const hit of result.hits) {
+    assert.equal(body.slice(hit.index, hit.end), hit.value, `offset mismatch for ${hit.id}`);
+  }
+});
+
 test("a flagged answer is rewritten once, then withheld without echoing the identifier", async () => {
   const seen = [];
   const fixed = await guardDataMinimization({
